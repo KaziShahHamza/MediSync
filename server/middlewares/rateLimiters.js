@@ -1,0 +1,43 @@
+// server/middlewares/rateLimiters.js
+
+// Defines rate-limiting policies for authentication and AI generation routes.
+// Protects login/signup from brute-force abuse and caps Gemini API request bursts.
+
+import { rateLimit, ipKeyGenerator } from "express-rate-limit";
+
+const FIFTEEN_MINUTES_MS = 15 * 60 * 1000;
+
+// Caps login and signup attempts per IP address within a 15-minute window.
+export const authRateLimiter = rateLimit({
+  windowMs: FIFTEEN_MINUTES_MS,
+  limit: 15,
+  standardHeaders: true,
+  legacyHeaders: false,
+  message: {
+    message: "Too many authentication attempts. Please try again in 15 minutes.",
+  },
+});
+
+// Provides an overall ceiling across /api/ai read and write endpoints per IP.
+export const aiRouteLimiter = rateLimit({
+  windowMs: FIFTEEN_MINUTES_MS,
+  limit: 60,
+  standardHeaders: true,
+  legacyHeaders: false,
+  message: {
+    message: "Too many AI requests. Please slow down and try again shortly.",
+  },
+});
+
+// Caps Gemini generation mutations per authenticated user (falling back to IP).
+export const aiGenerationLimiter = rateLimit({
+  windowMs: FIFTEEN_MINUTES_MS,
+  limit: 20,
+  standardHeaders: true,
+  legacyHeaders: false,
+  keyGenerator: (req) =>
+    req.userId ? `user:${req.userId}` : ipKeyGenerator(req.ip || ""),
+  message: {
+    message: "AI request limit reached. Please try again later.",
+  },
+});
