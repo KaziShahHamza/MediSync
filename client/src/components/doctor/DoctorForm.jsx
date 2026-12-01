@@ -22,6 +22,7 @@ import { lastVisitYears } from "../../utils/doctor/doctorFormUtils";
 export default function DoctorForm({
   form,
   editingId,
+  formError = "",
   onChange,
   onSubmit,
   onReset,
@@ -177,18 +178,26 @@ export default function DoctorForm({
           </form>
         </div>
 
-        <div className="flex shrink-0 justify-end gap-3 border-t border-slate-200 px-5 py-4 sm:px-6">
-          <button
-            type="button"
-            onClick={handleCancel}
-            className="rounded-lg border border-slate-300 px-4 py-2 text-sm font-medium text-slate-700 transition hover:bg-slate-50"
-          >
-            Cancel
-          </button>
+        <div className="flex shrink-0 items-center justify-between gap-3 border-t border-slate-200 px-5 py-4 sm:px-6">
+          <div className="min-w-0 flex-1">
+            {formError && (
+              <p className="text-sm font-medium text-red-600">{formError}</p>
+            )}
+          </div>
 
-          <button type="submit" form="doctor-form" className="btn-primary">
-            {editingId ? "Update Doctor" : "Add Doctor"}
-          </button>
+          <div className="flex shrink-0 gap-3">
+            <button
+              type="button"
+              onClick={handleCancel}
+              className="rounded-lg border border-slate-300 px-4 py-2 text-sm font-medium text-slate-700 transition hover:bg-slate-50"
+            >
+              Cancel
+            </button>
+
+            <button type="submit" form="doctor-form" className="btn-primary">
+              {editingId ? "Update Doctor" : "Add Doctor"}
+            </button>
+          </div>
         </div>
       </div>
     </div>

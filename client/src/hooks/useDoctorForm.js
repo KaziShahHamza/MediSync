@@ -10,6 +10,7 @@ import {
   createFormFromDoctor,
   resetDoctorForm,
 } from "../utils/doctor/doctorFunctions";
+import { validateDoctorForm } from "../utils/doctor/doctorValidation";
 
 const API_URL = import.meta.env.VITE_API_URL;
 
@@ -19,6 +20,9 @@ export function useDoctorForm(fetchDoctors, onClose) {
 
   // Track the doctor currently being edited.
   const [editingId, setEditingId] = useState(null);
+
+  // Track validation or API submission errors.
+  const [formError, setFormError] = useState("");
 
   // Track the doctor currently opened in the details modal.
   const [selectedDoctor, setSelectedDoctor] = useState(null);
@@ -31,6 +35,7 @@ export function useDoctorForm(fetchDoctors, onClose) {
       ...previousForm,
       [name]: value,
     }));
+    setFormError("");
   }
 
   // Load an existing doctor into the edit form.
@@ -41,26 +46,36 @@ export function useDoctorForm(fetchDoctors, onClose) {
 
     setEditingId(doctor._id);
     setForm(createFormFromDoctor(doctor));
+    setFormError("");
   }
 
   // Clear the form and exit edit mode.
   function resetForm() {
     setForm(resetDoctorForm());
     setEditingId(null);
+    setFormError("");
   }
 
   // Create or update a doctor through the API.
   async function saveDoctor(event) {
     event.preventDefault();
+    setFormError("");
 
     try {
       const token = localStorage.getItem("token");
 
       if (!token) {
+        setFormError("Authentication is required.");
         return false;
       }
 
       const cleanedForm = cleanDoctorForm(form);
+      const validationError = validateDoctorForm(cleanedForm);
+
+      if (validationError) {
+        setFormError(validationError);
+        return false;
+      }
 
       const url = editingId
         ? `${API_URL}/api/doctors/${editingId}`
@@ -90,6 +105,7 @@ export function useDoctorForm(fetchDoctors, onClose) {
       return true;
     } catch (error) {
       console.error("Failed to save doctor:", error);
+      setFormError(error?.message || "Failed to save doctor.");
 
       return false;
     }
@@ -139,6 +155,7 @@ export function useDoctorForm(fetchDoctors, onClose) {
     form,
     setForm,
     editingId,
+    formError,
     selectedDoctor,
     setSelectedDoctor,
 

@@ -12,6 +12,7 @@ export default function MedicalRecordUpload({
   file,
   loading,
   uploadStatus,
+  formError = "",
   disabled = false,
   onTitleChange,
   onFileChange,
@@ -96,6 +97,10 @@ export default function MedicalRecordUpload({
               existing {config.singular} to upload a new one.
             </p>
           </div>
+        )}
+
+        {formError && (
+          <p className="text-sm font-medium text-red-600">{formError}</p>
         )}
 
         <button

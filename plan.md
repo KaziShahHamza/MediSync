@@ -28,7 +28,7 @@ This document tracks the prioritized roadmap for **MediSync**, ordered from **Cr
 ### Phase 5 — Server Security, SSRF Fix & Full Input Validation (`fix/server-security-and-zod` | Critical · Easy · Low Token)
 - [x] **Close SSRF & DoS in `server/services/medicalDocumentAiService.js`**: Whitelist HTTPS `res.cloudinary.com`, add request timeout, and cap `maxContentLength` / `maxBodyLength` before `axios.get(imageUrl)`.
 - [x] **Express hardening in `server/server.js`**: Add `helmet`, `app.set("trust proxy", 1)`, strict `cors` (`CLIENT_URL` + localhost, `credentials: true`), `express.json({ limit: "100kb" })`, MongoDB `$`/`.` operator sanitization, and `express-rate-limit` on auth & AI endpoints.
-- [ ] **Complete input validation**: Add server Zod schemas (`health`, `doctor`, `prescription`, `report`, `lifestyle`) + matching client form validation.
+- [x] **Complete input validation**: Add server Zod schemas (`health`, `doctor`, `prescription`, `report`, `lifestyle`) + matching client form validation.
 
 ### Phase 6 — `httpOnly` Cookie Auth, Field Encryption & `apiClient` (`feat/cookie-auth-and-encryption` | Critical · Medium · Low–Med Token)
 - [ ] **Cookie auth & JWT expiry**: Add `expiresIn: "7d"` in `authService.js`, issue `httpOnly; Secure; SameSite=Lax` cookies, and add `GET /api/auth/me` + `POST /api/auth/logout`.

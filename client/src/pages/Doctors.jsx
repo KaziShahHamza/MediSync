@@ -23,6 +23,7 @@ export default function Doctors() {
     form,
     setForm,
     editingId,
+    formError,
     selectedDoctor,
     setSelectedDoctor,
     handleChange,
@@ -135,6 +136,7 @@ export default function Doctors() {
         <DoctorForm
           form={form}
           editingId={editingId}
+          formError={formError}
           onChange={handleChange}
           onSubmit={saveDoctor}
           onReset={resetForm}
