@@ -37,13 +37,13 @@ This document tracks the agreed multi-phase plan for stabilizing, cleaning up, d
 
 ### Phase 3.5 — Review & Port Unmerged Validation (`feature` branch → PR → delete `feature`)
 - [x] Diff `feature` against `main` (`server/validators/*.schema.js`, `server/middlewares/validate.js`, `client/src/utils/auth/authValidation.js`, `bloodRequestValidation.js`, etc.), merge cleanly, and verify lint/build/syntax.
-- [ ] PR `feat/merge-zod-validation` into `main` and delete `feature`.
+- [x] PR `feat/merge-zod-validation` into `main` (PR #4) and delete `feature`.
 
 ### Phase 4 — Docs Sync, CI & Workspace Customizations (`docs/ci-and-agents-setup` → PR → delete)
-- [ ] Update `.docs/*.md` (`ARCHITECTURE.md`, `CODEBASE_MAP.md`, `DATA_API_REFERENCE.md`, `DEVELOPMENT_GUIDE.md`, `PROJECT_CONTEXT.md`) to match the real codebase (including `server/controllers/`, `blood`, `aiChat*`, `EmergencyAlert`, profile photo routes, and current file paths).
-- [ ] Remove or archive `.docs_2/` once all audit items are resolved.
-- [ ] Add `.github/workflows/ci.yml` to run `client` lint + build and `server` syntax checks on PRs to `main`.
-- [ ] Create a committed workspace plugin/customization set (skills & subagents for vertical-slice edits, testing, PR checklist, code review, security review, doc-sync, and PR workflow).
+- [x] Update `.docs/*.md` (`ARCHITECTURE.md`, `CODEBASE_MAP.md`, `DATA_API_REFERENCE.md`, `DEVELOPMENT_GUIDE.md`, `PROJECT_CONTEXT.md`) and `README.md` to match the real codebase.
+- [x] Remove `.docs_2/` now that all audit items are resolved.
+- [x] Add `.github/workflows/ci.yml` to run `client` lint + build and `server` syntax checks on PRs to `main`.
+- [x] Create committed workspace plugin, skills, and subagents in `.agents/` (vertical-slice, testing, PR checklist, code review, security, doc-sync).
 
 ### Phase 5 — Design Refresh & Future Improvements (Feature PRs)
 - [ ] **Figma → Code**: Place 1x PNG page frames in `figma/pages/` and SVG icons/assets in `figma/assets/`, then update pages one by one.
@@ -64,6 +64,6 @@ This document tracks the agreed multi-phase plan for stabilizing, cleaning up, d
 | Phase 0 (Initial setup & branch cleanup) | `docs/initial-plan-and-guides` | `3b80e44`, `b03687a` | [#1](https://github.com/KaziShahHamza/MediSync/pull/1) | Merged |
 | Phase 1–2 (Baseline audit & lint fixes) | `fix/baseline-and-lint` | `c801ec3` | [#2](https://github.com/KaziShahHamza/MediSync/pull/2) | Merged |
 | Phase 3 (Dead code cleanup) | `chore/cleanup-dead-code` | `a1957b1` | [#3](https://github.com/KaziShahHamza/MediSync/pull/3) | Merged |
-| Phase 3.5 (Port `feature` Zod validation) | `feat/merge-zod-validation` | Merge `feature` + update `plan.md` | Pending | Ready for PR |
-| Phase 4 (Docs, CI & customizations) | `docs/ci-and-agents-setup` | — | — | Pending |
+| Phase 3.5 (Port `feature` Zod validation) | `feat/merge-zod-validation` | `c0089c3` | [#4](https://github.com/KaziShahHamza/MediSync/pull/4) | Merged |
+| Phase 4 (Docs, CI & customizations) | `docs/ci-and-agents-setup` | Sync `.docs/`, remove `.docs_2/`, add CI & `.agents/` | Pending | Ready for PR |
 | Phase 5 (Figma design & upgrades) | `feat/design-refresh` (per slice) | — | — | Pending |
