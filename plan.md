@@ -1,59 +1,73 @@
-# MediSync Stabilization, Cleanup & Design Plan
+# MediSync Master Stabilization, Security, Feature & Design Plan
 
-This document tracks the agreed multi-phase plan for stabilizing, cleaning up, documenting, and refreshing **MediSync**. Any new chat or contributor can pick up from the next incomplete phase.
+This document tracks the prioritized roadmap for **MediSync**, ordered from **Critical & Low-Token** tasks at the top to **Design & Optional Heavy-Token** tasks at the bottom. Any new chat can pick up from the next unchecked phase.
+
+> See [docs/WORKFLOW_AND_COMMIT_PLAN.md](docs/WORKFLOW_AND_COMMIT_PLAN.md) for the **commit-by-commit & PR plan (#7–#14)**, how `.agents/` skills/subagents/CI operate, **model & effort recommendations (`Neon`, `Hydrogen`, `Carbon`)**, and **when to start new chats**.
 
 ## Agreed Decisions & Constraints
 
-- **No TypeScript or Next.js migration**: Keep the current React 19 + Vite + Express 5 + Mongoose 9 JavaScript codebase to avoid unnecessary token cost and churn.
-- **Git workflow**: Never commit directly to `main`. Work on short-lived branches off `main`, open a PR to `main`, and delete the branch after merge (max 1–3 active branches at any time).
-- **Comment standard**: Follow [AGENTS.md](AGENTS.md) (`// <filepath>` on line 1, 2–3 line `//` file summary, `//` for all JS/JSX comments, and section comments above key blocks).
-- **Minimal fixes before refactors**: Fix broken builds, lint errors, and confirmed bugs first; log larger architectural refactors separately and tackle them one pattern at a time.
-- **Design updates last**: Figma-driven UI updates happen in the final phase after code, docs, and CI are clean.
-- **File length limit**: Keep files under **350 lines**; split larger modules when creating or substantially refactoring them.
+- **Stack & TypeScript**: Keep **React 19 + Vite + Express 5 + Mongoose 9** (no Next.js). Adopt **TypeScript incrementally** (`allowJs: true`) in Phase 10 for the **~35 core contract files** first (validators, middlewares, models, `apiClient` + types), keeping full 257-file `.ts`/`.tsx` migration optional in Phase 12 *after* UI redesign.
+- **Production environment**: Frontend on **Vercel**, Backend on **Render** (`512 MB` RAM—no headless Chromium; outbound SMTP ports blocked on Free Tier), DB on **MongoDB Atlas**, AI via **Gemini API**, Transactional Email over HTTPS via **Resend API + Brevo HTTPS fallback** (works on Render Free Tier without requiring a paid custom domain).
+- **Git & PR workflow**: Never commit directly to `main`. Use one short-lived branch per phase off `main`, make **short focused commits (~2–5 mins / <10 files per commit, pausing after every commit)**, open **one PR only when the full phase is complete**, and delete the branch after merge (max 1–3 active branches).
+- **Code & file-size standard**: Follow [AGENTS.md](AGENTS.md) (`// <filepath>` line 1, 2–3 line `//` summary, `//` comments only in JS/JSX/TS/TSX, and **<350 lines** per file).
 
 ---
 
-## Phases
+## Completed Phases (0 – 4.1)
 
-### Phase 0 — Git Hygiene & Initial Scaffolding
-- [x] Create `docs/initial-plan-and-guides` off `main` without touching `main`.
-- [x] Create [AGENTS.md](AGENTS.md), [README.md](README.md), [plan.md](plan.md), and `figma/` structure.
-- [x] Audit the 12+ existing stale local/remote branches (`dev`, `feature`, `feature_2`–`feature_7`, `featuer_3`, `main-2`, `new_branch`, `production`, `redesign`) — pruned 12 stale local / 11 remote branches; kept `feature` for its unmerged Zod validation work.
-- [x] PR `docs/initial-plan-and-guides` into `main` (PR #1) and delete the branch.
+- [x] **Phase 0 — Git Hygiene & Initial Scaffolding**: Created `AGENTS.md`, `README.md`, `plan.md`, `figma/`, and pruned 12 stale branches (PR #1).
+- [x] **Phase 1 & 2 — Baseline Audit & Lint Fixes**: Fixed all 23 ESLint errors and 2 warnings; verified `lint`, `build`, and `node --check` (PR #2).
+- [x] **Phase 3 — Dead Code Cleanup**: Removed unreferenced `bloodDonorService.js` and `districtsData_2.js` (PR #3).
+- [x] **Phase 3.5 — Validation Merge**: Merged `auth`, `blood`, `medicine`, and `profile` Zod/form validation from `feature` and deleted `feature` (PR #4).
+- [x] **Phase 4 & 4.1 — Docs, CI & `.agents/`**: Synced `docs/*.md`, added `.github/workflows/ci.yml`, created `.agents/` plugin/skills/subagents, and fixed `SKILL.md` YAML frontmatter (PR #5, PR #6).
 
-### Phase 1 — Read-Only Baseline & Issue Audit
-- [x] Run `cd client && npm run lint` and `cd client && npm run build` to capture all current errors.
-- [x] Run `node --check` across `server/` JS files and verify imports.
-- [x] Audit route auth coverage, duplicate `findDonors`, `z.test-*` removal status, and 350-line file limits.
+---
 
-### Phase 2 — Minimal Bug, Lint & Build Fixes (`fix/baseline-and-lint` → PR → delete)
-- [x] Confirm client production build passes (`npm run build`).
-- [x] Fix all 23 ESLint errors and 2 warnings (`eslint.config.js` `argsIgnorePattern` + `react-refresh` context hooks, `ChatInput.jsx`, `ManagementTokenModal.jsx`, `useAssistant.js`, `AssessmentControls.jsx`, `useSubmitBloodRequest.js`, `useBloodRequests.js`, `useBloodSearch.js`).
-- [x] Re-verify with `npm run lint` (0 errors, 0 warnings), `npm run build`, and `node --check`.
+## Active & Upcoming Phases (Ordered: Critical/Easy → Design → Optional/Heavy)
 
-### Phase 3 — Dead & Duplicate Code Cleanup (`chore/cleanup-dead-code` → PR → delete)
-- [x] Verify zero live imports, then delete unused duplicate `server/services/blood/bloodDonorService.js` (keeping `bloodRequestManagementService.js` as owner) and unreferenced `client/src/data/districtsData_2.js`. (`z.test-*` and `blood.routes copy.js` were already removed.)
-- [x] Re-verify lint, build, and server syntax checks.
+### Phase 5 — Server Security, SSRF Fix & Full Input Validation (`fix/server-security-and-zod` | Critical · Easy · Low Token)
+- [x] **Close SSRF & DoS in `server/services/medicalDocumentAiService.js`**: Whitelist HTTPS `res.cloudinary.com`, add request timeout, and cap `maxContentLength` / `maxBodyLength` before `axios.get(imageUrl)`.
+- [x] **Express hardening in `server/server.js`**: Add `helmet`, `app.set("trust proxy", 1)`, strict `cors` (`CLIENT_URL` + localhost, `credentials: true`), `express.json({ limit: "100kb" })`, MongoDB `$`/`.` operator sanitization, and `express-rate-limit` on auth & AI endpoints.
+- [x] **Complete input validation**: Add server Zod schemas (`health`, `doctor`, `prescription`, `report`, `lifestyle`) + matching client form validation.
 
-### Phase 3.5 — Review & Port Unmerged Validation (`feature` branch → PR → delete `feature`)
-- [x] Diff `feature` against `main` (`server/validators/*.schema.js`, `server/middlewares/validate.js`, `client/src/utils/auth/authValidation.js`, `bloodRequestValidation.js`, etc.), merge cleanly, and verify lint/build/syntax.
-- [x] PR `feat/merge-zod-validation` into `main` (PR #4) and delete `feature`.
+### Phase 6 — `httpOnly` Cookie Auth, Field Encryption & `apiClient` (`feat/cookie-auth-and-encryption` | Critical · Medium · Low–Med Token)
+- [ ] **Cookie auth & JWT expiry**: Add `expiresIn: "7d"` in `authService.js`, issue `httpOnly; Secure; SameSite=Lax` cookies, and add `GET /api/auth/me` + `POST /api/auth/logout`.
+- [ ] **First-party proxy & `apiClient`**: Add `client/vercel.json` (`/api/:path*` rewrite to Render) + Vite `server.proxy`, and replace all 40 raw `fetch()` + `localStorage` calls with `client/src/utils/apiClient.js`.
+- [ ] **Sensitive field encryption**: Encrypt non-queried private medical text fields (`allergies`, `surgeries`, `notes`, `aiSummary`) with backwards-compatible `AES-256-GCM` (`node:crypto`) while keeping searchable donor fields (`bloodGroup`, `location`) queryable under Atlas encryption-at-rest.
 
-### Phase 4 — Docs Sync, CI & Workspace Customizations (`docs/ci-and-agents-setup` → PR → delete)
-- [x] Update `docs/*.md` (`ARCHITECTURE.md`, `CODEBASE_MAP.md`, `DATA_API_REFERENCE.md`, `DEVELOPMENT_GUIDE.md`, `PROJECT_CONTEXT.md`) and `README.md` to match the real codebase.
-- [x] Remove `.docs_2/` now that all audit items are resolved.
-- [x] Add `.github/workflows/ci.yml` to run `client` lint + build and `server` syntax checks on PRs to `main`.
-- [x] Create committed workspace plugin, skills, and subagents in `.agents/` (vertical-slice, testing, PR checklist, code review, security, doc-sync).
+### Phase 7 — Quick Wins: Speed, Image Compression, AI Bangla Toggle & Analytics (`perf/speed-bangla-ai-analytics` | High · Easy · Low Token)
+- [ ] **Bundle speed**: Convert page imports in `App.jsx` to `React.lazy()` + `<Suspense>`, dynamically `import()` `jspdf`/`html2canvas`, split `chart.js` in `vite.config.js`, and compress `1.35 MB` `icon_3.png`.
+- [ ] **Client-side image compression before Cloudinary**: Add zero-dependency browser Canvas compression + unified `uploadToCloudinary.js` (`1800px @ 0.82` for Prescriptions/Reports so OCR stays sharp, `1200px @ 0.80` for Medicines, `512px @ 0.80` for Profile Photos—shrinking 10 MB 4K uploads to ~250–350 KB).
+- [ ] **AI Bangla response toggle**: Add `EN | বাংলা` language option to Dashboard AI Summary (`aiHealthSummaryPrompt.js`), Prescription/Report OCR (`medicalDocumentPrompts.js`), and AI Chat header (`aiChatPrompt.js` already supports Bangla/Banglish).
+- [ ] **Visitor & speed analytics**: Add **Google Analytics 4 (`VITE_GA_MEASUREMENT_ID`) with automatic React Router SPA route-change tracking** alongside `@vercel/analytics` + `@vercel/speed-insights`.
 
-### Phase 5 — Design Refresh & Future Improvements (Feature PRs)
-- [ ] **Figma → Code**: Place 1x PNG page frames in `figma/pages/` and SVG icons/assets in `figma/assets/`, then update pages one by one.
-- [ ] **Code → Figma**: Capture live updated pages via Figma browser extension (`html.to.design`) for editable Figma layers.
-- [ ] **Optional future tech upgrades** (one PR per improvement, only when needed):
-  - Unified `apiClient` + TanStack Query (replace repeated raw `fetch()` + `localStorage` token reads)
-  - Zod request/form validation
-  - Unified PDF generation (`@react-pdf/renderer` or Playwright HTML-to-PDF instead of both `pdfkit` and `html2canvas`+`jspdf`)
-  - `httpOnly` cookie auth + `/api/auth/me` session validation
-  - Lightweight Vitest + Supertest suite for `lifestyleScoring`, `healthCalculations`, and auth/ownership routes
+### Phase 8 — HTTPS Email (`Resend` + `Brevo`), OTP Reset, Google Login & Demo/Guest Modes (`feat/auth-google-otp-demo` | High · Easy–Med · Med Token)
+- [ ] **HTTPS Transactional Email (`Resend` + `Brevo` fallback)**: Replace Nodemailer Gmail SMTP (blocked on Render Free Tier) with a unified HTTPS `emailService.js` using **Resend API** for verified recipients/domains + **Brevo HTTPS API fallback** so OTPs and Emergency Alerts work for all users without requiring a custom domain.
+- [ ] **Update & Forgot Password**: Add authenticated Change Password in Settings + Forgot Password via 6-digit SHA-256 hashed email OTP (10-min expiry, max 5 attempts).
+- [ ] **Login with Google**: Add `@react-oauth/google` + `google-auth-library` `verifyIdToken` (`POST /api/auth/google`), making `User.password` optional when `googleId` is linked.
+- [ ] **Demo Personas & Guest Session**:
+  - Seed **3–5 Read-Only Demo Personas** (`role: "demo"`, mutation-blocking middleware on non-`GET` routes).
+  - Add **2-hour Writable Guest Session** (`role: "guest"`, IP rate-limited, `node-cron` expiry cleanup of user + owned records, and Cloudinary/Gemini quota guard to prevent bot abuse).
+- [ ] Update `README.md` with Resend/Brevo, Google/OTP, demo, and env var docs.
+
+### Phase 9 — PWA & Vitest + Supertest Suite (`feat/pwa-and-test-suite` | High · Easy–Med · Low–Med Token)
+- [ ] **PWA**: Configure `vite-plugin-pwa` (installable manifest, icons, offline static app shell, and strict `NetworkOnly` rule on `/api/*` so private medical JSON is never cached).
+- [ ] **Automated tests**: Add Vitest unit tests (`lifestyleScoring`, `healthCalculations`, Zod validators, AES-256-GCM helper) + Supertest route tests (`401` auth, `req.userId` isolation, `demo` read-only guard) in `.github/workflows/ci.yml`.
+
+### Phase 10 — Incremental TypeScript Foundation (`feat/ts-foundation` | Medium · Medium · Med Token)
+- [ ] Add `tsconfig.json` (`allowJs: true`, `strict: true`), `tsx` dev/runtime support, and `tsc --noEmit` CI check in `server/` and `client/`.
+- [ ] Convert the **~35 high-leverage contract files** across **6 short commits** (`server/validators/*.ts` with `z.infer`, `middlewares/*.ts` + security/email utils, `models/*.ts` in 2 batches, and `client/src/utils/apiClient.ts` + shared `types/*.ts`).
+
+### Phase 11 — Desktop/Mobile UI/UX Redesign, Dark Mode, Motion & Exports (`feat/ui-redesign-*` | Design Last · Med–Hard · Med–Heavy Token)
+- [ ] **UI/UX + Dark Mode + Motion**: Propose PNG mockups in `figma/pages/` per slice; upon approval, update desktop/mobile layouts in **2-page short commits** alongside semantic Light/Dark CSS variables (`[data-theme="dark"]` in `variables.css`, Light default) and lightweight `motion/react` (`LazyMotion`, `prefers-reduced-motion`).
+- [ ] **PDF & Emergency Card redesign**: Refresh server `pdfkit` Health Report (`server/utils/pdf/`) and client Emergency Card (`client/src/utils/emergencyCard/`) with `NotoSansBengali` typography to match the updated UI.
+- [ ] **Final `README.md` showcase**: Add updated screenshots, demo login guide, and security/architecture highlights.
+
+### Phase 12 — Optional End-of-Roadmap Enhancements (`feat/*` | Optional · Med–Hard · Med–Heavy Token)
+- [ ] **Image-to-Form Fill (Optional)**: Server-side Gemini Structured JSON extraction for **Prescription → Medicine Form** and **Lab Report → Health Log Form** (using compressed images, rate-limited, with mandatory user review before saving).
+- [ ] **Incremental TanStack Query (Optional)**: Adopt `@tanstack/react-query` per feature hook on top of `apiClient` where caching/optimistic updates help most.
+- [ ] **Full 257-File TypeScript Migration (Optional)**: Convert remaining server services/controllers and client JSX slices to `.ts`/`.tsx` *after* UI redesign stabilizes (~8 files per commit).
+- [ ] **Full Website Bangla Toggle (`i18n`, Optional)**: Extract UI copy across 153 client files with `react-i18next` (`en` / `bn` dictionaries)—deferred to very end due to high token cost.
 
 ---
 
@@ -66,5 +80,12 @@ This document tracks the agreed multi-phase plan for stabilizing, cleaning up, d
 | Phase 3 (Dead code cleanup) | `chore/cleanup-dead-code` | `a1957b1` | [#3](https://github.com/KaziShahHamza/MediSync/pull/3) | Merged |
 | Phase 3.5 (Port `feature` Zod validation) | `feat/merge-zod-validation` | `c0089c3` | [#4](https://github.com/KaziShahHamza/MediSync/pull/4) | Merged |
 | Phase 4 (Docs, CI & customizations) | `docs/ci-and-agents-setup` | `bcb133d` | [#5](https://github.com/KaziShahHamza/MediSync/pull/5) | Merged |
-| Phase 4.1 (SKILL frontmatter & `docs/` rename) | `fix/skill-frontmatter-and-docs-dir` | Fix YAML frontmatter & `.docs` → `docs` | Pending | Ready for PR |
-| Phase 5 (Figma design & upgrades) | `feat/design-refresh` (per slice) | — | — | Pending |
+| Phase 4.1 (`SKILL.md` frontmatter & `docs/` rename) | `fix/skill-frontmatter-and-docs-dir` | `63ad4e4` | [#6](https://github.com/KaziShahHamza/MediSync/pull/6) | Merged |
+| Phase 5 (Server security, SSRF & full Zod) | `fix/server-security-and-zod` | `67ae2bc`, `b07cbd9`, `0aa76e6`, `b9b297d` | [#7](https://github.com/KaziShahHamza/MediSync/pull/7) | Complete (PR Open) |
+| Phase 6 (`httpOnly` cookies, AES-256 & `apiClient`) | `feat/cookie-auth-and-encryption` | 6 short commits (see workflow guide) | Planned: #8 | Pending |
+| Phase 7 (Speed, AI Bangla toggle & GA4/Vercel Analytics) | `perf/speed-bangla-ai-analytics` | 5 short commits (see workflow guide) | Planned: #9 | Pending |
+| Phase 8 (Resend/Brevo email, OTP, Google, Demo & Guest) | `feat/auth-google-otp-demo` | 6 short commits (see workflow guide) | Planned: #10 | Pending |
+| Phase 9 (PWA & Vitest + Supertest suite) | `feat/pwa-and-test-suite` | 4 short commits (see workflow guide) | Planned: #11 | Pending |
+| Phase 10 (Incremental TypeScript foundation — ~35 files) | `feat/ts-foundation` | 7 short commits (see workflow guide) | Planned: #12 | Pending |
+| Phase 11 (UI/UX + Motion + PDF/Card + README) | `feat/ui-redesign-*` (4 slice PRs) | 2-page short commits per slice | Planned: #13a–d | Pending |
+| Phase 12 (Optional: Form Fill, Query, Full TS & `i18n`) | `feat/*` | Optional slice commits | Planned: #14+ | Optional |

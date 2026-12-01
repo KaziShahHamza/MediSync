@@ -1,4 +1,4 @@
-// client/src/components/health/BMIForm.jsx
+// client/src/components/health/forms/BMIForm.jsx
 
 // Provides a BMI calculation and weight recording form.
 // Uses profile height as the permanent height source for BMI calculations.
@@ -8,11 +8,14 @@ import { Scale, Save, Ruler, Weight } from "lucide-react";
 import { useNavigate } from "react-router-dom";
 import BMIResult from "../BMIResult";
 import { useProfile } from "../../../context/ProfileContext";
+import { validateBMIForm } from "../../../utils/health/healthValidation";
 
 export default function BMIForm({ onAdd }) {
   const { profile } = useProfile();
 
   const [weight, setWeight] = useState("");
+  const [errors, setErrors] = useState({});
+  const [submitError, setSubmitError] = useState("");
 
   const navigate = useNavigate();
 
@@ -41,14 +44,26 @@ export default function BMIForm({ onAdd }) {
   const handleSubmit = async (e) => {
     e.preventDefault();
 
-    if (!heightCm || !weight) return;
-
-    await onAdd({
-      type: "weight",
-      weight: Number(weight),
+    const { values, errors: validationErrors } = validateBMIForm({
+      weight,
+      heightCm,
     });
 
-    setWeight("");
+    if (Object.keys(validationErrors).length > 0) {
+      setErrors(validationErrors);
+      setSubmitError("");
+      return;
+    }
+
+    setErrors({});
+    setSubmitError("");
+
+    try {
+      await onAdd(values);
+      setWeight("");
+    } catch (error) {
+      setSubmitError(error?.message || "Failed to save BMI.");
+    }
   };
 
   // Build a readable representation of the saved profile height.
@@ -137,13 +152,26 @@ export default function BMIForm({ onAdd }) {
             className="input !pl-10"
             placeholder="Weight in kg"
             value={weight}
-            onChange={(e) => setWeight(e.target.value)}
+            onChange={(e) => {
+              setWeight(e.target.value);
+              setErrors((prev) => ({ ...prev, weight: "" }));
+              setSubmitError("");
+            }}
             required
           />
         </div>
+        {errors.weight && (
+          <p className="mt-1 text-xs font-medium text-red-600">
+            {errors.weight}
+          </p>
+        )}
       </div>
 
       <BMIResult bmi={bmi} />
+
+      {submitError && (
+        <p className="text-xs font-medium text-red-600">{submitError}</p>
+      )}
 
       <button
         type="submit"

@@ -1,30 +1,23 @@
 // server/services/medicalDocumentAiService.js
 
 // Provides shared Gemini analysis for medical reports and prescriptions.
-// Handles image retrieval, encoding, MIME detection, and AI summarization.
+// Enforces HTTPS Cloudinary image retrieval limits before AI summarization.
 
-import axios from "axios";
 import { GoogleGenAI } from "@google/genai";
 
 import { getMedicalDocumentPrompt } from "../prompts/medicalDocumentPrompts.js";
+import { fetchCloudinaryImage } from "../utils/cloudinaryImageFetch.js";
 
 const ai = new GoogleGenAI({
   apiKey: process.env.GEMINI_API_KEY,
 });
 
-// Downloads and prepares the document image for Gemini.
+// Downloads and base64-encodes a verified Cloudinary document image for Gemini.
 async function prepareImage(imageUrl) {
-  const imageResponse = await axios.get(imageUrl, {
-    responseType: "arraybuffer",
-  });
-
-  const base64Image = Buffer.from(imageResponse.data).toString("base64");
-
-  const mimeType =
-    imageResponse.headers["content-type"]?.split(";")[0] || "image/jpeg";
+  const { buffer, mimeType } = await fetchCloudinaryImage(imageUrl);
 
   return {
-    base64Image,
+    base64Image: buffer.toString("base64"),
     mimeType,
   };
 }

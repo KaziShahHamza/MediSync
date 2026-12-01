@@ -37,6 +37,7 @@ export default function Reports() {
       selected={page.selected}
       loading={page.loading}
       uploadStatus={page.uploadStatus}
+      formError={page.formError}
       zoom={page.zoom}
       limitReached={page.limitReached}
       maxRecords={page.maxRecords}

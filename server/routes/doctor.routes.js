@@ -5,6 +5,8 @@
 import express from "express";
 
 import auth from "../middlewares/auth.js";
+import validate from "../middlewares/validate.js";
+import { doctorSchema } from "../validators/doctor.schema.js";
 
 import {
   getDoctors,
@@ -19,10 +21,10 @@ const router = express.Router();
 router.get("/", auth, getDoctors);
 
 // Create a new doctor for the authenticated user.
-router.post("/", auth, createDoctor);
+router.post("/", auth, validate(doctorSchema), createDoctor);
 
 // Update an existing doctor owned by the authenticated user.
-router.put("/:id", auth, updateDoctor);
+router.put("/:id", auth, validate(doctorSchema), updateDoctor);
 
 // Delete an existing doctor owned by the authenticated user.
 router.delete("/:id", auth, deleteDoctor);

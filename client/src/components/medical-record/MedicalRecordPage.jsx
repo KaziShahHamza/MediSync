@@ -18,6 +18,7 @@ export default function MedicalRecordPage({
   selected,
   loading,
   uploadStatus,
+  formError = "",
   zoom,
   limitReached,
   maxRecords,
@@ -90,6 +91,7 @@ export default function MedicalRecordPage({
           file={file}
           loading={loading}
           uploadStatus={uploadStatus}
+          formError={formError}
           disabled={limitReached}
           onTitleChange={onTitleChange}
           onFileChange={onFileChange}

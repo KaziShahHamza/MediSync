@@ -5,6 +5,8 @@
 
 import { useState } from "react";
 
+import { validateMedicalRecordUpload } from "../utils/medicalRecordValidation";
+
 const API_URL = import.meta.env.VITE_API_URL;
 const CLOUD_NAME = import.meta.env.VITE_CLOUDINARY_CLOUD_NAME;
 const UPLOAD_PRESET = import.meta.env.VITE_CLOUDINARY_UPLOAD_PRESET;
@@ -22,6 +24,7 @@ export default function useMedicalRecordPage({
 
   const [loading, setLoading] = useState(false);
   const [uploadStatus, setUploadStatus] = useState("");
+  const [formError, setFormError] = useState("");
 
   const [zoom, setZoom] = useState(1);
 
@@ -49,19 +52,34 @@ export default function useMedicalRecordPage({
   // Store the selected upload file.
   const handleFileChange = (event) => {
     setFile(event.target.files?.[0] || null);
+    setFormError("");
+  };
+
+  // Update the document title and clear prior validation errors.
+  const handleTitleChange = (nextTitle) => {
+    setTitle(nextTitle);
+    setFormError("");
   };
 
   // Upload an image, save its record, and trigger AI analysis.
   async function handleUpload() {
+    setFormError("");
+
     if (limitReached) {
-      alert(
+      setFormError(
         `You can add a maximum of ${maxRecords} ${config.plural}. Delete an existing ${config.singular} to add a new one.`,
       );
       return;
     }
 
-    if (!title.trim() || !file) {
-      alert(`Select an image and enter a ${config.singular} title.`);
+    const validationError = validateMedicalRecordUpload({
+      title,
+      file,
+      singular: config.singular,
+    });
+
+    if (validationError) {
+      setFormError(validationError);
       return;
     }
 
@@ -148,7 +166,7 @@ export default function useMedicalRecordPage({
     } catch (error) {
       console.error(error);
 
-      alert(error?.message || `Failed to upload ${config.singular}.`);
+      setFormError(error?.message || `Failed to upload ${config.singular}.`);
     } finally {
       setLoading(false);
       setUploadStatus("");
@@ -199,7 +217,7 @@ export default function useMedicalRecordPage({
     records,
 
     title,
-    setTitle,
+    setTitle: handleTitleChange,
 
     file,
     setFile,
@@ -209,6 +227,7 @@ export default function useMedicalRecordPage({
 
     loading,
     uploadStatus,
+    formError,
 
     zoom,
     zoomIn,

@@ -6,7 +6,7 @@ Instructions for AI coding agents working in the **MediSync** repository.
 
 MediSync is a personal health dashboard built as a **React 19 + Vite + Tailwind CSS v4** frontend (`client/`) and an **Express 5 + Mongoose 9 + MongoDB** backend (`server/`). Both packages use ES Modules (`"type": "module"`).
 
-- **Do NOT convert to TypeScript or Next.js** unless explicitly requested in a future milestone; keep the existing JS/JSX + Vite + Express stack.
+- **Stack policy**: Keep Vite + Express (do **not** migrate to Next.js). TypeScript is adopted **incrementally** (`allowJs: true`) starting in Phase 10—do not mass-convert untouched JS/JSX files outside the active task.
 - Read [plan.md](plan.md) for the active multi-phase roadmap and current priorities.
 
 ## 2. Core Invariants (Never Break These)
@@ -19,11 +19,11 @@ MediSync is a personal health dashboard built as a **React 19 + Vite + Tailwind 
 
 ## 3. Code & Comment Conventions
 
-Every newly created or substantially updated JS/JSX file **must** follow this exact header and comment format:
+Every newly created or substantially updated JS/JSX/TS/TSX file **must** follow this exact header and comment format:
 
 - Line 1: Relative file path using `//` (e.g., `// client/src/context/ChatbotContext.jsx`).
 - Blank line, followed by 2–3 lines explaining the file's purpose using consecutive `//` lines.
-- **All** comments in JS/JSX files must use `//` (use consecutive `//` lines for multi-line comments—do not use `/* ... */` block comments in JS/JSX).
+- **All** comments in JS/JSX/TS/TSX files must use `//` (use consecutive `//` lines for multi-line comments—do not use `/* ... */` block comments).
 - Place concise `//` comments above important sections, non-obvious logic, and invariants for both humans and LLMs.
 
 Example:
@@ -46,8 +46,11 @@ Before editing any feature, trace only that vertical slice in order using target
 ## 5. Git & PR Workflow
 
 - **`main` is protected / untouched**: Never commit directly to `main`.
-- Always create a short-lived branch off `main` (e.g., `fix/...`, `chore/...`, `docs/...`, `feat/...`), open a PR into `main`, and delete the branch after merge.
+- Always create a short-lived branch off `main` per phase (e.g., `fix/...`, `perf/...`, `test/...`, `feat/...`), make focused commits on that branch, open **one PR into `main` only when the full phase is complete**, and delete the branch after merge.
 - Keep only **1–3 active branches** at any time.
+- **Model-switch & New-Chat handoffs**: Follow the per-commit `(Model + Effort)` list in [docs/WORKFLOW_AND_COMMIT_PLAN.md](docs/WORKFLOW_AND_COMMIT_PLAN.md):
+  1. **After every commit**: Pause and tell the user which `(Model + Effort)` is recommended for the next commit so they can switch models before continuing.
+  2. **After opening every Phase PR**: Tell the user to merge the PR on GitHub and **start a New Chat** with the recommended `(Model + Effort)` for the next phase.
 
 ## 6. Verification Commands
 

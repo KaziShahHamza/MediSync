@@ -6,6 +6,8 @@
 import express from "express";
 
 import auth from "../middlewares/auth.js";
+import validate from "../middlewares/validate.js";
+import { lifestyleAssessmentSchema } from "../validators/lifestyle.schema.js";
 import {
   createLifestyleAssessment,
   getLifestyleAssessments,
@@ -15,7 +17,12 @@ import {
 const router = express.Router();
 
 // Register the lifestyle assessment routes.
-router.post("/", auth, createLifestyleAssessment);
+router.post(
+  "/",
+  auth,
+  validate(lifestyleAssessmentSchema),
+  createLifestyleAssessment,
+);
 router.get("/", auth, getLifestyleAssessments);
 router.get("/latest", auth, getLatestLifestyleAssessment);
 

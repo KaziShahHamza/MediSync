@@ -6,6 +6,8 @@
 import express from "express";
 
 import auth from "../middlewares/auth.js";
+import validate from "../middlewares/validate.js";
+import { healthLogSchema } from "../validators/health.schema.js";
 import {
   createHealthLog,
   getHealthLogs,
@@ -15,7 +17,7 @@ import {
 const router = express.Router();
 
 // Register health log routes.
-router.post("/", auth, createHealthLog);
+router.post("/", auth, validate(healthLogSchema), createHealthLog);
 router.get("/", auth, getHealthLogs);
 router.delete("/:id", auth, deleteHealthLog);
 

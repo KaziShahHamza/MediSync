@@ -1,10 +1,12 @@
-// client/src/components/health/BloodPressureForm.jsx
+// client/src/components/health/forms/BloodPressureForm.jsx
 
 // Provides a form for recording systolic and diastolic blood pressure.
-// Handles saving state and identifies potentially critical readings.
+// Handles validation, saving state, and potentially critical readings.
 
 import { useState } from "react";
 import { HeartPulse, Loader2, Save } from "lucide-react";
+
+import { validateBloodPressureForm } from "../../../utils/health/healthValidation";
 
 const CRITICAL_SYSTOLIC = 180;
 const CRITICAL_DIASTOLIC = 120;
@@ -12,6 +14,8 @@ const CRITICAL_DIASTOLIC = 120;
 export default function BloodPressureForm({ onAdd }) {
   const [high, setHigh] = useState("");
   const [low, setLow] = useState("");
+  const [errors, setErrors] = useState({});
+  const [submitError, setSubmitError] = useState("");
   const [isSaving, setIsSaving] = useState(false);
 
   // Detect readings that may require emergency notification handling.
@@ -22,21 +26,31 @@ export default function BloodPressureForm({ onAdd }) {
   const handleSubmit = async (e) => {
     e.preventDefault();
 
-    if (!high || !low || isSaving) return;
+    if (isSaving) return;
 
+    const { values, errors: validationErrors } = validateBloodPressureForm({
+      high,
+      low,
+    });
+
+    if (Object.keys(validationErrors).length > 0) {
+      setErrors(validationErrors);
+      setSubmitError("");
+      return;
+    }
+
+    setErrors({});
+    setSubmitError("");
     setIsSaving(true);
 
     try {
-      await onAdd({
-        type: "bp",
-        High: high,
-        Low: low,
-      });
+      await onAdd(values);
 
       setHigh("");
       setLow("");
     } catch (error) {
       console.error("Failed to save blood pressure:", error);
+      setSubmitError(error?.message || "Failed to save blood pressure.");
     } finally {
       setIsSaving(false);
     }
@@ -67,8 +81,15 @@ export default function BloodPressureForm({ onAdd }) {
           className="input"
           placeholder="Example: 120"
           value={high}
-          onChange={(e) => setHigh(e.target.value)}
+          onChange={(e) => {
+            setHigh(e.target.value);
+            setErrors((prev) => ({ ...prev, high: "" }));
+            setSubmitError("");
+          }}
         />
+        {errors.high && (
+          <p className="mt-1 text-xs font-medium text-red-600">{errors.high}</p>
+        )}
       </div>
 
       <div>
@@ -79,13 +100,24 @@ export default function BloodPressureForm({ onAdd }) {
           className="input"
           placeholder="Example: 80"
           value={low}
-          onChange={(e) => setLow(e.target.value)}
+          onChange={(e) => {
+            setLow(e.target.value);
+            setErrors((prev) => ({ ...prev, low: "" }));
+            setSubmitError("");
+          }}
         />
+        {errors.low && (
+          <p className="mt-1 text-xs font-medium text-red-600">{errors.low}</p>
+        )}
       </div>
 
       <p className="text-sm text-slate-500">
         Normal range: below 120 / 80 mmHg
       </p>
+
+      {submitError && (
+        <p className="text-xs font-medium text-red-600">{submitError}</p>
+      )}
 
       <button type="submit" className="btn-primary w-full" disabled={isSaving}>
         {isSaving ? (

@@ -7,6 +7,7 @@ import { useMemo, useState } from "react";
 
 import { DEMO_USERS, QUESTIONS } from "../data/lifestyleQuestions";
 import { getFeedback, getGrade } from "../utils/lifestyleScoring";
+import { validateLifestyleAnswersClient } from "../utils/lifestyle/lifestyleValidation";
 
 export default function useLifestyleAssessment({ user, saveAssessment }) {
   const [answers, setAnswers] = useState({});
@@ -166,8 +167,10 @@ export default function useLifestyleAssessment({ user, saveAssessment }) {
       return;
     }
 
-    if (answeredCount === 0) {
-      setSaveError("Please answer at least one question before saving.");
+    const validationError = validateLifestyleAnswersClient(answers, QUESTIONS);
+
+    if (validationError) {
+      setSaveError(validationError);
       setSaveMessage("");
       return;
     }
