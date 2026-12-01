@@ -1,6 +1,6 @@
 ---
 name: medisync-security
-description: Security review workflow for MediSync covering JWT auth middleware, user: req.userId ownership scoping, Zod validation, and secret hygiene.
+description: "Security review workflow for MediSync covering JWT auth middleware, user: req.userId ownership scoping, Zod validation, and secret hygiene."
 ---
 
 # MediSync Security Audit

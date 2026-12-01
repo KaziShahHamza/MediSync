@@ -61,5 +61,5 @@ Run these checks before considering any change complete:
 
 - [README.md](README.md) — Human setup, env vars, and feature overview.
 - [plan.md](plan.md) — Current refactoring, cleanup, CI, and design roadmap.
-- `.docs/` — Detailed architecture, codebase map, API reference, and dev guide (note: verify against actual code until Phase 4 doc-sync completes).
+- `docs/` — Detailed architecture, codebase map, API reference, and dev guide.
 - `figma/` — Design reference folder (`figma/pages/` for 1x PNGs, `figma/assets/` for SVG icons/illustrations). Design updates happen last.
