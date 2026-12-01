@@ -36,7 +36,8 @@ This document tracks the agreed multi-phase plan for stabilizing, cleaning up, d
 - [x] Re-verify lint, build, and server syntax checks.
 
 ### Phase 3.5 — Review & Port Unmerged Validation (`feature` branch → PR → delete `feature`)
-- [ ] Diff `feature` against `main` (`server/validators/*.schema.js`, `server/middlewares/validate.js`, `client/src/utils/auth/authValidation.js`, `bloodRequestValidation.js`, etc.), resolve conflicts cleanly, verify lint/build/syntax, PR into `main`, and delete `feature`.
+- [x] Diff `feature` against `main` (`server/validators/*.schema.js`, `server/middlewares/validate.js`, `client/src/utils/auth/authValidation.js`, `bloodRequestValidation.js`, etc.), merge cleanly, and verify lint/build/syntax.
+- [ ] PR `feat/merge-zod-validation` into `main` and delete `feature`.
 
 ### Phase 4 — Docs Sync, CI & Workspace Customizations (`docs/ci-and-agents-setup` → PR → delete)
 - [ ] Update `.docs/*.md` (`ARCHITECTURE.md`, `CODEBASE_MAP.md`, `DATA_API_REFERENCE.md`, `DEVELOPMENT_GUIDE.md`, `PROJECT_CONTEXT.md`) to match the real codebase (including `server/controllers/`, `blood`, `aiChat*`, `EmergencyAlert`, profile photo routes, and current file paths).
@@ -62,7 +63,7 @@ This document tracks the agreed multi-phase plan for stabilizing, cleaning up, d
 | ----- | ------ | ----------- | -- | ------ |
 | Phase 0 (Initial setup & branch cleanup) | `docs/initial-plan-and-guides` | `3b80e44`, `b03687a` | [#1](https://github.com/KaziShahHamza/MediSync/pull/1) | Merged |
 | Phase 1–2 (Baseline audit & lint fixes) | `fix/baseline-and-lint` | `c801ec3` | [#2](https://github.com/KaziShahHamza/MediSync/pull/2) | Merged |
-| Phase 3 (Dead code cleanup) | `chore/cleanup-dead-code` | Remove `bloodDonorService.js` & `districtsData_2.js` | Pending | Ready for PR |
-| Phase 3.5 (Port `feature` Zod validation) | `feat/merge-zod-validation` | — | — | Pending |
+| Phase 3 (Dead code cleanup) | `chore/cleanup-dead-code` | `a1957b1` | [#3](https://github.com/KaziShahHamza/MediSync/pull/3) | Merged |
+| Phase 3.5 (Port `feature` Zod validation) | `feat/merge-zod-validation` | Merge `feature` + update `plan.md` | Pending | Ready for PR |
 | Phase 4 (Docs, CI & customizations) | `docs/ci-and-agents-setup` | — | — | Pending |
 | Phase 5 (Figma design & upgrades) | `feat/design-refresh` (per slice) | — | — | Pending |
