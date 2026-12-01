@@ -40,7 +40,7 @@ This document tracks the agreed multi-phase plan for stabilizing, cleaning up, d
 - [x] PR `feat/merge-zod-validation` into `main` (PR #4) and delete `feature`.
 
 ### Phase 4 — Docs Sync, CI & Workspace Customizations (`docs/ci-and-agents-setup` → PR → delete)
-- [x] Update `.docs/*.md` (`ARCHITECTURE.md`, `CODEBASE_MAP.md`, `DATA_API_REFERENCE.md`, `DEVELOPMENT_GUIDE.md`, `PROJECT_CONTEXT.md`) and `README.md` to match the real codebase.
+- [x] Update `docs/*.md` (`ARCHITECTURE.md`, `CODEBASE_MAP.md`, `DATA_API_REFERENCE.md`, `DEVELOPMENT_GUIDE.md`, `PROJECT_CONTEXT.md`) and `README.md` to match the real codebase.
 - [x] Remove `.docs_2/` now that all audit items are resolved.
 - [x] Add `.github/workflows/ci.yml` to run `client` lint + build and `server` syntax checks on PRs to `main`.
 - [x] Create committed workspace plugin, skills, and subagents in `.agents/` (vertical-slice, testing, PR checklist, code review, security, doc-sync).
@@ -65,5 +65,6 @@ This document tracks the agreed multi-phase plan for stabilizing, cleaning up, d
 | Phase 1–2 (Baseline audit & lint fixes) | `fix/baseline-and-lint` | `c801ec3` | [#2](https://github.com/KaziShahHamza/MediSync/pull/2) | Merged |
 | Phase 3 (Dead code cleanup) | `chore/cleanup-dead-code` | `a1957b1` | [#3](https://github.com/KaziShahHamza/MediSync/pull/3) | Merged |
 | Phase 3.5 (Port `feature` Zod validation) | `feat/merge-zod-validation` | `c0089c3` | [#4](https://github.com/KaziShahHamza/MediSync/pull/4) | Merged |
-| Phase 4 (Docs, CI & customizations) | `docs/ci-and-agents-setup` | Sync `.docs/`, remove `.docs_2/`, add CI & `.agents/` | Pending | Ready for PR |
+| Phase 4 (Docs, CI & customizations) | `docs/ci-and-agents-setup` | `bcb133d` | [#5](https://github.com/KaziShahHamza/MediSync/pull/5) | Merged |
+| Phase 4.1 (SKILL frontmatter & `docs/` rename) | `fix/skill-frontmatter-and-docs-dir` | Fix YAML frontmatter & `.docs` → `docs` | Pending | Ready for PR |
 | Phase 5 (Figma design & upgrades) | `feat/design-refresh` (per slice) | — | — | Pending |

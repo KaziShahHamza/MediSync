@@ -5,7 +5,7 @@
 ```text
 medicine_2/
 ├── .agents/                  # Workspace plugin, skills, and subagents
-├── .docs/                    # Architecture, map, API reference, and guides
+├── docs/                     # Architecture, map, API reference, and guides
 ├── .github/workflows/        # GitHub Actions CI
 ├── figma/                    # Figma 1x PNGs (pages/) and SVG assets (assets/)
 ├── client/src/

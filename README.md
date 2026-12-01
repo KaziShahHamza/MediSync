@@ -13,7 +13,7 @@ A full-stack personal health dashboard for tracking health metrics, medicines, d
 medicine_2/
 ├── client/          # React + Vite SPA
 ├── server/          # Express + Mongoose API
-├── .docs/           # Architecture, API reference, codebase map, and dev guide
+├── docs/            # Architecture, API reference, codebase map, and dev guide
 ├── .agents/         # Workspace plugin, skills, and subagents
 ├── .github/         # GitHub Actions CI workflows
 ├── figma/           # Figma PNG page references (pages/) and SVG assets (assets/)
