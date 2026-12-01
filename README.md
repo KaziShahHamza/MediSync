@@ -5,7 +5,7 @@ A full-stack personal health dashboard for tracking health metrics, medicines, d
 ## Tech Stack
 
 - **Frontend (`client/`)**: React 19, Vite 7, React Router 7, Tailwind CSS v4, Chart.js (`react-chartjs-2`), Lucide React, React Icons, jsPDF + html2canvas.
-- **Backend (`server/`)**: Node.js (ESM), Express 5, Mongoose 9 (MongoDB), JWT (`jsonwebtoken`), `bcryptjs`, Google Gemini (`@google/genai`), Cloudinary, PDFKit, Nodemailer, `node-cron`.
+- **Backend (`server/`)**: Node.js (ESM), Express 5, Mongoose 9 (MongoDB), Zod validation, JWT (`jsonwebtoken`), `bcryptjs`, Google Gemini (`@google/genai`), Cloudinary, PDFKit, Nodemailer, `node-cron`.
 
 ## Repository Structure
 
@@ -14,7 +14,8 @@ medicine_2/
 ├── client/          # React + Vite SPA
 ├── server/          # Express + Mongoose API
 ├── .docs/           # Architecture, API reference, codebase map, and dev guide
-├── .docs_2/         # Historical codebase audits
+├── .agents/         # Workspace plugin, skills, and subagents
+├── .github/         # GitHub Actions CI workflows
 ├── figma/           # Figma PNG page references (pages/) and SVG assets (assets/)
 ├── AGENTS.md        # Guidelines and invariants for AI coding agents
 ├── plan.md          # Multi-phase stabilization, cleanup, and design plan
