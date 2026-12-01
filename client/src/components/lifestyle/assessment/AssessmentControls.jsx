@@ -6,11 +6,9 @@
 export default function AssessmentControls({
   user,
   saving,
-  showScoring,
   saveMessage,
   saveError,
   lifestyleError,
-  onShowScoringChange,
   onSave,
   onReset,
 }) {

@@ -32,8 +32,19 @@ function containsUnsafeContent(value) {
 
 // Removes control characters while preserving normal whitespace and Unicode text.
 function sanitizeInput(value) {
-  return value
-    .replace(/[\u0000-\u0008\u000B\u000C\u000E-\u001F\u007F]/g, "")
+  return Array.from(value)
+    .filter((char) => {
+      const code = char.charCodeAt(0);
+      const isPreservedWhitespace =
+        code === 0x09 || code === 0x0a || code === 0x0d;
+
+      if (isPreservedWhitespace) {
+        return true;
+      }
+
+      return code >= 0x20 && code !== 0x7f;
+    })
+    .join("")
     .slice(0, MAX_MESSAGE_LENGTH);
 }
 
@@ -45,17 +56,25 @@ export default function ChatInput({
 }) {
   const [content, setContent] = useState(initialContent);
   const [validationError, setValidationError] = useState("");
+  const [prevInitialContent, setPrevInitialContent] = useState(initialContent);
 
   const textareaRef = useRef(null);
 
-  // Updates the composer when a predefined suggestion is selected.
+  // Syncs composer state during render when a new predefined suggestion arrives.
+  if (initialContent !== prevInitialContent) {
+    setPrevInitialContent(initialContent);
+
+    if (initialContent) {
+      setContent(initialContent);
+      setValidationError("");
+    }
+  }
+
+  // Focuses and resizes the composer when a predefined suggestion is selected.
   useEffect(() => {
     if (!initialContent) {
       return;
     }
-
-    setContent(initialContent);
-    setValidationError("");
 
     requestAnimationFrame(() => {
       const textarea = textareaRef.current;
@@ -72,13 +91,6 @@ export default function ChatInput({
       textarea.setSelectionRange(length, length);
     });
   }, [initialContent]);
-
-  // Clears validation feedback whenever the input becomes disabled.
-  useEffect(() => {
-    if (disabled) {
-      setValidationError("");
-    }
-  }, [disabled]);
 
   // Focuses the message field whenever the input becomes available.
   useEffect(() => {
@@ -160,14 +172,16 @@ export default function ChatInput({
     textarea.style.height = `${Math.min(textarea.scrollHeight, 100)}px`;
   };
 
+  const visibleError = disabled ? "" : validationError;
+
   const isSubmitDisabled =
-    disabled || loading || !content.trim() || Boolean(validationError);
+    disabled || loading || !content.trim() || Boolean(visibleError);
 
   return (
     <div>
       <div
         className={`mx-auto w-full max-w-[680px] rounded-2xl border bg-white shadow-sm transition-colors ${
-          validationError
+          visibleError
             ? "border-red-300 focus-within:border-red-400"
             : "border-slate-300 focus-within:border-blue-700"
         }`}
@@ -183,8 +197,8 @@ export default function ChatInput({
             rows={1}
             maxLength={MAX_MESSAGE_LENGTH}
             placeholder="Ask about your health..."
-            aria-invalid={Boolean(validationError)}
-            aria-describedby={validationError ? "chat-input-error" : undefined}
+            aria-invalid={Boolean(visibleError)}
+            aria-describedby={visibleError ? "chat-input-error" : undefined}
             className="ai-chat-textarea block h-auto max-h-[100px] min-h-[44px] min-w-0 flex-1 resize-none overflow-x-hidden overflow-y-auto border-0 bg-transparent px-1 py-1 text-sm leading-6 text-slate-800 placeholder:text-slate-400 focus:border-0 focus:outline-none focus:ring-0 disabled:cursor-not-allowed disabled:opacity-60"
           />
 
@@ -206,12 +220,12 @@ export default function ChatInput({
       </div>
 
       {/* Displays client-side message validation feedback. */}
-      {validationError && (
+      {visibleError && (
         <div
           id="chat-input-error"
           className="mx-auto mt-1.5 max-w-[680px] px-1 text-[11px] leading-4 text-red-600"
         >
-          {validationError}
+          {visibleError}
         </div>
       )}
 
