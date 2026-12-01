@@ -1,6 +1,6 @@
 // client/src/context/LifestyleContext.jsx
 
-// Provides global lifestyle assessment state and API operations.
+// Provides global lifestyle assessment state and API operations via apiClient.
 // Manages assessment history, latest results, saving, loading, and errors.
 
 import {
@@ -11,11 +11,11 @@ import {
   useState,
 } from "react";
 
+import apiClient from "../utils/apiClient";
 import { useAuth } from "./AuthContext";
 
 const LifestyleContext = createContext(null);
 
-const API_URL = import.meta.env.VITE_API_URL;
 const MAX_ASSESSMENTS = 7;
 
 export function LifestyleProvider({ children }) {
@@ -28,43 +28,24 @@ export function LifestyleProvider({ children }) {
   const [saving, setSaving] = useState(false);
   const [error, setError] = useState("");
 
-  function getAuthHeaders() {
-    const token = localStorage.getItem("token");
-
-    return token
-      ? {
-          Authorization: `Bearer ${token}`,
-        }
-      : null;
-  }
-
   // Fetches assessment history from the authenticated lifestyle endpoint.
   const fetchAssessments = useCallback(async () => {
-    const headers = getAuthHeaders();
-
-    if (!user || !headers) {
+    if (!user) {
       setAssessments([]);
       return [];
     }
 
     try {
-      const response = await fetch(`${API_URL}/api/lifestyle`, {
-        headers,
-      });
+      const data = await apiClient("/api/lifestyle");
+      const nextAssessments = (data?.assessments || []).slice(0, MAX_ASSESSMENTS);
 
-      const data = await response.json();
+      setAssessments(nextAssessments);
 
-      if (!response.ok) {
-        throw new Error(data.message || "Failed to load lifestyle assessments");
-      }
+      return nextAssessments;
+    } catch (err) {
+      console.error("Fetch lifestyle assessments error:", err);
 
-      setAssessments((data.assessments || []).slice(0, MAX_ASSESSMENTS));
-
-      return (data.assessments || []).slice(0, MAX_ASSESSMENTS);
-    } catch (error) {
-      console.error("Fetch lifestyle assessments error:", error);
-
-      setError(error.message || "Failed to load lifestyle assessments");
+      setError(err.message || "Failed to load lifestyle assessments");
 
       return [];
     }
@@ -72,33 +53,21 @@ export function LifestyleProvider({ children }) {
 
   // Fetches the most recent lifestyle assessment for the user.
   const fetchLatestAssessment = useCallback(async () => {
-    const headers = getAuthHeaders();
-
-    if (!user || !headers) {
+    if (!user) {
       setLatestAssessment(null);
       return null;
     }
 
     try {
-      const response = await fetch(`${API_URL}/api/lifestyle/latest`, {
-        headers,
-      });
+      const data = await apiClient("/api/lifestyle/latest");
 
-      const data = await response.json();
+      setLatestAssessment(data?.assessment || null);
 
-      if (!response.ok) {
-        throw new Error(
-          data.message || "Failed to load latest lifestyle assessment",
-        );
-      }
+      return data?.assessment || null;
+    } catch (err) {
+      console.error("Fetch latest lifestyle assessment error:", err);
 
-      setLatestAssessment(data.assessment || null);
-
-      return data.assessment || null;
-    } catch (error) {
-      console.error("Fetch latest lifestyle assessment error:", error);
-
-      setError(error.message || "Failed to load latest lifestyle assessment");
+      setError(err.message || "Failed to load latest lifestyle assessment");
 
       return null;
     }
@@ -107,9 +76,7 @@ export function LifestyleProvider({ children }) {
   // Saves a new assessment and updates both local assessment states.
   const saveAssessment = useCallback(
     async (answers) => {
-      const headers = getAuthHeaders();
-
-      if (!user || !headers) {
+      if (!user) {
         throw new Error("Please log in to save your lifestyle assessment.");
       }
 
@@ -117,24 +84,12 @@ export function LifestyleProvider({ children }) {
         setSaving(true);
         setError("");
 
-        const response = await fetch(`${API_URL}/api/lifestyle`, {
+        const data = await apiClient("/api/lifestyle", {
           method: "POST",
-          headers: {
-            ...headers,
-            "Content-Type": "application/json",
-          },
-          body: JSON.stringify({
+          body: {
             answers,
-          }),
+          },
         });
-
-        const data = await response.json();
-
-        if (!response.ok) {
-          throw new Error(
-            data.message || "Failed to save lifestyle assessment",
-          );
-        }
 
         const savedAssessment = data.assessment;
 
@@ -152,12 +107,12 @@ export function LifestyleProvider({ children }) {
         });
 
         return savedAssessment;
-      } catch (error) {
-        console.error("Save lifestyle assessment error:", error);
+      } catch (err) {
+        console.error("Save lifestyle assessment error:", err);
 
-        setError(error.message || "Failed to save lifestyle assessment");
+        setError(err.message || "Failed to save lifestyle assessment");
 
-        throw error;
+        throw err;
       } finally {
         setSaving(false);
       }

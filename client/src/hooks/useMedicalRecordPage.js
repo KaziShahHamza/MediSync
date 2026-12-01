@@ -1,13 +1,13 @@
 // client/src/hooks/useMedicalRecordPage.js
 
 // Manages medical record upload, deletion, selection, and image zoom.
-// Keeps Cloudinary, API, and modal state logic outside the page component.
+// Keeps Cloudinary upload, apiClient persistence, and modal state outside the page component.
 
 import { useState } from "react";
 
+import apiClient from "../utils/apiClient";
 import { validateMedicalRecordUpload } from "../utils/medicalRecordValidation";
 
-const API_URL = import.meta.env.VITE_API_URL;
 const CLOUD_NAME = import.meta.env.VITE_CLOUDINARY_CLOUD_NAME;
 const UPLOAD_PRESET = import.meta.env.VITE_CLOUDINARY_UPLOAD_PRESET;
 
@@ -107,54 +107,23 @@ export default function useMedicalRecordPage({
         throw new Error(uploadData.error?.message || "Failed to upload image.");
       }
 
-      const token = localStorage.getItem("token");
-
-      if (!token) {
-        throw new Error("Authentication is required.");
-      }
-
       setUploadStatus("Saving medical record...");
 
-      const recordResponse = await fetch(`${API_URL}${config.apiPath}`, {
+      const record = await apiClient(config.apiPath, {
         method: "POST",
-        headers: {
-          "Content-Type": "application/json",
-          Authorization: `Bearer ${token}`,
-        },
-        body: JSON.stringify({
+        body: {
           title: title.trim(),
           imageUrl: uploadData.secure_url,
-        }),
+        },
       });
-
-      const record = await recordResponse.json().catch(() => ({}));
-
-      if (!recordResponse.ok) {
-        throw new Error(record.message || `Failed to save ${config.singular}.`);
-      }
 
       setUploadStatus("Analyzing document with AI...");
 
       // AI analysis is best-effort and should not fail the saved record.
       try {
-        const analyzeResponse = await fetch(
-          `${API_URL}${config.apiPath}/${record._id}/analyze`,
-          {
-            method: "POST",
-            headers: {
-              Authorization: `Bearer ${token}`,
-            },
-          },
-        );
-
-        if (!analyzeResponse.ok) {
-          const analysisError = await analyzeResponse.json().catch(() => ({}));
-
-          console.error(
-            "AI analysis failed:",
-            analysisError.message || "Unknown error",
-          );
-        }
+        await apiClient(`${config.apiPath}/${record._id}/analyze`, {
+          method: "POST",
+        });
       } catch (analysisError) {
         console.error("AI analysis failed:", analysisError);
       }
@@ -179,26 +148,10 @@ export default function useMedicalRecordPage({
       return;
     }
 
-    const token = localStorage.getItem("token");
-
-    if (!token) {
-      alert("Authentication is required.");
-      return;
-    }
-
     try {
-      const response = await fetch(`${API_URL}${config.apiPath}/${id}`, {
+      await apiClient(`${config.apiPath}/${id}`, {
         method: "DELETE",
-        headers: {
-          Authorization: `Bearer ${token}`,
-        },
       });
-
-      const data = await response.json().catch(() => ({}));
-
-      if (!response.ok) {
-        throw new Error(data.message || `Failed to delete ${config.singular}.`);
-      }
 
       if (selected?._id === id) {
         setSelected(null);
