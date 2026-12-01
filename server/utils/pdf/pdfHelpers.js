@@ -1,9 +1,9 @@
 // server/utils/pdf/pdfHelpers.js
 
 // Provides reusable date, value formatting, age calculation, and image loading helpers.
-// Keeps common PDF formatting and validation logic outside individual report sections.
+// Restricts remote prescription image fetches to verified HTTPS Cloudinary uploads.
 
-import axios from "axios";
+import { fetchCloudinaryImage } from "../cloudinaryImageFetch.js";
 
 // Calculates the current age from a valid date of birth.
 export function calculateAge(dob) {
@@ -65,40 +65,21 @@ export function formatValue(value, fallback = "Not available") {
   return value;
 }
 
-// Downloads a remote image and converts it into a PDF-compatible buffer.
+// Downloads a verified HTTPS Cloudinary image into a PDF-compatible buffer.
 export async function getImageBuffer(imageUrl) {
   if (typeof imageUrl !== "string" || !imageUrl.trim()) {
     return null;
   }
 
-  let parsedUrl;
-
   try {
-    parsedUrl = new URL(imageUrl.trim());
-  } catch {
-    console.error("Invalid prescription image URL:", imageUrl);
+    const { buffer } = await fetchCloudinaryImage(imageUrl);
 
-    return null;
-  }
-
-  // Allow only HTTP and HTTPS image sources.
-  if (!["http:", "https:"].includes(parsedUrl.protocol)) {
-    console.error("Unsupported prescription image URL protocol:", imageUrl);
-
-    return null;
-  }
-
-  try {
-    const response = await axios.get(parsedUrl.toString(), {
-      responseType: "arraybuffer",
-      timeout: 10000,
-      maxContentLength: 10 * 1024 * 1024,
-      maxBodyLength: 10 * 1024 * 1024,
-    });
-
-    return Buffer.from(response.data);
+    return buffer;
   } catch (error) {
-    console.error("Failed to download prescription image:", imageUrl);
+    console.error(
+      "Failed to download prescription image:",
+      error?.message || "Invalid or unreachable image URL",
+    );
 
     return null;
   }

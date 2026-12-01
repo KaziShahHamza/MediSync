@@ -1,10 +1,12 @@
-// client/src/components/medical-record/MedicalRecordPage.jsx
+// server/controllers/reportController.js
 
-// Handles report CRUD operations and AI analysis requests.
+// Handles authenticated medical report CRUD operations and AI summary requests.
+// Enforces per-user report ownership and maximum record limits.
 
 import Report from "../models/Report.js";
 
 import { generateMedicalDocumentSummary } from "../services/medicalDocumentAiService.js";
+import { parseCloudinaryImageUrl } from "../utils/cloudinaryImageFetch.js";
 
 const MAX_REPORTS_PER_USER = 5;
 
@@ -37,15 +39,22 @@ export async function createReport(req, res) {
     }
 
     const { title, imageUrl } = req.body;
+    const safeImageUrl = parseCloudinaryImageUrl(imageUrl);
 
     const report = await Report.create({
       user: req.userId,
       title,
-      imageUrl,
+      imageUrl: safeImageUrl,
     });
 
     return res.status(201).json(report);
   } catch (err) {
+    if (err.expose && err.status) {
+      return res.status(err.status).json({
+        message: err.message,
+      });
+    }
+
     return res.status(400).json({
       message: "Failed to create report",
     });
@@ -73,7 +82,10 @@ export async function analyzeReport(req, res) {
       });
     }
 
-    const summary = await generateMedicalDocumentSummary(report.imageUrl);
+    const summary = await generateMedicalDocumentSummary(
+      report.imageUrl,
+      "report",
+    );
 
     report.aiSummary = summary;
     report.aiAnalyzedAt = new Date();
@@ -90,6 +102,12 @@ export async function analyzeReport(req, res) {
     if (err.status === 429) {
       return res.status(429).json({
         message: "AI request limit reached. Please try again later.",
+      });
+    }
+
+    if (err.expose && err.status) {
+      return res.status(err.status).json({
+        message: err.message,
       });
     }
 

@@ -12,7 +12,7 @@ Companion execution guide to [plan.md](../plan.md). Lists every planned commit w
 
 ### Phase 5 — `fix/server-security-and-zod` → **PR #7**
 - [x] 1. `docs: update plan.md, AGENTS.md, and workflow commit guide` — **(Carbon + High)**
-- [ ] 2. `fix(security): restrict medical document image fetches to HTTPS Cloudinary with timeout and size limits` — **(Carbon + Medium)**
+- [x] 2. `fix(security): restrict medical document image fetches to HTTPS Cloudinary with timeout and size limits` — **(Carbon + Medium)**
 - [ ] 3. `feat(security): add helmet, strict CORS, body size limit, NoSQL key sanitization, and auth/AI rate limits` — **(Carbon + Medium)**
 - [ ] 4. `feat(validation): add Zod schemas and form validation for health, doctor, prescription, report, and lifestyle` — **(Hydrogen + Medium)**
 - [ ] 5. `docs(plan): mark Phase 5 complete and log commits for PR #7` — **(Neon + Low)** → *Open PR #7, then New Chat*
