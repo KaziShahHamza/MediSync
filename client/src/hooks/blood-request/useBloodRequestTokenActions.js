@@ -5,8 +5,7 @@
 import { useState } from "react";
 
 import { saveManagementToken } from "../../utils/blood/bloodRequestStorage";
-
-const API_URL = import.meta.env.VITE_API_URL;
+import apiClient from "../../utils/apiClient";
 
 export default function useBloodRequestTokenActions({
   managementToken,
@@ -54,24 +53,16 @@ export default function useBloodRequestTokenActions({
       setManagementTokenSubmitting(true);
       setManagementTokenError("");
 
-      const response = await fetch(
-        `${API_URL}/api/blood/requests/${managementTokenRequest.id}/authorize`,
+      await apiClient(
+        `/api/blood/requests/${managementTokenRequest.id}/authorize`,
         {
           method: "POST",
-          headers: {
-            "Content-Type": "application/json",
-          },
-          body: JSON.stringify({
+          body: {
             managementToken: normalizedToken,
-          }),
+          },
+          skipUnauthorizedEvent: true,
         },
       );
-
-      const data = await response.json();
-
-      if (!response.ok) {
-        throw new Error(data.message || "Invalid management token.");
-      }
 
       saveManagementToken(managementTokenRequest.id, normalizedToken);
 

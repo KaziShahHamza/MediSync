@@ -16,10 +16,10 @@ import {
 } from "../../utils/blood/bloodRequestHelpers";
 
 import { getDeviceId } from "../../utils/blood/bloodRequestStorage";
+import apiClient from "../../utils/apiClient";
 
 import useBloodRequestActions from "./useBloodRequestActions";
 
-const API_URL = import.meta.env.VITE_API_URL;
 const REQUESTS_PER_PAGE = 20;
 
 export default function useBloodRequests() {
@@ -87,30 +87,18 @@ export default function useBloodRequests() {
         setRequestsLoading(true);
         setRequestsError("");
 
-        const token = localStorage.getItem("token");
-
         const params = new URLSearchParams();
         params.set("page", page);
         params.set("limit", REQUESTS_PER_PAGE);
 
-        const response = await fetch(
-          `${API_URL}/api/blood/requests?${params.toString()}`,
+        const data = await apiClient(
+          `/api/blood/requests?${params.toString()}`,
           {
-            headers: token
-              ? {
-                  Authorization: `Bearer ${token}`,
-                }
-              : {},
+            skipUnauthorizedEvent: true,
           },
         );
 
-        const data = await response.json();
-
-        if (!response.ok) {
-          throw new Error(data.message || "Failed to load blood requests.");
-        }
-
-        const requests = Array.isArray(data.requests) ? data.requests : [];
+        const requests = Array.isArray(data?.requests) ? data.requests : [];
         const responsePagination = data.pagination || {};
 
         const resolvedPage = responsePagination.currentPage || page;
