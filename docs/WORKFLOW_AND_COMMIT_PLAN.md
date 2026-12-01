@@ -7,64 +7,64 @@ Companion execution guide to [plan.md](../plan.md). Lists every planned commit w
 ## 1. Commit-by-Commit & PR Plan (With Model + Effort Per Commit)
 
 **Mandatory Agent Handoff Rules**:
-- **After every commit**: Stop and tell the user which **`(Model + Effort)`** the next commit uses so they can switch models before continuing.
+- **After every commit**: Check off the completed commit (`- [x]`) in this file, then stop and tell the user which **`(Model + Effort)`** the next commit uses so they can switch models before continuing.
 - **After opening every Phase PR**: Tell the user to merge on GitHub, then **start a New Chat** with the first commit's **`(Model + Effort)`** of the next phase.
 
 ### Phase 5 — `fix/server-security-and-zod` → **PR #7**
-1. `docs: update plan.md, AGENTS.md, and workflow commit guide` — **(Carbon + High)** *(done)*
-2. `fix(security): restrict medical document image fetches to HTTPS Cloudinary with timeout and size limits` — **(Carbon + Medium)**
-3. `feat(security): add helmet, strict CORS, body size limit, NoSQL key sanitization, and auth/AI rate limits` — **(Carbon + Medium)**
-4. `feat(validation): add Zod schemas and form validation for health, doctor, prescription, report, and lifestyle` — **(Hydrogen + Medium)**
-5. `docs(plan): mark Phase 5 complete and log commits for PR #7` — **(Neon + Low)** → *Open PR #7, then New Chat*
+- [x] 1. `docs: update plan.md, AGENTS.md, and workflow commit guide` — **(Carbon + High)**
+- [ ] 2. `fix(security): restrict medical document image fetches to HTTPS Cloudinary with timeout and size limits` — **(Carbon + Medium)**
+- [ ] 3. `feat(security): add helmet, strict CORS, body size limit, NoSQL key sanitization, and auth/AI rate limits` — **(Carbon + Medium)**
+- [ ] 4. `feat(validation): add Zod schemas and form validation for health, doctor, prescription, report, and lifestyle` — **(Hydrogen + Medium)**
+- [ ] 5. `docs(plan): mark Phase 5 complete and log commits for PR #7` — **(Neon + Low)** → *Open PR #7, then New Chat*
 
 ### Phase 6 — `feat/cookie-auth-and-encryption` → **PR #8**
-1. `feat(auth): add 7d JWT expiry, httpOnly cookie issuance, /api/auth/me, and /api/auth/logout` — **(Carbon + Medium)**
-2. `feat(client): add Vercel /api rewrite, Vite dev proxy, and unified apiClient replacing raw fetch calls` — **(Hydrogen + High)**
-3. `feat(security): add backwards-compatible AES-256-GCM encryption for private medical text fields` — **(Carbon + High)**
-4. `docs: sync auth/encryption docs and mark Phase 6 complete for PR #8` — **(Neon + Low)** → *Open PR #8, then New Chat*
+- [ ] 1. `feat(auth): add 7d JWT expiry, httpOnly cookie issuance, /api/auth/me, and /api/auth/logout` — **(Carbon + Medium)**
+- [ ] 2. `feat(client): add Vercel /api rewrite, Vite dev proxy, and unified apiClient replacing raw fetch calls` — **(Hydrogen + High)**
+- [ ] 3. `feat(security): add backwards-compatible AES-256-GCM encryption for private medical text fields` — **(Carbon + High)**
+- [ ] 4. `docs: sync auth/encryption docs and mark Phase 6 complete for PR #8` — **(Neon + Low)** → *Open PR #8, then New Chat*
 
 ### Phase 7 — `perf/speed-bangla-ai-analytics` → **PR #9**
-1. `perf(client): lazy-load route pages, PDF export libraries, chart chunks, and compress icon_3.png` — **(Hydrogen + Medium)**
-2. `perf(upload): add client Canvas image compression (1800px/1200px/512px) and unified uploadToCloudinary helper` — **(Hydrogen + Medium)**
-3. `feat(ai): add English/Bangla language toggle for dashboard summary, document OCR, and AI chat` — **(Hydrogen + Medium)**
-4. `feat(analytics): integrate Vercel Analytics, Speed Insights, and optional GA4 referrer tracking` — **(Neon + Medium)**
-5. `docs(plan): mark Phase 7 complete for PR #9` — **(Neon + Low)** → *Open PR #9, then New Chat*
+- [ ] 1. `perf(client): lazy-load route pages, PDF export libraries, chart chunks, and compress icon_3.png` — **(Hydrogen + Medium)**
+- [ ] 2. `perf(upload): add client Canvas image compression (1800px/1200px/512px) and unified uploadToCloudinary helper` — **(Hydrogen + Medium)**
+- [ ] 3. `feat(ai): add English/Bangla language toggle for dashboard summary, document OCR, and AI chat` — **(Hydrogen + Medium)**
+- [ ] 4. `feat(analytics): integrate Vercel Analytics, Speed Insights, and optional GA4 referrer tracking` — **(Neon + Medium)**
+- [ ] 5. `docs(plan): mark Phase 7 complete for PR #9` — **(Neon + Low)** → *Open PR #9, then New Chat*
 
 ### Phase 8 — `feat/auth-google-otp-demo` → **PR #10**
-1. `feat(auth): add authenticated password update and 6-digit SHA-256 email OTP password reset` — **(Hydrogen + High)**
-2. `feat(auth): add Google Identity Services login on client and verifyIdToken endpoint on server` — **(Carbon + Medium)**
-3. `feat(demo): add 3-5 read-only demo personas, 2h writable guest sessions, cron cleanup, and quota guards` — **(Carbon + Medium)**
-4. `docs: update README.md and mark Phase 8 complete for PR #10` — **(Neon + Low)** → *Open PR #10, then New Chat*
+- [ ] 1. `feat(auth): add authenticated password update and 6-digit SHA-256 email OTP password reset` — **(Hydrogen + High)**
+- [ ] 2. `feat(auth): add Google Identity Services login on client and verifyIdToken endpoint on server` — **(Carbon + Medium)**
+- [ ] 3. `feat(demo): add 3-5 read-only demo personas, 2h writable guest sessions, cron cleanup, and quota guards` — **(Carbon + Medium)**
+- [ ] 4. `docs: update README.md and mark Phase 8 complete for PR #10` — **(Neon + Low)** → *Open PR #10, then New Chat*
 
 ### Phase 9 — `feat/pwa-and-test-suite` → **PR #11**
-1. `feat(pwa): configure vite-plugin-pwa with installable manifest and NetworkOnly rule for /api/*` — **(Hydrogen + Medium)**
-2. `test(server): add Vitest unit tests for scoring, BMI, Zod schemas, and AES-256-GCM encryption` — **(Hydrogen + Medium)**
-3. `test(api): add Supertest auth, req.userId isolation, and demo read-only tests and wire into CI` — **(Hydrogen + High)**
-4. `docs(plan): mark Phase 9 complete for PR #11` — **(Neon + Low)** → *Open PR #11, then New Chat*
+- [ ] 1. `feat(pwa): configure vite-plugin-pwa with installable manifest and NetworkOnly rule for /api/*` — **(Hydrogen + Medium)**
+- [ ] 2. `test(server): add Vitest unit tests for scoring, BMI, Zod schemas, and AES-256-GCM encryption` — **(Hydrogen + Medium)**
+- [ ] 3. `test(api): add Supertest auth, req.userId isolation, and demo read-only tests and wire into CI` — **(Hydrogen + High)**
+- [ ] 4. `docs(plan): mark Phase 9 complete for PR #11` — **(Neon + Low)** → *Open PR #11, then New Chat*
 
 ### Phase 10 — `feat/ts-foundation` → **PR #12**
-1. `chore(ts): configure server and client tsconfig.json (allowJs, strict) and add typecheck to CI` — **(Carbon + Medium)**
-2. `refactor(server): convert Zod validators, middlewares, and Mongoose models to TypeScript` — **(Hydrogen + High)**
-3. `refactor(client): convert apiClient and shared contract types to TypeScript` — **(Hydrogen + Medium)**
-4. `docs(plan): mark Phase 10 complete for PR #12` — **(Neon + Low)** → *Open PR #12, then New Chat*
+- [ ] 1. `chore(ts): configure server and client tsconfig.json (allowJs, strict) and add typecheck to CI` — **(Carbon + Medium)**
+- [ ] 2. `refactor(server): convert Zod validators, middlewares, and Mongoose models to TypeScript` — **(Hydrogen + High)**
+- [ ] 3. `refactor(client): convert apiClient and shared contract types to TypeScript` — **(Hydrogen + Medium)**
+- [ ] 4. `docs(plan): mark Phase 10 complete for PR #12` — **(Neon + Low)** → *Open PR #12, then New Chat*
 
 ### Phase 11 — `feat/ui-redesign-<slice>` (Includes Dark Mode + Motion + PDF) → **PRs #13a–d**
 *(Use 1 New Chat per slice PR; propose PNG mockup with **Carbon + Medium**, then code JSX/CSS with **Hydrogen + High**)*
 - **PR #13a** (`feat/ui-foundation-and-home`):
-  1. `feat(theme): add semantic Light/Dark CSS variables ([data-theme="dark"], Light default) and LazyMotion setup` — **(Carbon + Medium)**
-  2. `feat(ui): redesign Navbar, Footer, Home, Login, and Signup for desktop/mobile + dark mode` — **(Hydrogen + High)**
+  - [ ] 1. `feat(theme): add semantic Light/Dark CSS variables ([data-theme="dark"], Light default) and LazyMotion setup` — **(Carbon + Medium)**
+  - [ ] 2. `feat(ui): redesign Navbar, Footer, Home, Login, and Signup for desktop/mobile + dark mode` — **(Hydrogen + High)**
 - **PR #13b** (`feat/ui-dashboard-health-ai`):
-  1. `feat(ui): redesign Dashboard, Health charts, Lifestyle, and AI Assistant for desktop/mobile + dark mode` — **(Hydrogen + High)**
+  - [ ] 1. `feat(ui): redesign Dashboard, Health charts, Lifestyle, and AI Assistant for desktop/mobile + dark mode` — **(Hydrogen + High)**
 - **PR #13c** (`feat/ui-records-blood-settings`):
-  1. `feat(ui): redesign Medicines, Doctors, Prescriptions, Reports, Blood, and Profile/Settings + dark mode` — **(Hydrogen + High)**
+  - [ ] 1. `feat(ui): redesign Medicines, Doctors, Prescriptions, Reports, Blood, and Profile/Settings + dark mode` — **(Hydrogen + High)**
 - **PR #13d** (`feat/pdf-card-and-readme`):
-  1. `feat(export): redesign server pdfkit Health Report and client Emergency Card with NotoSansBengali` — **(Carbon + Medium)**
-  2. `docs(readme): final showcase README with screenshots, demo accounts, and architecture summary` — **(Neon + Medium)**
+  - [ ] 1. `feat(export): redesign server pdfkit Health Report and client Emergency Card with NotoSansBengali` — **(Carbon + Medium)**
+  - [ ] 2. `docs(readme): final showcase README with screenshots, demo accounts, and architecture summary` — **(Neon + Medium)**
 
 ### Phase 12 (Optional) — `feat/*` → **PR #14+**
-- **PR #14a (Optional — Image-to-Form Fill)**: `feat(ai): add Gemini structured JSON auto-fill for Medicine and Health Log forms with user review` — **(Carbon + Medium)**
-- **PR #14b (Optional — TanStack Query)**: `refactor(client): adopt TanStack Query per feature hook` — **(Hydrogen + Medium)**
-- **PR #14c (Optional — Full Bangla UI `i18n`)**: `feat(i18n): extract client strings with react-i18next (en/bn)` — **(Neon + Medium)** *(batch by page)*
+- [ ] **PR #14a (Optional — Image-to-Form Fill)**: `feat(ai): add Gemini structured JSON auto-fill for Medicine and Health Log forms with user review` — **(Carbon + Medium)**
+- [ ] **PR #14b (Optional — TanStack Query)**: `refactor(client): adopt TanStack Query per feature hook` — **(Hydrogen + Medium)**
+- [ ] **PR #14c (Optional — Full Bangla UI `i18n`)**: `feat(i18n): extract client strings with react-i18next (en/bn)` — **(Neon + Medium)** *(batch by page)*
 
 ---
 
