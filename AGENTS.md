@@ -6,7 +6,7 @@ Instructions for AI coding agents working in the **MediSync** repository.
 
 MediSync is a personal health dashboard built as a **React 19 + Vite + Tailwind CSS v4** frontend (`client/`) and an **Express 5 + Mongoose 9 + MongoDB** backend (`server/`). Both packages use ES Modules (`"type": "module"`).
 
-- **Stack policy**: Keep Vite + Express (do **not** migrate to Next.js). TypeScript is adopted **incrementally** (`allowJs: true`) starting in Phase 9—do not mass-convert untouched JS/JSX files outside the active task.
+- **Stack policy**: Keep Vite + Express (do **not** migrate to Next.js). TypeScript is adopted **incrementally** (`allowJs: true`) starting in Phase 10—do not mass-convert untouched JS/JSX files outside the active task.
 - Read [plan.md](plan.md) for the active multi-phase roadmap and current priorities.
 
 ## 2. Core Invariants (Never Break These)
