@@ -32,8 +32,8 @@ This document tracks the agreed multi-phase plan for stabilizing, cleaning up, d
 - [x] Re-verify with `npm run lint` (0 errors, 0 warnings), `npm run build`, and `node --check`.
 
 ### Phase 3 — Dead & Duplicate Code Cleanup (`chore/cleanup-dead-code` → PR → delete)
-- [ ] Verify zero live imports, then delete unused duplicate `findDonors` in `server/services/blood/bloodRequestManagementService.js` (keeping `bloodDonorService.js` as owner) and any unused data files (e.g., check `districtsData_2.js`). (`z.test-*` and `blood.routes copy.js` were already removed.)
-- [ ] Re-verify lint, build, and server syntax checks.
+- [x] Verify zero live imports, then delete unused duplicate `server/services/blood/bloodDonorService.js` (keeping `bloodRequestManagementService.js` as owner) and unreferenced `client/src/data/districtsData_2.js`. (`z.test-*` and `blood.routes copy.js` were already removed.)
+- [x] Re-verify lint, build, and server syntax checks.
 
 ### Phase 3.5 — Review & Port Unmerged Validation (`feature` branch → PR → delete `feature`)
 - [ ] Diff `feature` against `main` (`server/validators/*.schema.js`, `server/middlewares/validate.js`, `client/src/utils/auth/authValidation.js`, `bloodRequestValidation.js`, etc.), resolve conflicts cleanly, verify lint/build/syntax, PR into `main`, and delete `feature`.
@@ -61,8 +61,8 @@ This document tracks the agreed multi-phase plan for stabilizing, cleaning up, d
 | Phase | Branch | Key Commits | PR | Status |
 | ----- | ------ | ----------- | -- | ------ |
 | Phase 0 (Initial setup & branch cleanup) | `docs/initial-plan-and-guides` | `3b80e44`, `b03687a` | [#1](https://github.com/KaziShahHamza/MediSync/pull/1) | Merged |
-| Phase 1–2 (Baseline audit & lint fixes) | `fix/baseline-and-lint` | Phase 2 lint fixes | Pending | Ready for PR |
-| Phase 3 (Dead code cleanup) | `chore/cleanup-dead-code` | — | — | Pending |
+| Phase 1–2 (Baseline audit & lint fixes) | `fix/baseline-and-lint` | `c801ec3` | [#2](https://github.com/KaziShahHamza/MediSync/pull/2) | Merged |
+| Phase 3 (Dead code cleanup) | `chore/cleanup-dead-code` | Remove `bloodDonorService.js` & `districtsData_2.js` | Pending | Ready for PR |
 | Phase 3.5 (Port `feature` Zod validation) | `feat/merge-zod-validation` | — | — | Pending |
 | Phase 4 (Docs, CI & customizations) | `docs/ci-and-agents-setup` | — | — | Pending |
 | Phase 5 (Figma design & upgrades) | `feat/design-refresh` (per slice) | — | — | Pending |
