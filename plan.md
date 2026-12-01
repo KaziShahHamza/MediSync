@@ -81,7 +81,7 @@ This document tracks the prioritized roadmap for **MediSync**, ordered from **Cr
 | Phase 3.5 (Port `feature` Zod validation) | `feat/merge-zod-validation` | `c0089c3` | [#4](https://github.com/KaziShahHamza/MediSync/pull/4) | Merged |
 | Phase 4 (Docs, CI & customizations) | `docs/ci-and-agents-setup` | `bcb133d` | [#5](https://github.com/KaziShahHamza/MediSync/pull/5) | Merged |
 | Phase 4.1 (`SKILL.md` frontmatter & `docs/` rename) | `fix/skill-frontmatter-and-docs-dir` | `63ad4e4` | [#6](https://github.com/KaziShahHamza/MediSync/pull/6) | Merged |
-| Phase 5 (Server security, SSRF & full Zod) | `fix/server-security-and-zod` | `69f25b3`, `67ae2bc`, 6 short commits total (in progress) | Planned: #7 | In Progress |
+| Phase 5 (Server security, SSRF & full Zod) | `fix/server-security-and-zod` | `67ae2bc`, `b07cbd9`, `0aa76e6`, `b9b297d` | [#7](https://github.com/KaziShahHamza/MediSync/pull/7) | Complete (PR Open) |
 | Phase 6 (`httpOnly` cookies, AES-256 & `apiClient`) | `feat/cookie-auth-and-encryption` | 6 short commits (see workflow guide) | Planned: #8 | Pending |
 | Phase 7 (Speed, AI Bangla toggle & GA4/Vercel Analytics) | `perf/speed-bangla-ai-analytics` | 5 short commits (see workflow guide) | Planned: #9 | Pending |
 | Phase 8 (Resend/Brevo email, OTP, Google, Demo & Guest) | `feat/auth-google-otp-demo` | 6 short commits (see workflow guide) | Planned: #10 | Pending |

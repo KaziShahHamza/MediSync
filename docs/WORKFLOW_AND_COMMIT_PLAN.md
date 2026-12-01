@@ -17,7 +17,7 @@ Companion execution guide to [plan.md](../plan.md). Lists every planned commit w
 - [x] 3. `feat(security): add helmet, strict CORS, body size limit, NoSQL key sanitization, and auth/AI rate limits` — **(Carbon + Medium)**
 - [x] 4. `feat(validation): add Zod schemas and form validation for health and lifestyle` — **(Hydrogen + Medium)**
 - [x] 5. `feat(validation): add Zod schemas and form validation for doctor, prescription, and report` — **(Hydrogen + Medium)**
-- [ ] 6. `docs(plan): mark Phase 5 complete and log commits for PR #7` — **(Neon + Low)** → *Open PR #7, then New Chat*
+- [x] 6. `docs(plan): mark Phase 5 complete and log commits for PR #7` — **(Neon + Low)** → *Open PR #7, then New Chat*
 
 ### Phase 6 — `feat/cookie-auth-and-encryption` → **PR #8**
 - [ ] 1. `feat(auth): add 7d JWT expiry, httpOnly cookie issuance, /api/auth/me, and /api/auth/logout` — **(Carbon + Medium)**
