@@ -18,3 +18,4 @@ Before pushing a branch and opening a PR into `main`:
 4. **Plan & PR**:
    - Check off completed items `[x]` in `plan.md` and update the **Commit & PR Log**.
    - Open **one PR per phase/feature** into `main` with a concise summary and verification results.
+   - Remind the user to merge on GitHub and **open a New Chat** with the next phase's recommended `(Model + Effort)` from `docs/WORKFLOW_AND_COMMIT_PLAN.md`.

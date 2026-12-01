@@ -48,6 +48,9 @@ Before editing any feature, trace only that vertical slice in order using target
 - **`main` is protected / untouched**: Never commit directly to `main`.
 - Always create a short-lived branch off `main` per phase (e.g., `fix/...`, `perf/...`, `test/...`, `feat/...`), make focused commits on that branch, open **one PR into `main` only when the full phase is complete**, and delete the branch after merge.
 - Keep only **1–3 active branches** at any time.
+- **Model-switch & New-Chat handoffs**: Follow the per-commit `(Model + Effort)` list in [docs/WORKFLOW_AND_COMMIT_PLAN.md](docs/WORKFLOW_AND_COMMIT_PLAN.md):
+  1. **After every commit**: Pause and tell the user which `(Model + Effort)` is recommended for the next commit so they can switch models before continuing.
+  2. **After opening every Phase PR**: Tell the user to merge the PR on GitHub and **start a New Chat** with the recommended `(Model + Effort)` for the next phase.
 
 ## 6. Verification Commands
 

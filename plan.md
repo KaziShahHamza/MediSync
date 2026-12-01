@@ -35,8 +35,9 @@ This document tracks the prioritized roadmap for **MediSync**, ordered from **Cr
 - [ ] **First-party proxy & `apiClient`**: Add `client/vercel.json` (`/api/:path*` rewrite to Render) + Vite `server.proxy`, and replace all 40 raw `fetch()` + `localStorage` calls with `client/src/utils/apiClient.js`.
 - [ ] **Sensitive field encryption**: Encrypt non-queried private medical text fields (`allergies`, `surgeries`, `notes`, `aiSummary`) with backwards-compatible `AES-256-GCM` (`node:crypto`) while keeping searchable donor fields (`bloodGroup`, `location`) queryable under Atlas encryption-at-rest.
 
-### Phase 7 — Quick Wins: Speed, AI Bangla Toggle & Analytics (`perf/speed-bangla-ai-analytics` | High · Easy · Very Low Token)
+### Phase 7 — Quick Wins: Speed, Image Compression, AI Bangla Toggle & Analytics (`perf/speed-bangla-ai-analytics` | High · Easy · Low Token)
 - [ ] **Bundle speed**: Convert page imports in `App.jsx` to `React.lazy()` + `<Suspense>`, dynamically `import()` `jspdf`/`html2canvas`, split `chart.js` in `vite.config.js`, and compress `1.35 MB` `icon_3.png`.
+- [ ] **Client-side image compression before Cloudinary**: Add zero-dependency browser Canvas compression + unified `uploadToCloudinary.js` (`1800px @ 0.82` for Prescriptions/Reports so OCR stays sharp, `1200px @ 0.80` for Medicines, `512px @ 0.80` for Profile Photos—shrinking 10 MB 4K uploads to ~250–350 KB).
 - [ ] **AI Bangla response toggle**: Add `EN | বাংলা` language option to Dashboard AI Summary (`aiHealthSummaryPrompt.js`), Prescription/Report OCR (`medicalDocumentPrompts.js`), and AI Chat header (`aiChatPrompt.js` already supports Bangla/Banglish).
 - [ ] **Visitor & speed analytics**: Add `@vercel/analytics` + `@vercel/speed-insights` and optional Google Analytics 4 (`VITE_GA_MEASUREMENT_ID`) for referrer/traffic source tracking.
 
@@ -56,13 +57,14 @@ This document tracks the prioritized roadmap for **MediSync**, ordered from **Cr
 - [ ] Add `tsconfig.json` (`allowJs: true`, `strict: true`) + `tsc --noEmit` CI check in `server/` and `client/`.
 - [ ] Convert high-leverage contracts first (`server/validators/*.ts` with `z.infer`, `middlewares/*.ts`, `models/*.ts`, `apiClient.ts`), then convert feature slices gradually.
 
-### Phase 11 — Desktop/Mobile UI/UX Redesign, Motion & PDF/Card Redesign (`feat/ui-and-pdf-redesign` | Design Last · Med–Hard · Med–Heavy Token)
-- [ ] **UI/UX + Motion**: Propose PNG mockups in `figma/pages/` per page; upon approval, update desktop/mobile layouts alongside subtle CSS transitions + lightweight `motion/react` (`LazyMotion`, `prefers-reduced-motion`).
+### Phase 11 — Desktop/Mobile UI/UX Redesign, Dark Mode, Motion & Exports (`feat/ui-redesign-*` | Design Last · Med–Hard · Med–Heavy Token)
+- [ ] **UI/UX + Dark Mode + Motion**: Propose PNG mockups in `figma/pages/` per slice; upon approval, update desktop/mobile layouts alongside semantic Light/Dark CSS variables (`[data-theme="dark"]` in `variables.css`, Light default) and lightweight `motion/react` (`LazyMotion`, `prefers-reduced-motion`).
 - [ ] **PDF & Emergency Card redesign**: Refresh server `pdfkit` Health Report (`server/utils/pdf/`) and client Emergency Card (`client/src/utils/emergencyCard/`) with `NotoSansBengali` typography to match the updated UI.
 - [ ] **Final `README.md` showcase**: Add updated screenshots, demo login guide, and security/architecture highlights.
 
-### Phase 12 — Optional End-of-Roadmap Enhancements (`feat/*` | Optional · Hard · Heavy Token)
-- [ ] **Incremental TanStack Query**: Adopt `@tanstack/react-query` per feature hook on top of `apiClient` where caching/optimistic updates help most.
+### Phase 12 — Optional End-of-Roadmap Enhancements (`feat/*` | Optional · Med–Hard · Med–Heavy Token)
+- [ ] **Image-to-Form Fill (Optional)**: Server-side Gemini Structured JSON extraction for **Prescription → Medicine Form** and **Lab Report → Health Log Form** (using compressed images, rate-limited, with mandatory user review before saving).
+- [ ] **Incremental TanStack Query (Optional)**: Adopt `@tanstack/react-query` per feature hook on top of `apiClient` where caching/optimistic updates help most.
 - [ ] **Full Website Bangla Toggle (`i18n`, Optional)**: Extract UI copy across 153 client files with `react-i18next` (`en` / `bn` dictionaries)—deferred to very end due to high token cost.
 
 ---
