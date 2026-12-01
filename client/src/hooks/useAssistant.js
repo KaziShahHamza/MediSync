@@ -32,7 +32,12 @@ export function useAssistant() {
 
   const [sidebarOpen, setSidebarOpen] = useState(false);
   const [suggestedPrompt, setSuggestedPrompt] = useState("");
-  const [errorDismissed, setErrorDismissed] = useState(false);
+  const [dismissedError, setDismissedError] = useState(null);
+
+  const errorDismissed = Boolean(error) && dismissedError === error;
+  const setErrorDismissed = (dismissed) => {
+    setDismissedError(dismissed ? error : null);
+  };
 
   const initializationRef = useRef(false);
   const messagesContainerRef = useRef(null);
@@ -116,13 +121,6 @@ export function useAssistant() {
       scrollToBottom("smooth");
     });
   }, [sending]);
-
-  // Reopens the error banner whenever a new error is received.
-  useEffect(() => {
-    if (error) {
-      setErrorDismissed(false);
-    }
-  }, [error]);
 
   // Opens the selected conversation and closes the mobile sidebar.
   async function handleSelectChat(chatId) {

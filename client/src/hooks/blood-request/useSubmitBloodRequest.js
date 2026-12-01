@@ -18,7 +18,6 @@ export default function useSubmitBloodRequest({
   setRequestSubmitting,
   setRequestError,
   setRequestSuccess,
-  setBloodRequests,
   editingRequest,
   setEditingRequest,
   managementToken,
@@ -26,7 +25,6 @@ export default function useSubmitBloodRequest({
   setRequestForm,
   fetchBloodRequests,
   currentPage,
-  pagination,
   setCurrentPage,
 }) {
   const submitBloodRequest = async (event) => {

@@ -4,7 +4,7 @@
 // Verifies the token before allowing guest request management actions.
 
 import { AlertCircle, KeyRound, X } from "lucide-react";
-import { useEffect, useState } from "react";
+import { useState } from "react";
 
 export default function ManagementTokenModal({
   request,
@@ -15,10 +15,13 @@ export default function ManagementTokenModal({
   onClose,
 }) {
   const [token, setToken] = useState("");
+  const [prevRequestId, setPrevRequestId] = useState(request?.id);
 
-  useEffect(() => {
+  // Reset token input whenever a different request modal opens.
+  if (request?.id !== prevRequestId) {
+    setPrevRequestId(request?.id);
     setToken("");
-  }, [request?.id]);
+  }
 
   if (!request) {
     return null;

@@ -3,7 +3,7 @@
 // Manages donor search filters, location dependencies, API requests, and pagination.
 // Provides reusable search, reset, and paginated donor result actions.
 
-import { useCallback, useEffect, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 
 import { districtsData } from "../data/districtsData";
 
@@ -104,10 +104,17 @@ export default function useBloodSearch() {
     [bloodGroup, district, upazila, compensation],
   );
 
+  const didInitRef = useRef(false);
+
   // Load the first donor page automatically when the page is opened.
   useEffect(() => {
+    if (didInitRef.current) {
+      return;
+    }
+
+    didInitRef.current = true;
     fetchDonors({ page: 1 });
-  }, []);
+  }, [fetchDonors]);
 
   // Prevent the search form from performing a browser submission.
   function handleSearch(event) {

@@ -15,35 +15,28 @@ This document tracks the agreed multi-phase plan for stabilizing, cleaning up, d
 
 ## Phases
 
-### Phase 0 — Git Hygiene & Initial Scaffolding (Current Branch: `docs/initial-plan-and-guides`)
+### Phase 0 — Git Hygiene & Initial Scaffolding
 - [x] Create `docs/initial-plan-and-guides` off `main` without touching `main`.
 - [x] Create [AGENTS.md](AGENTS.md), [README.md](README.md), [plan.md](plan.md), and `figma/` structure.
-- [ ] Audit the 12+ existing stale local/remote branches (`dev`, `feature`, `feature_2`–`feature_7`, `featuer_3`, `main-2`, `new_branch`, `production`, `redesign`) to confirm no unmerged work is lost, then delete merged/stale branches.
-- [ ] PR `docs/initial-plan-and-guides` into `main` and delete the branch.
+- [x] Audit the 12+ existing stale local/remote branches (`dev`, `feature`, `feature_2`–`feature_7`, `featuer_3`, `main-2`, `new_branch`, `production`, `redesign`) — pruned 12 stale local / 11 remote branches; kept `feature` for its unmerged Zod validation work.
+- [x] PR `docs/initial-plan-and-guides` into `main` (PR #1) and delete the branch.
 
 ### Phase 1 — Read-Only Baseline & Issue Audit
-- [ ] Run `cd client && npm run lint` and `cd client && npm run build` to capture all current errors.
-- [ ] Run `node --check` across `server/` JS files and verify imports.
-- [ ] Audit each feature slice (`auth`, `profile`, `health`, `medicines`, `doctors`, `prescriptions`, `reports`, `lifestyle`, `blood`, `dashboard`, `ai`, `export`) for:
-  - Broken imports or runtime crashes
-  - Missing `req.userId` ownership checks or body validation
-  - Frontend/backend API contract mismatches
-  - Deferred architectural refactors (logged separately, not mixed into Phase 2)
+- [x] Run `cd client && npm run lint` and `cd client && npm run build` to capture all current errors.
+- [x] Run `node --check` across `server/` JS files and verify imports.
+- [x] Audit route auth coverage, duplicate `findDonors`, `z.test-*` removal status, and 350-line file limits.
 
 ### Phase 2 — Minimal Bug, Lint & Build Fixes (`fix/baseline-and-lint` → PR → delete)
-- [ ] Fix any client build errors.
-- [ ] Fix all ESLint errors (React 19 hook/component rules, unused bindings, Fast Refresh context exports).
-- [ ] Fix confirmed backend/frontend bugs and ownership/validation gaps.
-- [ ] Re-verify with `npm run lint`, `npm run build`, and `node --check`.
+- [x] Confirm client production build passes (`npm run build`).
+- [x] Fix all 23 ESLint errors and 2 warnings (`eslint.config.js` `argsIgnorePattern` + `react-refresh` context hooks, `ChatInput.jsx`, `ManagementTokenModal.jsx`, `useAssistant.js`, `AssessmentControls.jsx`, `useSubmitBloodRequest.js`, `useBloodRequests.js`, `useBloodSearch.js`).
+- [x] Re-verify with `npm run lint` (0 errors, 0 warnings), `npm run build`, and `node --check`.
 
 ### Phase 3 — Dead & Duplicate Code Cleanup (`chore/cleanup-dead-code` → PR → delete)
-- [ ] Verify zero live imports, then delete:
-  - `client/src/pages/z.test-pages/`
-  - `client/src/components/z.test-components/`
-  - `client/src/data/z.test-data/`
-  - `server/routes/test-pages/blood.routes copy.js`
-  - Unused duplicate `findDonors` implementations in `server/services/blood/` (establish a single owner).
+- [ ] Verify zero live imports, then delete unused duplicate `findDonors` in `server/services/blood/bloodRequestManagementService.js` (keeping `bloodDonorService.js` as owner) and any unused data files (e.g., check `districtsData_2.js`). (`z.test-*` and `blood.routes copy.js` were already removed.)
 - [ ] Re-verify lint, build, and server syntax checks.
+
+### Phase 3.5 — Review & Port Unmerged Validation (`feature` branch → PR → delete `feature`)
+- [ ] Diff `feature` against `main` (`server/validators/*.schema.js`, `server/middlewares/validate.js`, `client/src/utils/auth/authValidation.js`, `bloodRequestValidation.js`, etc.), resolve conflicts cleanly, verify lint/build/syntax, PR into `main`, and delete `feature`.
 
 ### Phase 4 — Docs Sync, CI & Workspace Customizations (`docs/ci-and-agents-setup` → PR → delete)
 - [ ] Update `.docs/*.md` (`ARCHITECTURE.md`, `CODEBASE_MAP.md`, `DATA_API_REFERENCE.md`, `DEVELOPMENT_GUIDE.md`, `PROJECT_CONTEXT.md`) to match the real codebase (including `server/controllers/`, `blood`, `aiChat*`, `EmergencyAlert`, profile photo routes, and current file paths).
@@ -60,3 +53,16 @@ This document tracks the agreed multi-phase plan for stabilizing, cleaning up, d
   - Unified PDF generation (`@react-pdf/renderer` or Playwright HTML-to-PDF instead of both `pdfkit` and `html2canvas`+`jspdf`)
   - `httpOnly` cookie auth + `/api/auth/me` session validation
   - Lightweight Vitest + Supertest suite for `lifestyleScoring`, `healthCalculations`, and auth/ownership routes
+
+---
+
+## Commit & PR Log
+
+| Phase | Branch | Key Commits | PR | Status |
+| ----- | ------ | ----------- | -- | ------ |
+| Phase 0 (Initial setup & branch cleanup) | `docs/initial-plan-and-guides` | `3b80e44`, `b03687a` | [#1](https://github.com/KaziShahHamza/MediSync/pull/1) | Merged |
+| Phase 1–2 (Baseline audit & lint fixes) | `fix/baseline-and-lint` | Phase 2 lint fixes | Pending | Ready for PR |
+| Phase 3 (Dead code cleanup) | `chore/cleanup-dead-code` | — | — | Pending |
+| Phase 3.5 (Port `feature` Zod validation) | `feat/merge-zod-validation` | — | — | Pending |
+| Phase 4 (Docs, CI & customizations) | `docs/ci-and-agents-setup` | — | — | Pending |
+| Phase 5 (Figma design & upgrades) | `feat/design-refresh` (per slice) | — | — | Pending |

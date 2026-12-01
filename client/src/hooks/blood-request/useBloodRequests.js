@@ -145,9 +145,16 @@ export default function useBloodRequests() {
     [currentPage],
   );
 
+  const didInitRef = useRef(false);
+
   useEffect(() => {
+    if (didInitRef.current) {
+      return;
+    }
+
+    didInitRef.current = true;
     fetchBloodRequests(1);
-  }, []);
+  }, [fetchBloodRequests]);
 
   const handlePageChange = useCallback(
     (page) => {
