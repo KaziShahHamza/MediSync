@@ -1,10 +1,11 @@
 # MediSync Data and API Reference
 
-## 1. Auth & Ownership Rules
+## 1. Auth, Encryption & Ownership Rules
 
-- `server/middlewares/auth.js` verifies `Authorization: Bearer <token>` (JWT payload `{ id: user._id }`) and sets `req.userId`.
+- `server/middlewares/auth.js` (via `server/utils/authCookie.js`) verifies the `medisync_token` `httpOnly; SameSite=Lax` session cookie or `Authorization: Bearer <token>` (7-day JWT payload `{ id: user._id }`) and sets `req.userId`.
 - All user-owned records are scoped by `user: req.userId` on the server.
-- `server/middlewares/validate.js` validates request bodies with Zod schemas in `server/validators/` on `auth`, `blood`, `medicine`, and `profile` routes.
+- `server/utils/fieldEncryption.js` applies backwards-compatible AES-256-GCM encryption (`enc:v1:...`) to private medical text fields (`Profile.allergies`, `Profile.surgeries`, `AIChatData.profile.allergies`, `AIChatData.profile.surgeries`, `Doctor.notes`, `Prescription.aiSummary`, `Report.aiSummary`, `AIReport.summary`) while keeping donor search fields queryable.
+- `server/middlewares/validate.js` validates request bodies with Zod schemas in `server/validators/` across `auth`, `blood`, `doctor`, `health`, `lifestyle`, `medicine`, `prescription`, `profile`, and `report` routes.
 
 ## 2. Model Inventory (`server/models/`)
 
@@ -22,7 +23,7 @@
 
 ## 3. API Route Map (`server/routes/`)
 
-- **Auth (`/api/auth`)**: `POST /signup`, `POST /login` (Zod-validated).
+- **Auth (`/api/auth`)**: `POST /signup`, `POST /login` (Zod-validated; issue `httpOnly` cookie), `GET /me` (auth), `POST /logout`.
 - **Profile (`/api/profile`, auth)**: `GET /`, `POST /`, `PUT /`, `PUT /photo`, `DELETE /photo` (Zod-validated; returns `{ user, profile }`).
 - **Health (`/api/health`, auth)**: `POST /`, `GET /`, `DELETE /:id`.
 - **Medicines (`/api/medicines`, auth)**: `GET /`, `POST /`, `PUT /:id`, `DELETE /:id` (Zod-validated).

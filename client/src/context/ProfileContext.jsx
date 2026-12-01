@@ -1,7 +1,7 @@
-// src/context/ProfileContext.jsx
+// client/src/context/ProfileContext.jsx
 
 // Provides profile and user information to authenticated pages.
-// Handles profile retrieval and shared profile loading state.
+// Handles profile retrieval and shared profile loading state via cookie-authenticated API calls.
 
 import {
   createContext,
@@ -11,11 +11,10 @@ import {
   useState,
 } from "react";
 
+import apiClient from "../utils/apiClient";
 import { useAuth } from "./AuthContext";
 
 const ProfileContext = createContext(null);
-
-const API_URL = import.meta.env.VITE_API_URL;
 
 // Provides profile state and backend profile operations.
 export function ProfileProvider({ children }) {
@@ -27,9 +26,7 @@ export function ProfileProvider({ children }) {
 
   // Fetches profile and associated user information.
   const fetchProfile = useCallback(async () => {
-    const token = localStorage.getItem("token");
-
-    if (!token) {
+    if (!user) {
       setProfile(null);
       setUserInfo(null);
       setLoading(false);
@@ -39,24 +36,14 @@ export function ProfileProvider({ children }) {
     setLoading(true);
 
     try {
-      const response = await fetch(`${API_URL}/api/profile`, {
-        headers: {
-          Authorization: `Bearer ${token}`,
-        },
-      });
-
-      const data = await response.json();
-
-      if (!response.ok) {
-        throw new Error(data?.message || "Failed to fetch profile.");
-      }
+      const data = await apiClient("/api/profile");
 
       setUserInfo(data?.user || null);
       setProfile(data?.profile || null);
     } finally {
       setLoading(false);
     }
-  }, []);
+  }, [user]);
 
   // Synchronizes profile state with authentication state.
   useEffect(() => {

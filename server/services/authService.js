@@ -1,9 +1,13 @@
-// Handles authentication database operations, password hashing, and JWT creation.
+// server/services/authService.js
+
+// Handles authentication database operations, password hashing, and 7-day JWT issuance.
+// Provides safe user serialization for signup, login, and session revalidation.
 
 import bcrypt from "bcryptjs";
 import jwt from "jsonwebtoken";
 
 import User from "../models/User.js";
+import { JWT_EXPIRES_IN } from "../utils/authCookie.js";
 
 // Build the user object safe for API responses.
 export function createSafeUserData(user) {
@@ -14,6 +18,24 @@ export function createSafeUserData(user) {
     email: user.email,
     profilePhotoUrl: user.profilePhotoUrl || "",
   };
+}
+
+// Signs a 7-day authentication JWT carrying the canonical { id: user._id } payload.
+export function signAuthToken(userId) {
+  return jwt.sign({ id: userId }, process.env.JWT_SECRET, {
+    expiresIn: JWT_EXPIRES_IN,
+  });
+}
+
+// Fetches the current authenticated user for session revalidation (/api/auth/me).
+export async function getAuthenticatedUser(userId) {
+  const user = await User.findById(userId);
+
+  if (!user) {
+    return null;
+  }
+
+  return createSafeUserData(user);
 }
 
 // Create a new user account.
@@ -50,8 +72,8 @@ export async function signupUser({ name, username, email, password }) {
     password: hashedPassword,
   });
 
-  // Generate the authentication token.
-  const token = jwt.sign({ id: user._id }, process.env.JWT_SECRET);
+  // Generate the 7-day authentication token.
+  const token = signAuthToken(user._id);
 
   return {
     token,
@@ -94,8 +116,8 @@ export async function loginUser({ identifier, password }) {
     };
   }
 
-  // Generate the authentication token.
-  const token = jwt.sign({ id: user._id }, process.env.JWT_SECRET);
+  // Generate the 7-day authentication token.
+  const token = signAuthToken(user._id);
 
   return {
     token,

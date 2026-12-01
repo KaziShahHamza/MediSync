@@ -1,7 +1,7 @@
 // client/src/context/DoctorContext.jsx
 
 // Provides global doctor data and doctor API access.
-// Loads the authenticated user's doctors and exposes shared state.
+// Loads the authenticated user's doctors via apiClient and exposes shared state.
 
 import {
   createContext,
@@ -11,55 +11,66 @@ import {
   useState,
 } from "react";
 
-const DoctorContext = createContext(null);
+import apiClient from "../utils/apiClient";
+import { useAuth } from "./AuthContext";
 
-const API_URL = import.meta.env.VITE_API_URL;
+const DoctorContext = createContext(null);
 
 export const MAX_DOCTORS_PER_USER = 5;
 
 export function DoctorProvider({ children }) {
+  const { user } = useAuth();
   const [doctors, setDoctors] = useState([]);
 
   // Fetches the authenticated user's doctors from the backend.
   const fetchDoctors = useCallback(async () => {
-    const token = localStorage.getItem("token");
-
-    if (!token) {
+    if (!user) {
       setDoctors([]);
       return;
     }
 
     try {
-      const response = await fetch(`${API_URL}/api/doctors`, {
-        headers: {
-          Authorization: `Bearer ${token}`,
-        },
-      });
+      const data = await apiClient("/api/doctors");
 
-      const data = await response.json();
-
-      if (!response.ok) {
-        throw new Error(data?.message || "Failed to fetch doctors.");
-      }
-
-      setDoctors(data);
+      setDoctors(Array.isArray(data) ? data : []);
     } catch (error) {
       console.error("Fetch doctors error:", error);
     }
-  }, []);
+  }, [user]);
 
-  // Loads doctors when the provider is mounted.
+  // Loads doctors when an authenticated user is present.
   useEffect(() => {
-    fetchDoctors();
-  }, [fetchDoctors]);
+    if (!user) {
+      return;
+    }
 
-  const doctorLimitReached = doctors.length >= MAX_DOCTORS_PER_USER;
+    let cancelled = false;
+
+    apiClient("/api/doctors")
+      .then((data) => {
+        if (!cancelled) {
+          setDoctors(Array.isArray(data) ? data : []);
+        }
+      })
+      .catch((error) => {
+        if (!cancelled) {
+          console.error("Fetch doctors error:", error);
+        }
+      });
+
+    return () => {
+      cancelled = true;
+    };
+  }, [user]);
+
+  const activeDoctors = user ? doctors : [];
+  const doctorLimitReached = activeDoctors.length >= MAX_DOCTORS_PER_USER;
 
   // Exposes doctor state and refresh operations to consumers.
   return (
     <DoctorContext.Provider
       value={{
-        doctors,
+        doctors: activeDoctors,
         setDoctors,
         fetchDoctors,
         doctorLimitReached,

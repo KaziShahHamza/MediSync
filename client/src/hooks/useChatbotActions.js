@@ -1,11 +1,12 @@
 // client/src/hooks/useChatbotActions.js
 
-// Provides general API actions for loading, creating, and deleting AI chats.
+// Provides general API actions for loading, creating, and deleting AI chats via apiClient.
 // Delegates message generation to the dedicated chatbot message action hook.
 // Keeps general conversation management separate from message-generation logic.
 
 import { useCallback } from "react";
 
+import apiClient from "../utils/apiClient";
 import useChatbotMessageActions from "./useChatbotMessageActions";
 
 import {
@@ -14,12 +15,11 @@ import {
   getFriendlyChatError,
 } from "../utils/chatbotHelpers";
 
-const API_URL = `${import.meta.env.VITE_API_URL}/api/ai`;
+const AI_API_BASE = "/api/ai";
 
 export default function useChatbotActions({
   currentChat,
   sending,
-  getAuthHeaders,
   setChats,
   setCurrentChat,
   setChatUsage,
@@ -34,37 +34,28 @@ export default function useChatbotActions({
     setError("");
 
     try {
-      const response = await fetch(`${API_URL}/chats`, {
-        headers: getAuthHeaders(),
-      });
-
-      const data = await response.json();
-
-      if (!response.ok) {
-        const error = new Error(getFriendlyChatError(data, response.status));
-
-        error.code = data.code;
-
-        throw error;
-      }
-
-      const loadedChats = Array.isArray(data.chats) ? data.chats : [];
+      const data = await apiClient(`${AI_API_BASE}/chats`);
+      const loadedChats = Array.isArray(data?.chats) ? data.chats : [];
 
       setChats(loadedChats);
 
-      if (data.usage) {
+      if (data?.usage) {
         setChatUsage(data.usage);
       }
 
       return loadedChats;
     } catch (err) {
-      setError(err.message || "Failed to load conversations.");
+      const message = err?.data
+        ? getFriendlyChatError(err.data, err.status)
+        : err?.message || "Failed to load conversations.";
+
+      setError(message);
 
       return [];
     } finally {
       setLoadingChats(false);
     }
-  }, [getAuthHeaders, setChats, setChatUsage, setLoadingChats, setError]);
+  }, [setChats, setChatUsage, setLoadingChats, setError]);
 
   // Loads one conversation and makes it the active chat.
   const loadChat = useCallback(
@@ -77,32 +68,24 @@ export default function useChatbotActions({
       setError("");
 
       try {
-        const response = await fetch(`${API_URL}/chats/${chatId}`, {
-          headers: getAuthHeaders(),
-        });
-
-        const data = await response.json();
-
-        if (!response.ok) {
-          const error = new Error(getFriendlyChatError(data, response.status));
-
-          error.code = data.code;
-
-          throw error;
-        }
+        const data = await apiClient(`${AI_API_BASE}/chats/${chatId}`);
 
         setCurrentChat(data);
 
         return data;
       } catch (err) {
-        setError(err.message || "Failed to load conversation.");
+        const message = err?.data
+          ? getFriendlyChatError(err.data, err.status)
+          : err?.message || "Failed to load conversation.";
+
+        setError(message);
 
         return null;
       } finally {
         setLoadingChat(false);
       }
     },
-    [getAuthHeaders, setCurrentChat, setLoadingChat, setError],
+    [setCurrentChat, setLoadingChat, setError],
   );
 
   // Creates a new conversation while preserving persistent daily usage after deletion.
@@ -110,20 +93,9 @@ export default function useChatbotActions({
     setError("");
 
     try {
-      const response = await fetch(`${API_URL}/chats`, {
+      const data = await apiClient(`${AI_API_BASE}/chats`, {
         method: "POST",
-        headers: getAuthHeaders(),
       });
-
-      const data = await response.json();
-
-      if (!response.ok) {
-        const error = new Error(getFriendlyChatError(data, response.status));
-
-        error.code = data.code;
-
-        throw error;
-      }
 
       setCurrentChat(data);
 
@@ -157,11 +129,15 @@ export default function useChatbotActions({
 
       return data;
     } catch (err) {
-      setError(err.message || "Failed to create chat.");
+      const message = err?.data
+        ? getFriendlyChatError(err.data, err.status)
+        : err?.message || "Failed to create chat.";
+
+      setError(message);
 
       return null;
     }
-  }, [getAuthHeaders, setChats, setCurrentChat, setChatUsage, setError]);
+  }, [setChats, setCurrentChat, setChatUsage, setError]);
 
   // Deletes a conversation without restoring its daily creation allowance.
   const deleteChat = useCallback(
@@ -173,20 +149,9 @@ export default function useChatbotActions({
       setError("");
 
       try {
-        const response = await fetch(`${API_URL}/chats/${chatId}`, {
+        await apiClient(`${AI_API_BASE}/chats/${chatId}`, {
           method: "DELETE",
-          headers: getAuthHeaders(),
         });
-
-        const data = await response.json();
-
-        if (!response.ok) {
-          const error = new Error(getFriendlyChatError(data, response.status));
-
-          error.code = data.code;
-
-          throw error;
-        }
 
         setChats((previous) => previous.filter((chat) => chat._id !== chatId));
 
@@ -202,19 +167,16 @@ export default function useChatbotActions({
 
         return true;
       } catch (err) {
-        setError(err.message || "Failed to delete chat.");
+        const message = err?.data
+          ? getFriendlyChatError(err.data, err.status)
+          : err?.message || "Failed to delete chat.";
+
+        setError(message);
 
         return false;
       }
     },
-    [
-      currentChat,
-      getAuthHeaders,
-      setChats,
-      setChatUsage,
-      setCurrentChat,
-      setError,
-    ],
+    [currentChat, setChats, setChatUsage, setCurrentChat, setError],
   );
 
   // Clears the active conversation without deleting it from the server.
@@ -225,7 +187,6 @@ export default function useChatbotActions({
   const { sendMessage } = useChatbotMessageActions({
     currentChat,
     sending,
-    getAuthHeaders,
     setChats,
     setCurrentChat,
     setSending,

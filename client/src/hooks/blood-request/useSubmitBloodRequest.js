@@ -10,8 +10,7 @@ import {
 
 import { EMPTY_BLOOD_REQUEST_FORM } from "../../utils/blood/bloodRequestHelpers";
 import { validateBloodRequestForm } from "../../utils/blood/bloodRequestValidation";
-
-const API_URL = import.meta.env.VITE_API_URL;
+import apiClient from "../../utils/apiClient";
 
 export default function useSubmitBloodRequest({
   user,
@@ -36,7 +35,6 @@ export default function useSubmitBloodRequest({
       setRequestError("");
 
       const deviceId = getDeviceId();
-      const token = localStorage.getItem("token");
 
       const body = {
         bloodGroup: requestForm.bloodGroup,
@@ -65,25 +63,16 @@ export default function useSubmitBloodRequest({
       }
 
       const url = editingRequest
-        ? `${API_URL}/api/blood/requests/${editingRequest.id}`
-        : `${API_URL}/api/blood/requests`;
+        ? `/api/blood/requests/${editingRequest.id}`
+        : "/api/blood/requests";
 
       const method = editingRequest ? "PUT" : "POST";
 
-      const response = await fetch(url, {
+      const data = await apiClient(url, {
         method,
-        headers: {
-          "Content-Type": "application/json",
-          ...(token ? { Authorization: `Bearer ${token}` } : {}),
-        },
-        body: JSON.stringify(validation.values),
+        body: validation.values,
+        skipUnauthorizedEvent: true,
       });
-
-      const data = await response.json();
-
-      if (!response.ok) {
-        throw new Error(data.message || "Failed to save blood request.");
-      }
 
       if (editingRequest) {
         setRequestSuccess({

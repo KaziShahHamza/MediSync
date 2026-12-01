@@ -4,18 +4,11 @@
 // Delegates asynchronous chat operations to the chatbot action hook.
 // Keeps the existing useChatbot API unchanged for all consuming components.
 
-import {
-  createContext,
-  useCallback,
-  useContext,
-  useMemo,
-  useState,
-} from "react";
+import { createContext, useContext, useMemo, useState } from "react";
 
 import useChatbotActions from "../hooks/useChatbotActions";
 
 import {
-  DEFAULT_DAILY_CHAT_LIMIT,
   DEFAULT_MESSAGE_LIMIT,
   getInitialChatUsage,
   getUserMessageCount,
@@ -35,16 +28,6 @@ export function ChatbotProvider({ children }) {
   const [sending, setSending] = useState(false);
   const [error, setError] = useState("");
 
-  // Provides authentication headers for chatbot API requests.
-  const getAuthHeaders = useCallback(() => {
-    const token = localStorage.getItem("token");
-
-    return {
-      "Content-Type": "application/json",
-      ...(token ? { Authorization: `Bearer ${token}` } : {}),
-    };
-  }, []);
-
   const {
     loadChats,
     loadChat,
@@ -55,7 +38,6 @@ export function ChatbotProvider({ children }) {
   } = useChatbotActions({
     currentChat,
     sending,
-    getAuthHeaders,
     setChats,
     setCurrentChat,
     setChatUsage,

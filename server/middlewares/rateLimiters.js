@@ -1,7 +1,7 @@
 // server/middlewares/rateLimiters.js
 
 // Defines rate-limiting policies for authentication and AI generation routes.
-// Protects login/signup from brute-force abuse and caps Gemini API request bursts.
+// Protects login/signup from brute-force abuse and caps session/Gemini API request bursts.
 
 import { rateLimit, ipKeyGenerator } from "express-rate-limit";
 
@@ -15,6 +15,17 @@ export const authRateLimiter = rateLimit({
   legacyHeaders: false,
   message: {
     message: "Too many authentication attempts. Please try again in 15 minutes.",
+  },
+});
+
+// Bounds session check (/me) and logout traffic per IP while permitting normal SPA reloads.
+export const authSessionLimiter = rateLimit({
+  windowMs: FIFTEEN_MINUTES_MS,
+  limit: 120,
+  standardHeaders: true,
+  legacyHeaders: false,
+  message: {
+    message: "Too many session requests. Please slow down and try again shortly.",
   },
 });
 

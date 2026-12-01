@@ -23,9 +23,13 @@ export function ScrollToTop() {
   return null;
 }
 
-// Restricts protected content to authenticated users.
+// Restricts protected content to authenticated users after session revalidation.
 export function ProtectedRoute({ children }) {
-  const { user } = useAuth();
+  const { user, authLoading } = useAuth();
+
+  if (authLoading) {
+    return null;
+  }
 
   return user ? children : <Navigate to="/login" replace />;
 }

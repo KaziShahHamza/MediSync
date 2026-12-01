@@ -5,6 +5,8 @@
 
 import mongoose from "mongoose";
 
+import { applyEncryptedFields } from "../../utils/fieldEncryption.js";
+
 const profileSchema = new mongoose.Schema(
   {
     dob: {
@@ -91,5 +93,7 @@ const profileSchema = new mongoose.Schema(
     _id: false,
   },
 );
+
+applyEncryptedFields(profileSchema, ["allergies", "surgeries"]);
 
 export default profileSchema;

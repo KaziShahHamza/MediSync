@@ -5,6 +5,8 @@
 
 import mongoose from "mongoose";
 
+import { applyEncryptedFields } from "../utils/fieldEncryption.js";
+
 // Defines the report document structure.
 const reportSchema = new mongoose.Schema(
   {
@@ -39,5 +41,7 @@ const reportSchema = new mongoose.Schema(
   },
   { timestamps: true },
 );
+
+applyEncryptedFields(reportSchema, [{ path: "aiSummary", trim: true }]);
 
 export default mongoose.model("Report", reportSchema);

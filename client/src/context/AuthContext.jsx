@@ -1,48 +1,94 @@
 // client/src/context/AuthContext.jsx
 
-// Provides global authentication state and session management.
-// Persists the authenticated user and JWT token in local storage.
+// Provides global authentication state and cookie-backed session management.
+// Revalidates the active session via /api/auth/me and clears it via /api/auth/logout.
 
-import { createContext, useContext, useState } from "react";
+import {
+  createContext,
+  useCallback,
+  useContext,
+  useEffect,
+  useState,
+} from "react";
+
+import apiClient, { UNAUTHORIZED_EVENT } from "../utils/apiClient";
 
 const AuthContext = createContext(null);
 
-function getStoredUser() {
-  try {
-    const storedUser = localStorage.getItem("user");
-
-    return storedUser ? JSON.parse(storedUser) : null;
-  } catch (error) {
-    console.error("Failed to parse stored user:", error);
-
-    localStorage.removeItem("user");
-
-    return null;
-  }
-}
-
 export function AuthProvider({ children }) {
-  const [user, setUser] = useState(getStoredUser);
+  const [user, setUser] = useState(null);
+  const [authLoading, setAuthLoading] = useState(true);
 
-  // Stores the authenticated session after a successful login.
-  const login = (data) => {
-    localStorage.setItem("token", data.token);
-    localStorage.setItem("user", JSON.stringify(data.user));
+  // Revalidate the httpOnly cookie session on initial app load.
+  useEffect(() => {
+    let active = true;
 
-    setUser(data.user);
-  };
-
-  // Clears only authentication data and resets the current session.
-  const logout = () => {
+    // Remove legacy localStorage session keys from pre-cookie builds.
     localStorage.removeItem("token");
     localStorage.removeItem("user");
 
-    setUser(null);
-  };
+    async function verifySession() {
+      try {
+        const data = await apiClient("/api/auth/me", {
+          skipUnauthorizedEvent: true,
+        });
 
-  // Exposes authentication state and session actions to consumers.
+        if (active) {
+          setUser(data?.user || null);
+        }
+      } catch {
+        if (active) {
+          setUser(null);
+        }
+      } finally {
+        if (active) {
+          setAuthLoading(false);
+        }
+      }
+    }
+
+    verifySession();
+
+    return () => {
+      active = false;
+    };
+  }, []);
+
+  // Reset user state whenever any API request reports an expired or invalid session.
+  useEffect(() => {
+    function handleUnauthorized() {
+      setUser(null);
+    }
+
+    window.addEventListener(UNAUTHORIZED_EVENT, handleUnauthorized);
+
+    return () => {
+      window.removeEventListener(UNAUTHORIZED_EVENT, handleUnauthorized);
+    };
+  }, []);
+
+  // Stores the authenticated user in memory after a successful login or signup.
+  const login = useCallback((data) => {
+    setUser(data?.user || null);
+    setAuthLoading(false);
+  }, []);
+
+  // Clears the httpOnly session cookie and resets client auth state.
+  const logout = useCallback(async () => {
+    try {
+      await apiClient("/api/auth/logout", {
+        method: "POST",
+        skipUnauthorizedEvent: true,
+      });
+    } catch {
+      // Clear local auth state even if the network logout request fails.
+    } finally {
+      setUser(null);
+    }
+  }, []);
+
   return (
-    <AuthContext.Provider value={{ user, login, logout }}>
+    <AuthContext.Provider value={{ user, authLoading, login, logout }}>
       {children}
     </AuthContext.Provider>
   );

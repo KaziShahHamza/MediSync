@@ -1,27 +1,21 @@
 // server/middlewares/auth.js
 
-// Authenticates protected requests using JWT bearer tokens.
-// Attaches the authenticated user ID to the request.
+// Authenticates protected requests using httpOnly session cookies or JWT bearer tokens.
+// Attaches the verified user ID to req.userId for downstream ownership scoping.
 
-import jwt from "jsonwebtoken";
+import { verifyRequestUserId } from "../utils/authCookie.js";
 
-// Validates the authorization header and JWT.
+// Validates the session cookie or authorization header and populates req.userId.
 export default function auth(req, res, next) {
-  const token = req.headers.authorization?.split(" ")[1];
+  const userId = verifyRequestUserId(req);
 
-  // Reject requests without a bearer token.
-  if (!token) {
+  // Reject requests without a valid session cookie or bearer token.
+  if (!userId) {
     return res.sendStatus(401);
   }
 
-  try {
-    const decoded = jwt.verify(token, process.env.JWT_SECRET);
+  // Expose the authenticated user ID to downstream handlers.
+  req.userId = userId;
 
-    // Expose the authenticated user ID to downstream handlers.
-    req.userId = decoded.id;
-
-    next();
-  } catch {
-    res.sendStatus(401);
-  }
+  return next();
 }

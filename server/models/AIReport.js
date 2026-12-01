@@ -5,6 +5,8 @@
 
 import mongoose from "mongoose";
 
+import { applyEncryptedFields } from "../utils/fieldEncryption.js";
+
 // Defines the single report document owned by each user.
 const aiReportSchema = new mongoose.Schema(
   {
@@ -30,5 +32,7 @@ const aiReportSchema = new mongoose.Schema(
     timestamps: true,
   },
 );
+
+applyEncryptedFields(aiReportSchema, [{ path: "summary", trim: true }]);
 
 export default mongoose.model("AIReport", aiReportSchema);

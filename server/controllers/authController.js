@@ -1,10 +1,16 @@
 // server/controllers/authController.js
 
-// Handles authentication HTTP requests and returns API responses.
+// Handles signup, login, session revalidation (/me), and logout HTTP requests.
+// Issues and clears httpOnly JWT session cookies alongside JSON auth responses.
 
-import { signupUser, loginUser } from "../services/authService.js";
+import {
+  signupUser,
+  loginUser,
+  getAuthenticatedUser,
+} from "../services/authService.js";
+import { clearAuthCookie, setAuthCookie } from "../utils/authCookie.js";
 
-// Handle user registration requests.
+// Handle user registration requests and issue an httpOnly session cookie.
 export async function signup(req, res) {
   try {
     const { name, username, email, password } = req.body;
@@ -17,6 +23,8 @@ export async function signup(req, res) {
       password,
     });
 
+    setAuthCookie(req, res, result.token);
+
     return res.status(201).json(result);
   } catch (error) {
     console.error("Signup error:", error);
@@ -27,7 +35,7 @@ export async function signup(req, res) {
   }
 }
 
-// Handle user login requests.
+// Handle user login requests and issue an httpOnly session cookie.
 export async function login(req, res) {
   try {
     const { identifier, password } = req.body;
@@ -44,6 +52,8 @@ export async function login(req, res) {
       });
     }
 
+    setAuthCookie(req, res, result.token);
+
     return res.json(result);
   } catch (error) {
     console.error("Login error:", error);
@@ -52,4 +62,36 @@ export async function login(req, res) {
       message: "Login failed",
     });
   }
+}
+
+// Return the currently authenticated user profile for session hydration.
+export async function getMe(req, res) {
+  try {
+    const user = await getAuthenticatedUser(req.userId);
+
+    if (!user) {
+      clearAuthCookie(req, res);
+
+      return res.status(401).json({
+        message: "Session expired or user not found",
+      });
+    }
+
+    return res.json({ user });
+  } catch (error) {
+    console.error("Session verification error:", error);
+
+    return res.status(500).json({
+      message: "Failed to verify session",
+    });
+  }
+}
+
+// Clear the httpOnly session cookie to terminate the browser session.
+export function logout(req, res) {
+  clearAuthCookie(req, res);
+
+  return res.json({
+    message: "Logged out successfully",
+  });
 }

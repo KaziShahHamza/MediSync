@@ -8,6 +8,7 @@ import mongoose from "mongoose";
 import profileSchema from "./aiChatData/profileSchema.js";
 import healthSchema from "./aiChatData/healthSchema.js";
 import doctorSchema from "./aiChatData/doctorSchema.js";
+import { applyEncryptedFields } from "../utils/fieldEncryption.js";
 
 const aiChatDataSchema = new mongoose.Schema(
   {
@@ -75,5 +76,10 @@ const aiChatDataSchema = new mongoose.Schema(
     timestamps: true,
   },
 );
+
+applyEncryptedFields(aiChatDataSchema, [
+  "profile.allergies",
+  "profile.surgeries",
+]);
 
 export default mongoose.model("AIChatData", aiChatDataSchema);

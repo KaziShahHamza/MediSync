@@ -31,9 +31,9 @@ This document tracks the prioritized roadmap for **MediSync**, ordered from **Cr
 - [x] **Complete input validation**: Add server Zod schemas (`health`, `doctor`, `prescription`, `report`, `lifestyle`) + matching client form validation.
 
 ### Phase 6 — `httpOnly` Cookie Auth, Field Encryption & `apiClient` (`feat/cookie-auth-and-encryption` | Critical · Medium · Low–Med Token)
-- [ ] **Cookie auth & JWT expiry**: Add `expiresIn: "7d"` in `authService.js`, issue `httpOnly; Secure; SameSite=Lax` cookies, and add `GET /api/auth/me` + `POST /api/auth/logout`.
-- [ ] **First-party proxy & `apiClient`**: Add `client/vercel.json` (`/api/:path*` rewrite to Render) + Vite `server.proxy`, and replace all 40 raw `fetch()` + `localStorage` calls with `client/src/utils/apiClient.js`.
-- [ ] **Sensitive field encryption**: Encrypt non-queried private medical text fields (`allergies`, `surgeries`, `notes`, `aiSummary`) with backwards-compatible `AES-256-GCM` (`node:crypto`) while keeping searchable donor fields (`bloodGroup`, `location`) queryable under Atlas encryption-at-rest.
+- [x] **Cookie auth & JWT expiry**: Add `expiresIn: "7d"` in `authService.js`, issue `httpOnly; Secure; SameSite=Lax` cookies, and add `GET /api/auth/me` + `POST /api/auth/logout`.
+- [x] **First-party proxy & `apiClient`**: Add `client/vercel.json` (`/api/:path*` rewrite to Render) + Vite `server.proxy`, and replace all 40 raw `fetch()` + `localStorage` calls with `client/src/utils/apiClient.js`.
+- [x] **Sensitive field encryption**: Encrypt non-queried private medical text fields (`allergies`, `surgeries`, `notes`, `aiSummary`) with backwards-compatible `AES-256-GCM` (`node:crypto`) while keeping searchable donor fields (`bloodGroup`, `location`) queryable under Atlas encryption-at-rest.
 
 ### Phase 7 — Quick Wins: Speed, Image Compression, AI Bangla Toggle & Analytics (`perf/speed-bangla-ai-analytics` | High · Easy · Low Token)
 - [ ] **Bundle speed**: Convert page imports in `App.jsx` to `React.lazy()` + `<Suspense>`, dynamically `import()` `jspdf`/`html2canvas`, split `chart.js` in `vite.config.js`, and compress `1.35 MB` `icon_3.png`.
@@ -82,7 +82,7 @@ This document tracks the prioritized roadmap for **MediSync**, ordered from **Cr
 | Phase 4 (Docs, CI & customizations) | `docs/ci-and-agents-setup` | `bcb133d` | [#5](https://github.com/KaziShahHamza/MediSync/pull/5) | Merged |
 | Phase 4.1 (`SKILL.md` frontmatter & `docs/` rename) | `fix/skill-frontmatter-and-docs-dir` | `63ad4e4` | [#6](https://github.com/KaziShahHamza/MediSync/pull/6) | Merged |
 | Phase 5 (Server security, SSRF & full Zod) | `fix/server-security-and-zod` | `67ae2bc`, `b07cbd9`, `0aa76e6`, `b9b297d` | [#7](https://github.com/KaziShahHamza/MediSync/pull/7) | Complete (PR Open) |
-| Phase 6 (`httpOnly` cookies, AES-256 & `apiClient`) | `feat/cookie-auth-and-encryption` | 6 short commits (see workflow guide) | Planned: #8 | Pending |
+| Phase 6 (`httpOnly` cookies, AES-256 & `apiClient`) | `feat/cookie-auth-and-encryption` | `4103f3d`, `759b566`, `7c5c045`, `24a468e`, `d997235` | [#8](https://github.com/KaziShahHamza/MediSync/pull/8) | Complete (PR Open) |
 | Phase 7 (Speed, AI Bangla toggle & GA4/Vercel Analytics) | `perf/speed-bangla-ai-analytics` | 5 short commits (see workflow guide) | Planned: #9 | Pending |
 | Phase 8 (Resend/Brevo email, OTP, Google, Demo & Guest) | `feat/auth-google-otp-demo` | 6 short commits (see workflow guide) | Planned: #10 | Pending |
 | Phase 9 (PWA & Vitest + Supertest suite) | `feat/pwa-and-test-suite` | 4 short commits (see workflow guide) | Planned: #11 | Pending |

@@ -1,13 +1,15 @@
 // client/src/context/MedicineContext.jsx
 
 // Provides medicine state and API operations for authenticated users.
-// Handles medicine CRUD operations and Cloudinary image uploads.
+// Handles medicine CRUD operations via apiClient and Cloudinary image uploads.
 
 import { createContext, useCallback, useEffect, useState } from "react";
 
+import apiClient from "../utils/apiClient";
+import { useAuth } from "./AuthContext";
+
 const MedicineContext = createContext(null);
 
-const API_URL = import.meta.env.VITE_API_URL;
 const CLOUD_NAME = import.meta.env.VITE_CLOUDINARY_CLOUD_NAME;
 const UPLOAD_PRESET = import.meta.env.VITE_CLOUDINARY_UPLOAD_PRESET;
 
@@ -15,17 +17,13 @@ export const MAX_MEDICINES_PER_USER = 10;
 
 // Provides medicine data and operations to child components.
 export function MedicineProvider({ children }) {
+  const { user } = useAuth();
   const [medicines, setMedicines] = useState([]);
   const [loading, setLoading] = useState(false);
 
-  // Retrieves the current authentication token.
-  const getToken = () => localStorage.getItem("token");
-
   // Fetches all medicines belonging to the authenticated user.
   const fetchMedicines = useCallback(async () => {
-    const token = getToken();
-
-    if (!token) {
+    if (!user) {
       setMedicines([]);
       return;
     }
@@ -33,23 +31,13 @@ export function MedicineProvider({ children }) {
     setLoading(true);
 
     try {
-      const response = await fetch(`${API_URL}/api/medicines`, {
-        headers: {
-          Authorization: `Bearer ${token}`,
-        },
-      });
-
-      const data = await response.json();
-
-      if (!response.ok) {
-        throw new Error(data?.message || "Failed to fetch medicines.");
-      }
+      const data = await apiClient("/api/medicines");
 
       setMedicines(Array.isArray(data) ? data : []);
     } finally {
       setLoading(false);
     }
-  }, []);
+  }, [user]);
 
   // Uploads a medicine image directly to Cloudinary.
   async function uploadMedicineImage(file) {
@@ -87,9 +75,7 @@ export function MedicineProvider({ children }) {
 
   // Saves a new or existing medicine using the appropriate API method.
   async function saveMedicine(medicineData) {
-    const token = getToken();
-
-    if (!token) {
+    if (!user) {
       throw new Error("You must be logged in to save a medicine.");
     }
 
@@ -129,25 +115,15 @@ export function MedicineProvider({ children }) {
       };
 
       const url = medicineData._id
-        ? `${API_URL}/api/medicines/${medicineData._id}`
-        : `${API_URL}/api/medicines`;
+        ? `/api/medicines/${medicineData._id}`
+        : "/api/medicines";
 
       const method = medicineData._id ? "PUT" : "POST";
 
-      const response = await fetch(url, {
+      const data = await apiClient(url, {
         method,
-        headers: {
-          "Content-Type": "application/json",
-          Authorization: `Bearer ${token}`,
-        },
-        body: JSON.stringify(payload),
+        body: payload,
       });
-
-      const data = await response.json();
-
-      if (!response.ok) {
-        throw new Error(data?.message || "Failed to save medicine.");
-      }
 
       await fetchMedicines();
 
@@ -172,27 +148,16 @@ export function MedicineProvider({ children }) {
 
   // Deletes a medicine and removes it from local state.
   async function deleteMedicine(id) {
-    const token = getToken();
-
-    if (!token) {
+    if (!user) {
       throw new Error("You must be logged in to delete a medicine.");
     }
 
     setLoading(true);
 
     try {
-      const response = await fetch(`${API_URL}/api/medicines/${id}`, {
+      const data = await apiClient(`/api/medicines/${id}`, {
         method: "DELETE",
-        headers: {
-          Authorization: `Bearer ${token}`,
-        },
       });
-
-      const data = await response.json();
-
-      if (!response.ok) {
-        throw new Error(data?.message || "Failed to delete medicine.");
-      }
 
       setMedicines((current) =>
         current.filter((medicine) => medicine._id !== id),
@@ -204,7 +169,7 @@ export function MedicineProvider({ children }) {
     }
   }
 
-  // Loads medicines automatically when the provider mounts.
+  // Loads medicines automatically when the authenticated user changes.
   useEffect(() => {
     fetchMedicines().catch((error) => {
       console.error("Failed to fetch medicines:", error);

@@ -17,8 +17,7 @@ import { normalizeBloodRequestPhone } from "../../utils/blood/bloodRequestValida
 
 import useBloodRequestTokenActions from "./useBloodRequestTokenActions";
 import useSubmitBloodRequest from "./useSubmitBloodRequest";
-
-const API_URL = import.meta.env.VITE_API_URL;
+import apiClient from "../../utils/apiClient";
 
 export default function useBloodRequestActions({
   user,
@@ -147,27 +146,13 @@ export default function useBloodRequestActions({
     if (!confirmed) return;
 
     try {
-      const token = localStorage.getItem("token");
-
-      const response = await fetch(
-        `${API_URL}/api/blood/requests/${request.id}`,
-        {
-          method: "DELETE",
-          headers: {
-            "Content-Type": "application/json",
-            ...(token ? { Authorization: `Bearer ${token}` } : {}),
-          },
-          body: JSON.stringify({
-            managementToken: savedToken || "",
-          }),
+      await apiClient(`/api/blood/requests/${request.id}`, {
+        method: "DELETE",
+        body: {
+          managementToken: savedToken || "",
         },
-      );
-
-      const data = await response.json();
-
-      if (!response.ok) {
-        throw new Error(data.message || "Failed to delete blood request.");
-      }
+        skipUnauthorizedEvent: true,
+      });
 
       removeManagementToken(request.id);
 

@@ -2,17 +2,17 @@
 
 ## 1. Runtime & Layering
 
-MediSync runs as a single React SPA (`client/`) talking via `fetch()` to a single Express 5 API (`server/`) backed by MongoDB:
+MediSync runs as a single React SPA (`client/`) talking via `apiClient` (`client/src/utils/apiClient.js`, same-origin `/api` proxy via Vite dev server or `client/vercel.json`) to a single Express 5 API (`server/`) backed by MongoDB:
 
 ```text
 React Page / Component
   → Context or Hook (client/src/context/, client/src/hooks/)
-  → fetch() with Authorization: Bearer <token>
+  → apiClient() with credentials: "include" (httpOnly cookie session)
   → Express Route (server/routes/*.routes.js)
-  → Middleware (auth.js, validate.js, bloodRequestAuth.js, aiChatValidation.js)
+  → Middleware (auth.js, validate.js, bloodRequestAuth.js, rateLimiters.js)
   → Controller (server/controllers/)
   → Service (server/services/)
-  → Mongoose Model (server/models/) → MongoDB
+  → Mongoose Model (server/models/, AES-256-GCM field encryption) → MongoDB
 ```
 
 ## 2. Frontend Architecture
@@ -36,7 +36,5 @@ React Page / Component
 
 ## 5. Known Architectural Improvement Areas
 
-- Centralize `fetch()` + `localStorage` token handling into a shared API client.
-- Revalidate auth sessions on startup (`/api/auth/me`) or move JWTs to `httpOnly` cookies.
 - Unify PDF generation (currently both `pdfkit` on the server and `jspdf`+`html2canvas` on the client).
-- Add automated unit/integration tests for scoring, calculations, and ownership-scoped routes.
+- Add automated unit/integration tests for scoring, calculations, encryption, and ownership-scoped routes.

@@ -6,8 +6,8 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 
 import { districtsData } from "../data/districtsData";
+import apiClient from "../utils/apiClient";
 
-const API_URL = import.meta.env.VITE_API_URL;
 const DONORS_PER_PAGE = 20;
 
 export default function useBloodSearch() {
@@ -71,16 +71,14 @@ export default function useBloodSearch() {
         params.set("page", page);
         params.set("limit", DONORS_PER_PAGE);
 
-        const url = `${API_URL}/api/blood/donors?${params.toString()}`;
+        const data = await apiClient(
+          `/api/blood/donors?${params.toString()}`,
+          {
+            skipUnauthorizedEvent: true,
+          },
+        );
 
-        const response = await fetch(url);
-        const data = await response.json();
-
-        if (!response.ok) {
-          throw new Error(data.message || "Failed to find blood donors.");
-        }
-
-        setDonors(Array.isArray(data.donors) ? data.donors : []);
+        setDonors(Array.isArray(data?.donors) ? data.donors : []);
 
         setTotalDonors(data.pagination?.totalDonors || 0);
 

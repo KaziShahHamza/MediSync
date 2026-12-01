@@ -1,9 +1,10 @@
-// client/src/hooks/useProfilePhoto.js
+// client/src/hooks/settings/useProfilePhoto.js
 
 // Handles profile photo upload, backend persistence, and photo removal.
-// Uploads images directly to Cloudinary and stores only photo metadata in the backend.
+// Uploads images directly to Cloudinary and persists photo metadata via apiClient.
 
-const API_URL = import.meta.env.VITE_API_URL;
+import apiClient from "../../utils/apiClient";
+
 const CLOUD_NAME = import.meta.env.VITE_CLOUDINARY_CLOUD_NAME;
 const UPLOAD_PRESET = import.meta.env.VITE_CLOUDINARY_UPLOAD_PRESET;
 
@@ -56,30 +57,14 @@ export default function useProfilePhoto({
         );
       }
 
-      const token = localStorage.getItem("token");
-
-      if (!token) {
-        throw new Error("Authentication is required.");
-      }
-
       // Save the uploaded photo metadata to the user account.
-      const saveResponse = await fetch(`${API_URL}/api/profile/photo`, {
+      const saveData = await apiClient("/api/profile/photo", {
         method: "PUT",
-        headers: {
-          "Content-Type": "application/json",
-          Authorization: `Bearer ${token}`,
-        },
-        body: JSON.stringify({
+        body: {
           profilePhotoUrl: uploadData.secure_url,
           profilePhotoPublicId: uploadData.public_id,
-        }),
+        },
       });
-
-      const saveData = await saveResponse.json();
-
-      if (!saveResponse.ok) {
-        throw new Error(saveData.message || "Failed to save profile photo.");
-      }
 
       setUserInfo(saveData.user);
 
@@ -108,25 +93,10 @@ export default function useProfilePhoto({
     setPhotoLoading(true);
 
     try {
-      const token = localStorage.getItem("token");
-
-      if (!token) {
-        throw new Error("Authentication is required.");
-      }
-
       // Request profile photo removal from the backend.
-      const response = await fetch(`${API_URL}/api/profile/photo`, {
+      const data = await apiClient("/api/profile/photo", {
         method: "DELETE",
-        headers: {
-          Authorization: `Bearer ${token}`,
-        },
       });
-
-      const data = await response.json();
-
-      if (!response.ok) {
-        throw new Error(data.message || "Failed to remove profile photo.");
-      }
 
       setUserInfo(data.user);
 

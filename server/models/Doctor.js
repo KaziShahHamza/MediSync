@@ -5,6 +5,8 @@
 
 import mongoose from "mongoose";
 
+import { applyEncryptedFields } from "../utils/fieldEncryption.js";
+
 // Defines reusable chamber information for each doctor.
 const chamberSchema = new mongoose.Schema(
   {
@@ -155,5 +157,7 @@ const doctorSchema = new mongoose.Schema(
     timestamps: true,
   },
 );
+
+applyEncryptedFields(doctorSchema, [{ path: "notes", trim: true }]);
 
 export default mongoose.model("Doctor", doctorSchema);

@@ -1,18 +1,17 @@
-// client/src/hooks/doctor/useDoctorForm.js
+// client/src/hooks/useDoctorForm.js
 
-// Manages doctor form state, editing, selection, and CRUD actions.
+// Manages doctor form state, editing, selection, and CRUD actions via apiClient.
 // Keeps doctor form and API logic outside the Doctors page.
 
 import { useState } from "react";
 
+import apiClient from "../utils/apiClient";
 import {
   cleanDoctorForm,
   createFormFromDoctor,
   resetDoctorForm,
 } from "../utils/doctor/doctorFunctions";
 import { validateDoctorForm } from "../utils/doctor/doctorValidation";
-
-const API_URL = import.meta.env.VITE_API_URL;
 
 export function useDoctorForm(fetchDoctors, onClose) {
   // Store the current doctor form values.
@@ -62,13 +61,6 @@ export function useDoctorForm(fetchDoctors, onClose) {
     setFormError("");
 
     try {
-      const token = localStorage.getItem("token");
-
-      if (!token) {
-        setFormError("Authentication is required.");
-        return false;
-      }
-
       const cleanedForm = cleanDoctorForm(form);
       const validationError = validateDoctorForm(cleanedForm);
 
@@ -77,26 +69,13 @@ export function useDoctorForm(fetchDoctors, onClose) {
         return false;
       }
 
-      const url = editingId
-        ? `${API_URL}/api/doctors/${editingId}`
-        : `${API_URL}/api/doctors`;
-
+      const url = editingId ? `/api/doctors/${editingId}` : "/api/doctors";
       const method = editingId ? "PUT" : "POST";
 
-      const response = await fetch(url, {
+      await apiClient(url, {
         method,
-        headers: {
-          "Content-Type": "application/json",
-          Authorization: `Bearer ${token}`,
-        },
-        body: JSON.stringify(cleanedForm),
+        body: cleanedForm,
       });
-
-      const data = await response.json().catch(() => ({}));
-
-      if (!response.ok) {
-        throw new Error(data.message || "Failed to save doctor.");
-      }
 
       resetForm();
       await fetchDoctors();
@@ -118,24 +97,9 @@ export function useDoctorForm(fetchDoctors, onClose) {
     }
 
     try {
-      const token = localStorage.getItem("token");
-
-      if (!token) {
-        return false;
-      }
-
-      const response = await fetch(`${API_URL}/api/doctors/${id}`, {
+      await apiClient(`/api/doctors/${id}`, {
         method: "DELETE",
-        headers: {
-          Authorization: `Bearer ${token}`,
-        },
       });
-
-      const data = await response.json().catch(() => ({}));
-
-      if (!response.ok) {
-        throw new Error(data.message || "Failed to delete doctor.");
-      }
 
       setSelectedDoctor((currentDoctor) =>
         currentDoctor?._id === id ? null : currentDoctor,

@@ -1,10 +1,12 @@
 // client/src/hooks/useChatbotMessageActions.js
 
-// Provides the AI assistant message-sending action.
+// Provides the AI assistant message-sending action via apiClient.
 // Handles optimistic user messages, server responses, and message-limit validation.
 // Keeps message-generation logic separate from general chatbot actions.
 
 import { useCallback } from "react";
+
+import apiClient from "../utils/apiClient";
 
 import {
   DEFAULT_MESSAGE_LIMIT,
@@ -13,12 +15,9 @@ import {
   getUserMessageCount,
 } from "../utils/chatbotHelpers";
 
-const API_URL = `${import.meta.env.VITE_API_URL}/api/ai`;
-
 export default function useChatbotMessageActions({
   currentChat,
   sending,
-  getAuthHeaders,
   setChats,
   setCurrentChat,
   setSending,
@@ -45,9 +44,6 @@ export default function useChatbotMessageActions({
 
         setError(message);
 
-        const error = new Error(message);
-        error.code = "CHAT_MESSAGE_LIMIT";
-
         return null;
       }
 
@@ -71,28 +67,17 @@ export default function useChatbotMessageActions({
       setError("");
 
       try {
-        const response = await fetch(
-          `${API_URL}/chats/${currentChat._id}/messages`,
+        const data = await apiClient(
+          `/api/ai/chats/${currentChat._id}/messages`,
           {
             method: "POST",
-            headers: getAuthHeaders(),
-            body: JSON.stringify({
+            body: {
               content: trimmedContent,
-            }),
+            },
           },
         );
 
-        const data = await response.json();
-
-        if (!response.ok) {
-          const error = new Error(getFriendlyChatError(data, response.status));
-
-          error.code = data.code;
-
-          throw error;
-        }
-
-        const updatedChat = data.chat;
+        const updatedChat = data?.chat;
 
         if (!updatedChat) {
           const error = new Error(
@@ -158,22 +143,18 @@ export default function useChatbotMessageActions({
           };
         });
 
-        setError(err.message || "Failed to send message.");
+        const message = err?.data
+          ? getFriendlyChatError(err.data, err.status)
+          : err?.message || "Failed to send message.";
+
+        setError(message);
 
         return null;
       } finally {
         setSending(false);
       }
     },
-    [
-      currentChat,
-      getAuthHeaders,
-      sending,
-      setChats,
-      setCurrentChat,
-      setError,
-      setSending,
-    ],
+    [currentChat, sending, setChats, setCurrentChat, setError, setSending],
   );
 
   return {

@@ -1,7 +1,7 @@
 // client/src/context/PrescriptionContext.jsx
 
 // Provides prescription records and prescription API operations.
-// Keeps prescription state synchronized with the backend.
+// Keeps prescription state synchronized with the backend via apiClient.
 
 import {
   createContext,
@@ -11,25 +11,22 @@ import {
   useState,
 } from "react";
 
-const PrescriptionContext = createContext(null);
+import apiClient from "../utils/apiClient";
+import { useAuth } from "./AuthContext";
 
-const API_URL = import.meta.env.VITE_API_URL;
+const PrescriptionContext = createContext(null);
 
 export const MAX_PRESCRIPTIONS_PER_USER = 5;
 
 // Provides prescription state and operations to child components.
 export function PrescriptionProvider({ children }) {
+  const { user } = useAuth();
   const [prescriptions, setPrescriptions] = useState([]);
   const [loading, setLoading] = useState(false);
 
-  // Retrieves the current authentication token.
-  const getToken = () => localStorage.getItem("token");
-
   // Fetches prescriptions belonging to the authenticated user.
   const fetchPrescriptions = useCallback(async () => {
-    const token = getToken();
-
-    if (!token) {
+    if (!user) {
       setPrescriptions([]);
       return;
     }
@@ -37,25 +34,15 @@ export function PrescriptionProvider({ children }) {
     setLoading(true);
 
     try {
-      const response = await fetch(`${API_URL}/api/prescriptions`, {
-        headers: {
-          Authorization: `Bearer ${token}`,
-        },
-      });
-
-      const data = await response.json();
-
-      if (!response.ok) {
-        throw new Error(data?.message || "Failed to fetch prescriptions.");
-      }
+      const data = await apiClient("/api/prescriptions");
 
       setPrescriptions(Array.isArray(data) ? data : []);
     } finally {
       setLoading(false);
     }
-  }, []);
+  }, [user]);
 
-  // Loads prescriptions automatically when the provider mounts.
+  // Loads prescriptions automatically when the authenticated user changes.
   useEffect(() => {
     fetchPrescriptions().catch((error) => {
       console.error("Failed to fetch prescriptions:", error);
