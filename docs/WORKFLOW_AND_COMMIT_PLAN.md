@@ -24,7 +24,7 @@ Companion execution guide to [plan.md](../plan.md). Lists every planned commit w
 - [x] 2. `feat(client): add Vercel /api rewrite, Vite dev proxy, apiClient, and migrate auth, profile, and dashboard` — **(Hydrogen + Medium)**
 - [x] 3. `feat(client): migrate medicines, doctors, prescriptions, reports, health, and lifestyle to apiClient` — **(Hydrogen + Medium)**
 - [x] 4. `feat(client): migrate AI chat and blood request hooks to apiClient` — **(Hydrogen + Medium)**
-- [ ] 5. `feat(security): add backwards-compatible AES-256-GCM encryption for private medical text fields` — **(Carbon + High)**
+- [x] 5. `feat(security): add backwards-compatible AES-256-GCM encryption for private medical text fields` — **(Carbon + High)**
 - [ ] 6. `docs: sync auth/encryption docs and mark Phase 6 complete for PR #8` — **(Neon + Low)** → *Open PR #8, then New Chat*
 
 ### Phase 7 — `perf/speed-bangla-ai-analytics` → **PR #9**

@@ -5,6 +5,8 @@
 
 import mongoose from "mongoose";
 
+import { applyEncryptedFields } from "../utils/fieldEncryption.js";
+
 // Defines the prescription document structure.
 const prescriptionSchema = new mongoose.Schema(
   {
@@ -39,5 +41,7 @@ const prescriptionSchema = new mongoose.Schema(
   },
   { timestamps: true },
 );
+
+applyEncryptedFields(prescriptionSchema, [{ path: "aiSummary", trim: true }]);
 
 export default mongoose.model("Prescription", prescriptionSchema);

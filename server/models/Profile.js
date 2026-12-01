@@ -1,6 +1,14 @@
 // server/models/Profile.js
 
+// Defines the user health and blood-donor profile model.
+// Encrypts private medical text fields (allergies, surgeries) while keeping donor search fields queryable.
+
 import mongoose from "mongoose";
+
+import {
+  applyEncryptedFields,
+  decryptField,
+} from "../utils/fieldEncryption.js";
 
 const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 const phoneRegex = /^[0-9]+$/;
@@ -142,7 +150,12 @@ const profileSchema = new mongoose.Schema(
     allergies: {
       type: String,
       default: "",
-      maxlength: 1000,
+      validate: {
+        validator: function (value) {
+          return !value || decryptField(value).length <= 1000;
+        },
+        message: "Allergies cannot exceed 1000 characters.",
+      },
     },
 
     chronicIllnesses: {
@@ -167,7 +180,12 @@ const profileSchema = new mongoose.Schema(
     surgeries: {
       type: String,
       default: "",
-      maxlength: 2000,
+      validate: {
+        validator: function (value) {
+          return !value || decryptField(value).length <= 2000;
+        },
+        message: "Surgeries cannot exceed 2000 characters.",
+      },
     },
 
     emergencyContacts: {
@@ -294,5 +312,7 @@ profileSchema.pre("validate", function () {
     );
   }
 });
+
+applyEncryptedFields(profileSchema, ["allergies", "surgeries"]);
 
 export default mongoose.model("Profile", profileSchema);
