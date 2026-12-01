@@ -2,6 +2,8 @@
 
 This document tracks the prioritized roadmap for **MediSync**, ordered from **Critical & Low-Token** tasks at the top to **Design & Optional Heavy-Token** tasks at the bottom. Any new chat can pick up from the next unchecked phase.
 
+> See [docs/WORKFLOW_AND_COMMIT_PLAN.md](docs/WORKFLOW_AND_COMMIT_PLAN.md) for the **commit-by-commit & PR plan (#7–#14)**, how `.agents/` skills/subagents/CI operate, **model & effort recommendations (`Neon`, `Hydrogen`, `Carbon`)**, and **when to start new chats**.
+
 ## Agreed Decisions & Constraints
 
 - **Stack & TypeScript**: Keep **React 19 + Vite + Express 5 + Mongoose 9** (no Next.js). Adopt **TypeScript incrementally** (`allowJs: true`) in Phase 10—core contracts first, then slices gradually.
@@ -75,11 +77,11 @@ This document tracks the prioritized roadmap for **MediSync**, ordered from **Cr
 | Phase 3.5 (Port `feature` Zod validation) | `feat/merge-zod-validation` | `c0089c3` | [#4](https://github.com/KaziShahHamza/MediSync/pull/4) | Merged |
 | Phase 4 (Docs, CI & customizations) | `docs/ci-and-agents-setup` | `bcb133d` | [#5](https://github.com/KaziShahHamza/MediSync/pull/5) | Merged |
 | Phase 4.1 (`SKILL.md` frontmatter & `docs/` rename) | `fix/skill-frontmatter-and-docs-dir` | `63ad4e4` | [#6](https://github.com/KaziShahHamza/MediSync/pull/6) | Merged |
-| Phase 5 (Server security, SSRF & full Zod) | `fix/server-security-and-zod` | `69f25b3`, master roadmap update (in progress) | — | In Progress |
-| Phase 6 (`httpOnly` cookies, AES-256 & `apiClient`) | `feat/cookie-auth-and-encryption` | — | — | Pending |
-| Phase 7 (Speed, AI Bangla toggle & Analytics) | `perf/speed-bangla-ai-analytics` | — | — | Pending |
-| Phase 8 (OTP reset, Google Login, Demo & Guest) | `feat/auth-google-otp-demo` | — | — | Pending |
-| Phase 9 (PWA & Vitest + Supertest suite) | `feat/pwa-and-test-suite` | — | — | Pending |
-| Phase 10 (Incremental TypeScript foundation) | `feat/ts-foundation` | — | — | Pending |
-| Phase 11 (UI/UX + Motion + PDF/Card + README) | `feat/ui-and-pdf-redesign` (per slice) | — | — | Pending |
-| Phase 12 (Optional: TanStack Query & Full Bangla UI) | `feat/*` | — | — | Optional |
+| Phase 5 (Server security, SSRF & full Zod) | `fix/server-security-and-zod` | `69f25b3`, `d6d4f13`, workflow & commit guide (in progress) | Planned: #7 | In Progress |
+| Phase 6 (`httpOnly` cookies, AES-256 & `apiClient`) | `feat/cookie-auth-and-encryption` | 4 planned commits (see workflow guide) | Planned: #8 | Pending |
+| Phase 7 (Speed, AI Bangla toggle & Analytics) | `perf/speed-bangla-ai-analytics` | 4 planned commits (see workflow guide) | Planned: #9 | Pending |
+| Phase 8 (OTP reset, Google Login, Demo & Guest) | `feat/auth-google-otp-demo` | 4 planned commits (see workflow guide) | Planned: #10 | Pending |
+| Phase 9 (PWA & Vitest + Supertest suite) | `feat/pwa-and-test-suite` | 4 planned commits (see workflow guide) | Planned: #11 | Pending |
+| Phase 10 (Incremental TypeScript foundation) | `feat/ts-foundation` | 4 planned commits (see workflow guide) | Planned: #12 | Pending |
+| Phase 11 (UI/UX + Motion + PDF/Card + README) | `feat/ui-redesign-*` (3–4 slice PRs) | Slice commits per page group | Planned: #13a–d | Pending |
+| Phase 12 (Optional: TanStack Query & Full Bangla UI) | `feat/*` | Optional slice commits | Planned: #14+ | Optional |
