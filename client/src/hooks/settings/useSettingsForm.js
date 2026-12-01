@@ -17,8 +17,7 @@ import {
 } from "../../utils/settings/settingsForm";
 
 import { validateSettingsForm } from "../../utils/settings/settingsHelpers";
-
-const API_URL = import.meta.env.VITE_API_URL;
+import apiClient from "../../utils/apiClient";
 
 export default function useSettingsForm() {
   const { profile, userInfo, fetchProfile, setProfile, setUserInfo, loading } =
@@ -158,38 +157,16 @@ export default function useSettingsForm() {
       return;
     }
 
-    const token = localStorage.getItem("token");
-
-    if (!token) {
-      alert("Authentication is required.");
-      return;
-    }
-
     setSaving(true);
 
     const method = profile ? "PUT" : "POST";
     const payload = buildProfilePayload(form);
 
     try {
-      const response = await fetch(`${API_URL}/api/profile`, {
+      const data = await apiClient("/api/profile", {
         method,
-        headers: {
-          "Content-Type": "application/json",
-          Authorization: `Bearer ${token}`,
-        },
-        body: JSON.stringify(payload),
+        body: payload,
       });
-
-      const data = await response.json();
-
-      if (!response.ok) {
-        const serverMessage =
-          data?.errors?.[0]?.message ||
-          data?.message ||
-          "Failed to save profile.";
-
-        throw new Error(serverMessage);
-      }
 
       setProfile(data.profile || data);
 

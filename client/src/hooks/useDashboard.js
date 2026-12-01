@@ -1,11 +1,11 @@
 // client/src/hooks/useDashboard.js
 
 // Loads dashboard data and cached AI health summaries for the authenticated user.
-// Provides AI generation, PDF export, live time, and greeting state.
+// Provides AI generation, PDF export, live time, and greeting state via apiClient.
 
 import { useCallback, useEffect, useState } from "react";
 
-const API_URL = import.meta.env.VITE_API_URL;
+import apiClient from "../utils/apiClient";
 
 export default function useDashboard() {
   // Store dashboard and AI summary state.
@@ -23,22 +23,9 @@ export default function useDashboard() {
 
   // Load the dashboard data once when the hook mounts.
   useEffect(() => {
-    const token = localStorage.getItem("token");
-
     async function fetchDashboard() {
       try {
-        const response = await fetch(`${API_URL}/api/dashboard`, {
-          headers: {
-            Authorization: `Bearer ${token}`,
-          },
-        });
-
-        const result = await response.json();
-
-        if (!response.ok) {
-          throw new Error(result.message || "Failed to load dashboard.");
-        }
-
+        const result = await apiClient("/api/dashboard");
         setData(result);
       } catch (err) {
         console.error("Dashboard loading failed:", err);
@@ -50,21 +37,9 @@ export default function useDashboard() {
 
   // Load the cached AI summary when the dashboard mounts.
   useEffect(() => {
-    const token = localStorage.getItem("token");
-
     async function fetchAiSummary() {
       try {
-        const response = await fetch(`${API_URL}/api/ai/summary`, {
-          headers: {
-            Authorization: `Bearer ${token}`,
-          },
-        });
-
-        const result = await response.json();
-
-        if (!response.ok) {
-          throw new Error(result.message || "Failed to load AI summary.");
-        }
+        const result = await apiClient("/api/ai/summary");
 
         setAiSummary(result.summary);
         setAiGeneratedAt(result.generatedAt);
@@ -92,24 +67,13 @@ export default function useDashboard() {
 
   // Generate a fresh AI health summary through the backend.
   const handleGenerateSummary = useCallback(async () => {
-    const token = localStorage.getItem("token");
-
     setAiGenerating(true);
     setAiMessage("");
 
     try {
-      const response = await fetch(`${API_URL}/api/ai/summary/generate`, {
+      const result = await apiClient("/api/ai/summary/generate", {
         method: "POST",
-        headers: {
-          Authorization: `Bearer ${token}`,
-        },
       });
-
-      const result = await response.json();
-
-      if (!response.ok) {
-        throw new Error(result.message || "Failed to generate summary.");
-      }
 
       setAiSummary(result.summary);
       setAiGeneratedAt(result.generatedAt);
@@ -125,24 +89,13 @@ export default function useDashboard() {
 
   // Requests and downloads the generated health report PDF.
   const handleExportPDF = useCallback(async () => {
-    const token = localStorage.getItem("token");
-
     setPdfLoading(true);
 
     try {
-      const response = await fetch(`${API_URL}/api/export/health-report`, {
-        headers: {
-          Authorization: `Bearer ${token}`,
-        },
+      const blob = await apiClient("/api/export/health-report", {
+        responseType: "blob",
       });
 
-      if (!response.ok) {
-        const result = await response.json().catch(() => null);
-
-        throw new Error(result?.message || "Failed to generate PDF report.");
-      }
-
-      const blob = await response.blob();
       const url = window.URL.createObjectURL(blob);
       const link = document.createElement("a");
 

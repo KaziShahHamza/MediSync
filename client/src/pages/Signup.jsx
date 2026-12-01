@@ -8,9 +8,8 @@ import { Link, useNavigate } from "react-router-dom";
 
 import { useAuth } from "../context/AuthContext";
 import AuthLayout from "../components/AuthLayout";
+import apiClient from "../utils/apiClient";
 import { validateSignupForm } from "../utils/auth/authValidation";
-
-const API_URL = import.meta.env.VITE_API_URL;
 
 // Provides new-user registration and authentication.
 export default function Signup() {
@@ -47,28 +46,23 @@ export default function Signup() {
 
     // Submit the normalized registration data to the signup endpoint.
     try {
-      const response = await fetch(`${API_URL}/api/auth/signup`, {
+      const data = await apiClient("/api/auth/signup", {
         method: "POST",
-        headers: {
-          "Content-Type": "application/json",
-        },
-        body: JSON.stringify(validation.values),
+        body: validation.values,
+        skipUnauthorizedEvent: true,
       });
-
-      const data = await response.json();
-
-      if (!response.ok) {
-        const nextFieldErrors = Object.fromEntries(
-          (data?.errors || []).map(({ field, message }) => [field, message]),
-        );
-
-        setFieldErrors(nextFieldErrors);
-        throw new Error(data?.message || "Signup failed.");
-      }
 
       login(data);
       navigate("/dashboard");
     } catch (err) {
+      const nextFieldErrors = Object.fromEntries(
+        (err?.errors || []).map(({ field, message }) => [field, message]),
+      );
+
+      if (Object.keys(nextFieldErrors).length > 0) {
+        setFieldErrors(nextFieldErrors);
+      }
+
       setError(err?.message || "Signup failed.");
     } finally {
       setLoading(false);

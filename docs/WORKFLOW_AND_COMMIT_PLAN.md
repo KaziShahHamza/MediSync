@@ -21,7 +21,7 @@ Companion execution guide to [plan.md](../plan.md). Lists every planned commit w
 
 ### Phase 6 — `feat/cookie-auth-and-encryption` → **PR #8**
 - [x] 1. `feat(auth): add 7d JWT expiry, httpOnly cookie issuance, /api/auth/me, and /api/auth/logout` — **(Carbon + Medium)**
-- [ ] 2. `feat(client): add Vercel /api rewrite, Vite dev proxy, apiClient, and migrate auth, profile, and dashboard` — **(Hydrogen + Medium)**
+- [x] 2. `feat(client): add Vercel /api rewrite, Vite dev proxy, apiClient, and migrate auth, profile, and dashboard` — **(Hydrogen + Medium)**
 - [ ] 3. `feat(client): migrate medicines, doctors, prescriptions, reports, health, and lifestyle to apiClient` — **(Hydrogen + Medium)**
 - [ ] 4. `feat(client): migrate AI chat and blood request hooks to apiClient` — **(Hydrogen + Medium)**
 - [ ] 5. `feat(security): add backwards-compatible AES-256-GCM encryption for private medical text fields` — **(Carbon + High)**
