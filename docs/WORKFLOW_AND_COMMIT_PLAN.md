@@ -25,7 +25,7 @@ Companion execution guide to [plan.md](../plan.md). Lists every planned commit w
 - [x] 3. `feat(client): migrate medicines, doctors, prescriptions, reports, health, and lifestyle to apiClient` — **(Hydrogen + Medium)**
 - [x] 4. `feat(client): migrate AI chat and blood request hooks to apiClient` — **(Hydrogen + Medium)**
 - [x] 5. `feat(security): add backwards-compatible AES-256-GCM encryption for private medical text fields` — **(Carbon + High)**
-- [ ] 6. `docs: sync auth/encryption docs and mark Phase 6 complete for PR #8` — **(Neon + Low)** → *Open PR #8, then New Chat*
+- [x] 6. `docs: sync auth/encryption docs and mark Phase 6 complete for PR #8` — **(Neon + Low)** → *Open PR #8, then New Chat*
 
 ### Phase 7 — `perf/speed-bangla-ai-analytics` → **PR #9**
 - [ ] 1. `perf(client): lazy-load route pages, PDF export libraries, chart chunks, and compress icon_3.png` — **(Hydrogen + Medium)**

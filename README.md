@@ -37,6 +37,8 @@ medicine_2/
 - `PORT` (defaults to `5000`)
 - `MONGO_URI`
 - `JWT_SECRET`
+- `FIELD_ENCRYPTION_KEY` (optional, recommended 32-byte hex/base64 key for AES-256-GCM field encryption; falls back to HKDF-derived `JWT_SECRET`)
+- `CLIENT_URL` (comma-separated allowed frontend origins for CORS)
 - `GEMINI_API_KEY`
 - `GMAIL_USER`
 - `GMAIL_APP_PASSWORD`
