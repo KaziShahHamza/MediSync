@@ -1,10 +1,12 @@
-// client/src/components/health/BloodSugarForm.jsx
+// client/src/components/health/forms/BloodSugarForm.jsx
 
 // Provides a form for recording blood glucose readings.
 // Supports measurement date, timing, validation, and saving state.
 
 import { useMemo, useState } from "react";
 import { Droplets, Loader2, Save } from "lucide-react";
+
+import { validateBloodSugarForm } from "../../../utils/health/healthValidation";
 
 const CRITICAL_LOW_GLUCOSE = 3.0;
 const CRITICAL_HIGH_GLUCOSE = 22.2;
@@ -50,6 +52,8 @@ export default function BloodSugarForm({ onAdd }) {
   }, []);
 
   const [recordedAt, setRecordedAt] = useState(availableDates[0]?.value || "");
+  const [errors, setErrors] = useState({});
+  const [submitError, setSubmitError] = useState("");
 
   // Convert the entered glucose value into a number for critical checks.
   const numericGlucose = Number(glucose);
@@ -63,21 +67,31 @@ export default function BloodSugarForm({ onAdd }) {
   const handleSubmit = async (e) => {
     e.preventDefault();
 
-    if (!glucose || !glucoseTiming || !recordedAt || isSaving) return;
+    if (isSaving) return;
 
+    const { values, errors: validationErrors } = validateBloodSugarForm({
+      glucose,
+      glucoseTiming,
+      recordedAt,
+    });
+
+    if (Object.keys(validationErrors).length > 0) {
+      setErrors(validationErrors);
+      setSubmitError("");
+      return;
+    }
+
+    setErrors({});
+    setSubmitError("");
     setIsSaving(true);
 
     try {
-      await onAdd({
-        type: "diabetes",
-        glucose,
-        glucoseTiming,
-        recordedAt,
-      });
+      await onAdd(values);
 
       setGlucose("");
     } catch (error) {
       console.error("Failed to save blood sugar:", error);
+      setSubmitError(error?.message || "Failed to save blood sugar.");
     } finally {
       setIsSaving(false);
     }
@@ -139,13 +153,28 @@ export default function BloodSugarForm({ onAdd }) {
           className="input"
           placeholder="Example: 7.4"
           value={glucose}
-          onChange={(e) => setGlucose(e.target.value)}
+          onChange={(e) => {
+            setGlucose(e.target.value);
+            setErrors((prev) => ({ ...prev, glucose: "" }));
+            setSubmitError("");
+          }}
         />
+        {errors.glucose && (
+          <p className="mt-1 text-xs font-medium text-red-600">
+            {errors.glucose}
+          </p>
+        )}
       </div>
 
       <p className="text-sm text-slate-500">
         Enter your blood glucose level in mmol/L.
       </p>
+
+      {(errors.recordedAt || errors.glucoseTiming || submitError) && (
+        <p className="text-xs font-medium text-red-600">
+          {errors.recordedAt || errors.glucoseTiming || submitError}
+        </p>
+      )}
 
       <button type="submit" className="btn-primary w-full" disabled={isSaving}>
         {isSaving ? (

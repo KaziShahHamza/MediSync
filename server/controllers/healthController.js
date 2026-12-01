@@ -12,23 +12,6 @@ import {
 // Creates a new health log for the authenticated user.
 export async function createHealthLog(req, res) {
   try {
-    const { type, recordedAt } = req.body;
-
-    // Validate the required diabetes measurement date.
-    if (type === "diabetes") {
-      if (!recordedAt) {
-        return res.status(400).json({
-          message: "Blood sugar measurement date is required.",
-        });
-      }
-
-      if (!/^\d{4}-\d{2}-\d{2}$/.test(recordedAt)) {
-        return res.status(400).json({
-          message: "Invalid blood sugar measurement date.",
-        });
-      }
-    }
-
     const log = await createHealthLogService(req.userId, req.body);
 
     return res.json(log);
