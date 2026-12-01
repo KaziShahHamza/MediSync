@@ -1,31 +1,16 @@
 // server/middlewares/bloodRequestAuth.js
 
 // Provides authentication and authorization helpers for blood requests.
-// Supports logged-in users and public management tokens.
+// Supports logged-in users (cookie or Bearer JWT) and public management tokens.
 
 import crypto from "crypto";
-import jwt from "jsonwebtoken";
 
+import { verifyRequestUserId } from "../utils/authCookie.js";
 import { normalizeString } from "../utils/blood/bloodRequestHelpers.js";
 
-// Resolves an authenticated user ID when a valid JWT is available.
+// Resolves an authenticated user ID when a valid session cookie or JWT is available.
 export function getOptionalAuthenticatedUser(req) {
-  const authHeader = req.headers.authorization;
-
-  // Ignore requests without the expected bearer authentication scheme.
-  if (!authHeader?.startsWith("Bearer ")) {
-    return null;
-  }
-
-  try {
-    const token = authHeader.split(" ")[1];
-
-    const decoded = jwt.verify(token, process.env.JWT_SECRET);
-
-    return decoded.id || null;
-  } catch {
-    return null;
-  }
+  return verifyRequestUserId(req);
 }
 
 // Checks ownership through either account authentication or management token.

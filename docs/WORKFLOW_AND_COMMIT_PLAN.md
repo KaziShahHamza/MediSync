@@ -20,7 +20,7 @@ Companion execution guide to [plan.md](../plan.md). Lists every planned commit w
 - [x] 6. `docs(plan): mark Phase 5 complete and log commits for PR #7` — **(Neon + Low)** → *Open PR #7, then New Chat*
 
 ### Phase 6 — `feat/cookie-auth-and-encryption` → **PR #8**
-- [ ] 1. `feat(auth): add 7d JWT expiry, httpOnly cookie issuance, /api/auth/me, and /api/auth/logout` — **(Carbon + Medium)**
+- [x] 1. `feat(auth): add 7d JWT expiry, httpOnly cookie issuance, /api/auth/me, and /api/auth/logout` — **(Carbon + Medium)**
 - [ ] 2. `feat(client): add Vercel /api rewrite, Vite dev proxy, apiClient, and migrate auth, profile, and dashboard` — **(Hydrogen + Medium)**
 - [ ] 3. `feat(client): migrate medicines, doctors, prescriptions, reports, health, and lifestyle to apiClient` — **(Hydrogen + Medium)**
 - [ ] 4. `feat(client): migrate AI chat and blood request hooks to apiClient` — **(Hydrogen + Medium)**
