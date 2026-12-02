@@ -1,85 +1,71 @@
 // client/src/components/navbar/NavbarDesktop.jsx
 
-// Renders the authenticated and unauthenticated desktop navigation.
-// Groups application routes into blood, health, records, and account sections.
+// Renders authenticated and public desktop navigation links and dropdown menus.
+// Groups routes into Blood, Health Overview, Medical Records, and Account menus.
+// Includes the Light/Dark theme toggle aligned with the Royal Blue / Warm Coral palette.
 
 import { Link, useLocation } from "react-router-dom";
 import {
   Activity,
   ChevronDown,
+  Coffee,
   Droplets,
   FileBarChart,
   FileImage,
+  HeartPulse,
   LayoutDashboard,
   LogOut,
   Pill,
   Settings,
+  Sparkles,
   Stethoscope,
   UserRound,
-  HeartPulse,
-  Coffee,
-  Sparkles,
 } from "lucide-react";
 
 import { NavbarDropdown } from "./Navbar";
+import ThemeToggle from "./ThemeToggle";
 
-// Renders desktop navigation links and grouped dropdown menus.
 export default function NavbarDesktop({
   user,
   username,
   onNavigation,
   onLogout,
 }) {
-  const location = useLocation();
+  const { pathname } = useLocation();
 
-  // Determines whether an individual route is currently active.
-  const isActive = (path) => location.pathname === path;
+  const isActive = (path) => pathname === path;
 
-  // Groups medical record routes under the active records state.
-  const isDocumentsActive =
-    location.pathname === "/prescriptions" ||
-    location.pathname === "/reports" ||
-    location.pathname === "/medicines" ||
-    location.pathname === "/doctors";
+  const isBloodActive =
+    pathname === "/blood-search" || pathname === "/blood-request";
 
-  // Groups health-related routes under the active health state.
   const isHealthActive =
-    location.pathname === "/health" || location.pathname === "/lifestyle";
+    pathname === "/health" ||
+    pathname === "/lifestyle" ||
+    pathname === "/assistant";
 
-  // Groups profile and settings routes under the account state.
-  const isAccountActive =
-    location.pathname === "/profile" || location.pathname === "/settings";
-  const navItem = (path, label, Icon) => (
-    <Link
-      to={path}
-      onClick={onNavigation}
-      className={`nav-link ${isActive(path) ? "nav-link-active" : ""}`}
-    >
-      <Icon size={18} strokeWidth={2} />
-      <span>{label}</span>
-    </Link>
-  );
+  const isDocumentsActive =
+    pathname === "/prescriptions" ||
+    pathname === "/reports" ||
+    pathname === "/medicines" ||
+    pathname === "/doctors";
 
-  // Renders the desktop-only navigation container.
+  const isAccountActive = pathname === "/profile" || pathname === "/settings";
+
+  const userInitial = (username?.[0] || "U").toUpperCase();
+
   return (
-    <div className="hidden items-center lg:flex">
-      {/* Blood services dropdown */}
+    <div className="hidden items-center gap-1.5 lg:flex">
+      {/* Urgent blood network dropdown */}
       <NavbarDropdown>
         <button
           type="button"
-          className={`nav-link ${
-            location.pathname === "/blood-search" ||
-            location.pathname === "/blood-request"
-              ? "nav-link-active"
-              : ""
-          }`}
+          className={`nav-link nav-link-urgent ${isBloodActive ? "nav-link-active" : ""}`}
         >
           <Droplets size={18} strokeWidth={2} />
           <span>Need Blood?</span>
           <ChevronDown size={15} strokeWidth={2} />
         </button>
 
-        {/* Blood search and request routes */}
         <div className="navbar-dropdown">
           <Link
             to="/blood-search"
@@ -99,36 +85,48 @@ export default function NavbarDesktop({
               isActive("/blood-request") ? "navbar-dropdown-item-active" : ""
             }`}
           >
-            <Sparkles size={17} />
+            <Droplets size={17} className="text-rose-500 dark:text-rose-400" />
             <span>Post Blood Request</span>
           </Link>
         </div>
       </NavbarDropdown>
 
-      {/* Authentication-specific navigation */}
-      {!user && (
-        <>
+      {!user ? (
+        <div className="flex items-center gap-2">
+          <Link
+            to="/lifestyle"
+            onClick={onNavigation}
+            className={`nav-link ${isActive("/lifestyle") ? "nav-link-active" : ""}`}
+          >
+            <Coffee size={18} strokeWidth={2} />
+            <span>Lifestyle Score</span>
+          </Link>
+
           <Link
             to="/login"
-            className={`nav-link ${
-              isActive("/login") ? "nav-link-active" : ""
-            }`}
+            className={`nav-link ${isActive("/login") ? "nav-link-active" : ""}`}
           >
             Login
           </Link>
 
-          <Link to="/signup" className="btn-primary">
+          <Link to="/signup" className="btn-primary !h-10 !px-4">
             Create Account
           </Link>
-        </>
-      )}
 
-      {user && (
+          <ThemeToggle className="ml-1" />
+        </div>
+      ) : (
         <>
-          {/* Dashboard navigation */}
-          {navItem("/dashboard", "Dashboard", LayoutDashboard)}
+          <Link
+            to="/dashboard"
+            onClick={onNavigation}
+            className={`nav-link ${isActive("/dashboard") ? "nav-link-active" : ""}`}
+          >
+            <LayoutDashboard size={18} strokeWidth={2} />
+            <span>Dashboard</span>
+          </Link>
 
-          {/* Health overview navigation */}
+          {/* Health overview dropdown */}
           <NavbarDropdown>
             <button
               type="button"
@@ -139,7 +137,6 @@ export default function NavbarDesktop({
               <ChevronDown size={15} strokeWidth={2} />
             </button>
 
-            {/* Health-related routes */}
             <div className="navbar-dropdown">
               <Link
                 to="/health"
@@ -160,7 +157,7 @@ export default function NavbarDesktop({
                 }`}
               >
                 <Sparkles size={17} />
-                <span>AI Chat</span>
+                <span>AI Assistant</span>
               </Link>
 
               <Link
@@ -176,20 +173,17 @@ export default function NavbarDesktop({
             </div>
           </NavbarDropdown>
 
-          {/* Medical records navigation */}
+          {/* Medical records dropdown */}
           <NavbarDropdown>
             <button
               type="button"
-              className={`nav-link ${
-                isDocumentsActive ? "nav-link-active" : ""
-              }`}
+              className={`nav-link ${isDocumentsActive ? "nav-link-active" : ""}`}
             >
               <FileImage size={18} strokeWidth={2} />
               <span>Medical Records</span>
               <ChevronDown size={15} strokeWidth={2} />
             </button>
 
-            {/* Medical record routes */}
             <div className="navbar-dropdown">
               <Link
                 to="/medicines"
@@ -217,9 +211,7 @@ export default function NavbarDesktop({
                 to="/prescriptions"
                 onClick={onNavigation}
                 className={`navbar-dropdown-item ${
-                  isActive("/prescriptions")
-                    ? "navbar-dropdown-item-active"
-                    : ""
+                  isActive("/prescriptions") ? "navbar-dropdown-item-active" : ""
                 }`}
               >
                 <FileImage size={17} />
@@ -239,20 +231,21 @@ export default function NavbarDesktop({
             </div>
           </NavbarDropdown>
 
-          {/* Account navigation and session controls */}
-          <NavbarDropdown className="ml-2">
+          <ThemeToggle className="ml-1" />
+
+          {/* Account dropdown */}
+          <NavbarDropdown className="ml-1">
             <button
               type="button"
-              className={`navbar-account ${
-                isAccountActive ? "navbar-account-active" : ""
-              }`}
+              className={`navbar-account ${isAccountActive ? "navbar-account-active" : ""}`}
             >
-              <UserRound size={18} strokeWidth={2} />
-              <span>Welcome, {username}</span>
+              <span className="flex h-6 w-6 items-center justify-center rounded-lg bg-blue-600/10 text-xs font-bold text-blue-600 dark:bg-blue-500/20 dark:text-blue-400">
+                {userInitial}
+              </span>
+              <span className="max-w-[120px] truncate">{username}</span>
               <ChevronDown size={15} strokeWidth={2} />
             </button>
 
-            {/* Profile, settings, and logout routes */}
             <div className="navbar-dropdown navbar-dropdown-account">
               <Link
                 to="/profile"
@@ -278,7 +271,6 @@ export default function NavbarDesktop({
 
               <div className="navbar-dropdown-divider" />
 
-              {/* Logout action */}
               <button
                 type="button"
                 onClick={onLogout}

@@ -1,7 +1,7 @@
 // client/src/components/navbar/Navbar.jsx
 
 // Provides shared navbar utilities, authentication protection, branding, and layout.
-// Coordinates desktop and mobile navigation behavior.
+// Coordinates desktop navigation, mobile header/drawer, and authenticated bottom tab bar.
 
 import { useEffect, useState } from "react";
 import { Link, useLocation, useNavigate, Navigate } from "react-router-dom";
@@ -10,12 +10,12 @@ import { useAuth } from "../../context/AuthContext";
 
 import NavbarDesktop from "./NavbarDesktop";
 import NavbarMobile from "./NavbarMobile";
+import MobileBottomNav from "./MobileBottomNav";
 
 // Resets the page scroll position whenever the route changes.
 export function ScrollToTop() {
   const { pathname } = useLocation();
 
-  // Synchronize window position with route navigation.
   useEffect(() => {
     window.scrollTo(0, 0);
   }, [pathname]);
@@ -34,7 +34,7 @@ export function ProtectedRoute({ children }) {
   return user ? children : <Navigate to="/login" replace />;
 }
 
-// Provides the shared wrapper used by navbar dropdown menus.
+// Provides the shared wrapper used by desktop navbar dropdown menus.
 export function NavbarDropdown({ children, className = "" }) {
   return (
     <div className={`navbar-dropdown-wrapper ${className}`}>{children}</div>
@@ -47,23 +47,24 @@ export function NavbarLogo({ onNavigation }) {
     <Link
       to="/"
       onClick={onNavigation}
-      className="flex shrink-0 items-center gap-3"
+      className="flex shrink-0 items-center gap-2.5 group"
     >
       <img
         src="/assets/icon_3.png"
         alt="MediSync"
-        className="h-13 w-13 rounded-xl object-cover"
+        className="h-10 w-10 rounded-xl object-cover ring-1 ring-sky-200 transition-transform duration-150 group-hover:scale-[1.03] dark:ring-slate-700 sm:h-11 sm:w-11"
       />
 
       <div className="hidden sm:block">
-        <h1 className="text-lg font-bold leading-tight text-slate-900">
+        <span className="block text-lg font-bold leading-tight tracking-tight text-slate-900 dark:text-slate-50">
           MediSync
-        </h1>
-
-        <p className="text-xs text-slate-500">Your Personal Health Platform</p>
+        </span>
+        <span className="block text-[11px] font-medium text-slate-500 dark:text-slate-400">
+          Personal Health Platform
+        </span>
       </div>
 
-      <span className="text-lg font-bold text-slate-900 sm:hidden">
+      <span className="text-base font-bold tracking-tight text-slate-900 dark:text-slate-50 sm:hidden">
         MediSync
       </span>
     </Link>
@@ -75,13 +76,34 @@ export default function Navbar() {
   const { user, logout } = useAuth();
   const navigate = useNavigate();
 
-  // Tracks whether the mobile navigation drawer is open.
+  // Tracks whether the mobile slide-over drawer is open.
   const [mobileOpen, setMobileOpen] = useState(false);
 
   // Resolves a safe display name for the authenticated user.
   const username = user?.username || user?.name || "User";
 
-  // Closes the mobile navigation after route changes.
+  // Closes the mobile drawer on Escape and locks body scroll while open.
+  useEffect(() => {
+    if (!mobileOpen) {
+      return undefined;
+    }
+
+    const handleKeyDown = (event) => {
+      if (event.key === "Escape") {
+        setMobileOpen(false);
+      }
+    };
+
+    document.body.style.overflow = "hidden";
+    window.addEventListener("keydown", handleKeyDown);
+
+    return () => {
+      document.body.style.overflow = "";
+      window.removeEventListener("keydown", handleKeyDown);
+    };
+  }, [mobileOpen]);
+
+  // Closes the mobile drawer after route changes.
   const handleNavigation = () => {
     setMobileOpen(false);
   };
@@ -94,32 +116,33 @@ export default function Navbar() {
   };
 
   return (
-    <header className="sticky top-0 z-50 border-b border-slate-200 bg-white shadow-sm">
-      {/* Main navigation row */}
-      <div className="container flex h-[67px] items-center justify-between gap-4">
-        {/* Application branding */}
-        <NavbarLogo onNavigation={handleNavigation} />
+    <>
+      <header className="site-header">
+        {/* Main sticky navigation row */}
+        <div className="container flex h-16 items-center justify-between gap-3">
+          <NavbarLogo onNavigation={handleNavigation} />
 
-        {/* Desktop navigation */}
-        <NavbarDesktop
-          user={user}
-          username={username}
-          onNavigation={handleNavigation}
-          onLogout={handleLogout}
-        />
+          {/* Desktop navigation */}
+          <NavbarDesktop
+            user={user}
+            username={username}
+            onNavigation={handleNavigation}
+            onLogout={handleLogout}
+          />
 
-        {/* Mobile header controls */}
-        <NavbarMobile
-          user={user}
-          username={username}
-          mobileOpen={mobileOpen}
-          setMobileOpen={setMobileOpen}
-          onLogout={handleLogout}
-          headerOnly
-        />
-      </div>
+          {/* Mobile top header controls */}
+          <NavbarMobile
+            user={user}
+            username={username}
+            mobileOpen={mobileOpen}
+            setMobileOpen={setMobileOpen}
+            onLogout={handleLogout}
+            headerOnly
+          />
+        </div>
+      </header>
 
-      {/* Mobile navigation drawer */}
+      {/* Mobile slide-over drawer */}
       <NavbarMobile
         user={user}
         username={username}
@@ -128,6 +151,14 @@ export default function Navbar() {
         onLogout={handleLogout}
         drawerOnly
       />
-    </header>
+
+      {/* Authenticated mobile bottom tab bar */}
+      {user && (
+        <MobileBottomNav
+          mobileOpen={mobileOpen}
+          onOpenMore={() => setMobileOpen((value) => !value)}
+        />
+      )}
+    </>
   );
 }

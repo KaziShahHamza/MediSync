@@ -13,7 +13,19 @@
       name="description"
       content="MediSync personal health management application"
     />
+    <meta name="theme-color" content="#2563EB" />
     <title>MediSync</title>
+    <script>
+      (function () {
+        try {
+          var saved = localStorage.getItem("medisync-theme");
+          var theme = saved === "dark" ? "dark" : "light";
+          document.documentElement.dataset.theme = theme;
+        } catch {
+          document.documentElement.dataset.theme = "light";
+        }
+      })();
+    </script>
   </head>
 
   <body>

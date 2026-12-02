@@ -1,30 +1,31 @@
 // client/src/components/footer/Footer.jsx
 
-// Renders the global MediSync application footer.
-// Provides navigation links, health information, and the application disclaimer.
+// Renders the global MediSync application footer for Light and Dark modes.
+// Provides quick navigation, blood network links, security notice, and medical disclaimer.
 
 import { Link } from "react-router-dom";
 import {
   Activity,
+  Droplets,
+  FileBarChart,
   FileImage,
   HeartPulse,
   Pill,
   ShieldCheck,
+  Sparkles,
   Stethoscope,
 } from "lucide-react";
 
 import { useAuth } from "../../context/AuthContext";
 
-// Render the global application footer.
 export default function Footer() {
   const { user } = useAuth();
 
   return (
-    <footer className="site-footer">
+    <footer className={`site-footer ${user ? "site-footer-auth-pad" : ""}`}>
       <div className="container">
-        {/* Main footer content */}
         <div className="site-footer-main">
-          {/* Application branding and description */}
+          {/* Application branding and privacy notice */}
           <div className="site-footer-brand">
             <Link to="/" className="site-footer-logo">
               <img
@@ -36,23 +37,23 @@ export default function Footer() {
               <div>
                 <h2 className="site-footer-title">MediSync</h2>
                 <p className="site-footer-tagline">
-                  Your Personal Health Platform
+                  Personal Health & Care Companion
                 </p>
               </div>
             </Link>
 
             <p className="site-footer-description">
-              Organize your medicines, health records, doctors, and healthcare
-              information in one secure personal health platform.
+              Organize your medicines, health logs, doctors, prescriptions, and
+              AI insights in one private, responsive health workspace.
             </p>
 
             <div className="site-footer-security">
-              <ShieldCheck size={17} />
-              <span>Private and account-based health management</span>
+              <ShieldCheck size={16} />
+              <span>Encrypted, account-scoped personal health records</span>
             </div>
           </div>
 
-          {/* Application navigation */}
+          {/* Primary navigation column */}
           <div className="site-footer-column">
             <h3 className="site-footer-heading">Quick Links</h3>
 
@@ -62,13 +63,14 @@ export default function Footer() {
                   <FooterLink to="/dashboard" icon={Activity}>
                     Dashboard
                   </FooterLink>
-
                   <FooterLink to="/health" icon={HeartPulse}>
                     Health Charts
                   </FooterLink>
-
                   <FooterLink to="/medicines" icon={Pill}>
                     My Medicines
+                  </FooterLink>
+                  <FooterLink to="/assistant" icon={Sparkles}>
+                    AI Assistant
                   </FooterLink>
                 </>
               ) : (
@@ -76,12 +78,13 @@ export default function Footer() {
                   <FooterLink to="/" icon={HeartPulse}>
                     Home
                   </FooterLink>
-
-                  <FooterLink to="/login" icon={Activity}>
+                  <FooterLink to="/lifestyle" icon={Activity}>
+                    Lifestyle Score
+                  </FooterLink>
+                  <FooterLink to="/login" icon={Pill}>
                     Login
                   </FooterLink>
-
-                  <FooterLink to="/signup" icon={Pill}>
+                  <FooterLink to="/signup" icon={Sparkles}>
                     Create Account
                   </FooterLink>
                 </>
@@ -89,9 +92,11 @@ export default function Footer() {
             </nav>
           </div>
 
-          {/* Healthcare records navigation */}
+          {/* Records & urgent blood column */}
           <div className="site-footer-column">
-            <h3 className="site-footer-heading">Healthcare</h3>
+            <h3 className="site-footer-heading">
+              {user ? "Records & Blood" : "Blood Network"}
+            </h3>
 
             <nav className="site-footer-links">
               {user ? (
@@ -99,22 +104,22 @@ export default function Footer() {
                   <FooterLink to="/doctors" icon={Stethoscope}>
                     My Doctors
                   </FooterLink>
-
                   <FooterLink to="/prescriptions" icon={FileImage}>
                     My Prescriptions
                   </FooterLink>
-
-                  <FooterLink to="/reports" icon={FileImage}>
+                  <FooterLink to="/reports" icon={FileBarChart}>
                     My Reports
+                  </FooterLink>
+                  <FooterLink to="/blood-request" icon={Droplets} urgent>
+                    Post Blood Request
                   </FooterLink>
                 </>
               ) : (
                 <>
-                  <FooterLink to="/blood-search" icon={Activity}>
-                    Find Blood Donors
+                  <FooterLink to="/blood-search" icon={Droplets} urgent>
+                    Search Blood Donors
                   </FooterLink>
-
-                  <FooterLink to="/blood-request" icon={HeartPulse}>
+                  <FooterLink to="/blood-request" icon={HeartPulse} urgent>
                     Post Blood Request
                   </FooterLink>
                 </>
@@ -123,7 +128,7 @@ export default function Footer() {
           </div>
         </div>
 
-        {/* Footer bottom section */}
+        {/* Footer bottom bar */}
         <div className="site-footer-bottom">
           <p>© {new Date().getFullYear()} MediSync. All rights reserved.</p>
 
@@ -137,10 +142,13 @@ export default function Footer() {
   );
 }
 
-// Render a reusable footer navigation link with an optional icon.
-function FooterLink({ to, icon: Icon, children }) {
+// Renders a reusable footer navigation link with optional urgent styling.
+function FooterLink({ to, icon: Icon, urgent = false, children }) {
   return (
-    <Link to={to} className="site-footer-link">
+    <Link
+      to={to}
+      className={`site-footer-link ${urgent ? "site-footer-link-urgent" : ""}`}
+    >
       <Icon size={16} strokeWidth={2} />
       <span>{children}</span>
     </Link>

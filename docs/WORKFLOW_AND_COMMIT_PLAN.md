@@ -45,10 +45,10 @@ Companion execution guide to [plan.md](../plan.md). Lists every planned commit w
 ### Phase 9 — `feat/ui-redesign-<slice>` (Live-Review UI + Dark Mode + Motion + PDF, JS/JSX) → **PRs #14a–d**
 *(Use 1 New Chat per slice PR. No Figma/PNG/HTML preview mockups—edit the real JS/JSX pages directly, let the user review live in `npm run dev`, apply any requested tweaks, and commit once approved. Palette: Royal Blue `#2563EB`, Sky Blue `#38BDF8`, Ice Blue `#F0F9FF`, Dark Charcoal `#1E293B`, Warm Coral `#F43F5E`; Dark Mode `[data-theme="dark"]` with `#0F172A`/`#1E293B` surfaces, Light default.)*
 - **PR #14a** (`feat/ui-foundation-and-home`):
-  - [ ] 1. `feat(theme): add semantic Light/Dark palette tokens, ThemeContext, and LazyMotion primitives` — **(Neon + Medium)**
-  - [ ] 2. `feat(ui): redesign Navbar, Footer, and mobile bottom-tab + drawer navigation` — **(Neon + Medium)**
-  - [ ] 3. `feat(ui): redesign Home landing page for desktop/mobile, dark mode, and subtle motion` — **(Neon + Low)**
-  - [ ] 4. `feat(ui): redesign Login, Signup, and Forgot Password pages` — **(Neon + Low)**
+  - [x] 1. `feat(theme): add semantic Light/Dark palette tokens, ThemeContext, and LazyMotion primitives` — **(Neon + Medium)**
+  - [x] 2. `feat(ui): redesign Navbar, Footer, and mobile bottom-tab + drawer navigation` — **(Neon + Medium)**
+  - [x] 3. `feat(ui): redesign Home landing page for desktop/mobile, dark mode, and subtle motion` — **(Neon + Low)**
+  - [x] 4. `feat(ui): redesign Login, Signup, and Forgot Password pages` — **(Neon + Low)**
 - **PR #14b** (`feat/ui-dashboard-health-ai`):
   - [ ] 1. `feat(ui): redesign Dashboard layout, summary cards, and quick actions` — **(Neon + Low)**
   - [ ] 2. `feat(ui): redesign Health tracking page and dark-mode-aware Chart.js visuals` — **(Neon + Low)**

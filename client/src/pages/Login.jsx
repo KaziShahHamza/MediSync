@@ -1,6 +1,6 @@
 // client/src/pages/Login.jsx
 
-// Renders the user login form.
+// Renders the user login form with Google OAuth and Demo/Guest quick-access.
 // Authenticates the user and redirects to the dashboard after success.
 
 import { useState } from "react";
@@ -13,7 +13,6 @@ import DemoPersonaPicker from "../components/auth/DemoPersonaPicker";
 import apiClient from "../utils/apiClient";
 import { validateLoginForm } from "../utils/auth/authValidation";
 
-// Provides username/email and password authentication.
 export default function Login() {
   const { login } = useAuth();
   const navigate = useNavigate();
@@ -22,13 +21,11 @@ export default function Login() {
   const [error, setError] = useState("");
   const [fieldErrors, setFieldErrors] = useState({});
 
-  // Submits credentials to the authentication endpoint.
   async function submit(event) {
     event.preventDefault();
 
     const form = event.currentTarget;
 
-    // Validate and normalize credentials before contacting the API.
     const validation = validateLoginForm({
       identifier: form.identifier.value,
       password: form.password.value,
@@ -44,7 +41,6 @@ export default function Login() {
     setError("");
     setFieldErrors({});
 
-    // Submit the normalized credentials to the login endpoint.
     try {
       const data = await apiClient("/api/auth/login", {
         method: "POST",
@@ -72,53 +68,61 @@ export default function Login() {
   return (
     <AuthLayout
       title="Welcome Back"
-      subtitle="Login to access your health dashboard."
+      subtitle="Login to access your personal health dashboard."
     >
-      {/* Login form and authentication feedback. */}
-      <form onSubmit={submit} className="space-y-5">
-        {error && (
-          <div className="rounded-lg border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-600">
-            {error}
+      <form onSubmit={submit} className="space-y-4">
+        {error && <div className="alert alert-danger">{error}</div>}
+
+        <div>
+          <label htmlFor="login-identifier" className="mb-1.5 block">
+            Username or Email
+          </label>
+          <input
+            id="login-identifier"
+            name="identifier"
+            type="text"
+            placeholder="you@example.com"
+            className="input"
+            autoComplete="username"
+            required
+          />
+          {fieldErrors.identifier && (
+            <p className="mt-1 text-xs font-medium text-rose-600 dark:text-rose-400">
+              {fieldErrors.identifier}
+            </p>
+          )}
+        </div>
+
+        <div>
+          <div className="mb-1.5 flex items-center justify-between">
+            <label htmlFor="login-password">Password</label>
+            <Link
+              to="/forgot-password"
+              className="text-xs font-semibold text-blue-600 hover:underline dark:text-sky-400"
+            >
+              Forgot password?
+            </Link>
           </div>
-        )}
-
-        <input
-          name="identifier"
-          type="text"
-          placeholder="Username or Email"
-          className="input"
-          autoComplete="username"
-          required
-        />
-        {fieldErrors.identifier && (
-          <p className="text-sm text-red-600">{fieldErrors.identifier}</p>
-        )}
-
-        <input
-          name="password"
-          type="password"
-          placeholder="Password"
-          className="input"
-          autoComplete="current-password"
-          required
-        />
-        {fieldErrors.password && (
-          <p className="text-sm text-red-600">{fieldErrors.password}</p>
-        )}
-
-        <div className="flex justify-end">
-          <Link
-            to="/forgot-password"
-            className="text-sm font-medium text-sky-600 hover:underline"
-          >
-            Forgot password?
-          </Link>
+          <input
+            id="login-password"
+            name="password"
+            type="password"
+            placeholder="Enter your password"
+            className="input"
+            autoComplete="current-password"
+            required
+          />
+          {fieldErrors.password && (
+            <p className="mt-1 text-xs font-medium text-rose-600 dark:text-rose-400">
+              {fieldErrors.password}
+            </p>
+          )}
         </div>
 
         <button
           type="submit"
           disabled={loading}
-          className="btn-primary w-full py-3 disabled:opacity-60"
+          className="btn-primary mt-2 w-full disabled:opacity-60"
         >
           {loading ? "Logging in..." : "Login"}
         </button>
@@ -129,11 +133,11 @@ export default function Login() {
           onError={setError}
         />
 
-        <p className="text-center text-sm text-slate-600">
+        <p className="pt-1 text-center text-sm text-slate-600 dark:text-slate-400">
           Don't have an account?
           <Link
             to="/signup"
-            className="ml-1 font-medium text-sky-600 hover:underline"
+            className="ml-1 font-semibold text-blue-600 hover:underline dark:text-sky-400"
           >
             Create account
           </Link>

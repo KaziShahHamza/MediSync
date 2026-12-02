@@ -2,7 +2,7 @@
 
 /* Defines global browser normalization and application defaults. */
 /* Keeps document-level behavior independent from individual components. */
-/* Uses the shared MediSync design variables for page colors. */
+/* Uses shared MediSync design tokens for Light and Dark theme surfaces. */
 
 *,
 *::before,
@@ -17,10 +17,23 @@ html {
 body {
   @apply antialiased;
 
-  background: var(--color-bg);
+  background-color: var(--color-bg);
   color: var(--color-text);
-  font-family: "Inter", system-ui, sans-serif;
+  font-family: "Inter", system-ui, -apple-system, sans-serif;
   line-height: 1.6;
+  transition:
+    background-color 180ms ease,
+    color 180ms ease;
+}
+
+::selection {
+  background-color: var(--color-accent-soft);
+  color: var(--color-heading);
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-primary);
+  outline-offset: 2px;
 }
 
 img {
@@ -32,4 +45,14 @@ input,
 textarea,
 select {
   font: inherit;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  body {
+    transition: none;
+  }
 }

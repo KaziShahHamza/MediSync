@@ -1,12 +1,14 @@
 /* client/src/styles/components/cards.css */
 
-/* Defines reusable card, surface, and icon container styles. */
-/* Keeps shared content surfaces visually consistent across MediSync. */
-/* Hover and shadow behavior remains identical to the original stylesheet. */
+/* Defines reusable card, surface, button, and icon container styles. */
+/* Uses semantic MediSync Light and Dark theme variables across all surfaces. */
+/* Aligns primary actions with Royal Blue and critical actions with Warm Coral. */
 
 .card {
-  @apply bg-white rounded-2xl border border-slate-200 p-4 transition-all duration-150;
+  @apply rounded-2xl border p-4 transition-all duration-150;
 
+  background-color: var(--color-card);
+  border-color: var(--color-border);
   box-shadow: var(--shadow-card);
 }
 
@@ -23,8 +25,10 @@
 }
 
 .stat-card {
-  @apply bg-white rounded-2xl border border-slate-200 p-6 flex flex-col justify-between gap-4 transition-all duration-150;
+  @apply rounded-2xl border p-6 flex flex-col justify-between gap-4 transition-all duration-150;
 
+  background-color: var(--color-card);
+  border-color: var(--color-border);
   box-shadow: var(--shadow-card);
 }
 
@@ -33,15 +37,22 @@
 }
 
 .stat-value {
-  @apply text-3xl font-bold text-slate-900;
+  @apply text-3xl font-bold;
+
+  color: var(--color-heading);
 }
 
 .stat-label {
-  @apply text-sm text-slate-500;
+  @apply text-sm;
+
+  color: var(--color-muted);
 }
 
 .image-card {
-  @apply rounded-2xl border border-slate-200 overflow-hidden bg-white;
+  @apply rounded-2xl border overflow-hidden;
+
+  background-color: var(--color-card);
+  border-color: var(--color-border);
 }
 
 .image-card img {
@@ -49,7 +60,7 @@
 }
 
 .divider {
-  @apply border-t border-slate-200;
+  border-top: 1px solid var(--color-border);
 }
 
 .hover-card {
@@ -57,51 +68,96 @@
 }
 
 .surface {
-  @apply bg-white border border-slate-200 rounded-2xl;
+  @apply border rounded-2xl;
+
+  background-color: var(--color-surface);
+  border-color: var(--color-border);
 }
 
 .surface-muted {
-  @apply bg-slate-50 border border-slate-200 rounded-2xl;
+  @apply border rounded-2xl;
+
+  background-color: var(--color-surface-muted);
+  border-color: var(--color-border);
+}
+
+.surface-ice {
+  @apply border rounded-2xl;
+
+  background-color: var(--color-ice);
+  border-color: var(--color-border-accent);
 }
 
 .icon-wrapper {
-  @apply w-10 h-10 rounded-xl bg-slate-100 flex items-center justify-center;
+  @apply w-10 h-10 rounded-xl flex items-center justify-center;
+
+  background-color: var(--color-surface-muted);
 }
 
 .icon-primary {
-  @apply text-blue-600;
+  color: var(--color-primary);
+}
+
+.icon-accent {
+  color: var(--color-accent);
 }
 
 .icon-success {
-  @apply text-green-600;
+  color: var(--color-success);
 }
 
 .icon-warning {
-  @apply text-amber-500;
+  color: var(--color-warning);
 }
 
 .icon-danger {
-  @apply text-red-600;
+  color: var(--color-danger);
 }
 
 .btn-primary,
 .btn-secondary,
 .btn-danger {
-  @apply inline-flex items-center justify-center gap-2 h-11 px-5 rounded-xl text-sm font-medium transition-all duration-150 whitespace-nowrap;
+  @apply inline-flex items-center justify-center gap-2 h-11 px-5 rounded-xl text-sm font-medium transition-all duration-150 whitespace-nowrap cursor-pointer;
 }
 
 .btn-primary {
-  @apply bg-blue-600 text-white hover:bg-blue-700 shadow-sm;
+  background-color: var(--color-primary);
+  color: #ffffff;
+  box-shadow: 0 1px 2px rgba(37, 99, 235, 0.25);
+}
+
+.btn-primary:hover {
+  background-color: var(--color-primary-hover);
 }
 
 .btn-secondary {
-  @apply bg-white border border-slate-300 text-slate-700 hover:bg-slate-50;
+  background-color: var(--color-surface);
+  border: 1px solid var(--color-border-strong);
+  color: var(--color-text);
+}
+
+.btn-secondary:hover {
+  background-color: var(--color-surface-muted);
 }
 
 .btn-danger {
-  @apply bg-red-600 text-white hover:bg-red-700;
+  background-color: var(--color-danger);
+  color: #ffffff;
+}
+
+.btn-danger:hover {
+  background-color: var(--color-danger-hover);
 }
 
 .btn-icon {
-  @apply p-2 rounded-xl border border-slate-200 bg-white transition duration-150 hover:bg-slate-50;
+  @apply p-2 rounded-xl border transition duration-150 cursor-pointer;
+
+  background-color: var(--color-surface);
+  border-color: var(--color-border);
+  color: var(--color-secondary);
+}
+
+.btn-icon:hover {
+  background-color: var(--color-surface-muted);
+  color: var(--color-heading);
 }

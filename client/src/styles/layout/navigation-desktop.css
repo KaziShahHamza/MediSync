@@ -1,51 +1,79 @@
 /* client/src/styles/layout/navigation-desktop.css */
 
-/* Defines shared desktop navigation links and account controls. */
-/* Handles desktop dropdown positioning, visibility, and interaction states. */
-/* Mobile-specific navigation remains isolated in navigation-mobile.css. */
+/* Defines shared desktop navigation links, dropdowns, and account controls. */
+/* Uses semantic Light and Dark theme variables with Royal Blue active states. */
+/* Supports both hover and keyboard focus-within for accessible dropdown menus. */
+
+.site-header {
+  @apply sticky top-0 z-50 border-b backdrop-blur-md transition-colors duration-150;
+
+  background-color: rgba(255, 255, 255, 0.9);
+  border-color: var(--color-border);
+}
+
+[data-theme="dark"] .site-header {
+  background-color: rgba(15, 23, 42, 0.88);
+}
 
 .nav-link {
-  @apply inline-flex items-center gap-2 h-10 px-4 rounded-xl text-sm font-medium text-slate-600 border-b-2 border-transparent transition-all duration-150;
+  @apply inline-flex items-center gap-2 h-10 px-3.5 rounded-xl text-sm font-medium border border-transparent transition-all duration-150 cursor-pointer;
+
+  color: var(--color-secondary);
 }
 
 .nav-link svg {
-  @apply w-[18px] h-[18px];
+  @apply w-[18px] h-[18px] shrink-0 transition-colors duration-150;
 }
 
 .nav-link:hover {
-  @apply text-blue-600 bg-blue-50;
+  background-color: var(--color-ice);
+  color: var(--color-primary);
 }
 
 .nav-link:hover svg {
-  @apply text-blue-600;
+  color: var(--color-primary);
 }
 
 .nav-link-active {
-  @apply text-blue-600 bg-blue-50 border-blue-600;
+  background-color: var(--color-primary-soft);
+  border-color: var(--color-border-accent);
+  color: var(--color-primary);
 }
 
 .nav-link-active svg {
-  @apply text-blue-600;
+  color: var(--color-primary);
+}
+
+.nav-link-urgent svg {
+  color: var(--color-danger);
 }
 
 .navbar-dropdown {
-  @apply absolute right-0 top-[calc(100%+0px)] w-56 rounded-xl border border-slate-200 bg-white p-2 shadow-lg shadow-slate-200/50;
+  @apply absolute right-0 top-[calc(100%+6px)] w-60 rounded-2xl border p-2;
+
+  background-color: var(--color-card);
+  border-color: var(--color-border);
+  box-shadow: var(--shadow-card-hover);
 }
 
 .navbar-dropdown-account {
-  @apply w-52;
+  @apply w-56;
 }
 
 .navbar-dropdown-item {
-  @apply flex items-center gap-3 w-full rounded-lg px-3 py-2.5 text-sm font-medium text-slate-600 transition-colors duration-150;
+  @apply flex items-center gap-3 w-full rounded-xl px-3 py-2.5 text-sm font-medium transition-colors duration-150 cursor-pointer;
+
+  color: var(--color-secondary);
 }
 
 .navbar-dropdown-item:hover {
-  @apply bg-blue-50 text-blue-600;
+  background-color: var(--color-ice);
+  color: var(--color-primary);
 }
 
 .navbar-dropdown-item-active {
-  @apply bg-blue-50 text-blue-600;
+  background-color: var(--color-primary-soft);
+  color: var(--color-primary);
 }
 
 .navbar-dropdown-item svg {
@@ -53,19 +81,31 @@
 }
 
 .navbar-dropdown-divider {
-  @apply my-2 h-px bg-slate-200;
+  @apply my-1.5 h-px;
+
+  background-color: var(--color-border);
 }
 
 .navbar-dropdown-danger {
-  @apply text-red-500;
+  color: var(--color-danger);
 }
 
 .navbar-dropdown-danger:hover {
-  @apply bg-red-50 text-red-600;
+  background-color: var(--color-danger-soft);
+  color: var(--color-danger);
 }
 
 .navbar-dropdown-wrapper {
   @apply relative;
+}
+
+.navbar-dropdown-wrapper::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 100%;
+  height: 8px;
 }
 
 .navbar-dropdown-wrapper .navbar-dropdown {
@@ -77,18 +117,26 @@
     visibility 150ms ease;
 }
 
-.navbar-dropdown-wrapper:hover .navbar-dropdown {
+.navbar-dropdown-wrapper:hover .navbar-dropdown,
+.navbar-dropdown-wrapper:focus-within .navbar-dropdown {
   @apply visible opacity-100 translate-y-0 pointer-events-auto;
 }
 
 .navbar-account {
-  @apply inline-flex items-center gap-2 h-10 px-3 rounded-xl border border-transparent text-sm font-medium text-slate-600 transition-all duration-150;
+  @apply inline-flex items-center gap-2.5 h-10 px-3 rounded-xl border text-sm font-medium transition-all duration-150 cursor-pointer;
+
+  background-color: var(--color-surface);
+  border-color: var(--color-border);
+  color: var(--color-heading);
 }
 
 .navbar-account:hover {
-  @apply bg-slate-50 text-slate-800;
+  border-color: var(--color-border-accent);
+  background-color: var(--color-ice);
 }
 
 .navbar-account-active {
-  @apply bg-blue-50 text-blue-600 border-blue-100;
+  background-color: var(--color-primary-soft);
+  border-color: var(--color-border-accent);
+  color: var(--color-primary);
 }

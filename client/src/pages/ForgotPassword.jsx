@@ -1,10 +1,11 @@
 // client/src/pages/ForgotPassword.jsx
 
-// Renders the two-step email OTP password reset flow.
+// Renders the two-step email OTP password reset flow with step progress indicators.
 // Requests a 6-digit code via email, then verifies the OTP to set a new password.
 
 import { useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
+import { CheckCircle2 } from "lucide-react";
 
 import AuthLayout from "../components/AuthLayout";
 import apiClient from "../utils/apiClient";
@@ -12,6 +13,12 @@ import {
   validateForgotPasswordForm,
   validateResetPasswordForm,
 } from "../utils/auth/authValidation";
+
+const STEPS = [
+  { key: "request", label: "1. Email" },
+  { key: "verify", label: "2. Verify OTP" },
+  { key: "done", label: "3. Done" },
+];
 
 export default function ForgotPassword() {
   const navigate = useNavigate();
@@ -108,6 +115,8 @@ export default function ForgotPassword() {
     }
   }
 
+  const activeStepIndex = STEPS.findIndex((item) => item.key === step);
+
   return (
     <AuthLayout
       title="Reset Password"
@@ -119,49 +128,74 @@ export default function ForgotPassword() {
             : "Your password has been updated."
       }
     >
-      {error && (
-        <div className="mb-4 rounded-lg border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-600">
-          {error}
-        </div>
-      )}
+      {/* Compact step progress strip */}
+      <div className="mb-6 grid grid-cols-3 gap-2">
+        {STEPS.map((item, index) => {
+          const completed = index < activeStepIndex;
+          const active = index === activeStepIndex;
+
+          return (
+            <div
+              key={item.key}
+              className={`rounded-xl border px-2.5 py-2 text-center text-xs font-semibold transition-colors ${
+                active
+                  ? "border-blue-600 bg-blue-50 text-blue-700 dark:border-blue-500 dark:bg-blue-500/15 dark:text-blue-300"
+                  : completed
+                    ? "border-sky-200 bg-sky-50 text-sky-700 dark:border-sky-500/30 dark:bg-sky-500/10 dark:text-sky-300"
+                    : "border-slate-200 bg-slate-50 text-slate-400 dark:border-slate-700 dark:bg-slate-900/50 dark:text-slate-500"
+              }`}
+            >
+              {item.label}
+            </div>
+          );
+        })}
+      </div>
+
+      {error && <div className="alert alert-danger mb-4">{error}</div>}
 
       {info && (
-        <div className="mb-4 rounded-lg border border-sky-200 bg-sky-50 px-4 py-3 text-sm text-sky-700">
+        <div className="mb-4 rounded-2xl border border-sky-200 bg-sky-50 px-4 py-3 text-sm text-sky-800 dark:border-sky-500/30 dark:bg-sky-500/10 dark:text-sky-200">
           {info}
         </div>
       )}
 
       {step === "request" && (
-        <form onSubmit={handleRequestOtp} className="space-y-5">
+        <form onSubmit={handleRequestOtp} className="space-y-4">
           <div>
+            <label htmlFor="forgot-email" className="mb-1.5 block">
+              Account Email
+            </label>
             <input
+              id="forgot-email"
               name="email"
               type="email"
               value={email}
               onChange={(event) => setEmail(event.target.value)}
-              placeholder="Account Email"
+              placeholder="you@example.com"
               className="input"
               autoComplete="email"
               required
             />
             {fieldErrors.email && (
-              <p className="mt-1 text-sm text-red-600">{fieldErrors.email}</p>
+              <p className="mt-1 text-xs font-medium text-rose-600 dark:text-rose-400">
+                {fieldErrors.email}
+              </p>
             )}
           </div>
 
           <button
             type="submit"
             disabled={loading}
-            className="btn-primary w-full py-3 disabled:opacity-60"
+            className="btn-primary w-full disabled:opacity-60"
           >
             {loading ? "Sending code..." : "Send 6-Digit Code"}
           </button>
 
-          <p className="text-center text-sm text-slate-600">
+          <p className="pt-1 text-center text-sm text-slate-600 dark:text-slate-400">
             Remembered your password?
             <Link
               to="/login"
-              className="ml-1 font-medium text-sky-600 hover:underline"
+              className="ml-1 font-semibold text-blue-600 hover:underline dark:text-sky-400"
             >
               Back to Login
             </Link>
@@ -172,7 +206,11 @@ export default function ForgotPassword() {
       {step === "verify" && (
         <form onSubmit={handleResetPassword} className="space-y-4">
           <div>
+            <label htmlFor="reset-otp" className="mb-1.5 block">
+              6-Digit Reset Code
+            </label>
             <input
+              id="reset-otp"
               name="otp"
               type="text"
               inputMode="numeric"
@@ -181,47 +219,57 @@ export default function ForgotPassword() {
               onChange={(event) =>
                 setOtp(event.target.value.replace(/\D/g, "").slice(0, 6))
               }
-              placeholder="6-Digit Reset Code"
-              className="input tracking-widest"
+              placeholder="000000"
+              className="input text-center font-mono text-lg tracking-[0.35em]"
               autoComplete="one-time-code"
               required
             />
             {fieldErrors.otp && (
-              <p className="mt-1 text-sm text-red-600">{fieldErrors.otp}</p>
+              <p className="mt-1 text-xs font-medium text-rose-600 dark:text-rose-400">
+                {fieldErrors.otp}
+              </p>
             )}
           </div>
 
           <div>
+            <label htmlFor="reset-new-password" className="mb-1.5 block">
+              New Password
+            </label>
             <input
+              id="reset-new-password"
               name="newPassword"
               type="password"
               value={newPassword}
               onChange={(event) => setNewPassword(event.target.value)}
-              placeholder="New Password (min 8 characters)"
+              placeholder="Minimum 8 characters"
               className="input"
               autoComplete="new-password"
               required
             />
             {fieldErrors.newPassword && (
-              <p className="mt-1 text-sm text-red-600">
+              <p className="mt-1 text-xs font-medium text-rose-600 dark:text-rose-400">
                 {fieldErrors.newPassword}
               </p>
             )}
           </div>
 
           <div>
+            <label htmlFor="reset-confirm-password" className="mb-1.5 block">
+              Confirm New Password
+            </label>
             <input
+              id="reset-confirm-password"
               name="confirmPassword"
               type="password"
               value={confirmPassword}
               onChange={(event) => setConfirmPassword(event.target.value)}
-              placeholder="Confirm New Password"
+              placeholder="Re-enter new password"
               className="input"
               autoComplete="new-password"
               required
             />
             {fieldErrors.confirmPassword && (
-              <p className="mt-1 text-sm text-red-600">
+              <p className="mt-1 text-xs font-medium text-rose-600 dark:text-rose-400">
                 {fieldErrors.confirmPassword}
               </p>
             )}
@@ -230,12 +278,12 @@ export default function ForgotPassword() {
           <button
             type="submit"
             disabled={loading}
-            className="btn-primary w-full py-3 disabled:opacity-60"
+            className="btn-primary w-full disabled:opacity-60"
           >
             {loading ? "Resetting password..." : "Reset Password"}
           </button>
 
-          <div className="flex items-center justify-between text-sm text-slate-600">
+          <div className="flex items-center justify-between pt-1 text-sm">
             <button
               type="button"
               onClick={() => {
@@ -243,14 +291,14 @@ export default function ForgotPassword() {
                 setError("");
                 setFieldErrors({});
               }}
-              className="font-medium text-sky-600 hover:underline"
+              className="cursor-pointer font-semibold text-blue-600 hover:underline dark:text-sky-400"
             >
               Change email / Resend
             </button>
 
             <Link
               to="/login"
-              className="font-medium text-sky-600 hover:underline"
+              className="font-semibold text-blue-600 hover:underline dark:text-sky-400"
             >
               Back to Login
             </Link>
@@ -259,11 +307,15 @@ export default function ForgotPassword() {
       )}
 
       {step === "done" && (
-        <div className="space-y-4">
+        <div className="space-y-5 py-2 text-center">
+          <div className="mx-auto flex h-14 w-14 items-center justify-center rounded-2xl bg-emerald-100 text-emerald-600 dark:bg-emerald-500/15 dark:text-emerald-400">
+            <CheckCircle2 size={30} />
+          </div>
+
           <button
             type="button"
             onClick={() => navigate("/login")}
-            className="btn-primary w-full py-3"
+            className="btn-primary w-full"
           >
             Continue to Login
           </button>
