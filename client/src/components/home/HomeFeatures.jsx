@@ -1,84 +1,111 @@
 // client/src/components/home/HomeFeatures.jsx
 
-// Renders the homepage feature overview section.
-// Defines the reusable feature metadata used by the feature cards.
+// Renders the homepage feature overview grid with subtle staggered motion.
+// Highlights MediSync capabilities across medicines, vitals, records, AI, and blood care.
 
 import {
   Brain,
+  Droplets,
   FileText,
   HeartPulse,
   Pill,
-  ShieldCheck,
   Stethoscope,
 } from "lucide-react";
 
-// Define the homepage features and their associated icons.
+import {
+  FadeInSection,
+  InteractiveCard,
+  StaggerItem,
+  StaggerList,
+} from "../motion/MotionPrimitives";
+
 const features = [
   {
     title: "Medicine Management",
-    text: "Store medicines, manage dosage schedules, and keep your treatment plan organized.",
+    text: "Track dosage schedules, durations, and medicine photos so you never miss a dose.",
     icon: Pill,
+    accent: "primary",
   },
   {
     title: "Health Tracking",
-    text: "Monitor BMI, blood pressure, and blood sugar with clear health trends.",
+    text: "Monitor BMI, blood pressure, and blood sugar over time with clear visual trends.",
     icon: HeartPulse,
+    accent: "sky",
   },
   {
-    title: "Medical Records",
-    text: "Keep prescriptions and important medical information organized securely.",
+    title: "Prescriptions & Lab OCR",
+    text: "Upload prescriptions and lab reports with AI-assisted summaries in English or বাংলা.",
     icon: FileText,
+    accent: "primary",
   },
   {
-    title: "Doctor Management",
-    text: "Manage doctors, hospitals, specialties, and important contact details.",
+    title: "Doctor Directory",
+    text: "Keep specialists, hospitals, chambers, and consultation contacts neatly organized.",
     icon: Stethoscope,
+    accent: "sky",
   },
   {
-    title: "Health Insights",
-    text: "Understand your health progress with personalized summaries.",
+    title: "AI Health Assistant",
+    text: "Ask context-aware questions about your records, medicines, and lifestyle score.",
     icon: Brain,
+    accent: "primary",
   },
   {
-    title: "Secure Records",
-    text: "Your health information stays private and connected to your account.",
-    icon: ShieldCheck,
+    title: "Urgent Blood Network",
+    text: "Search verified donors by blood group and district or post urgent blood requests.",
+    icon: Droplets,
+    accent: "urgent",
   },
 ];
 
+const ACCENT_STYLES = {
+  primary:
+    "bg-blue-50 text-blue-600 dark:bg-blue-500/15 dark:text-blue-400",
+  sky: "bg-sky-50 text-sky-600 dark:bg-sky-500/15 dark:text-sky-400",
+  urgent: "bg-rose-50 text-rose-500 dark:bg-rose-500/15 dark:text-rose-400",
+};
+
 export default function HomeFeatures() {
   return (
-    <section className="container section">
-      <div className="text-center max-w-3xl mx-auto">
-        <h2 className="page-title">
+    <FadeInSection className="container py-16 lg:py-20">
+      <div className="mx-auto max-w-2xl text-center">
+        <p className="text-xs font-semibold uppercase tracking-wider text-blue-600 dark:text-sky-400">
+          Platform Capabilities
+        </p>
+        <h2 className="mt-2 text-3xl font-bold tracking-tight text-slate-900 dark:text-slate-50 sm:text-4xl">
           Everything you need for better health management
         </h2>
-
-        <p className="mt-4 text-slate-600">
-          Organize your healthcare journey with powerful tools designed around
-          your personal medical needs.
+        <p className="mt-3 text-slate-600 dark:text-slate-300">
+          Focused tools built around everyday care, medical records, and rapid
+          emergency readiness.
         </p>
       </div>
 
-      {/* Render the responsive feature card grid. */}
-      <div className="mt-10 grid md:grid-cols-2 xl:grid-cols-3 gap-6">
+      <StaggerList className="mt-10 grid gap-5 sm:grid-cols-2 xl:grid-cols-3">
         {features.map((feature) => {
-          // Resolve the configured icon component for each feature.
           const Icon = feature.icon;
 
           return (
-            <div key={feature.title} className="card">
-              <div className="icon-wrapper mb-5">
-                <Icon size={22} className="text-blue-600" />
-              </div>
+            <StaggerItem key={feature.title}>
+              <InteractiveCard className="card h-full p-6">
+                <div
+                  className={`mb-4 flex h-11 w-11 items-center justify-center rounded-xl ${ACCENT_STYLES[feature.accent]}`}
+                >
+                  <Icon size={21} strokeWidth={2} />
+                </div>
 
-              <h3 className="card-title">{feature.title}</h3>
+                <h3 className="text-lg font-semibold text-slate-900 dark:text-slate-50">
+                  {feature.title}
+                </h3>
 
-              <p className="mt-3 text-slate-600">{feature.text}</p>
-            </div>
+                <p className="mt-2 text-sm leading-relaxed text-slate-600 dark:text-slate-300">
+                  {feature.text}
+                </p>
+              </InteractiveCard>
+            </StaggerItem>
           );
         })}
-      </div>
-    </section>
+      </StaggerList>
+    </FadeInSection>
   );
 }
