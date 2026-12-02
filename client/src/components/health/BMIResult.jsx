@@ -1,50 +1,75 @@
 // client/src/components/health/BMIResult.jsx
 
-// Displays the calculated BMI value and its corresponding category.
-// Shows guidance text when a BMI value has not yet been calculated.
+// Displays the calculated BMI value and its corresponding category with gradient styling.
+// Uses semantic Light/Dark surfaces and shows guidance when no weight is entered.
 
 export default function BMIResult({ bmi }) {
   // Show calculation guidance when no BMI value is available.
   if (!bmi) {
     return (
-      <div className="border-t border-slate-200 pt-5">
-        <p className="text-slate-500">Enter your weight to calculate BMI.</p>
+      <div className="rounded-xl border border-dashed border-[var(--color-border-strong)] bg-[var(--color-surface-muted)] px-4 py-4 text-center">
+        <p className="text-sm font-medium text-[var(--color-secondary)]">
+          Enter your weight to calculate BMI.
+        </p>
 
-        <p className="text-sm text-slate-400 mt-2">
+        <p className="mt-1 text-xs text-[var(--color-muted)]">
           Healthy BMI range: 18.5 – 24.9 kg/m²
         </p>
       </div>
     );
   }
 
-  let label = "";
-  let color = "text-slate-700";
+  const numericBmi = Number(bmi);
+  let label = "Normal";
 
-  // Assign a category and display color based on the BMI value.
-  if (bmi < 18.5) {
+  // Assign a category label based on standard BMI thresholds.
+  if (numericBmi < 18.5) {
     label = "Underweight";
-    color = "text-amber-600";
-  } else if (bmi < 25) {
+  } else if (numericBmi < 25) {
     label = "Normal";
-    color = "text-green-600";
-  } else if (bmi < 30) {
+  } else if (numericBmi < 30) {
     label = "Overweight";
-    color = "text-amber-600";
   } else {
     label = "Obese";
-    color = "text-red-600";
   }
 
-  // Render the calculated BMI and its category.
+  // Map BMI into a 0-100 visual bar percentage (range 15 to 40).
+  const progressPercent = Math.min(
+    100,
+    Math.max(6, ((numericBmi - 15) / 25) * 100),
+  );
+
+  // Render the calculated BMI with a cohesive Royal Blue to Sky Blue gradient.
   return (
-    <div className="border-t border-slate-200 pt-5">
-      <p className="text-sm text-slate-500">Current BMI</p>
+    <div className="rounded-xl border border-[var(--color-border)] bg-[var(--color-surface-muted)] p-4">
+      <div className="flex items-center justify-between gap-3">
+        <div>
+          <p className="text-xs font-medium text-[var(--color-muted)]">
+            Calculated BMI
+          </p>
+          <div className="mt-1 flex items-baseline gap-1.5">
+            <span className="bg-gradient-to-r from-[#2563EB] to-[#38BDF8] bg-clip-text text-4xl font-bold tracking-tight tabular-nums text-transparent">
+              {bmi}
+            </span>
+            <span className="text-xs font-semibold text-[var(--color-muted)]">
+              kg/m²
+            </span>
+          </div>
+        </div>
 
-      <h2 className={`text-5xl font-bold mt-2 ${color}`}>{bmi}</h2>
+        <span className="rounded-full bg-[var(--color-primary-soft)] px-3 py-1 text-xs font-semibold text-[var(--color-primary)]">
+          {label}
+        </span>
+      </div>
 
-      <p className={`mt-2 font-semibold ${color}`}>{label}</p>
+      <div className="mt-3.5 h-2 w-full overflow-hidden rounded-full bg-[var(--color-border)]">
+        <div
+          className="h-full rounded-full bg-gradient-to-r from-[#2563EB] to-[#38BDF8] transition-all duration-300"
+          style={{ width: `${progressPercent}%` }}
+        />
+      </div>
 
-      <p className="text-sm text-slate-400 mt-4">
+      <p className="mt-2.5 text-xs text-[var(--color-muted)]">
         Healthy BMI range: 18.5 – 24.9 kg/m²
       </p>
     </div>

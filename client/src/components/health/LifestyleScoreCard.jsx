@@ -18,12 +18,10 @@ import { useNavigate } from "react-router-dom";
 import { formatOrdinalDate } from "../../utils/formatDateTime";
 
 function getScoreStatus(score) {
-  // Map the numeric score to its semantic status label, badge, and guidance note.
+  // Map the numeric score to its label and guidance note with a cohesive brand gradient.
   if (score >= 80) {
     return {
       label: "Excellent",
-      badgeClass: "badge-success",
-      barColor: "bg-[var(--color-success)]",
       summary: "Strong daily routines across sleep, nutrition, and activity.",
     };
   }
@@ -31,8 +29,6 @@ function getScoreStatus(score) {
   if (score >= 70) {
     return {
       label: "Very Good",
-      badgeClass: "badge-success",
-      barColor: "bg-[var(--color-success)]",
       summary: "Consistent healthy habits with room for small refinements.",
     };
   }
@@ -40,8 +36,6 @@ function getScoreStatus(score) {
   if (score >= 60) {
     return {
       label: "Good",
-      badgeClass: "badge-warning",
-      barColor: "bg-[var(--color-primary)]",
       summary: "Solid foundation—focus on consistency to reach Grade A.",
     };
   }
@@ -49,16 +43,12 @@ function getScoreStatus(score) {
   if (score >= 50) {
     return {
       label: "Needs Focus",
-      badgeClass: "badge-warning",
-      barColor: "bg-[var(--color-warning)]",
       summary: "Targeted habit tweaks in sleep, diet, or movement can help.",
     };
   }
 
   return {
     label: "Needs Attention",
-    badgeClass: "badge-danger",
-    barColor: "bg-[var(--color-danger)]",
     summary: "Review your breakdown to prioritize high-impact daily habits.",
   };
 }
@@ -138,12 +128,14 @@ export default function LifestyleScoreCard({ assessment }) {
             </div>
           </div>
 
-          <span className={`badge ${status.badgeClass}`}>{status.label}</span>
+          <span className="rounded-full bg-[var(--color-primary-soft)] px-3 py-1 text-xs font-semibold text-[var(--color-primary)]">
+            {status.label}
+          </span>
         </div>
 
         <div className="my-4 flex flex-col items-center rounded-xl border border-[var(--color-border)] bg-[var(--color-surface-muted)] px-4 py-4 text-center">
           <div className="flex items-baseline justify-center gap-1.5">
-            <span className="text-5xl font-bold tracking-tight tabular-nums text-[var(--color-heading)]">
+            <span className="bg-gradient-to-r from-[#2563EB] to-[#38BDF8] bg-clip-text text-5xl font-bold tracking-tight tabular-nums text-transparent">
               {score}
             </span>
             <span className="text-base font-semibold text-[var(--color-muted)]">
@@ -168,7 +160,7 @@ export default function LifestyleScoreCard({ assessment }) {
 
             <div className="h-2.5 w-full overflow-hidden rounded-full bg-[var(--color-border)]">
               <div
-                className={`h-full rounded-full transition-all duration-300 ${status.barColor}`}
+                className="h-full rounded-full bg-gradient-to-r from-[#2563EB] to-[#38BDF8] transition-all duration-300"
                 style={{
                   width: `${Math.min(100, Math.max(0, score))}%`,
                 }}

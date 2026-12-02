@@ -1,6 +1,6 @@
-// client/src/components/health/BloodPressureChart.jsx
+// client/src/components/health/charts/BloodPressureChart.jsx
 
-// Renders the latest blood pressure readings as a line chart.
+// Renders the latest blood pressure readings as a dark-mode-aware Chart.js line chart.
 // Filters blood pressure logs and displays systolic and diastolic values.
 
 import {
@@ -15,6 +15,12 @@ import {
 import { Line } from "react-chartjs-2";
 import { HeartPulse, Activity } from "lucide-react";
 
+import { useTheme } from "../../../context/ThemeContext";
+import {
+  buildBaseChartOptions,
+  getChartPalette,
+} from "../../../utils/health/chartTheme";
+
 // Register the Chart.js components required by the line chart.
 ChartJS.register(
   CategoryScale,
@@ -26,7 +32,10 @@ ChartJS.register(
 );
 
 export default function BloodPressureChart({ logs }) {
-  // Keep only blood pressure records and limit the chart to the latest ten.
+  const { isDark } = useTheme();
+  const palette = getChartPalette(isDark);
+
+  // Keep only blood pressure records and limit the chart to the latest seven.
   const bpLogs = logs.filter((log) => log.type === "bp").slice(-7);
 
   // Build chart labels and datasets from the filtered blood pressure records.
@@ -34,47 +43,58 @@ export default function BloodPressureChart({ logs }) {
     labels: bpLogs.map((log) => new Date(log.createdAt).toLocaleDateString()),
     datasets: [
       {
-        label: "Systolic",
+        label: "Systolic (mmHg)",
         data: bpLogs.map((log) => log.High),
-        borderColor: "#2563EB",
-        backgroundColor: "#2563EB33",
-        tension: 0.2,
+        borderColor: palette.danger,
+        backgroundColor: palette.dangerFill,
+        tension: 0.25,
+        pointRadius: 4,
+        pointHoverRadius: 6,
       },
       {
-        label: "Diastolic",
+        label: "Diastolic (mmHg)",
         data: bpLogs.map((log) => log.Low),
-        borderColor: "#16A34A",
-        backgroundColor: "#16A34A33",
-        tension: 0.2,
+        borderColor: palette.primary,
+        backgroundColor: palette.primaryFill,
+        tension: 0.25,
+        pointRadius: 4,
+        pointHoverRadius: 6,
       },
     ],
   };
 
-  return (
-    <div className="card">
-      <div className="flex items-center gap-3 mb-6">
-        <HeartPulse size={22} className="text-blue-600" />
+  const chartOptions = buildBaseChartOptions(isDark, {
+    yTitle: "mmHg",
+  });
 
-        <h3 className="card-title">Blood Pressure Chart (Last 10 Entries)</h3>
+  return (
+    <div className="card flex flex-col justify-between">
+      <div className="mb-5 flex items-center gap-3">
+        <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-[var(--color-danger-soft)] text-[var(--color-danger)]">
+          <HeartPulse size={20} />
+        </div>
+
+        <div>
+          <h3 className="text-base font-semibold text-[var(--color-heading)]">
+            Blood Pressure History
+          </h3>
+          <p className="text-xs text-[var(--color-muted)]">
+            Latest 7 recorded systolic & diastolic entries
+          </p>
+        </div>
       </div>
 
       {bpLogs.length === 0 ? (
-        <div className="h-72 flex flex-col items-center justify-center text-center">
-          <Activity size={40} className="text-slate-300" />
+        <div className="flex h-72 flex-col items-center justify-center rounded-xl border border-dashed border-[var(--color-border-strong)] bg-[var(--color-surface-muted)] px-4 text-center">
+          <Activity size={36} className="text-[var(--color-muted)] opacity-60" />
 
-          <p className="mt-4 text-slate-500">
-            No blood pressure records available.
+          <p className="mt-3 text-sm font-medium text-[var(--color-muted)]">
+            No blood pressure records available yet.
           </p>
         </div>
       ) : (
-        <div className="h-90">
-          <Line
-            data={chartData}
-            options={{
-              responsive: true,
-              maintainAspectRatio: false,
-            }}
-          />
+        <div className="h-80">
+          <Line data={chartData} options={chartOptions} />
         </div>
       )}
     </div>
