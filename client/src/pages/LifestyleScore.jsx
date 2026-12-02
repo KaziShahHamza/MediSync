@@ -1,13 +1,17 @@
 // client/src/pages/LifestyleScore.jsx
 
-// Renders the MediSync lifestyle assessment page.
-// Organizes the questionnaire and assessment information into a responsive two-column layout.
+// Renders the MediSync lifestyle assessment page in a single unified flow.
+// Combines stepped category questions, live score sidebar, breakdown, and saved history.
 
 import { useAuth } from "../context/AuthContext";
 import { useLifestyle } from "../context/LifestyleContext";
 
 import useLifestyleAssessment from "../hooks/useLifestyleAssessment";
 
+import {
+  FadeInSection,
+  PageTransition,
+} from "../components/motion/MotionPrimitives";
 import LifestyleHeader from "../components/lifestyle/LifestyleHeader";
 import { StickyScoreBar } from "../components/lifestyle/ScoreHeader";
 import { Questionnaire } from "../components/lifestyle/QuestionnaireSection";
@@ -20,7 +24,7 @@ import AssessmentHistory from "../components/lifestyle/assessment/AssessmentHist
 
 import { QUESTIONS } from "../data/lifestyleQuestions";
 
-// Provides the complete lifestyle assessment workflow.
+// Provides the complete lifestyle assessment workflow on one cohesive page.
 export default function LifestyleScore() {
   const { user } = useAuth();
 
@@ -52,99 +56,78 @@ export default function LifestyleScore() {
     saveAssessment,
   });
 
+  const scrollToBreakdown = () => {
+    document
+      .getElementById("lifestyle-breakdown")
+      ?.scrollIntoView({ behavior: "smooth", block: "start" });
+  };
+
   return (
-    <main className="container page">
+    <PageTransition className="container py-5 sm:py-6 space-y-7">
       <LifestyleHeader />
 
-      {/* Responsive assessment workspace with questions and supporting information. */}
-      <div className="grid items-start gap-6 lg:grid-cols-[minmax(0,1fr)_minmax(320px,0.8fr)] lg:gap-8">
-        {/* Main questionnaire column. */}
+      {/* Questionnaire and sticky live score/controls sidebar. */}
+      <div className="grid items-start gap-6 lg:grid-cols-[minmax(0,1fr)_340px]">
         <div className="min-w-0">
-          <section>
-            <div className="mb-6">
-              <div className="card">
-                <div className="card-content">
-                  <p className="small-label">Lifestyle Assessment</p>
-
-                  <h2 className="section-title mt-2">
-                    Complete your assessment
-                  </h2>
-
-                  <p className="mt-3 max-w-3xl text-sm leading-6 text-slate-600">
-                    Answer the questions based on your usual daily habits.
-                    Select the options that best describe your lifestyle.
-                  </p>
-                </div>
-              </div>
-            </div>
-
-            {/* Displays the interactive lifestyle questionnaire. */}
-            <Questionnaire
-              categories={categories}
-              questions={QUESTIONS}
-              answers={answers}
-              categoryResults={categoryResults}
-              showScoring={showScoring}
-              onAnswerChange={handleAnswerChange}
-            />
-          </section>
+          <Questionnaire
+            categories={categories}
+            questions={QUESTIONS}
+            answers={answers}
+            categoryResults={categoryResults}
+            showScoring={showScoring}
+            onAnswerChange={handleAnswerChange}
+            onViewBreakdown={scrollToBreakdown}
+          />
         </div>
 
-        {/* Supporting assessment information column. */}
-        <aside className="min-w-0 lg:sticky lg:top-24">
-          <div className="space-y-6">
-            {/* Displays assessment progress and current score. */}
-            <section>
-              <StickyScoreBar
-                totalScore={totalScore}
-                grade={grade}
-                answeredCount={answeredCount}
-                totalQuestions={QUESTIONS.length}
-              />
-            </section>
+        <aside className="min-w-0 space-y-5 lg:sticky lg:top-24">
+          <StickyScoreBar
+            totalScore={totalScore}
+            grade={grade}
+            answeredCount={answeredCount}
+            totalQuestions={QUESTIONS.length}
+          />
 
-            {/* Displays calculated assessment results and feedback. */}
-            <section>
-              <AssessmentResult
-                totalScore={totalScore}
-                grade={grade}
-                feedback={feedback}
-                categoryResults={categoryResults}
-              />
-            </section>
-
-            {/* Displays the score grading reference. */}
-            <section>
-              <GradeReference />
-            </section>
-
-            {/* Provides assessment saving and reset controls. */}
-            <section>
-              <AssessmentControls
-                user={user}
-                saving={saving}
-                showScoring={showScoring}
-                saveMessage={saveMessage}
-                saveError={saveError}
-                lifestyleError={lifestyleError}
-                onShowScoringChange={setShowScoring}
-                onSave={handleSaveAssessment}
-                onReset={resetAssessment}
-              />
-            </section>
-
-            {/* Displays saved assessment history for authenticated users. */}
-            {user && (
-              <section>
-                <AssessmentHistory
-                  latestAssessment={latestAssessment}
-                  assessments={assessments}
-                />
-              </section>
-            )}
-          </div>
+          <AssessmentControls
+            user={user}
+            saving={saving}
+            showScoring={showScoring}
+            saveMessage={saveMessage}
+            saveError={saveError}
+            lifestyleError={lifestyleError}
+            onShowScoringChange={setShowScoring}
+            onSave={handleSaveAssessment}
+            onReset={resetAssessment}
+          />
         </aside>
       </div>
-    </main>
+
+      {/* Breakdown (left) and Saved History (right) aligned to the desktop two-column grid. */}
+      <FadeInSection
+        className={`grid items-start gap-6 ${
+          user ? "lg:grid-cols-[minmax(0,1fr)_340px]" : ""
+        }`}
+      >
+        <div id="lifestyle-breakdown" className="min-w-0 scroll-mt-24 space-y-6">
+          <AssessmentResult
+            totalScore={totalScore}
+            grade={grade}
+            feedback={feedback}
+            categoryResults={categoryResults}
+          />
+
+          <GradeReference />
+        </div>
+
+        {user && (
+          <div className="min-w-0">
+            <AssessmentHistory
+              latestAssessment={latestAssessment}
+              assessments={assessments}
+            />
+          </div>
+        )}
+      </FadeInSection>
+    </PageTransition>
   );
 }

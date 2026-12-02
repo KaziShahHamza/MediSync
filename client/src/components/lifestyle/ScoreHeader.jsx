@@ -1,28 +1,9 @@
 // client/src/components/lifestyle/ScoreHeader.jsx
 
-// Displays the lifestyle assessment introduction and live score progress.
-// Provides the reusable sticky score bar for questionnaire progress.
+// Displays the live lifestyle score, grade badge, and completion progress bar.
+// Uses semantic Light/Dark tokens and a restrained Royal Blue to Sky Blue gradient.
 
-import { Activity } from "lucide-react";
-
-// Renders the static introductory information for the assessment.
-export default function Header() {
-  return (
-    <header className="card">
-      <div className="card-content">
-        <p className="small-label">MediSync Lifestyle Assessment</p>
-
-        <h2 className="section-title mt-2">Lifestyle Score</h2>
-
-        <p className="text-sm leading-6 text-slate-600 mt-3 max-w-3xl">
-          Complete the questionnaire based on your usual daily habits. Your
-          score is a lifestyle indicator and is not a medical diagnosis or
-          clinical health assessment.
-        </p>
-      </div>
-    </header>
-  );
-}
+import { Trophy } from "lucide-react";
 
 // Renders the live score, grade, and questionnaire completion progress.
 export function StickyScoreBar({
@@ -31,58 +12,59 @@ export function StickyScoreBar({
   answeredCount,
   totalQuestions,
 }) {
-  // Clamps the displayed score to the expected 0–100 assessment range.
+  // Clamps the displayed score to the expected 0-100 assessment range.
   const safeScore = Math.max(0, Math.min(100, Number(totalScore) || 0));
+  const completionPct =
+    totalQuestions > 0 ? Math.round((answeredCount / totalQuestions) * 100) : 0;
 
   return (
     <section className="card">
-      <div className="card-content">
-        <div className="flex items-center justify-between gap-6">
-          <div>
-            <p className="small-label">Current Lifestyle Score</p>
+      <div className="flex items-center justify-between gap-4">
+        <div>
+          <p className="text-xs font-semibold text-[var(--color-muted)]">
+            Live Lifestyle Score
+          </p>
 
-            <div className="flex items-baseline gap-2 mt-1">
-              <span className="text-4xl sm:text-5xl font-bold text-slate-900">
-                {safeScore}
-              </span>
-
-              <span className="text-sm text-slate-500">/ 100</span>
-            </div>
-          </div>
-
-          <div className="text-right">
-            <p className="small-label">Grade</p>
-
-            <span className="inline-flex items-center justify-center min-w-14 h-10 px-3 rounded-xl bg-blue-50 text-blue-700 text-xl font-bold mt-1">
-              {grade}
+          <div className="mt-1 flex items-baseline gap-1.5">
+            <span className="bg-gradient-to-r from-[#2563EB] to-[#38BDF8] bg-clip-text text-4xl font-bold tracking-tight tabular-nums text-transparent sm:text-5xl">
+              {safeScore}
+            </span>
+            <span className="text-sm font-semibold text-[var(--color-muted)]">
+              / 100
             </span>
           </div>
         </div>
 
-        {/* Provides an accessible visual representation of the current score. */}
-        <div className="mt-6">
+        <div className="inline-flex items-center gap-1.5 rounded-xl bg-[var(--color-primary-soft)] px-3.5 py-2 text-sm font-bold text-[var(--color-primary)]">
+          <Trophy size={15} />
+          <span>Grade {grade}</span>
+        </div>
+      </div>
+
+      {/* Accessible gradient progress bar for the current score. */}
+      <div className="mt-5">
+        <div
+          className="h-2.5 overflow-hidden rounded-full bg-[var(--color-border)]"
+          role="progressbar"
+          aria-valuenow={safeScore}
+          aria-valuemin="0"
+          aria-valuemax="100"
+        >
           <div
-            className="h-2.5 rounded-full bg-slate-100 overflow-hidden"
-            role="progressbar"
-            aria-valuenow={safeScore}
-            aria-valuemin="0"
-            aria-valuemax="100"
-          >
-            <div
-              className="h-full rounded-full bg-blue-600 transition-all duration-300"
-              style={{ width: `${safeScore}%` }}
-            />
-          </div>
+            className="h-full rounded-full bg-gradient-to-r from-[#2563EB] to-[#38BDF8] transition-all duration-300"
+            style={{ width: `${safeScore}%` }}
+          />
         </div>
+      </div>
 
-        {/* Displays the number of completed questions against the total. */}
-        <div className="flex items-center justify-between mt-3">
-          <span className="text-xs text-slate-500">Assessment progress</span>
-
-          <span className="text-xs font-medium text-slate-600">
-            {answeredCount} of {totalQuestions} questions answered
-          </span>
-        </div>
+      {/* Displays the number of completed questions against the total. */}
+      <div className="mt-3 flex items-center justify-between text-xs text-[var(--color-muted)]">
+        <span>
+          {answeredCount} of {totalQuestions} answered
+        </span>
+        <span className="font-semibold tabular-nums text-[var(--color-heading)]">
+          {completionPct}%
+        </span>
       </div>
     </section>
   );

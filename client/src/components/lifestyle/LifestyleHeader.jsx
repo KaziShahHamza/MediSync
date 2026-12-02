@@ -1,28 +1,26 @@
 // client/src/components/lifestyle/LifestyleHeader.jsx
 
-// Provides the main header layout for the lifestyle assessment page.
-// Displays the page title, icon, and introductory description.
+// Renders the compact lifestyle page header with title, icon, and description.
+// Uses semantic Light/Dark surfaces matching the Dashboard and Health headers.
 
 import { Activity } from "lucide-react";
 
-// Renders the lifestyle page heading and introductory text.
 export default function LifestyleHeader() {
-  // Groups the title and description into the shared page header layout.
   return (
-    <section className="page-header">
-      <div>
-        <div className="flex items-center gap-3">
-          <div className="icon-wrapper">
-            <Activity size={24} className="text-blue-600" />
-          </div>
-
-          <h1 className="page-title">Lifestyle Score</h1>
+    <section className="rounded-2xl border border-[var(--color-border)] bg-[var(--color-surface)] p-4 shadow-[var(--shadow-card)] sm:px-6 sm:py-5">
+      <div className="flex items-center gap-3.5">
+        <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-[var(--color-primary-soft)] text-[var(--color-primary)]">
+          <Activity size={22} />
         </div>
 
-        <p className="mt-3 text-slate-600">
-          Assess your daily habits and understand how they contribute to your
-          overall lifestyle health.
-        </p>
+        <div className="min-w-0">
+          <h1 className="text-xl font-bold tracking-tight text-[var(--color-heading)] sm:text-2xl">
+            Lifestyle Score
+          </h1>
+          <p className="truncate text-xs text-[var(--color-muted)] sm:text-sm">
+            Assess daily habits and track how they shape your overall health.
+          </p>
+        </div>
       </div>
     </section>
   );

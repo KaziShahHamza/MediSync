@@ -1,9 +1,9 @@
-// client/src/components/lifestyle/AssessmentResults.jsx
+// client/src/components/lifestyle/assessment/AssessmentResults.jsx
 
-// Displays lifestyle assessment results with category scores and feedback.
-// Provides the score classification reference used by the lifestyle page.
+// Displays lifestyle assessment breakdown, category scores, and personalized feedback.
+// Uses semantic Light/Dark tokens and Royal Blue to Sky Blue gradient visuals.
 
-import { Activity, CheckCircle2 } from "lucide-react";
+import { Activity, CheckCircle2, Trophy } from "lucide-react";
 
 // Renders the overall assessment score and category breakdown.
 export function AssessmentResult({
@@ -16,98 +16,103 @@ export function AssessmentResult({
   const categoryEntries = Object.entries(categoryResults || {});
 
   return (
-    <section className="card">
-      <div className="card-header">
-        <div className="flex flex-col gap-5 sm:flex-row sm:items-start sm:justify-between sm:gap-6">
+    <section className="card space-y-6">
+      <div className="flex flex-col justify-between gap-5 border-b border-[var(--color-border)] pb-5 sm:flex-row sm:items-center">
+        <div className="flex items-start gap-3.5">
+          <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-[var(--color-primary-soft)] text-[var(--color-primary)]">
+            <Activity size={21} />
+          </div>
+
           <div>
-            <div className="flex items-center gap-3">
-              <div className="icon-wrapper">
-                <Activity size={22} className="text-blue-600" />
-              </div>
-
-              <h2 className="section-title">Assessment Result</h2>
-            </div>
-
-            <p className="text-sm text-slate-500 mt-3 max-w-2xl">
-              Your score reflects your lifestyle habits across the assessed
-              health categories. It is an indicator of daily habits, not a
-              medical diagnosis.
+            <h2 className="text-lg font-bold text-[var(--color-heading)] sm:text-xl">
+              Assessment Breakdown
+            </h2>
+            <p className="mt-1 max-w-2xl text-xs text-[var(--color-muted)] sm:text-sm">
+              Your score reflects your daily lifestyle habits across each health
+              category. It is a wellness indicator, not a medical diagnosis.
             </p>
           </div>
+        </div>
 
-          <div className="text-left sm:text-right shrink-0">
-            <p className="small-label">Total Score</p>
-
-            <div className="flex items-baseline justify-start sm:justify-end gap-1 mt-1">
-              <strong className="text-4xl font-bold text-slate-900">
+        <div className="flex items-center gap-4 rounded-xl border border-[var(--color-border)] bg-[var(--color-surface-muted)] px-4 py-3 sm:shrink-0">
+          <div>
+            <p className="text-[11px] font-semibold text-[var(--color-muted)]">
+              Total Score
+            </p>
+            <div className="flex items-baseline gap-1">
+              <strong className="bg-gradient-to-r from-[#2563EB] to-[#38BDF8] bg-clip-text text-3xl font-bold tabular-nums text-transparent">
                 {totalScore}
               </strong>
-
-              <span className="text-sm text-slate-500">/ 100</span>
+              <span className="text-xs font-medium text-[var(--color-muted)]">
+                / 100
+              </span>
             </div>
-
-            <span className="badge badge-success mt-2 inline-flex">
-              Grade {grade}
-            </span>
           </div>
+
+          <span className="inline-flex items-center gap-1 rounded-full bg-[var(--color-primary-soft)] px-3 py-1 text-xs font-bold text-[var(--color-primary)]">
+            <Trophy size={13} />
+            Grade {grade}
+          </span>
         </div>
       </div>
 
-      <div className="card-content">
-        {/* Renders each category score and its progress percentage. */}
-        <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-4">
-          {categoryEntries.map(([category, result]) => {
-            const percentage =
-              result.max > 0
-                ? Math.round((result.score / result.max) * 100)
-                : 0;
+      {/* Renders each category score and its gradient progress bar. */}
+      <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+        {categoryEntries.map(([category, result]) => {
+          const percentage =
+            result.max > 0 ? Math.round((result.score / result.max) * 100) : 0;
+          const safePercentage = Math.min(100, Math.max(0, percentage));
 
-            const safePercentage = Math.min(100, Math.max(0, percentage));
+          return (
+            <div
+              key={category}
+              className="rounded-xl border border-[var(--color-border)] bg-[var(--color-surface-muted)] p-4"
+            >
+              <div className="flex items-start justify-between gap-3">
+                <p className="text-sm font-semibold text-[var(--color-heading)]">
+                  {category}
+                </p>
 
-            return (
-              <div
-                key={category}
-                className="rounded-xl border border-slate-200 bg-slate-50 p-4"
-              >
-                <div className="flex items-start justify-between gap-3">
-                  <p className="text-sm font-medium text-slate-700">
-                    {category}
-                  </p>
+                <CheckCircle2
+                  size={17}
+                  className="shrink-0 text-[var(--color-primary)]"
+                />
+              </div>
 
-                  <CheckCircle2 size={18} className="text-blue-600 shrink-0" />
-                </div>
-
-                <div className="flex items-baseline gap-1 mt-4">
-                  <strong className="text-2xl font-bold text-slate-900">
+              <div className="mt-3 flex items-baseline justify-between gap-2">
+                <div className="flex items-baseline gap-1">
+                  <strong className="text-2xl font-bold tabular-nums text-[var(--color-heading)]">
                     {result.score}
                   </strong>
-
-                  <span className="text-sm text-slate-500">/ {result.max}</span>
+                  <span className="text-xs font-medium text-[var(--color-muted)]">
+                    / {result.max}
+                  </span>
                 </div>
 
-                <div className="mt-3 h-2 rounded-full bg-slate-200 overflow-hidden">
-                  <div
-                    className="h-full rounded-full bg-blue-600 transition-all duration-300"
-                    style={{
-                      width: `${safePercentage}%`,
-                    }}
-                  />
-                </div>
-
-                <p className="text-xs text-slate-500 mt-2">
-                  {safePercentage}% of category score
-                </p>
+                <span className="text-xs font-semibold tabular-nums text-[var(--color-primary)]">
+                  {safePercentage}%
+                </span>
               </div>
-            );
-          })}
-        </div>
 
-        {/* Displays personalized feedback below the category results. */}
-        <div className="mt-6 rounded-xl border border-slate-200 bg-white p-5">
-          <p className="small-label">Feedback</p>
+              <div className="mt-2.5 h-2 overflow-hidden rounded-full bg-[var(--color-border)]">
+                <div
+                  className="h-full rounded-full bg-gradient-to-r from-[#2563EB] to-[#38BDF8] transition-all duration-300"
+                  style={{ width: `${safePercentage}%` }}
+                />
+              </div>
+            </div>
+          );
+        })}
+      </div>
 
-          <p className="text-sm leading-6 text-slate-600 mt-2">{feedback}</p>
-        </div>
+      {/* Displays personalized feedback below the category results. */}
+      <div className="rounded-xl border border-[var(--color-border)] bg-[var(--color-panel)] p-4">
+        <p className="text-xs font-semibold text-[var(--color-primary)]">
+          Personalized Feedback
+        </p>
+        <p className="mt-1.5 text-sm leading-relaxed text-[var(--color-text)]">
+          {feedback}
+        </p>
       </div>
     </section>
   );
@@ -126,35 +131,34 @@ export function GradeReference() {
 
   return (
     <section className="card">
-      <div className="card-header">
-        <h2 className="section-title">Score Classification</h2>
-
-        <p className="text-sm text-slate-500 mt-2">
-          Use these ranges to understand your overall lifestyle score.
+      <div className="mb-4">
+        <h2 className="text-base font-bold text-[var(--color-heading)] sm:text-lg">
+          Score Classification
+        </h2>
+        <p className="mt-1 text-xs text-[var(--color-muted)]">
+          Use these ranges to interpret your overall lifestyle score.
         </p>
       </div>
 
-      <div className="card-content">
-        <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-3">
-          {grades.map(([letter, range, description]) => (
-            <div
-              key={letter}
-              className="rounded-xl border border-slate-200 bg-slate-50 p-4 text-center"
-            >
-              <strong className="block text-2xl font-bold text-slate-900">
-                {letter}
-              </strong>
+      <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-5">
+        {grades.map(([letter, range, description]) => (
+          <div
+            key={letter}
+            className="rounded-xl border border-[var(--color-border)] bg-[var(--color-surface-muted)] p-3.5 text-center"
+          >
+            <strong className="block bg-gradient-to-r from-[#2563EB] to-[#38BDF8] bg-clip-text text-2xl font-bold text-transparent">
+              {letter}
+            </strong>
 
-              <span className="block text-sm font-medium text-slate-700 mt-1">
-                {range}
-              </span>
+            <span className="mt-1 block text-xs font-semibold tabular-nums text-[var(--color-heading)]">
+              {range}
+            </span>
 
-              <span className="block text-xs text-slate-500 mt-2">
-                {description}
-              </span>
-            </div>
-          ))}
-        </div>
+            <span className="mt-1 block text-[11px] text-[var(--color-muted)]">
+              {description}
+            </span>
+          </div>
+        ))}
       </div>
     </section>
   );

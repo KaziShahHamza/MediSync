@@ -1,6 +1,6 @@
-// client/src/components/lifestyle/QuestionnaireItem.jsx
+// client/src/components/lifestyle/QuestionItem.jsx
 
-// Renders an individual lifestyle questionnaire item.
+// Renders an individual lifestyle questionnaire item with theme-aware option cards.
 // Handles single and multiple selections and optional score visibility.
 
 // Formats a score value with a positive sign when appropriate.
@@ -56,18 +56,14 @@ export function QuestionItem({
   const selectedValue = answers[question.id];
   const isMulti = question.type === "multi";
   const maxSelections = question.maxSelections ?? 3;
-
   const selectedCount = Array.isArray(selectedValue) ? selectedValue.length : 0;
-
   const selectionLimitReached = isMulti && selectedCount >= maxSelections;
-
   const selectedPoints = getSelectedPoints(question, selectedValue);
 
   // Handles adding and removing single or multiple answer selections.
   const handleOptionChange = (optionLabel) => {
     if (isMulti) {
       const currentValues = Array.isArray(selectedValue) ? selectedValue : [];
-
       const isSelected = currentValues.includes(optionLabel);
 
       if (isSelected) {
@@ -83,7 +79,6 @@ export function QuestionItem({
       }
 
       onAnswerChange(question.id, [...currentValues, optionLabel]);
-
       return;
     }
 
@@ -91,19 +86,21 @@ export function QuestionItem({
   };
 
   return (
-    <div className="py-7 first:pt-0 last:pb-0">
-      <div className="flex items-start justify-between gap-5">
+    <div className="py-6 first:pt-0 last:pb-0">
+      <div className="flex items-start justify-between gap-4">
         <div>
-          <h3 className="font-semibold text-slate-900 leading-6">
+          <h3 className="text-sm font-semibold leading-6 text-[var(--color-heading)] sm:text-base">
             {index + 1}. {question.question}
           </h3>
 
           {question.subtext && (
-            <p className="text-sm text-slate-500 mt-2">{question.subtext}</p>
+            <p className="mt-1 text-xs text-[var(--color-muted)] sm:text-sm">
+              {question.subtext}
+            </p>
           )}
 
           {isMulti && (
-            <p className="text-xs text-slate-500 mt-2">
+            <p className="mt-1.5 text-xs font-medium text-[var(--color-primary)]">
               {selectedCount > 0
                 ? `${selectedCount} of ${maxSelections} selected`
                 : `Select up to ${maxSelections} options`}
@@ -112,16 +109,16 @@ export function QuestionItem({
         </div>
 
         {selectedPoints && (
-          <span className="badge badge-success shrink-0">
+          <span className="shrink-0 rounded-full bg-[var(--color-primary-soft)] px-2.5 py-1 text-xs font-semibold text-[var(--color-primary)]">
             {isMulti
-              ? `${formatPoints(selectedPoints.totalPoints)} selected`
-              : `${formatPoints(selectedPoints.totalPoints)} points`}
+              ? `${formatPoints(selectedPoints.totalPoints)} pts`
+              : `${formatPoints(selectedPoints.totalPoints)} pts`}
           </span>
         )}
       </div>
 
       {/* Renders the available radio or checkbox answer options. */}
-      <div className="grid sm:grid-cols-2 gap-3 mt-5">
+      <div className="mt-4 grid gap-2.5 sm:grid-cols-2">
         {question.options.map((option) => {
           const isSelected = isMulti
             ? Array.isArray(selectedValue) &&
@@ -134,23 +131,17 @@ export function QuestionItem({
             <label
               key={option.label}
               htmlFor={inputId}
-              className={`
-                flex items-center justify-between gap-4
-                rounded-xl border px-4 py-3
-                cursor-pointer transition-all
-                ${
-                  isSelected
-                    ? "border-blue-500 bg-blue-50 ring-1 ring-blue-500"
-                    : "border-slate-200 bg-white hover:border-slate-300 hover:bg-slate-50"
-                }
-                ${
-                  isMulti && !isSelected && selectionLimitReached
-                    ? "cursor-not-allowed opacity-50"
-                    : ""
-                }
-              `}
+              className={`flex cursor-pointer items-center justify-between gap-3 rounded-xl border px-3.5 py-3 transition ${
+                isSelected
+                  ? "border-[var(--color-primary)] bg-[var(--color-primary-soft)] ring-1 ring-[var(--color-primary)]"
+                  : "border-[var(--color-border)] bg-[var(--color-surface-muted)] hover:border-[var(--color-border-accent)]"
+              } ${
+                isMulti && !isSelected && selectionLimitReached
+                  ? "cursor-not-allowed opacity-50"
+                  : ""
+              }`}
             >
-              <span className="flex items-center gap-3 min-w-0">
+              <span className="flex min-w-0 items-center gap-3">
                 <input
                   id={inputId}
                   type={isMulti ? "checkbox" : "radio"}
@@ -159,18 +150,27 @@ export function QuestionItem({
                   checked={isSelected}
                   disabled={isMulti && !isSelected && selectionLimitReached}
                   onChange={() => handleOptionChange(option.label)}
-                  className="h-4 w-4 shrink-0 border-slate-300 text-blue-600 focus:ring-blue-500"
+                  className="h-4 w-4 shrink-0 accent-[var(--color-primary)]"
                 />
 
-                <span className="text-sm text-slate-700">{option.label}</span>
+                <span
+                  className={`text-sm ${
+                    isSelected
+                      ? "font-semibold text-[var(--color-heading)]"
+                      : "text-[var(--color-secondary)]"
+                  }`}
+                >
+                  {option.label}
+                </span>
               </span>
 
               {showScoring && (
                 <span
-                  className={`
-                    text-sm font-semibold shrink-0
-                    ${option.points < 0 ? "text-red-600" : "text-blue-600"}
-                  `}
+                  className={`shrink-0 text-xs font-semibold ${
+                    option.points < 0
+                      ? "text-[var(--color-danger)]"
+                      : "text-[var(--color-primary)]"
+                  }`}
                 >
                   {formatPoints(option.points)}
                 </span>
@@ -182,8 +182,8 @@ export function QuestionItem({
 
       {/* Explains how selected answers affect scoring when enabled. */}
       {showScoring && (
-        <div className="mt-4 rounded-xl bg-slate-50 border border-slate-200 px-4 py-3">
-          <p className="text-xs leading-5 text-slate-500">
+        <div className="mt-3 rounded-xl border border-[var(--color-border)] bg-[var(--color-surface-muted)] px-3.5 py-2.5">
+          <p className="text-xs leading-5 text-[var(--color-muted)]">
             {isMulti
               ? "Selected options are combined and contribute to this category score."
               : "The selected option contributes the displayed points to the category score."}
