@@ -1,9 +1,11 @@
 // client/src/components/ai-assistant/ChatEmptyState.jsx
 
 // Displays the welcome state for an empty assistant conversation.
-// Provides predefined health-related prompts that populate the message composer.
+// Uses semantic Light/Dark tokens, gradient icon badge, and interactive prompt cards.
 
 import { Activity, HeartPulse, MessageCircle, ShieldCheck } from "lucide-react";
+
+import { InteractiveCard } from "../motion/MotionPrimitives";
 
 const suggestions = [
   {
@@ -27,18 +29,18 @@ export default function ChatEmptyState({ onSuggestion }) {
   return (
     <div className="flex min-h-full items-center justify-center px-4 py-10 sm:px-6">
       <div className="w-full max-w-3xl text-center">
-        {/* Render the assistant introduction icon. */}
-        <div className="mx-auto flex h-14 w-14 items-center justify-center rounded-2xl bg-blue-50 text-blue-600">
-          <MessageCircle size={27} />
+        {/* Render the assistant introduction icon with brand gradient. */}
+        <div className="mx-auto flex h-14 w-14 items-center justify-center rounded-2xl bg-gradient-to-br from-[#2563EB] to-[#38BDF8] text-white shadow-sm">
+          <MessageCircle size={26} />
         </div>
 
-        <h2 className="mt-5 text-xl font-semibold text-slate-900 sm:text-2xl">
+        <h2 className="mt-5 text-xl font-bold text-[var(--color-heading)] sm:text-2xl">
           How can I help you today?
         </h2>
 
-        <p className="mx-auto mt-2 max-w-lg text-sm leading-6 text-slate-500">
-          Talk with the MediSync Health Assistant about symptoms, health
-          information, and when it may be appropriate to seek medical care.
+        <p className="mx-auto mt-2 max-w-lg text-sm leading-6 text-[var(--color-muted)]">
+          Talk with the MediSync Health Assistant about symptoms, your stored
+          health records, and when it may be appropriate to seek medical care.
         </p>
 
         {/* Render predefined prompts for common assistant use cases. */}
@@ -51,24 +53,28 @@ export default function ChatEmptyState({ onSuggestion }) {
                 key={suggestion.title}
                 type="button"
                 onClick={() => onSuggestion?.(suggestion.text)}
-                className="rounded-xl border border-slate-200 bg-white p-4 text-left transition hover:border-blue-200 hover:bg-blue-50/40 focus:outline-none focus:ring-2 focus:ring-blue-100"
+                className="block h-full text-left"
               >
-                <Icon size={19} className="text-blue-600" />
+                <InteractiveCard className="h-full rounded-2xl border border-[var(--color-border)] bg-[var(--color-surface)] p-4 shadow-2xs transition hover:border-[var(--color-border-accent)] hover:bg-[var(--color-panel)]">
+                  <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-[var(--color-primary-soft)] text-[var(--color-primary)]">
+                    <Icon size={18} />
+                  </div>
 
-                <h3 className="mt-3 text-sm font-semibold text-slate-800">
-                  {suggestion.title}
-                </h3>
+                  <h3 className="mt-3 text-sm font-semibold text-[var(--color-heading)]">
+                    {suggestion.title}
+                  </h3>
 
-                <p className="mt-1 text-xs leading-5 text-slate-500">
-                  {suggestion.text}
-                </p>
+                  <p className="mt-1 text-xs leading-5 text-[var(--color-muted)]">
+                    {suggestion.text}
+                  </p>
+                </InteractiveCard>
               </button>
             );
           })}
         </div>
 
         {/* Clarify that assistant responses are general information. */}
-        <p className="mx-auto mt-7 max-w-md text-xs leading-5 text-slate-400">
+        <p className="mx-auto mt-7 max-w-md text-xs leading-5 text-[var(--color-muted)]">
           This assistant provides general health information and does not
           replace professional medical advice.
         </p>

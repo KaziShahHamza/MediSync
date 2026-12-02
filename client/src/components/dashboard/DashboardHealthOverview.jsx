@@ -1,69 +1,186 @@
 // client/src/components/dashboard/DashboardHealthOverview.jsx
 
-// Displays the latest blood pressure, blood sugar, and BMI readings.
-// Uses reusable metric and blood sugar display components.
+// Displays the latest blood pressure, blood sugar, and BMI readings in balanced metric cards.
+// Uses top accent bars, tinted value panels, and semantic Light/Dark tokens for visual clarity.
 
-import { Activity, Droplets, HeartPulse } from "lucide-react";
+import { Activity, ArrowRight, Droplets, HeartPulse } from "lucide-react";
+import { Link } from "react-router-dom";
+
+import {
+  InteractiveCard,
+  StaggerItem,
+  StaggerList,
+} from "../motion/MotionPrimitives";
+import { formatDateAndTime } from "../../utils/formatDateTime";
+
+// Resolve the most recent timestamp from a single reading or grouped diabetes readings.
+function getLatestReadingLabel(reading, fallback) {
+  const timestamp = reading?.date || reading?.recordedAt || reading?.createdAt;
+  return timestamp ? formatDateAndTime(timestamp) : fallback;
+}
+
+function getLatestDiabetesLabel(diabetes) {
+  const dates = [
+    diabetes?.fasting?.date || diabetes?.fasting?.createdAt,
+    diabetes?.postMeal?.date || diabetes?.postMeal?.createdAt,
+    diabetes?.random?.date || diabetes?.random?.createdAt,
+  ]
+    .filter(Boolean)
+    .map((d) => new Date(d))
+    .filter((d) => !Number.isNaN(d.getTime()))
+    .sort((a, b) => b - a);
+
+  return dates.length > 0
+    ? formatDateAndTime(dates[0])
+    : "Latest reading per measurement type";
+}
 
 export default function DashboardHealthOverview({ health }) {
-  // Render the main health overview metric grid.
+  // Render the main health overview metric grid with a shortcut to full charts.
   return (
     <>
-      <div className="section-header">
+      <div className="mb-4 flex items-center justify-between gap-4">
         <h2 className="section-title">Health Overview</h2>
+
+        <Link
+          to="/health"
+          className="inline-flex items-center gap-1.5 text-sm font-semibold text-[var(--color-primary)] transition hover:text-[var(--color-primary-hover)]"
+        >
+          View Trends
+          <ArrowRight size={15} />
+        </Link>
       </div>
 
-      <div className="grid md:grid-cols-3 gap-6">
-        <HealthMetricCard
-          title="Blood Pressure"
-          value={
-            health.bloodPressure
-              ? `${health.bloodPressure.high}/${health.bloodPressure.low}`
-              : null
-          }
-          subtitle="Latest reading"
-          icon={HeartPulse}
-        />
+      <StaggerList className="grid gap-5 md:grid-cols-3">
+        <StaggerItem>
+          <HealthMetricCard
+            title="Blood Pressure"
+            badge="Vitals"
+            value={
+              health.bloodPressure
+                ? `${health.bloodPressure.high}/${health.bloodPressure.low}`
+                : null
+            }
+            unit={health.bloodPressure ? "mmHg" : null}
+            subtitle={getLatestReadingLabel(
+              health.bloodPressure,
+              "Latest systolic / diastolic reading"
+            )}
+            icon={HeartPulse}
+            tone="danger"
+          />
+        </StaggerItem>
 
-        <HealthMetricCard
-          title="Blood Sugar"
-          value={<BloodSugarValue diabetes={health.diabetes} />}
-          subtitle="Latest reading for each measurement type"
-          icon={Droplets}
-        />
+        <StaggerItem>
+          <HealthMetricCard
+            title="Blood Sugar"
+            badge="Glucose"
+            value={<BloodSugarValue diabetes={health.diabetes} />}
+            subtitle={getLatestDiabetesLabel(health.diabetes)}
+            icon={Droplets}
+            tone="accent"
+          />
+        </StaggerItem>
 
-        <HealthMetricCard
-          title="BMI"
-          value={health.bmi ? health.bmi.value : null}
-          subtitle="Latest BMI"
-          icon={Activity}
-        />
-      </div>
+        <StaggerItem>
+          <HealthMetricCard
+            title="BMI"
+            badge="Body Index"
+            value={health.bmi ? health.bmi.value : null}
+            unit={health.bmi ? "kg/m²" : null}
+            subtitle={getLatestReadingLabel(
+              health.bmi,
+              "Latest calculated body mass index"
+            )}
+            icon={Activity}
+            tone="primary"
+          />
+        </StaggerItem>
+      </StaggerList>
     </>
   );
 }
 
-// Render one reusable health metric card with its associated icon.
-function HealthMetricCard({ title, value, subtitle, icon: Icon }) {
-  // Display the metric value or a fallback when no reading exists.
+// Map semantic tones to theme-aware icon and badge styles.
+const TONE_STYLES = {
+  primary: {
+    icon: "bg-[var(--color-primary-soft)] text-[var(--color-primary)]",
+    badge: "bg-[var(--color-primary-soft)] text-[var(--color-primary)]",
+  },
+  accent: {
+    icon: "bg-[var(--color-accent-soft)] text-[var(--color-accent)]",
+    badge: "bg-[var(--color-accent-soft)] text-[var(--color-accent)]",
+  },
+  danger: {
+    icon: "bg-[var(--color-danger-soft)] text-[var(--color-danger)]",
+    badge: "bg-[var(--color-danger-soft)] text-[var(--color-danger)]",
+  },
+};
+
+// Render one balanced health metric card with centered value panel.
+function HealthMetricCard({
+  title,
+  badge,
+  value,
+  unit,
+  subtitle,
+  icon: Icon,
+  tone,
+}) {
+  const styles = TONE_STYLES[tone] || TONE_STYLES.primary;
+
   return (
-    <div className="card">
-      <div className="flex items-start justify-between">
-        <div>
-          <h3 className="text-sm font-medium text-slate-500">{title}</h3>
-
-          <div className="text-3xl font-bold text-slate-900 mt-3">
-            {value || "No data"}
+    <InteractiveCard className="card flex h-full flex-col justify-between p-5">
+      <div className="flex flex-1 flex-col justify-between">
+        <div className="flex items-center justify-between gap-3">
+          <div className="flex items-center gap-2.5">
+            <div
+              className={`flex h-9 w-9 shrink-0 items-center justify-center rounded-xl ${styles.icon}`}
+            >
+              <Icon size={18} />
+            </div>
+            <h3 className="text-sm font-semibold text-[var(--color-heading)]">
+              {title}
+            </h3>
           </div>
+
+          <span
+            className={`rounded-full px-2.5 py-0.5 text-[11px] font-semibold ${styles.badge}`}
+          >
+            {badge}
+          </span>
         </div>
 
-        <div className="icon-wrapper">
-          <Icon size={22} className="text-blue-600" />
+        <div className="my-4 flex min-h-[76px] items-center justify-center rounded-xl border border-[var(--color-border)] bg-[var(--color-surface-muted)] px-4 py-3 text-center">
+          {value ? (
+            typeof value === "string" || typeof value === "number" ? (
+              <div className="flex items-baseline justify-center gap-1.5">
+                <span className="text-3xl font-bold tracking-tight tabular-nums text-[var(--color-heading)]">
+                  {value}
+                </span>
+                {unit && (
+                  <span className="text-xs font-semibold text-[var(--color-muted)]">
+                    {unit}
+                  </span>
+                )}
+              </div>
+            ) : (
+              value
+            )
+          ) : (
+            <span className="text-sm font-medium text-[var(--color-muted)]">
+              No reading logged yet
+            </span>
+          )}
         </div>
+
+        {subtitle && (
+          <p className="text-center text-xs text-[var(--color-muted)]">
+            {subtitle}
+          </p>
+        )}
       </div>
-
-      {subtitle && <p className="mt-4 text-sm text-slate-500">{subtitle}</p>}
-    </div>
+    </InteractiveCard>
   );
 }
 
@@ -79,27 +196,33 @@ function BloodSugarValue({ diabetes }) {
 
   // Render only the blood sugar measurement types that are available.
   return (
-    <div className="space-y-2 text-base">
+    <div className="w-full space-y-1.5 text-left text-xs">
       {diabetes.fasting && (
-        <div>
-          <span className="text-sm font-medium text-slate-500">Fasting:</span>{" "}
-          {diabetes.fasting.glucose} mg/dL
+        <div className="flex items-center justify-between gap-2 rounded-lg bg-[var(--color-surface)] px-2.5 py-1.5 shadow-2xs">
+          <span className="font-medium text-[var(--color-muted)]">Fasting</span>
+          <span className="font-bold tabular-nums text-[var(--color-heading)]">
+            {diabetes.fasting.glucose} mg/dL
+          </span>
         </div>
       )}
 
       {diabetes.postMeal && (
-        <div>
-          <span className="text-sm font-medium text-slate-500">
-            2h After Meal:
-          </span>{" "}
-          {diabetes.postMeal.glucose} mg/dL
+        <div className="flex items-center justify-between gap-2 rounded-lg bg-[var(--color-surface)] px-2.5 py-1.5 shadow-2xs">
+          <span className="font-medium text-[var(--color-muted)]">
+            2h Post-Meal
+          </span>
+          <span className="font-bold tabular-nums text-[var(--color-heading)]">
+            {diabetes.postMeal.glucose} mg/dL
+          </span>
         </div>
       )}
 
       {diabetes.random && (
-        <div>
-          <span className="text-sm font-medium text-slate-500">Random:</span>{" "}
-          {diabetes.random.glucose} mg/dL
+        <div className="flex items-center justify-between gap-2 rounded-lg bg-[var(--color-surface)] px-2.5 py-1.5 shadow-2xs">
+          <span className="font-medium text-[var(--color-muted)]">Random</span>
+          <span className="font-bold tabular-nums text-[var(--color-heading)]">
+            {diabetes.random.glucose} mg/dL
+          </span>
         </div>
       )}
     </div>

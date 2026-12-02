@@ -1,7 +1,7 @@
 // client/src/components/health/charts/LifestyleScoreChart.jsx
 
 // Displays the user's latest lifestyle assessment scores over time.
-// Provides score and grade details through the Chart.js tooltip.
+// Uses dark-mode-aware Chart.js styling and shows score and grade details in tooltips.
 
 import {
   Chart as ChartJS,
@@ -15,6 +15,12 @@ import {
 import { Line } from "react-chartjs-2";
 import { Activity } from "lucide-react";
 
+import { useTheme } from "../../../context/ThemeContext";
+import {
+  buildBaseChartOptions,
+  getChartPalette,
+} from "../../../utils/health/chartTheme";
+
 // Register the Chart.js components required by the line chart.
 ChartJS.register(
   CategoryScale,
@@ -26,7 +32,10 @@ ChartJS.register(
 );
 
 export default function LifestyleScoreChart({ assessments }) {
-  // Keep dated assessments sorted chronologically and limit them to ten.
+  const { isDark } = useTheme();
+  const palette = getChartPalette(isDark);
+
+  // Keep dated assessments sorted chronologically and limit them to seven.
   const lifestyleAssessments = [...(assessments || [])]
     .filter((assessment) => assessment?.assessedAt)
     .sort((a, b) => new Date(a.assessedAt) - new Date(b.assessedAt))
@@ -43,8 +52,8 @@ export default function LifestyleScoreChart({ assessments }) {
         data: lifestyleAssessments.map(
           (assessment) => Number(assessment.totalScore) || 0,
         ),
-        borderColor: "#2563EB",
-        backgroundColor: "#2563EB33",
+        borderColor: palette.primary,
+        backgroundColor: palette.primaryFill,
         tension: 0.3,
         pointRadius: 4,
         pointHoverRadius: 6,
@@ -53,79 +62,62 @@ export default function LifestyleScoreChart({ assessments }) {
   };
 
   // Configure score range, axis labels, and assessment tooltip details.
-  const chartOptions = {
-    responsive: true,
-    maintainAspectRatio: false,
-    scales: {
-      y: {
-        min: 0,
-        max: 100,
-        ticks: {
-          stepSize: 20,
+  const chartOptions = buildBaseChartOptions(isDark, {
+    xTitle: "Assessment Date",
+    yTitle: "Score",
+    yScale: {
+      min: 0,
+      max: 100,
+    },
+    yTicks: {
+      stepSize: 20,
+    },
+    tooltip: {
+      callbacks: {
+        label: (context) => {
+          const assessment = lifestyleAssessments[context.dataIndex];
+          return `Score: ${assessment.totalScore} / 100`;
         },
-        title: {
-          display: true,
-          text: "Score",
-        },
-      },
-      x: {
-        title: {
-          display: true,
-          text: "Assessment Date",
+        afterLabel: (context) => {
+          const assessment = lifestyleAssessments[context.dataIndex];
+          return `Grade: ${assessment.grade}`;
         },
       },
     },
-    plugins: {
-      legend: {
-        display: true,
-      },
-      tooltip: {
-        callbacks: {
-          label: (context) => {
-            const assessment = lifestyleAssessments[context.dataIndex];
-
-            return `Score: ${assessment.totalScore} / 100`;
-          },
-          afterLabel: (context) => {
-            const assessment = lifestyleAssessments[context.dataIndex];
-
-            return `Grade: ${assessment.grade}`;
-          },
-        },
-      },
-    },
-  };
+  });
 
   return (
-    <div className="card">
-      <div className="flex items-center gap-3 mb-6">
-        <Activity size={22} className="text-blue-600" />
+    <div className="card flex flex-col justify-between">
+      <div className="mb-5 flex items-center gap-3">
+        <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-[var(--color-primary-soft)] text-[var(--color-primary)]">
+          <Activity size={20} />
+        </div>
 
         <div>
-          <h3 className="card-title">
-            Lifestyle Score History (Last 10 Assessments)
+          <h3 className="text-base font-semibold text-[var(--color-heading)]">
+            Lifestyle Score History
           </h3>
 
-          <p className="text-sm text-slate-500 mt-1">
-            Track how your lifestyle score changes over time.
+          <p className="text-xs text-[var(--color-muted)]">
+            Track how your lifestyle score changes over time
           </p>
         </div>
       </div>
 
       {lifestyleAssessments.length === 0 ? (
-        <div className="h-72 flex flex-col items-center justify-center text-center">
-          <Activity size={40} className="text-slate-300" />
+        <div className="flex h-72 flex-col items-center justify-center rounded-xl border border-dashed border-[var(--color-border-strong)] bg-[var(--color-surface-muted)] px-4 text-center">
+          <Activity size={36} className="text-[var(--color-muted)] opacity-60" />
 
-          <p className="mt-4 text-slate-500">
+          <p className="mt-3 text-sm font-medium text-[var(--color-muted)]">
             No lifestyle assessments available yet.
           </p>
 
-          <p className="text-sm text-slate-400 mt-1">
+          <p className="mt-1 text-xs text-[var(--color-muted)]">
             Complete and save an assessment to start tracking your score.
           </p>
         </div>
       ) : (
-        <div className="h-90">
+        <div className="h-80">
           <Line data={chartData} options={chartOptions} />
         </div>
       )}

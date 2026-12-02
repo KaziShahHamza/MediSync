@@ -43,17 +43,17 @@ Companion execution guide to [plan.md](../plan.md). Lists every planned commit w
 - [x] 6. `docs: update README.md with Resend/Brevo, Google/OTP, and demo docs and mark Phase 8 complete for PR #13` — **(Hydrogen + Low)** → *Open PR #13, then New Chat*
 
 ### Phase 9 — `feat/ui-redesign-<slice>` (Live-Review UI + Dark Mode + Motion + PDF, JS/JSX) → **PRs #14a–d**
-*(Use 1 New Chat per slice PR. No Figma/PNG/HTML preview mockups—edit the real JS/JSX pages directly, let the user review live in `npm run dev`, apply any requested tweaks, and commit once approved. Palette: Royal Blue `#2563EB`, Sky Blue `#38BDF8`, Ice Blue `#F0F9FF`, Dark Charcoal `#1E293B`, Warm Coral `#F43F5E`; Dark Mode `[data-theme="dark"]` with `#0F172A`/`#1E293B` surfaces, Light default.)*
+*(Use 1 New Chat per slice PR. No Figma/PNG/HTML preview mockups—edit the real JS/JSX pages directly, let the user review live in `npm run dev`, apply any requested tweaks, and commit once approved. Palette: Royal Blue `#2563EB`, Sky Blue `#38BDF8`, Ice Blue `#F0F9FF`, Dark Charcoal `#1E293B`, Warm Coral `#F43F5E`; Dark Mode `[data-theme="dark"]` with `#0F172A`/`#1E293B` surfaces, Light default. Design direction: rethink page layouts independently where a cleaner structure fits better—e.g., tabbed workspaces—and use restrained Royal Blue → Sky Blue gradients on primary CTAs/key metrics + subtle `motion/react` transitions consistently across pages without overusing them.)*
 - **PR #14a** (`feat/ui-foundation-and-home`):
   - [x] 1. `feat(theme): add semantic Light/Dark palette tokens, ThemeContext, and LazyMotion primitives` — **(Neon + Medium)**
   - [x] 2. `feat(ui): redesign Navbar, Footer, and mobile bottom-tab + drawer navigation` — **(Neon + Medium)**
   - [x] 3. `feat(ui): redesign Home landing page for desktop/mobile, dark mode, and subtle motion` — **(Neon + Low)**
   - [x] 4. `feat(ui): redesign Login, Signup, and Forgot Password pages` — **(Neon + Low)**
 - **PR #14b** (`feat/ui-dashboard-health-ai`):
-  - [ ] 1. `feat(ui): redesign Dashboard layout, summary cards, and quick actions` — **(Neon + Low)**
-  - [ ] 2. `feat(ui): redesign Health tracking page and dark-mode-aware Chart.js visuals` — **(Neon + Low)**
-  - [ ] 3. `feat(ui): redesign Lifestyle Score assessment and breakdown views` — **(Neon + Low)**
-  - [ ] 4. `feat(ui): redesign AI Assistant chat interface and mobile drawer` — **(Neon + Low)**
+  - [x] 1. `feat(ui): redesign Dashboard layout, summary cards, and quick actions` — **(Neon + Low)**
+  - [x] 2. `feat(ui): redesign Health tracking page and dark-mode-aware Chart.js visuals` — **(Neon + Low)**
+  - [x] 3. `feat(ui): redesign Lifestyle Score assessment and breakdown views` — **(Neon + Low)**
+  - [x] 4. `feat(ui): redesign AI Assistant chat interface and mobile drawer` — **(Neon + Low)**
 - **PR #14c** (`feat/ui-records-blood-settings`):
   - [ ] 1. `feat(ui): redesign Medicines and Doctors pages` — **(Neon + Low)**
   - [ ] 2. `feat(ui): redesign Prescriptions and Reports pages` — **(Neon + Low)**

@@ -105,17 +105,26 @@ export default function BloodSugarForm({ onAdd }) {
     : "Save Blood Sugar";
 
   return (
-    <form onSubmit={handleSubmit} className="card space-y-6">
+    <form onSubmit={handleSubmit} className="card space-y-5">
       <div className="flex items-center gap-3">
-        <div className="icon-wrapper">
-          <Droplets size={22} className="text-blue-600" />
+        <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-[var(--color-accent-soft)] text-[var(--color-accent)]">
+          <Droplets size={20} />
         </div>
 
-        <h3 className="card-title">Blood Sugar</h3>
+        <div>
+          <h3 className="text-base font-semibold text-[var(--color-heading)]">
+            Log Blood Sugar
+          </h3>
+          <p className="text-xs text-[var(--color-muted)]">
+            Enter blood glucose level in mmol/L
+          </p>
+        </div>
       </div>
 
       <div>
-        <label>Measurement Date</label>
+        <label className="mb-1.5 block text-xs font-semibold text-[var(--color-secondary)]">
+          Measurement Date
+        </label>
 
         <select
           className="input"
@@ -131,7 +140,9 @@ export default function BloodSugarForm({ onAdd }) {
       </div>
 
       <div>
-        <label>Measurement Type</label>
+        <label className="mb-1.5 block text-xs font-semibold text-[var(--color-secondary)]">
+          Measurement Type
+        </label>
 
         <select
           className="input"
@@ -145,7 +156,9 @@ export default function BloodSugarForm({ onAdd }) {
       </div>
 
       <div>
-        <label>Blood Glucose</label>
+        <label className="mb-1.5 block text-xs font-semibold text-[var(--color-secondary)]">
+          Blood Glucose
+        </label>
 
         <input
           type="number"
@@ -160,23 +173,23 @@ export default function BloodSugarForm({ onAdd }) {
           }}
         />
         {errors.glucose && (
-          <p className="mt-1 text-xs font-medium text-red-600">
+          <p className="mt-1.5 text-xs font-medium text-[var(--color-danger)]">
             {errors.glucose}
           </p>
         )}
       </div>
 
-      <p className="text-sm text-slate-500">
-        Enter your blood glucose level in mmol/L.
-      </p>
-
       {(errors.recordedAt || errors.glucoseTiming || submitError) && (
-        <p className="text-xs font-medium text-red-600">
+        <p className="rounded-lg border border-[var(--color-danger-border)] bg-[var(--color-danger-soft)] px-3 py-2 text-xs font-medium text-[var(--color-danger)]">
           {errors.recordedAt || errors.glucoseTiming || submitError}
         </p>
       )}
 
-      <button type="submit" className="btn-primary w-full" disabled={isSaving}>
+      <button
+        type="submit"
+        className="inline-flex w-full items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-[#2563EB] to-[#0EA5E9] px-4 py-2.5 text-sm font-semibold text-white shadow-sm transition hover:from-[#1D4ED8] hover:to-[#0284C7] disabled:cursor-not-allowed disabled:opacity-60"
+        disabled={isSaving}
+      >
         {isSaving ? (
           <>
             <Loader2 size={18} className="animate-spin" />

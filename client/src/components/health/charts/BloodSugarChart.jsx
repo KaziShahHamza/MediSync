@@ -1,6 +1,6 @@
-// client/src/components/health/BloodSugarChart.jsx
+// client/src/components/health/charts/BloodSugarChart.jsx
 
-// Renders blood sugar history grouped by calendar date.
+// Renders blood sugar history grouped by calendar date in a dark-mode-aware line chart.
 // Supports fasting, post-meal, and random glucose readings.
 
 import {
@@ -14,6 +14,12 @@ import {
 } from "chart.js";
 import { Line } from "react-chartjs-2";
 import { Droplets, Activity } from "lucide-react";
+
+import { useTheme } from "../../../context/ThemeContext";
+import {
+  buildBaseChartOptions,
+  getChartPalette,
+} from "../../../utils/health/chartTheme";
 
 // Register the Chart.js components required by the line chart.
 ChartJS.register(
@@ -55,7 +61,6 @@ function getCalendarDate(log) {
 
 function formatChartDate(dateString) {
   const [year, month, day] = dateString.split("-");
-
   const date = new Date(Number(year), Number(month) - 1, Number(day));
 
   return date.toLocaleDateString("en-US", {
@@ -65,6 +70,9 @@ function formatChartDate(dateString) {
 }
 
 export default function BloodSugarChart({ logs }) {
+  const { isDark } = useTheme();
+  const palette = getChartPalette(isDark);
+
   // Select valid glucose records with supported measurement timings.
   const diabetesLogs = (logs || []).filter(
     (log) =>
@@ -102,7 +110,7 @@ export default function BloodSugarChart({ logs }) {
     }
   });
 
-  // Sort dates chronologically and display only the latest ten.
+  // Sort dates chronologically and display only the latest seven days.
   const dates = Object.keys(groupedByDate)
     .sort((a, b) => a.localeCompare(b))
     .slice(-7);
@@ -118,22 +126,26 @@ export default function BloodSugarChart({ logs }) {
             ? groupedByDate[date].fasting.glucose
             : null,
         ),
-        borderColor: "#2563EB",
-        backgroundColor: "#2563EB33",
+        borderColor: palette.primary,
+        backgroundColor: palette.primaryFill,
         tension: 0.3,
         spanGaps: false,
+        pointRadius: 4,
+        pointHoverRadius: 6,
       },
       {
-        label: "2 Hours After Meal",
+        label: "2h After Meal",
         data: dates.map((date) =>
           groupedByDate[date].postMeal
             ? groupedByDate[date].postMeal.glucose
             : null,
         ),
-        borderColor: "#16A34A",
-        backgroundColor: "#16A34A33",
+        borderColor: palette.success,
+        backgroundColor: palette.successFill,
         tension: 0.3,
         spanGaps: false,
+        pointRadius: 4,
+        pointHoverRadius: 6,
       },
       {
         label: "Random",
@@ -142,38 +154,48 @@ export default function BloodSugarChart({ logs }) {
             ? groupedByDate[date].random.glucose
             : null,
         ),
-        borderColor: "#22b6ae",
-        backgroundColor: "#22b6af57",
+        borderColor: palette.accent,
+        backgroundColor: palette.accentFill,
         tension: 0.3,
         spanGaps: false,
+        pointRadius: 4,
+        pointHoverRadius: 6,
       },
     ],
   };
 
-  return (
-    <div className="card">
-      <div className="flex items-center gap-3 mb-6">
-        <Droplets size={22} className="text-blue-600" />
+  const chartOptions = buildBaseChartOptions(isDark, {
+    yTitle: "mmol/L",
+  });
 
-        <h3 className="card-title">Blood Sugar History (Last 10 Days)</h3>
+  return (
+    <div className="card flex flex-col justify-between">
+      <div className="mb-5 flex items-center gap-3">
+        <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-[var(--color-accent-soft)] text-[var(--color-accent)]">
+          <Droplets size={20} />
+        </div>
+
+        <div>
+          <h3 className="text-base font-semibold text-[var(--color-heading)]">
+            Blood Sugar History
+          </h3>
+          <p className="text-xs text-[var(--color-muted)]">
+            Latest 7 days grouped by measurement timing
+          </p>
+        </div>
       </div>
 
       {dates.length === 0 ? (
-        <div className="h-90 flex flex-col items-center justify-center text-center">
-          <Activity size={40} className="text-slate-300" />
+        <div className="flex h-72 flex-col items-center justify-center rounded-xl border border-dashed border-[var(--color-border-strong)] bg-[var(--color-surface-muted)] px-4 text-center">
+          <Activity size={36} className="text-[var(--color-muted)] opacity-60" />
 
-          <p className="mt-4 text-slate-500">
-            No blood sugar records available.
+          <p className="mt-3 text-sm font-medium text-[var(--color-muted)]">
+            No blood sugar records available yet.
           </p>
         </div>
       ) : (
-        <div className="h-90">
-          <Line
-            data={chartData}
-            options={{
-              responsive: true,
-            }}
-          />
+        <div className="h-80">
+          <Line data={chartData} options={chartOptions} />
         </div>
       )}
     </div>

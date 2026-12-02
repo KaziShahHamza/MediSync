@@ -1,48 +1,14 @@
 // client/src/components/lifestyle/QuestionnaireSection.jsx
 
-// Provides demo profile selection and categorized questionnaire sections.
-// Connects questionnaire questions with the reusable QuestionItem component.
+// Renders stepped category pills and categorized questionnaire cards.
+// Allows users to focus on one lifestyle category at a time or view all categories.
+
+import { useState } from "react";
+import { ArrowLeft, ArrowRight, CheckCircle2 } from "lucide-react";
 
 import { QuestionItem } from "./QuestionItem";
 
-// Renders buttons for selecting pre-filled demonstration profiles.
-export function DemoSelector({ demoUsers, onSelect }) {
-  // Safely derives available demo profile names from the supplied data.
-  const demoNames = Object.keys(demoUsers || {});
-
-  if (demoNames.length === 0) {
-    return null;
-  }
-
-  return (
-    <section className="card">
-      <div className="card-header">
-        <h2 className="card-title">Try a Demo Profile</h2>
-
-        <p className="text-sm text-slate-500 mt-1">
-          Select a sample lifestyle profile to see how the assessment works.
-        </p>
-      </div>
-
-      <div className="card-content">
-        <div className="flex flex-wrap gap-3">
-          {demoNames.map((demoName) => (
-            <button
-              key={demoName}
-              type="button"
-              className="btn-secondary"
-              onClick={() => onSelect(demoName)}
-            >
-              {demoName}
-            </button>
-          ))}
-        </div>
-      </div>
-    </section>
-  );
-}
-
-// Renders questionnaire cards grouped by their lifestyle category.
+// Renders questionnaire cards with interactive category navigation pills.
 export function Questionnaire({
   categories,
   questions,
@@ -50,56 +16,158 @@ export function Questionnaire({
   categoryResults,
   showScoring,
   onAnswerChange,
+  onViewBreakdown,
 }) {
-  // Filters the question collection for each displayed category.
+  const [selectedCategory, setSelectedCategory] = useState(
+    () => categories[0] || "all",
+  );
+
+  const activeCategory =
+    selectedCategory === "all" || categories.includes(selectedCategory)
+      ? selectedCategory
+      : categories[0] || "all";
+
+  const visibleCategories =
+    activeCategory === "all" ? categories : [activeCategory];
+
+  const currentIndex = categories.indexOf(activeCategory);
+  const hasPrev = currentIndex > 0;
+  const hasNext = currentIndex >= 0 && currentIndex < categories.length - 1;
+
   return (
-    <div className="space-y-6">
-      {categories.map((category) => {
+    <div className="space-y-5">
+      {/* Category step pills for focused navigation. */}
+      <div className="flex flex-wrap items-center gap-2 rounded-2xl border border-[var(--color-border)] bg-[var(--color-surface)] p-3 shadow-[var(--shadow-card)]">
+        {categories.map((category) => {
+          const catQuestions = questions.filter((q) => q.category === category);
+          const answeredInCat = catQuestions.filter((q) => {
+            const val = answers[q.id];
+            return Array.isArray(val) ? val.length > 0 : Boolean(val);
+          }).length;
+          const isComplete =
+            catQuestions.length > 0 && answeredInCat === catQuestions.length;
+          const isActive = activeCategory === category;
+
+          return (
+            <button
+              key={category}
+              type="button"
+              onClick={() => setSelectedCategory(category)}
+              className={`inline-flex items-center gap-1.5 rounded-xl border px-3 py-1.5 text-xs font-semibold transition ${
+                isActive
+                  ? "border-[var(--color-primary)] bg-[var(--color-primary-soft)] text-[var(--color-primary)]"
+                  : "border-[var(--color-border)] bg-[var(--color-surface-muted)] text-[var(--color-secondary)] hover:border-[var(--color-border-accent)]"
+              }`}
+            >
+              {isComplete && (
+                <CheckCircle2 size={13} className="text-[var(--color-primary)]" />
+              )}
+              <span>{category}</span>
+              <span className="text-[11px] opacity-75">
+                {answeredInCat}/{catQuestions.length}
+              </span>
+            </button>
+          );
+        })}
+
+        <button
+          type="button"
+          onClick={() => setSelectedCategory("all")}
+          className={`inline-flex items-center rounded-xl border px-3 py-1.5 text-xs font-semibold transition ${
+            activeCategory === "all"
+              ? "border-[var(--color-primary)] bg-[var(--color-primary-soft)] text-[var(--color-primary)]"
+              : "border-[var(--color-border)] bg-[var(--color-surface-muted)] text-[var(--color-muted)] hover:text-[var(--color-heading)]"
+          }`}
+        >
+          Show All
+        </button>
+      </div>
+
+      {/* Render the selected category (or all categories). */}
+      {visibleCategories.map((category) => {
         const categoryQuestions = questions.filter(
           (question) => question.category === category,
         );
-
         const result = categoryResults[category];
 
         return (
           <section key={category} className="card">
-            <div className="card-header">
-              <div className="flex items-start justify-between gap-6">
-                <div>
-                  <p className="small-label">Lifestyle Category</p>
+            <div className="mb-5 flex items-center justify-between gap-4 border-b border-[var(--color-border)] pb-4">
+              <div>
+                <p className="text-xs font-semibold text-[var(--color-muted)]">
+                  Lifestyle Category
+                </p>
+                <h2 className="mt-0.5 text-lg font-bold text-[var(--color-heading)] sm:text-xl">
+                  {category}
+                </h2>
+              </div>
 
-                  <h2 className="section-title mt-1">{category}</h2>
+              {result && (
+                <div className="rounded-xl bg-[var(--color-surface-muted)] px-3.5 py-2 text-right">
+                  <p className="text-[11px] font-medium text-[var(--color-muted)]">
+                    Category Score
+                  </p>
+                  <p className="text-base font-bold tabular-nums text-[var(--color-heading)]">
+                    {result.score}{" "}
+                    <span className="text-xs font-medium text-[var(--color-muted)]">
+                      / {result.max}
+                    </span>
+                  </p>
                 </div>
+              )}
+            </div>
 
-                {result && (
-                  <div className="text-right shrink-0">
-                    <p className="small-label">Category Score</p>
+            <div className="divide-y divide-[var(--color-border)]">
+              {categoryQuestions.map((question, index) => (
+                <QuestionItem
+                  key={question.id}
+                  question={question}
+                  index={index}
+                  answers={answers}
+                  showScoring={showScoring}
+                  onAnswerChange={onAnswerChange}
+                />
+              ))}
+            </div>
 
-                    <strong className="block text-xl font-bold text-slate-900 mt-1">
-                      {result.score}{" "}
-                      <span className="text-sm font-medium text-slate-500">
-                        / {result.max}
-                      </span>
-                    </strong>
-                  </div>
+            {/* Stepper footer when viewing one category at a time. */}
+            {activeCategory !== "all" && (
+              <div className="mt-6 flex items-center justify-between gap-3 border-t border-[var(--color-border)] pt-4">
+                <button
+                  type="button"
+                  disabled={!hasPrev}
+                  onClick={() =>
+                    hasPrev && setSelectedCategory(categories[currentIndex - 1])
+                  }
+                  className="inline-flex items-center gap-1.5 rounded-xl border border-[var(--color-border)] bg-[var(--color-surface-muted)] px-3.5 py-2 text-xs font-semibold text-[var(--color-heading)] transition hover:border-[var(--color-primary)] disabled:cursor-not-allowed disabled:opacity-40"
+                >
+                  <ArrowLeft size={14} />
+                  Previous
+                </button>
+
+                {hasNext ? (
+                  <button
+                    type="button"
+                    onClick={() =>
+                      setSelectedCategory(categories[currentIndex + 1])
+                    }
+                    className="inline-flex items-center gap-1.5 rounded-xl bg-gradient-to-r from-[#2563EB] to-[#0EA5E9] px-4 py-2 text-xs font-semibold text-white shadow-sm transition hover:from-[#1D4ED8] hover:to-[#0284C7]"
+                  >
+                    Next Category
+                    <ArrowRight size={14} />
+                  </button>
+                ) : (
+                  <button
+                    type="button"
+                    onClick={onViewBreakdown}
+                    className="inline-flex items-center gap-1.5 rounded-xl bg-gradient-to-r from-[#2563EB] to-[#0EA5E9] px-4 py-2 text-xs font-semibold text-white shadow-sm transition hover:from-[#1D4ED8] hover:to-[#0284C7]"
+                  >
+                    View Breakdown
+                    <ArrowRight size={14} />
+                  </button>
                 )}
               </div>
-            </div>
-
-            <div className="card-content">
-              <div className="divide-y divide-slate-200">
-                {categoryQuestions.map((question, index) => (
-                  <QuestionItem
-                    key={question.id}
-                    question={question}
-                    index={index}
-                    answers={answers}
-                    showScoring={showScoring}
-                    onAnswerChange={onAnswerChange}
-                  />
-                ))}
-              </div>
-            </div>
+            )}
           </section>
         );
       })}

@@ -1,11 +1,12 @@
 // client/src/components/dashboard/DashboardQuickActions.jsx
 
-// Renders navigation shortcuts for the main dashboard features.
-// Uses a shared configuration array to keep shortcut cards reusable.
+// Renders compact horizontal navigation tiles for the main MediSync dashboard features.
+// Uses a balanced 6-card grid with semantic Light/Dark tokens and gentle hover lift.
 
 import {
   Activity,
   ArrowRight,
+  Bot,
   FileImage,
   Pill,
   Stethoscope,
@@ -13,35 +14,47 @@ import {
 } from "lucide-react";
 import { Link } from "react-router-dom";
 
+import {
+  InteractiveCard,
+  StaggerItem,
+  StaggerList,
+} from "../motion/MotionPrimitives";
+
 // Define the available dashboard navigation shortcuts.
 const actions = [
   {
     title: "Medicines",
-    description: "Manage medicines and dosage schedules",
+    description: "Manage dosage schedules",
     path: "/medicines",
     icon: Pill,
   },
   {
     title: "Health Charts",
-    description: "Review health history and trends",
+    description: "Review vitals & trends",
     path: "/health",
     icon: Activity,
   },
   {
+    title: "AI Assistant",
+    description: "Ask health questions",
+    path: "/chatbot",
+    icon: Bot,
+  },
+  {
     title: "Doctors",
-    description: "Manage your healthcare providers",
+    description: "Healthcare providers",
     path: "/doctors",
     icon: Stethoscope,
   },
   {
     title: "Prescriptions",
-    description: "View uploaded medical records",
+    description: "Uploaded medical records",
     path: "/prescriptions",
     icon: FileImage,
   },
   {
     title: "Profile",
-    description: "Update personal health information",
+    description: "Personal & emergency info",
     path: "/profile",
     icon: UserRound,
   },
@@ -51,43 +64,48 @@ const actions = [
 export default function DashboardQuickActions() {
   return (
     <>
-      <div className="section-header">
+      <div className="mb-4 flex items-center justify-between gap-4">
         <h2 className="section-title">Quick Actions</h2>
       </div>
 
-      <div className="grid md:grid-cols-2 xl:grid-cols-3 gap-6">
+      <StaggerList className="grid gap-4 sm:grid-cols-2 xl:grid-cols-3">
         {actions.map((action) => (
-          <QuickActionCard key={action.path} {...action} />
+          <StaggerItem key={action.path}>
+            <QuickActionCard {...action} />
+          </StaggerItem>
         ))}
-      </div>
+      </StaggerList>
     </>
   );
 }
 
-// Render an individual shortcut card with its navigation target.
-function QuickActionCard({ title, description, path, icon: Icon}) {
+// Render an individual compact horizontal shortcut tile.
+function QuickActionCard({ title, description, path, icon: Icon }) {
   // Keep each shortcut card fully clickable through the route link.
   return (
-    <Link to={path} className="card group">
-      <div className="flex items-start justify-between">
-        <div className="icon-wrapper">
-          <Icon
-            size={22}
-            className="text-blue-600 transition-colors duration-150"
-          />
+    <Link to={path} className="block h-full">
+      <InteractiveCard className="card group flex h-full items-center gap-4 !p-4 transition hover:border-[var(--color-border-accent)]">
+        <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-[var(--color-primary-soft)] text-[var(--color-primary)]">
+          <Icon size={21} />
         </div>
 
-        <ArrowRight
-          size={18}
-          className="text-slate-400 group-hover:text-blue-600 transition-colors duration-150"
-        />
-      </div>
+        <div className="min-w-0 flex-1">
+          <h3 className="truncate text-sm font-semibold text-[var(--color-heading)] transition group-hover:text-[var(--color-primary)] sm:text-base">
+            {title}
+          </h3>
 
-      <h3 className="mt-6 text-lg font-semibold text-slate-900 group-hover:text-blue-600 transition-colors duration-150">
-        {title}
-      </h3>
+          <p className="mt-0.5 text-xs text-[var(--color-muted)] sm:text-sm">
+            {description}
+          </p>
+        </div>
 
-      <p className="mt-2 text-sm text-slate-500">{description}</p>
+        <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-[var(--color-surface-muted)] text-[var(--color-muted)] transition group-hover:bg-[var(--color-primary-soft)] group-hover:text-[var(--color-primary)]">
+          <ArrowRight
+            size={15}
+            className="transition group-hover:translate-x-0.5"
+          />
+        </div>
+      </InteractiveCard>
     </Link>
   );
 }

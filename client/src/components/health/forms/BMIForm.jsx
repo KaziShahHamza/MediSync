@@ -79,29 +79,38 @@ export default function BMIForm({ onAdd }) {
   };
 
   return (
-    <form onSubmit={handleSubmit} className="card space-y-6">
+    <form onSubmit={handleSubmit} className="card space-y-5">
       <div className="flex items-center gap-3">
-        <div className="icon-wrapper">
-          <Scale size={22} className="text-blue-600" />
+        <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-[var(--color-primary-soft)] text-[var(--color-primary)]">
+          <Scale size={20} />
         </div>
 
-        <h3 className="card-title">BMI Calculator</h3>
+        <div>
+          <h3 className="text-base font-semibold text-[var(--color-heading)]">
+            BMI Calculator
+          </h3>
+          <p className="text-xs text-[var(--color-muted)]">
+            Uses your saved profile height
+          </p>
+        </div>
       </div>
 
       <div>
-        <label>Height</label>
+        <label className="mb-1.5 block text-xs font-semibold text-[var(--color-secondary)]">
+          Height
+        </label>
 
-        <div className="flex items-center gap-3 rounded-xl border border-slate-200 bg-slate-50 px-4 py-3">
-          <Ruler size={20} className="text-slate-400 shrink-0" />
+        <div className="flex items-center gap-3 rounded-xl border border-[var(--color-border)] bg-[var(--color-surface-muted)] px-4 py-3">
+          <Ruler size={18} className="shrink-0 text-[var(--color-muted)]" />
 
           {heightCm ? (
             <div className="flex min-w-0 flex-1 items-center justify-between gap-3">
               <div>
-                <p className="text-lg font-semibold text-slate-800">
+                <p className="text-base font-semibold text-[var(--color-heading)]">
                   {heightDisplay}
                 </p>
 
-                <p className="text-xs text-slate-500">
+                <p className="text-xs text-[var(--color-muted)]">
                   Retrieved from your profile
                 </p>
               </div>
@@ -109,19 +118,21 @@ export default function BMIForm({ onAdd }) {
               <button
                 type="button"
                 onClick={() => handleHeightNavigation("/settings")}
-                className="shrink-0 text-xs font-medium text-blue-600 hover:text-blue-700 hover:underline"
+                className="shrink-0 text-xs font-semibold text-[var(--color-primary)] hover:underline"
               >
                 Change?
               </button>
             </div>
           ) : (
             <div className="flex min-w-0 flex-1 items-center justify-between gap-3">
-              <p className="text-sm font-medium text-red-500">Height not set</p>
+              <p className="text-sm font-medium text-[var(--color-danger)]">
+                Height not set
+              </p>
 
               <button
                 type="button"
                 onClick={() => handleHeightNavigation("/profile")}
-                className="shrink-0 text-xs font-medium text-blue-600 hover:text-blue-700 hover:underline"
+                className="shrink-0 text-xs font-semibold text-[var(--color-primary)] hover:underline"
               >
                 Set height
               </button>
@@ -130,19 +141,21 @@ export default function BMIForm({ onAdd }) {
         </div>
 
         {!heightCm && (
-          <p className="mt-2 text-sm text-red-500">
+          <p className="mt-2 text-xs text-[var(--color-danger)]">
             Please set your height in your profile first.
           </p>
         )}
       </div>
 
       <div>
-        <label>Weight</label>
+        <label className="mb-1.5 block text-xs font-semibold text-[var(--color-secondary)]">
+          Weight
+        </label>
 
         <div className="relative">
           <Weight
             size={18}
-            className="absolute left-3 top-1/2 -translate-y-1/2 text-slate-400"
+            className="absolute left-3 top-1/2 -translate-y-1/2 text-[var(--color-muted)]"
           />
 
           <input
@@ -157,11 +170,10 @@ export default function BMIForm({ onAdd }) {
               setErrors((prev) => ({ ...prev, weight: "" }));
               setSubmitError("");
             }}
-            required
           />
         </div>
         {errors.weight && (
-          <p className="mt-1 text-xs font-medium text-red-600">
+          <p className="mt-1.5 text-xs font-medium text-[var(--color-danger)]">
             {errors.weight}
           </p>
         )}
@@ -170,13 +182,14 @@ export default function BMIForm({ onAdd }) {
       <BMIResult bmi={bmi} />
 
       {submitError && (
-        <p className="text-xs font-medium text-red-600">{submitError}</p>
+        <p className="rounded-lg border border-[var(--color-danger-border)] bg-[var(--color-danger-soft)] px-3 py-2 text-xs font-medium text-[var(--color-danger)]">
+          {submitError}
+        </p>
       )}
 
       <button
         type="submit"
-        disabled={!bmi || !heightCm}
-        className="btn-primary w-full disabled:opacity-50 disabled:cursor-not-allowed"
+        className="inline-flex w-full items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-[#2563EB] to-[#0EA5E9] px-4 py-2.5 text-sm font-semibold text-white shadow-sm transition hover:from-[#1D4ED8] hover:to-[#0284C7] disabled:cursor-not-allowed disabled:opacity-60"
       >
         <Save size={18} />
         Save BMI

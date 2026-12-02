@@ -1,29 +1,33 @@
 /* client/src/styles/core/typography.css */
 
 /* Defines reusable typography classes used across MediSync pages. */
-/* Keeps page, section, card, and supporting text styles consistent. */
+/* Maps headings and supporting text to semantic Light and Dark theme variables. */
 /* Component-specific typography can still be overridden with Tailwind in JSX. */
 
 .page-title {
-  @apply text-4xl font-bold tracking-tight text-slate-900;
+  @apply text-4xl font-bold tracking-tight;
+  color: var(--color-heading);
 }
 
 .section-title {
-  @apply text-2xl font-semibold text-slate-900;
+  @apply text-2xl font-semibold;
+  color: var(--color-heading);
 }
 
 .card-title {
-  @apply text-xl font-semibold text-slate-900;
+  @apply text-xl font-semibold;
+  color: var(--color-heading);
 }
 
 .subtitle {
-  @apply text-slate-600;
+  color: var(--color-secondary);
 }
 
 .text-muted {
-  @apply text-slate-500;
+  color: var(--color-muted);
 }
 
 .small-label {
-  @apply text-[13px] font-medium text-slate-500;
+  @apply text-[13px] font-medium;
+  color: var(--color-muted);
 }

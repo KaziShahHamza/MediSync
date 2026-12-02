@@ -1,44 +1,55 @@
 // client/src/components/health/LifestyleScoreCard.jsx
 
-// Displays the latest lifestyle assessment and overall score.
-// Provides navigation to complete or review the lifestyle assessment.
+// Displays the latest lifestyle assessment and overall score in a balanced summary card.
+// Uses semantic Light/Dark tokens, monochrome highlights, and ordinal date formatting.
 
-import { Activity, ArrowRight, Trophy } from "lucide-react";
+import {
+  Activity,
+  ArrowRight,
+  Calendar,
+  CheckCircle2,
+  Moon,
+  Sparkles,
+  Trophy,
+  Utensils,
+} from "lucide-react";
 import { useNavigate } from "react-router-dom";
 
+import { formatOrdinalDate } from "../../utils/formatDateTime";
+
 function getScoreStatus(score) {
-  // Map the numeric score to the corresponding display status.
+  // Map the numeric score to its label and guidance note with a cohesive brand gradient.
   if (score >= 80) {
     return {
       label: "Excellent",
-      badgeClass: "badge-success",
+      summary: "Strong daily routines across sleep, nutrition, and activity.",
     };
   }
 
   if (score >= 70) {
     return {
       label: "Very Good",
-      badgeClass: "badge-success",
+      summary: "Consistent healthy habits with room for small refinements.",
     };
   }
 
   if (score >= 60) {
     return {
       label: "Good",
-      badgeClass: "badge-warning",
+      summary: "Solid foundation—focus on consistency to reach Grade A.",
     };
   }
 
   if (score >= 50) {
     return {
       label: "Needs Focus",
-      badgeClass: "badge-warning",
+      summary: "Targeted habit tweaks in sleep, diet, or movement can help.",
     };
   }
 
   return {
     label: "Needs Attention",
-    badgeClass: "badge-danger",
+    summary: "Review your breakdown to prioritize high-impact daily habits.",
   };
 }
 
@@ -48,44 +59,47 @@ export default function LifestyleScoreCard({ assessment }) {
   // Provide an empty-state card when no assessment has been completed.
   if (!assessment) {
     return (
-      <div className="card h-full">
-        <div className="card-header">
+      <div className="card flex h-full flex-col justify-between overflow-hidden !p-0">
+        <div className="p-5">
           <div className="flex items-center gap-3">
-            <div className="icon-wrapper">
-              <Activity size={22} className="text-blue-600" />
+            <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-[var(--color-primary-soft)] text-[var(--color-primary)]">
+              <Activity size={21} />
             </div>
 
             <div>
-              <h3 className="card-title">Lifestyle Score</h3>
-
-              <p className="text-sm text-slate-500 mt-1">
-                Understand your daily health habits.
+              <h3 className="text-lg font-semibold text-[var(--color-heading)]">
+                Lifestyle Score
+              </h3>
+              <p className="text-xs text-[var(--color-muted)]">
+                Understand your daily health habits
               </p>
             </div>
           </div>
-        </div>
 
-        <div className="card-content flex flex-col items-center justify-center text-center min-h-48">
-          <div className="w-14 h-14 rounded-full bg-slate-100 flex items-center justify-center mb-4">
-            <Activity size={26} className="text-slate-400" />
+          <div className="mt-5 flex flex-col items-center justify-center rounded-xl border border-dashed border-[var(--color-border-strong)] bg-[var(--color-surface-muted)] px-4 py-8 text-center">
+            <div className="mb-3 flex h-12 w-12 items-center justify-center rounded-full bg-[var(--color-surface)] text-[var(--color-muted)]">
+              <Activity size={22} />
+            </div>
+
+            <h4 className="font-semibold text-[var(--color-heading)]">
+              No assessment yet
+            </h4>
+
+            <p className="mt-1.5 max-w-xs text-xs text-[var(--color-muted)]">
+              Complete your Lifestyle Score assessment to see how your daily
+              habits impact your health.
+            </p>
           </div>
-
-          <h4 className="font-semibold text-slate-800">No assessment yet</h4>
-
-          <p className="text-sm text-slate-500 mt-2 max-w-sm">
-            Complete your Lifestyle Score assessment to see how your daily
-            habits are affecting your overall lifestyle score.
-          </p>
-
-          <button
-            type="button"
-            className="btn-primary mt-5"
-            onClick={() => navigate("/lifestyle")}
-          >
-            Take Assessment
-            <ArrowRight size={17} />
-          </button>
         </div>
+
+        <button
+          type="button"
+          onClick={() => navigate("/lifestyle")}
+          className="flex w-full items-center justify-center gap-1.5 border-t border-[var(--color-border)] bg-[var(--color-surface-muted)] px-4 py-3.5 text-sm font-semibold text-[var(--color-primary)] transition hover:bg-[var(--color-primary-soft)]"
+        >
+          <span>Take Assessment</span>
+          <ArrowRight size={15} />
+        </button>
       </div>
     );
   }
@@ -94,78 +108,110 @@ export default function LifestyleScoreCard({ assessment }) {
   const score = Number(assessment.totalScore) || 0;
   const status = getScoreStatus(score);
 
-  // Render the latest lifestyle assessment with its score details.
+  // Render the latest lifestyle assessment with score panel, habit pillars, and footer CTA.
   return (
-    <div className="card h-full">
-      <div className="card-header">
-        <div className="flex items-center justify-between gap-4">
+    <div className="card flex h-full flex-col justify-between overflow-hidden !p-0">
+      <div className="flex flex-1 flex-col justify-between p-5">
+        <div className="flex items-center justify-between gap-3">
           <div className="flex items-center gap-3">
-            <div className="icon-wrapper">
-              <Activity size={22} className="text-blue-600" />
+            <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-[var(--color-primary-soft)] text-[var(--color-primary)]">
+              <Activity size={21} />
             </div>
 
             <div>
-              <h3 className="card-title">Lifestyle Score</h3>
-
-              <p className="text-sm text-slate-500 mt-1">Latest assessment</p>
+              <h3 className="text-lg font-semibold text-[var(--color-heading)]">
+                Lifestyle Score
+              </h3>
+              <p className="text-xs text-[var(--color-muted)]">
+                Latest assessment
+              </p>
             </div>
           </div>
 
-          <span className={`badge ${status.badgeClass}`}>{status.label}</span>
-        </div>
-      </div>
-
-      <div className="card-content">
-        <div className="flex items-end gap-2">
-          <span className="text-5xl font-bold text-slate-900">{score}</span>
-
-          <span className="text-lg text-slate-500 mb-1">/ 100</span>
-        </div>
-
-        <div className="flex items-center gap-2 mt-3">
-          <Trophy size={17} className="text-blue-600" />
-
-          <span className="text-sm font-medium text-slate-700">
-            Grade {assessment.grade}
+          <span className="rounded-full bg-[var(--color-primary-soft)] px-3 py-1 text-xs font-semibold text-[var(--color-primary)]">
+            {status.label}
           </span>
         </div>
 
-        <div className="mt-6">
-          <div className="flex items-center justify-between mb-2">
-            <span className="text-sm text-slate-500">
-              Overall lifestyle score
+        <div className="my-4 flex flex-col items-center rounded-xl border border-[var(--color-border)] bg-[var(--color-surface-muted)] px-4 py-4 text-center">
+          <div className="flex items-baseline justify-center gap-1.5">
+            <span className="bg-gradient-to-r from-[#2563EB] to-[#38BDF8] bg-clip-text text-5xl font-bold tracking-tight tabular-nums text-transparent">
+              {score}
             </span>
-
-            <span className="text-sm font-semibold text-slate-700">
-              {score}%
+            <span className="text-base font-semibold text-[var(--color-muted)]">
+              / 100
             </span>
           </div>
 
-          <div className="h-2.5 rounded-full bg-slate-100 overflow-hidden">
-            <div
-              className="h-full rounded-full bg-blue-600 transition-all duration-300"
-              style={{
-                width: `${Math.min(100, Math.max(0, score))}%`,
-              }}
-            />
+          <div className="mt-2 inline-flex items-center gap-1.5 rounded-full bg-[var(--color-primary-soft)] px-3 py-1 text-xs font-semibold text-[var(--color-primary)]">
+            <Trophy size={13} />
+            <span>Grade {assessment.grade}</span>
+          </div>
+
+          <div className="mt-4 w-full">
+            <div className="mb-1.5 flex items-center justify-between text-xs">
+              <span className="font-medium text-[var(--color-muted)]">
+                Overall lifestyle score
+              </span>
+              <span className="font-bold tabular-nums text-[var(--color-heading)]">
+                {score}%
+              </span>
+            </div>
+
+            <div className="h-2.5 w-full overflow-hidden rounded-full bg-[var(--color-border)]">
+              <div
+                className="h-full rounded-full bg-gradient-to-r from-[#2563EB] to-[#38BDF8] transition-all duration-300"
+                style={{
+                  width: `${Math.min(100, Math.max(0, score))}%`,
+                }}
+              />
+            </div>
+          </div>
+
+          <p className="mt-3 text-xs leading-relaxed text-[var(--color-muted)]">
+            {status.summary}
+          </p>
+        </div>
+
+        {/* Monochrome habit pillar chips to ground the card visually. */}
+        <div className="grid grid-cols-3 gap-2 text-center">
+          <div className="flex flex-col items-center gap-1 rounded-lg border border-[var(--color-border)] bg-[var(--color-surface)] px-2 py-2">
+            <Moon size={14} className="text-[var(--color-secondary)]" />
+            <span className="text-[11px] font-medium text-[var(--color-muted)]">
+              Sleep
+            </span>
+          </div>
+          <div className="flex flex-col items-center gap-1 rounded-lg border border-[var(--color-border)] bg-[var(--color-surface)] px-2 py-2">
+            <Utensils size={14} className="text-[var(--color-secondary)]" />
+            <span className="text-[11px] font-medium text-[var(--color-muted)]">
+              Nutrition
+            </span>
+          </div>
+          <div className="flex flex-col items-center gap-1 rounded-lg border border-[var(--color-border)] bg-[var(--color-surface)] px-2 py-2">
+            <Sparkles size={14} className="text-[var(--color-secondary)]" />
+            <span className="text-[11px] font-medium text-[var(--color-muted)]">
+              Habits
+            </span>
           </div>
         </div>
 
         {assessment.assessedAt && (
-          <p className="text-xs text-slate-400 mt-4">
-            Assessed on {new Date(assessment.assessedAt).toLocaleDateString()}
+          <p className="mt-3 flex items-center justify-center gap-1.5 text-xs text-[var(--color-muted)]">
+            <Calendar size={12} />
+            <span>Assessed on {formatOrdinalDate(assessment.assessedAt)}</span>
           </p>
         )}
-
-        <button
-          type="button"
-          className="btn-secondary w-full mt-5"
-          onClick={() => navigate("/lifestyle")}
-        >
-          View Lifestyle Score
-          <ArrowRight size={17} />
-        </button>
       </div>
+
+      <button
+        type="button"
+        onClick={() => navigate("/lifestyle")}
+        className="flex w-full items-center justify-center gap-1.5 border-t border-[var(--color-border)] bg-[var(--color-surface-muted)] px-4 py-3 text-sm font-semibold text-[var(--color-primary)] transition hover:bg-[var(--color-primary-soft)]"
+      >
+        <CheckCircle2 size={15} />
+        <span>View Lifestyle Score</span>
+        <ArrowRight size={15} />
+      </button>
     </div>
   );
 }

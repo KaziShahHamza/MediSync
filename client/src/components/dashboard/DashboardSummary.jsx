@@ -1,13 +1,14 @@
 // client/src/components/dashboard/DashboardSummary.jsx
 
 // Displays the AI health summary beside the lifestyle score assessment.
-// Handles AI summary cooldown timing and generation controls.
+// Handles AI summary cooldown timing, language toggle, and generation controls.
 
 import { useEffect, useState } from "react";
-import { HeartPulse, RefreshCw } from "lucide-react";
+import { Clock, HeartPulse, RefreshCw } from "lucide-react";
 
 import LifestyleScoreCard from "../health/LifestyleScoreCard";
 import AiLanguageToggle from "../common/AiLanguageToggle";
+import { formatDateAndTime } from "../../utils/formatDateTime";
 
 const COOLDOWN_MS = 10 * 60 * 1000;
 
@@ -66,70 +67,86 @@ function AISummaryCard({
   }, [generatedAt]);
 
   const generatedTime = generatedAt ? new Date(generatedAt).getTime() : 0;
-
   const cooldownEndsAt = generatedTime + COOLDOWN_MS;
 
   // Derive the remaining cooldown directly from the current timestamp.
   const remainingTime = generatedAt ? Math.max(0, cooldownEndsAt - now) : 0;
-
   const cooldownActive = remainingTime > 0;
 
   // Format the remaining cooldown duration for the interface.
   const formatRemainingTime = () => {
     const totalSeconds = Math.ceil(remainingTime / 1000);
     const minutes = Math.floor(totalSeconds / 60);
+    const seconds = totalSeconds % 60;
 
-    return `${minutes} minutes`;
+    if (minutes > 0) {
+      return `${minutes}m ${seconds}s`;
+    }
+
+    return `${seconds}s`;
   };
 
   return (
-    <div className="card">
-      <div className="mb-5 flex items-center justify-between gap-3">
-        <div className="flex items-center gap-3">
-          <div className="icon-wrapper">
-            <HeartPulse size={22} className="text-blue-600" />
+    <div className="card flex flex-col justify-between">
+      <div>
+        <div className="mb-5 flex flex-wrap items-center justify-between gap-3">
+          <div className="flex items-center gap-3">
+            <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-[var(--color-primary-soft)] text-[var(--color-primary)]">
+              <HeartPulse size={22} />
+            </div>
+
+            <div className="min-w-0">
+              <h3 className="text-lg font-semibold text-[var(--color-heading)]">
+                AI Weekly Health Summary
+              </h3>
+              <p className="truncate text-xs text-[var(--color-muted)]">
+                Overview from your latest health logs
+              </p>
+            </div>
           </div>
 
-          <h3 className="card-title">AI Weekly Health Summary</h3>
+          <AiLanguageToggle
+            value={aiLanguage}
+            onChange={setAiLanguage}
+            disabled={generating}
+          />
         </div>
 
-        <AiLanguageToggle
-          value={aiLanguage}
-          onChange={setAiLanguage}
-          disabled={generating}
-        />
+        {loading ? (
+          <div className="space-y-2.5 py-2">
+            <div className="skeleton h-4 w-full rounded" />
+            <div className="skeleton h-4 w-5/6 rounded" />
+            <div className="skeleton h-4 w-2/3 rounded" />
+          </div>
+        ) : summary ? (
+          <div className="rounded-xl border border-[var(--color-border)] bg-[var(--color-panel)] p-4">
+            <p className="whitespace-pre-line text-[15px] leading-relaxed text-[var(--color-text)] sm:text-base">
+              {summary}
+            </p>
+          </div>
+        ) : (
+          <div className="rounded-xl border border-dashed border-[var(--color-border-strong)] bg-[var(--color-surface-muted)] p-5 text-sm text-[var(--color-muted)]">
+            Generate a personalized health summary based on your available
+            health logs, medicines, and lifestyle metrics.
+          </div>
+        )}
+
+        {message && (
+          <p className="mt-4 rounded-xl border border-[var(--color-danger-border)] bg-[var(--color-danger-soft)] px-3.5 py-2.5 text-sm text-[var(--color-danger)]">
+            {message}
+          </p>
+        )}
       </div>
 
-      {loading ? (
-        <p className="text-slate-500">Loading your health summary...</p>
-      ) : summary ? (
-        <p className="leading-relaxed whitespace-pre-line text-slate-600">
-          {summary}
-        </p>
-      ) : (
-        <p className="text-slate-500">
-          Generate a personalized health summary based on your available health
-          data.
-        </p>
-      )}
-
-      {message && <p className="mt-4 text-sm text-red-600">{message}</p>}
-
-      {generatedAt && (
-        <p className="mt-5 text-xs text-slate-400">
-          Generated {new Date(generatedAt).toLocaleString()}
-        </p>
-      )}
-
-      <div className="mt-5">
+      <div className="mt-5 flex flex-wrap items-center justify-between gap-3 border-t border-[var(--color-border)] pt-4">
         <button
           type="button"
           onClick={() => onGenerate(aiLanguage)}
           disabled={generating || cooldownActive}
-          className="inline-flex items-center justify-center gap-2 rounded-xl border border-slate-200 px-4 py-2.5 text-sm font-medium text-slate-700 transition hover:bg-slate-50 disabled:cursor-not-allowed disabled:opacity-50"
+          className="inline-flex items-center justify-center gap-1.5 rounded-lg border border-[var(--color-border)] bg-[var(--color-surface-muted)] px-3 py-1.5 text-xs font-semibold text-[var(--color-heading)] transition hover:border-[var(--color-primary)] hover:bg-[var(--color-primary-soft)] hover:text-[var(--color-primary)] disabled:cursor-not-allowed disabled:opacity-50"
           title={cooldownActive ? `Try again in ${formatRemainingTime()}` : ""}
         >
-          <RefreshCw size={16} className={generating ? "animate-spin" : ""} />
+          <RefreshCw size={14} className={generating ? "animate-spin" : ""} />
 
           {generating
             ? "Generating..."
@@ -138,18 +155,18 @@ function AISummaryCard({
               : "Generate Summary"}
         </button>
 
-        {cooldownActive && (
-          <>
-            <p className="mt-2 text-xs text-slate-400">
-              Try again in {formatRemainingTime()}
-            </p>
+        <div className="flex flex-col items-start gap-1 text-xs text-[var(--color-muted)] sm:items-end">
+          {generatedAt && (
+            <span>Generated {formatDateAndTime(generatedAt)}</span>
+          )}
 
-            <p className="mt-2 text-xs text-slate-400">
-              To prevent excessive AI requests, you can generate another summary
-              after the cooldown period.
-            </p>
-          </>
-        )}
+          {cooldownActive && (
+            <span className="inline-flex items-center gap-1 font-medium text-[var(--color-primary)]">
+              <Clock size={12} />
+              Next refresh in {formatRemainingTime()}
+            </span>
+          )}
+        </div>
       </div>
     </div>
   );

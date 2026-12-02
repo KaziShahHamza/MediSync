@@ -118,8 +118,8 @@ export default function Navbar() {
   return (
     <>
       <header className="site-header">
-        {/* Main sticky navigation row */}
-        <div className="container flex h-16 items-center justify-between gap-3">
+        {/* Main sticky navigation row (full-width so branding aligns with sidebars) */}
+        <div className="flex h-16 w-full items-center justify-between gap-3 px-4 sm:px-6">
           <NavbarLogo onNavigation={handleNavigation} />
 
           {/* Desktop navigation */}
