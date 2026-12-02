@@ -1,11 +1,13 @@
 /* client/src/styles/components/forms.css */
 
 /* Defines reusable form controls and the medicine image upload area. */
-/* Keeps form styling consistent while allowing JSX components to use Tailwind utilities. */
-/* Preserves the original input focus, spacing, and validation appearance. */
+/* Uses semantic Light and Dark tokens so inputs adapt cleanly across themes. */
+/* Preserves focus, spacing, and AI chat textarea overrides. */
 
 label {
-  @apply text-sm font-medium text-slate-700;
+  @apply text-sm font-medium;
+
+  color: var(--color-secondary);
 }
 
 .medicine-image-upload {
@@ -18,28 +20,36 @@ label {
   height: 8rem;
   padding: 1rem;
   margin-bottom: 0;
-  border: 2px dashed #cbd5e1;
+  border: 2px dashed var(--color-border-strong);
   border-radius: 0.75rem;
+  background-color: var(--color-surface-muted);
   cursor: pointer;
-  transition: border-color 150ms ease;
+  transition:
+    border-color 150ms ease,
+    background-color 150ms ease;
 }
 
 .medicine-image-upload:hover {
-  border-color: #60a5fa;
+  border-color: var(--color-accent);
+  background-color: var(--color-ice);
 }
 
 .input,
 select,
 textarea {
-  @apply w-full rounded-xl border border-slate-300 bg-white px-4 py-2.5 text-slate-800 transition-all duration-150;
+  @apply w-full rounded-xl border px-4 py-2.5 transition-all duration-150;
+
+  background-color: var(--color-surface);
+  border-color: var(--color-border-strong);
+  color: var(--color-text);
 }
 
 .input:focus,
 select:focus,
 textarea:focus {
   outline: none;
-  border-color: #1d4ed8;
-  box-shadow: none;
+  border-color: var(--color-primary);
+  box-shadow: 0 0 0 3px var(--color-primary-soft);
 }
 
 /* Removes all native and global form borders from the AI chat textarea. */
@@ -59,7 +69,7 @@ textarea:focus {
 
 input::placeholder,
 textarea::placeholder {
-  @apply text-slate-400;
+  color: var(--color-muted);
 }
 
 input[type="checkbox"],

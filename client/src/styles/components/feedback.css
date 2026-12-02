@@ -1,41 +1,56 @@
 /* client/src/styles/components/feedback.css */
 
 /* Defines reusable status, feedback, loading, and modal components. */
-/* Groups temporary and informational UI states into one maintainable stylesheet. */
-/* Preserves the original spacing, colors, animations, and component dimensions. */
+/* Uses semantic MediSync Light and Dark tokens including Warm Coral alerts. */
+/* Keeps temporary and informational UI states consistent across pages. */
 
 .badge {
-  @apply inline-flex items-center gap-1 rounded-full px-3 py-1 text-xs font-medium bg-slate-100 text-slate-600;
+  @apply inline-flex items-center gap-1 rounded-full px-3 py-1 text-xs font-medium;
+
+  background-color: var(--color-surface-muted);
+  color: var(--color-secondary);
 }
 
 .badge-success {
-  @apply bg-green-100 text-green-700;
+  background-color: var(--color-success-soft);
+  color: var(--color-success);
 }
 
 .badge-warning {
-  @apply bg-amber-100 text-amber-700;
+  background-color: var(--color-warning-soft);
+  color: var(--color-warning);
 }
 
 .badge-danger {
-  @apply bg-red-100 text-red-700;
+  background-color: var(--color-danger-soft);
+  color: var(--color-danger);
 }
 
 .empty-state {
-  @apply bg-white rounded-2xl border border-slate-200 flex flex-col items-center justify-center text-center py-16;
+  @apply rounded-2xl border flex flex-col items-center justify-center text-center py-16 px-6;
 
+  background-color: var(--color-card);
+  border-color: var(--color-border);
   box-shadow: var(--shadow-card);
 }
 
 .empty-state-icon {
-  @apply w-16 h-16 rounded-full bg-slate-100 flex items-center justify-center text-slate-400 mb-6;
+  @apply w-16 h-16 rounded-full flex items-center justify-center mb-6;
+
+  background-color: var(--color-ice);
+  color: var(--color-primary);
 }
 
 .empty-state-title {
-  @apply text-xl font-semibold text-slate-900;
+  @apply text-xl font-semibold;
+
+  color: var(--color-heading);
 }
 
 .empty-state-description {
-  @apply mt-2 max-w-md text-slate-500;
+  @apply mt-2 max-w-md;
+
+  color: var(--color-muted);
 }
 
 .empty-state-actions {
@@ -43,7 +58,12 @@
 }
 
 .skeleton {
-  background: linear-gradient(90deg, #f1f5f9 25%, #e2e8f0 37%, #f1f5f9 63%);
+  background: linear-gradient(
+    90deg,
+    var(--color-skeleton-base) 25%,
+    var(--color-skeleton-highlight) 37%,
+    var(--color-skeleton-base) 63%
+  );
   background-size: 400% 100%;
   animation: skeleton 1.4s ease infinite;
 
@@ -53,7 +73,12 @@
 .skeleton-text {
   @apply h-4 w-full rounded-xl;
 
-  background: linear-gradient(90deg, #f1f5f9 25%, #e2e8f0 37%, #f1f5f9 63%);
+  background: linear-gradient(
+    90deg,
+    var(--color-skeleton-base) 25%,
+    var(--color-skeleton-highlight) 37%,
+    var(--color-skeleton-base) 63%
+  );
 }
 
 .skeleton-title {
@@ -65,8 +90,10 @@
 }
 
 .skeleton-card {
-  @apply bg-white rounded-2xl border border-slate-200 p-6;
+  @apply rounded-2xl border p-6;
 
+  background-color: var(--color-card);
+  border-color: var(--color-border);
   box-shadow: var(--shadow-card);
 }
 
@@ -75,15 +102,22 @@
 }
 
 .modal-overlay {
-  @apply fixed inset-0 z-50 bg-slate-900/40 flex items-center justify-center p-5;
+  @apply fixed inset-0 z-50 flex items-center justify-center p-5 backdrop-blur-[2px];
+
+  background-color: var(--color-overlay);
 }
 
 .modal {
-  @apply w-full max-w-3xl bg-white rounded-2xl border border-slate-200 shadow-xl;
+  @apply w-full max-w-3xl rounded-2xl border shadow-xl;
+
+  background-color: var(--color-card);
+  border-color: var(--color-border);
 }
 
 .modal-header {
-  @apply flex items-center justify-between border-b border-slate-200 px-6 py-5;
+  @apply flex items-center justify-between border-b px-6 py-5;
+
+  border-color: var(--color-border);
 }
 
 .modal-body {
@@ -91,7 +125,9 @@
 }
 
 .modal-footer {
-  @apply flex justify-end gap-3 border-t border-slate-200 px-6 py-5;
+  @apply flex justify-end gap-3 border-t px-6 py-5;
+
+  border-color: var(--color-border);
 }
 
 .alert {
@@ -99,13 +135,19 @@
 }
 
 .alert-success {
-  @apply border-green-200 bg-green-50 text-green-700;
+  border-color: var(--color-success);
+  background-color: var(--color-success-soft);
+  color: var(--color-success);
 }
 
 .alert-warning {
-  @apply border-amber-200 bg-amber-50 text-amber-700;
+  border-color: var(--color-warning);
+  background-color: var(--color-warning-soft);
+  color: var(--color-warning);
 }
 
 .alert-danger {
-  @apply border-red-200 bg-red-50 text-red-700;
+  border-color: var(--color-danger-border);
+  background-color: var(--color-danger-soft);
+  color: var(--color-danger);
 }

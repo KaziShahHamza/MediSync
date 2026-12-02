@@ -36,6 +36,7 @@ export default defineConfig([
             'usePrescriptions',
             'useProfile',
             'useReports',
+            'useTheme',
           ],
         },
       ],

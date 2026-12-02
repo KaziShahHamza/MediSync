@@ -4,6 +4,7 @@
 /* Keeps the application entry stylesheet limited to organized imports. */
 
 @import "tailwindcss";
+@custom-variant dark (&:where([data-theme="dark"], [data-theme="dark"] *));
 
 @import "./styles/core/variables.css";
 @import "./styles/core/base.css";
