@@ -87,7 +87,23 @@ Companion execution guide to [plan.md](../plan.md). Lists every planned commit w
 
 ---
 
-## 2. Skills, Plugin, Subagents & GitHub CI Integration
+## 2. Release Tagging & GitHub Releases Schedule
+
+Keep **1–2 active branches** (`main` + 1 active phase branch) and cut annotated semantic version tags on `main` after each milestone merges:
+
+| Tag | Milestone | Status |
+| :--- | :--- | :--- |
+| `v0.5.0` | Phase 5 — Server Security, SSRF Fix & Full Zod Validation (PR #7) | Tagged (`072d6d0`) |
+| `v0.6.0` | Phase 6 — `httpOnly` Cookie Auth, AES-256-GCM Encryption & `apiClient` (PR #8) | Tagged (`d2b75a3`) |
+| `v0.7.0` | Phase 7 — Bundle Lazy-Loading, Image Compression, AI Bangla Toggle & Analytics (PR #12) | Tagged (`634530c`) |
+| `v0.8.0` | Phase 8 — Resend/Brevo Email, OTP Reset, Google Login & Demo/Guest Modes (PR #13) | Tagged (`fd74e9c`) |
+| `v0.9.0` | Phase 9 Complete — Full UI/UX, Dark Mode, Motion, Mobile Nav & PDF Redesign (after PR #14d merges) | Planned |
+| `v0.10.0` | Phase 10 Complete — PWA & Vitest + Supertest CI Suite | Planned |
+| `v1.0.0` | Phase 11 Complete — Incremental TypeScript Foundation (Production v1.0) | Planned |
+
+---
+
+## 3. Skills, Plugin, Subagents & GitHub CI Integration
 
 - **Skills (`.agents/skills/`)**: Loaded on demand—`medisync-vertical-slice` (Phases 5–12), `medisync-security` (Phases 5, 6, 8), `medisync-testing` (Phase 10 + every commit), `medisync-code-review` & `medisync-pr-checklist` (pre-PR), `medisync-doc-sync` (doc commits).
 - **Subagents (`.agents/agents/`)**: Run in isolated contexts—invoke `medisync-tester` after commits, and `medisync-security-auditor` + `medisync-reviewer` before opening each PR.
@@ -95,7 +111,7 @@ Companion execution guide to [plan.md](../plan.md). Lists every planned commit w
 
 ---
 
-## 3. Quick New-Chat Rule
+## 4. Quick New-Chat Rule
 
 Start **1 New Chat per Phase PR** (and per slice in Phase 9/12). Starter prompt for any new chat:
 > *"Read `AGENTS.md`, `plan.md`, and `docs/WORKFLOW_AND_COMMIT_PLAN.md`, then execute the next unchecked commit in the active phase."*
