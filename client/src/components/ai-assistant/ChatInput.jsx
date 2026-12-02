@@ -180,14 +180,14 @@ export default function ChatInput({
   return (
     <div>
       <div
-        className={`mx-auto w-full max-w-[680px] rounded-2xl border bg-white shadow-sm transition-colors ${
+        className={`mx-auto w-full max-w-[720px] rounded-2xl border bg-[var(--color-surface-muted)] shadow-xs transition-colors ${
           visibleError
-            ? "border-red-300 focus-within:border-red-400"
-            : "border-slate-300 focus-within:border-blue-700"
+            ? "border-[var(--color-danger)] focus-within:border-[var(--color-danger)]"
+            : "border-[var(--color-border-strong)] focus-within:border-[var(--color-primary)]"
         }`}
       >
-        {/* Provides the text-only message composition field. */}
-        <div className="flex items-end gap-2 px-1.5">
+        {/* Provides the compact text-only message composition field. */}
+        <div className="flex items-end gap-2 px-2 py-0.5">
           <textarea
             ref={textareaRef}
             value={content}
@@ -199,7 +199,7 @@ export default function ChatInput({
             placeholder="Ask about your health..."
             aria-invalid={Boolean(visibleError)}
             aria-describedby={visibleError ? "chat-input-error" : undefined}
-            className="ai-chat-textarea block h-auto max-h-[100px] min-h-[44px] min-w-0 flex-1 resize-none overflow-x-hidden overflow-y-auto border-0 bg-transparent px-1 py-1 text-sm leading-6 text-slate-800 placeholder:text-slate-400 focus:border-0 focus:outline-none focus:ring-0 disabled:cursor-not-allowed disabled:opacity-60"
+            className="ai-chat-textarea block h-auto max-h-[92px] min-h-[36px] min-w-0 flex-1 resize-none overflow-x-hidden overflow-y-auto border-0 bg-transparent px-2 py-1.5 text-sm leading-5 text-[var(--color-heading)] placeholder:text-[var(--color-muted)] focus:border-0 focus:outline-none focus:ring-0 disabled:cursor-not-allowed disabled:opacity-60"
           />
 
           {/* Submits the current message. */}
@@ -207,13 +207,13 @@ export default function ChatInput({
             type="button"
             onClick={handleSubmit}
             disabled={isSubmitDisabled}
-            className="my-auto flex h-8 w-8 shrink-0 items-center justify-center rounded-xl bg-blue-600 text-white transition-colors hover:bg-blue-700 disabled:cursor-not-allowed disabled:opacity-50"
+            className="my-1 flex h-8 w-8 shrink-0 items-center justify-center rounded-xl bg-gradient-to-r from-[#2563EB] to-[#0EA5E9] text-white shadow-xs transition hover:from-[#1D4ED8] hover:to-[#0284C7] disabled:cursor-not-allowed disabled:opacity-45"
             aria-label="Send message"
           >
             {loading ? (
               <span className="h-4 w-4 animate-spin rounded-full border-2 border-white/40 border-t-white" />
             ) : (
-              <Send size={18} strokeWidth={2} />
+              <Send size={16} strokeWidth={2} />
             )}
           </button>
         </div>
@@ -223,7 +223,7 @@ export default function ChatInput({
       {visibleError && (
         <div
           id="chat-input-error"
-          className="mx-auto mt-1.5 max-w-[680px] px-1 text-[11px] leading-4 text-red-600"
+          className="mx-auto mt-1.5 max-w-[720px] px-1 text-[11px] font-medium leading-4 text-[var(--color-danger)]"
         >
           {visibleError}
         </div>
@@ -231,7 +231,7 @@ export default function ChatInput({
 
       {/* Displays the current message length without creating additional UI noise. */}
       {!validationError && content.length > MAX_MESSAGE_LENGTH * 0.85 && (
-        <p className="mx-auto mt-1 max-w-[680px] px-1 text-right text-[10px] text-slate-400">
+        <p className="mx-auto mt-1 max-w-[720px] px-1 text-right text-[10px] text-[var(--color-muted)]">
           {content.length}/{MAX_MESSAGE_LENGTH}
         </p>
       )}

@@ -53,7 +53,7 @@ Companion execution guide to [plan.md](../plan.md). Lists every planned commit w
   - [x] 1. `feat(ui): redesign Dashboard layout, summary cards, and quick actions` — **(Neon + Low)**
   - [x] 2. `feat(ui): redesign Health tracking page and dark-mode-aware Chart.js visuals` — **(Neon + Low)**
   - [x] 3. `feat(ui): redesign Lifestyle Score assessment and breakdown views` — **(Neon + Low)**
-  - [ ] 4. `feat(ui): redesign AI Assistant chat interface and mobile drawer` — **(Neon + Low)**
+  - [x] 4. `feat(ui): redesign AI Assistant chat interface and mobile drawer` — **(Neon + Low)**
 - **PR #14c** (`feat/ui-records-blood-settings`):
   - [ ] 1. `feat(ui): redesign Medicines and Doctors pages` — **(Neon + Low)**
   - [ ] 2. `feat(ui): redesign Prescriptions and Reports pages` — **(Neon + Low)**

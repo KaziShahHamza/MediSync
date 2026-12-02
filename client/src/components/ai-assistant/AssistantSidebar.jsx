@@ -1,10 +1,10 @@
 // client/src/components/ai-assistant/AssistantSidebar.jsx
 
 // Renders the conversation history sidebar for the health assistant.
-// Handles conversation selection, creation, deletion, and mobile closing.
-// Displays server-backed conversation counts and daily chat creation usage.
+// Uses semantic Light/Dark tokens, gradient New Chat CTA, and server-backed quota display.
 
-import { MessageSquare, Plus, Trash2, X } from "lucide-react";
+import { useState } from "react";
+import { MessageSquare, Plus, ShieldAlert, Trash2, X } from "lucide-react";
 
 import { DEFAULT_MESSAGE_LIMIT } from "../../utils/chatbotHelpers";
 
@@ -36,28 +36,41 @@ export default function AssistantSidebar({
   onDeleteChat,
   onClose,
 }) {
+  const [pendingDeleteChat, setPendingDeleteChat] = useState(null);
+  const [deleting, setDeleting] = useState(false);
+
   const dailyLimitReached = dailyChatsCreated >= dailyChatLimit;
   const remainingDailyChats = Math.max(dailyChatLimit - dailyChatsCreated, 0);
 
-  // Handles chat deletion without triggering conversation selection.
-  const handleDelete = async (event, chatId) => {
+  // Opens the confirmation modal without triggering conversation selection.
+  const handleDeleteRequest = (event, chat) => {
     event.stopPropagation();
+    setPendingDeleteChat(chat);
+  };
 
-    if (!onDeleteChat) return;
+  // Executes chat deletion once confirmed in the modal.
+  const handleConfirmDelete = async () => {
+    if (!pendingDeleteChat || !onDeleteChat || deleting) return;
 
-    await onDeleteChat(chatId);
+    setDeleting(true);
+    try {
+      await onDeleteChat(pendingDeleteChat._id);
+      setPendingDeleteChat(null);
+    } finally {
+      setDeleting(false);
+    }
   };
 
   return (
     <div className="flex h-full min-h-0 flex-col">
       {/* Renders sidebar heading and mobile close control. */}
-      <div className="flex h-14 shrink-0 items-center justify-between border-b border-slate-200 px-4 sm:h-16">
+      <div className="flex h-14 shrink-0 items-center justify-between border-b border-[var(--color-border)] px-4 sm:h-16">
         <div>
-          <h2 className="text-sm font-semibold text-slate-900">
+          <h2 className="text-sm font-bold text-[var(--color-heading)]">
             Health Assistant
           </h2>
 
-          <p className="mt-0.5 text-xs text-slate-500">
+          <p className="mt-0.5 text-xs text-[var(--color-muted)]">
             Conversations · {chats.length} of 10
           </p>
         </div>
@@ -66,52 +79,52 @@ export default function AssistantSidebar({
           <button
             type="button"
             onClick={onClose}
-            className="btn-icon"
+            className="flex h-8 w-8 items-center justify-center rounded-lg border border-[var(--color-border)] bg-[var(--color-surface-muted)] text-[var(--color-muted)] transition hover:text-[var(--color-heading)]"
             aria-label="Close chat history"
           >
-            <X size={19} />
+            <X size={17} />
           </button>
         )}
       </div>
 
-      {/* Provides the action for starting a new conversation. */}
+      {/* Provides the gradient action for starting a new conversation. */}
       <div className="p-3">
         <button
           type="button"
           onClick={onNewChat}
           disabled={dailyLimitReached}
-          className="btn-primary flex w-full items-center justify-center gap-2 disabled:cursor-not-allowed disabled:opacity-50"
+          className="inline-flex w-full items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-[#2563EB] to-[#0EA5E9] px-4 py-2.5 text-sm font-semibold text-white shadow-sm transition hover:from-[#1D4ED8] hover:to-[#0284C7] disabled:cursor-not-allowed disabled:opacity-50"
         >
-          <Plus size={18} />
+          <Plus size={17} />
           New Chat
         </button>
 
         <div className="mt-2 text-center">
           {dailyLimitReached ? (
             <>
-              <p className="text-[11px] font-medium text-amber-700">
+              <p className="text-[11px] font-semibold text-[var(--color-warning)]">
                 Daily chat limit reached
               </p>
 
-              <p className="mt-0.5 text-[10px] leading-4 text-slate-400">
+              <p className="mt-0.5 text-[10px] leading-4 text-[var(--color-muted)]">
                 You can create up to {dailyChatLimit} new chats per day.
               </p>
             </>
           ) : dailyChatsCreated > 0 ? (
             <>
-              <p className="text-[11px] font-medium text-slate-500">
+              <p className="text-[11px] font-medium text-[var(--color-muted)]">
                 {dailyChatsCreated} of {dailyChatLimit} chats created today
               </p>
 
-              <p className="mt-0.5 text-[10px] leading-4 text-amber-600">
+              <p className="mt-0.5 text-[10px] leading-4 text-[var(--color-primary)]">
                 {remainingDailyChats === 1
-                  ? "You have 1 new chat remaining today."
-                  : `You have ${remainingDailyChats} new chats remaining today.`}
+                  ? "1 new chat remaining today."
+                  : `${remainingDailyChats} new chats remaining today.`}
               </p>
             </>
           ) : (
-            <p className="text-[10px] leading-4 text-slate-400">
-              You can create up to {dailyChatLimit} new chats per day.
+            <p className="text-[10px] leading-4 text-[var(--color-muted)]">
+              Up to {dailyChatLimit} new chats per day.
             </p>
           )}
         </div>
@@ -122,19 +135,21 @@ export default function AssistantSidebar({
         {loading ? (
           <div className="space-y-2 px-2 py-2">
             {[1, 2, 3].map((item) => (
-              <div
-                key={item}
-                className="h-11 animate-pulse rounded-xl bg-slate-200"
-              />
+              <div key={item} className="skeleton h-12 rounded-xl" />
             ))}
           </div>
         ) : chats.length === 0 ? (
           <div className="px-4 py-8 text-center">
-            <MessageSquare size={22} className="mx-auto text-slate-300" />
+            <MessageSquare
+              size={22}
+              className="mx-auto text-[var(--color-muted)] opacity-60"
+            />
 
-            <p className="mt-3 text-sm text-slate-500">No conversations yet.</p>
+            <p className="mt-3 text-sm font-medium text-[var(--color-secondary)]">
+              No conversations yet.
+            </p>
 
-            <p className="mt-1 text-xs leading-5 text-slate-400">
+            <p className="mt-1 text-xs leading-5 text-[var(--color-muted)]">
               Start a new chat to talk with the Health Assistant.
             </p>
           </div>
@@ -143,27 +158,28 @@ export default function AssistantSidebar({
             {chats.map((chat) => {
               const active = currentChat?._id === chat._id;
               const messageCount = chat.userMessageCount ?? 0;
-
               const chatLimitReached = messageCount >= DEFAULT_MESSAGE_LIMIT;
 
               return (
                 <div
                   key={chat._id}
-                  className={`group flex items-center gap-1 rounded-xl transition ${
+                  className={`group flex items-center gap-1 rounded-xl border transition ${
                     active
-                      ? "bg-blue-50 text-blue-700"
-                      : "text-slate-600 hover:bg-white hover:text-slate-900"
+                      ? "border-[var(--color-border-accent)] bg-[var(--color-primary-soft)] text-[var(--color-primary)]"
+                      : "border-transparent text-[var(--color-secondary)] hover:bg-[var(--color-surface)] hover:text-[var(--color-heading)]"
                   }`}
                 >
                   <button
                     type="button"
                     onClick={() => onSelectChat(chat._id)}
-                    className="flex min-w-0 flex-1 items-center gap-3 px-3 py-2.5 text-left"
+                    className="flex min-w-0 flex-1 items-center gap-2.5 px-3 py-2.5 text-left"
                   >
                     <MessageSquare
-                      size={16}
+                      size={15}
                       className={`shrink-0 ${
-                        active ? "text-blue-600" : "text-slate-400"
+                        active
+                          ? "text-[var(--color-primary)]"
+                          : "text-[var(--color-muted)]"
                       }`}
                     />
 
@@ -172,7 +188,7 @@ export default function AssistantSidebar({
                         {chat.title || "New Chat"}
                       </p>
 
-                      <p className="mt-0.5 text-[10px] text-slate-400">
+                      <p className="mt-0.5 text-xs text-[var(--color-muted)]">
                         {formatChatDate(chat.updatedAt)}
                         {" · "}
                         {messageCount}/{DEFAULT_MESSAGE_LIMIT}{" "}
@@ -180,7 +196,7 @@ export default function AssistantSidebar({
                       </p>
 
                       {chatLimitReached && (
-                        <p className="mt-0.5 text-[10px] font-medium text-amber-600">
+                        <p className="mt-0.5 text-xs font-semibold text-[var(--color-warning)]">
                           Chat limit reached
                         </p>
                       )}
@@ -190,11 +206,11 @@ export default function AssistantSidebar({
                   {onDeleteChat && (
                     <button
                       type="button"
-                      onClick={(event) => handleDelete(event, chat._id)}
-                      className="mr-1 rounded-lg p-2 text-slate-400 opacity-0 transition hover:bg-red-50 hover:text-red-600 group-hover:opacity-100 focus:opacity-100"
+                      onClick={(event) => handleDeleteRequest(event, chat)}
+                      className="mr-1 rounded-lg p-2 text-[var(--color-muted)] opacity-0 transition hover:bg-[var(--color-danger-soft)] hover:text-[var(--color-danger)] group-hover:opacity-100 focus:opacity-100"
                       aria-label={`Delete ${chat.title || "chat"}`}
                     >
-                      <Trash2 size={15} />
+                      <Trash2 size={14} />
                     </button>
                   )}
                 </div>
@@ -205,13 +221,65 @@ export default function AssistantSidebar({
       </div>
 
       {/* Keeps the emergency guidance visible below conversation history. */}
-      <div className="shrink-0 border-t border-slate-200 p-3">
-        <div className="rounded-xl bg-slate-100 px-3 py-2.5">
-          <p className="text-[11px] leading-4 text-slate-500">
+      <div className="shrink-0 border-t border-[var(--color-border)] p-3">
+        <div className="flex items-start gap-2 rounded-xl border border-[var(--color-danger-border)] bg-[var(--color-danger-soft)] px-3 py-2.5">
+          <ShieldAlert
+            size={15}
+            className="mt-0.5 shrink-0 text-[var(--color-danger)]"
+          />
+          <p className="text-xs leading-4 text-[var(--color-danger)]">
             For emergencies or severe symptoms, seek immediate medical care.
           </p>
         </div>
       </div>
+
+      {/* Confirmation modal before permanently deleting a conversation. */}
+      {pendingDeleteChat && (
+        <div
+          className="fixed inset-0 z-50 flex items-center justify-center bg-[var(--color-overlay)] p-4 backdrop-blur-[2px]"
+          onClick={() => !deleting && setPendingDeleteChat(null)}
+        >
+          <div
+            role="dialog"
+            aria-modal="true"
+            aria-labelledby="delete-chat-title"
+            onClick={(event) => event.stopPropagation()}
+            className="w-full max-w-sm rounded-2xl border border-[var(--color-border)] bg-[var(--color-surface)] p-5 shadow-2xl"
+          >
+            <h3
+              id="delete-chat-title"
+              className="text-base font-bold text-[var(--color-heading)]"
+            >
+              Delete conversation?
+            </h3>
+
+            <p className="mt-1.5 text-sm text-[var(--color-muted)]">
+              &ldquo;{pendingDeleteChat.title || "New Chat"}&rdquo; and all of
+              its messages will be permanently removed.
+            </p>
+
+            <div className="mt-5 flex items-center justify-end gap-2.5">
+              <button
+                type="button"
+                disabled={deleting}
+                onClick={() => setPendingDeleteChat(null)}
+                className="rounded-xl border border-[var(--color-border)] bg-[var(--color-surface-muted)] px-3.5 py-2 text-xs font-semibold text-[var(--color-heading)] transition hover:border-[var(--color-primary)] disabled:opacity-50"
+              >
+                Cancel
+              </button>
+
+              <button
+                type="button"
+                disabled={deleting}
+                onClick={handleConfirmDelete}
+                className="rounded-xl bg-[var(--color-danger)] px-4 py-2 text-xs font-semibold text-white transition hover:bg-[var(--color-danger-hover)] disabled:opacity-50"
+              >
+                {deleting ? "Deleting..." : "Delete"}
+              </button>
+            </div>
+          </div>
+        </div>
+      )}
     </div>
   );
 }
