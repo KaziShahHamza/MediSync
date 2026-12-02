@@ -3,8 +3,6 @@
 // Generates the printable A4 emergency medical card PDF.
 // Renders both card sides, positions them on A4, and adds print guides.
 
-import { jsPDF } from "jspdf";
-
 import { splitEmergencyContacts } from "./emergencyCardData";
 import { buildFrontHtml, buildBackHtml } from "./emergencyCardTemplates";
 import { addCardToPdf, renderCard } from "./emergencyCardHelpers";
@@ -33,14 +31,11 @@ export async function generateEmergencyCardPdf(profile, userInfo) {
     backContacts,
   });
 
-  let frontCanvas;
-  let backCanvas;
-
   try {
-    // Renders both sides concurrently to reduce PDF generation time.
-    [frontCanvas, backCanvas] = await Promise.all([
-      renderCard(frontHtml),
-      renderCard(backHtml),
+    // Renders both sides concurrently while loading jsPDF on demand.
+    const [[frontCanvas, backCanvas], { jsPDF }] = await Promise.all([
+      Promise.all([renderCard(frontHtml), renderCard(backHtml)]),
+      import("jspdf"),
     ]);
 
     const pdf = new jsPDF({

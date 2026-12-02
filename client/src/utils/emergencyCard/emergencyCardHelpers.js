@@ -3,8 +3,6 @@
 // Provides isolated document rendering, PDF helpers, and card HTML builders.
 // Keeps emergency-card rendering operations separate from the export hook.
 
-import html2canvas from "html2canvas";
-
 import {
   escapeHtml,
   getFullName,
@@ -131,6 +129,9 @@ export const renderCard = async (html) => {
     if (!card) {
       throw new Error("Emergency card element was not created.");
     }
+
+    // Load html2canvas on demand so it stays out of the initial page bundle.
+    const { default: html2canvas } = await import("html2canvas");
 
     return await html2canvas(card, {
       scale: CARD_SCALE,

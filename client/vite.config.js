@@ -10,6 +10,21 @@ import tailwindcss from "@tailwindcss/vite";
 // https://vite.dev/config/
 export default defineConfig({
   plugins: [react(), tailwindcss()],
+  build: {
+    rollupOptions: {
+      output: {
+        // Split chart libraries into a dedicated chunk to keep the entry bundle lean.
+        manualChunks(id) {
+          if (
+            id.includes("node_modules/chart.js") ||
+            id.includes("node_modules/react-chartjs-2")
+          ) {
+            return "charts";
+          }
+        },
+      },
+    },
+  },
   server: {
     proxy: {
       "/api": {
