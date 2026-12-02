@@ -27,6 +27,7 @@ import Navbar, {
 } from "./components/navbar/Navbar";
 
 import Footer from "./components/footer/Footer";
+import AnalyticsTracker from "./components/analytics/AnalyticsTracker";
 
 // Lazily load route pages so each view is fetched on demand.
 const Home = lazy(() => import("./pages/Home"));
@@ -93,6 +94,7 @@ export default function App() {
                 <DoctorProvider>
                   <ChatbotProvider>
                     <BrowserRouter>
+                      <AnalyticsTracker />
                       <ScrollToTop />
 
                       <Navbar />
