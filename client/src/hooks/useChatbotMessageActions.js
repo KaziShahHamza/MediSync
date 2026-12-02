@@ -25,7 +25,7 @@ export default function useChatbotMessageActions({
 }) {
   // Sends a text message and immediately displays the user's message while the response is generated.
   const sendMessage = useCallback(
-    async ({ content }) => {
+    async ({ content, language = "en" }) => {
       if (!currentChat?._id || sending) {
         return null;
       }
@@ -73,6 +73,7 @@ export default function useChatbotMessageActions({
             method: "POST",
             body: {
               content: trimmedContent,
+              language,
             },
           },
         );

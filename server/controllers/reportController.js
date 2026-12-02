@@ -85,6 +85,7 @@ export async function analyzeReport(req, res) {
     const summary = await generateMedicalDocumentSummary(
       report.imageUrl,
       "report",
+      req.body?.language,
     );
 
     report.aiSummary = summary;

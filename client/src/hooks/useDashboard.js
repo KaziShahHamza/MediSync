@@ -66,13 +66,14 @@ export default function useDashboard() {
   }, []);
 
   // Generate a fresh AI health summary through the backend.
-  const handleGenerateSummary = useCallback(async () => {
+  const handleGenerateSummary = useCallback(async (language = "en") => {
     setAiGenerating(true);
     setAiMessage("");
 
     try {
       const result = await apiClient("/api/ai/summary/generate", {
         method: "POST",
+        body: { language },
       });
 
       setAiSummary(result.summary);

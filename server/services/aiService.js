@@ -12,8 +12,8 @@ const ai = new GoogleGenAI({
 });
 
 // Generates a concise AI health summary from the supplied health data.
-export async function generateAIHealthSummary(data) {
-  const prompt = buildAIHealthSummaryPrompt(data);
+export async function generateAIHealthSummary(data, language = "en") {
+  const prompt = buildAIHealthSummaryPrompt(data, language);
 
   // Execute Gemini with the existing summary generation configuration.
   const response = await ai.models.generateContent({

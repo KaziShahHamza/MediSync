@@ -3,10 +3,15 @@
 // Builds the prompt used to generate the cached AI health summary.
 // Keeps health-summary instructions separate from Gemini service execution.
 
-export function buildAIHealthSummaryPrompt(data) {
+export function buildAIHealthSummaryPrompt(data, language = "en") {
+  const languageRule =
+    language === "bn"
+      ? "This is for Bangladeshi users, so write the entire summary in simple, natural, clear Bangla (বাংলা)."
+      : "This is for bangladeshi users, so use easy english.";
+
   return `
     You are an AI health information assistant for a personal health management application.
-    This is for bangladeshi users, so use easy english.
+    ${languageRule}
     Create a concise and helpful health summary based ONLY on the provided user data.
 
     IMPORTANT OUTPUT RULES:

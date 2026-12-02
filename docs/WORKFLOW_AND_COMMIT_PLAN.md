@@ -30,7 +30,7 @@ Companion execution guide to [plan.md](../plan.md). Lists every planned commit w
 ### Phase 7 — `perf/speed-bangla-ai-analytics` → **PR #10**
 - [x] 1. `perf(client): lazy-load route pages, PDF export libraries, chart chunks, and compress icon_3.png` — **(Neon + Low)**
 - [x] 2. `perf(upload): add client Canvas image compression (1800px/1200px/512px) and unified uploadToCloudinary helper` — **(Neon + Low)**
-- [ ] 3. `feat(ai): add English/Bangla language toggle for dashboard summary, document OCR, and AI chat` — **(Hydrogen + Low)**
+- [x] 3. `feat(ai): add English/Bangla language toggle for dashboard summary, document OCR, and AI chat` — **(Hydrogen + Low)**
 - [ ] 4. `feat(analytics): integrate Google Analytics 4 (SPA route tracking) plus Vercel Analytics and Speed Insights` — **(Hydrogen + Low)**
 - [ ] 5. `docs(plan): mark Phase 7 complete for PR #10` — **(Hydrogen + Low)** → *Open PR #10, then New Chat*
 

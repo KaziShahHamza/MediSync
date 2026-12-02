@@ -60,7 +60,7 @@ export default function useMedicalRecordPage({
   };
 
   // Upload an image, save its record, and trigger AI analysis.
-  async function handleUpload() {
+  async function handleUpload(language = "en") {
     setFormError("");
 
     if (limitReached) {
@@ -108,6 +108,7 @@ export default function useMedicalRecordPage({
       try {
         await apiClient(`${config.apiPath}/${record._id}/analyze`, {
           method: "POST",
+          body: { language },
         });
       } catch (analysisError) {
         console.error("AI analysis failed:", analysisError);

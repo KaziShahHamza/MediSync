@@ -66,7 +66,7 @@ export async function getCachedOrGeneratedSummary(userId) {
 }
 
 // Generates a fresh summary after enforcing the existing ten-minute cooldown.
-export async function generateFreshSummary(userId) {
+export async function generateFreshSummary(userId, language = "en") {
   const existingReport = await AIReport.findOne({
     user: userId,
   });
@@ -105,12 +105,12 @@ export async function generateFreshSummary(userId) {
     throw error;
   }
 
-  return saveGeneratedSummary(healthData, userId);
+  return saveGeneratedSummary(healthData, userId, language);
 }
 
 // Generates and persists the supplied health summary.
-async function saveGeneratedSummary(healthData, userId) {
-  const summary = await generateAIHealthSummary(healthData);
+async function saveGeneratedSummary(healthData, userId, language = "en") {
+  const summary = await generateAIHealthSummary(healthData, language);
 
   const report = await AIReport.findOneAndUpdate(
     {

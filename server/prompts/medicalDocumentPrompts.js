@@ -112,7 +112,14 @@ const reportPrompt = `
   Analyze the image carefully and prioritize accuracy over assumptions.
 `;
 
-// Returns the prompt matching the requested document type.
-export function getMedicalDocumentPrompt(documentType) {
-  return documentType === "prescription" ? prescriptionPrompt : reportPrompt;
+// Returns the prompt matching the requested document type and output language.
+export function getMedicalDocumentPrompt(documentType, language = "en") {
+  const basePrompt =
+    documentType === "prescription" ? prescriptionPrompt : reportPrompt;
+
+  if (language === "bn") {
+    return `${basePrompt}\n  LANGUAGE OVERRIDE:\n  * Write the entire summary in simple, natural, clear Bangla (বাংলা) suitable for Bangladeshi users (keep medicine names and lab test values readable).\n`;
+  }
+
+  return basePrompt;
 }

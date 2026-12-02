@@ -32,7 +32,7 @@ export async function getAISummary(req, res) {
 // Generates a fresh AI summary while enforcing the existing cooldown.
 export async function generateAISummary(req, res) {
   try {
-    const result = await generateFreshSummary(req.userId);
+    const result = await generateFreshSummary(req.userId, req.body?.language);
 
     res.json(result);
   } catch (error) {

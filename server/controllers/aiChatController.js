@@ -91,12 +91,13 @@ export async function createAIChat(req, res) {
 // Generates and stores an assistant response for an existing AI chat.
 export async function sendAIChatMessage(req, res) {
   try {
-    const { content } = req.body;
+    const { content, language } = req.body;
 
     const result = await addAIChatMessage({
       userId: req.userId,
       chatId: req.params.chatId,
       content,
+      language,
     });
 
     if (result.notFound) {

@@ -3,7 +3,10 @@
 // Provides the medical record title and image upload controls.
 // Displays upload progress and the configured AI processing information.
 
+import { useState } from "react";
 import { Image as ImageIcon, Sparkles, Upload } from "lucide-react";
+
+import AiLanguageToggle from "../common/AiLanguageToggle";
 
 // Renders the sticky medical record upload form.
 export default function MedicalRecordUpload({
@@ -18,6 +21,8 @@ export default function MedicalRecordUpload({
   onFileChange,
   onUpload,
 }) {
+  const [aiLanguage, setAiLanguage] = useState("en");
+
   // Uses the selected file name as the upload field preview when available.
   const fileName = file ? file.name : config.imagePlaceholder;
 
@@ -33,12 +38,18 @@ export default function MedicalRecordUpload({
 
   return (
     <aside className="card sticky top-24">
-      <div className="mb-6 flex items-center gap-3">
+      <div className="mb-6 flex items-start justify-between gap-3">
         <div>
           <h2 className="card-title">{config.uploadTitle}</h2>
 
           <p className="text-sm text-slate-500">{config.uploadDescription}</p>
         </div>
+
+        <AiLanguageToggle
+          value={aiLanguage}
+          onChange={setAiLanguage}
+          disabled={controlsDisabled}
+        />
       </div>
 
       <div className="space-y-5">
@@ -105,7 +116,7 @@ export default function MedicalRecordUpload({
 
         <button
           type="button"
-          onClick={onUpload}
+          onClick={() => onUpload(aiLanguage)}
           disabled={controlsDisabled}
           className="btn-primary flex w-full items-center justify-center gap-2 disabled:cursor-not-allowed disabled:opacity-60"
         >

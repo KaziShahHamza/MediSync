@@ -77,7 +77,12 @@ function createAIServiceError(error) {
 }
 
 // Generates a Gemini response using the user's synchronized health context.
-export async function generateChatResponse({ userId, chat, userMessage }) {
+export async function generateChatResponse({
+  userId,
+  chat,
+  userMessage,
+  language = "en",
+}) {
   const aiChatData = await getOrCreateAIChatData(userId);
 
   if (!aiChatData) {
@@ -114,6 +119,11 @@ export async function generateChatResponse({ userId, chat, userMessage }) {
     },
   ];
 
+  const systemInstruction =
+    language === "bn"
+      ? `${SYSTEM_INSTRUCTION}\n\nPREFERRED RESPONSE LANGUAGE:\n- The user selected Bangla (বাংলা) mode. Respond in simple, natural Bangla (বাংলা) unless they explicitly ask for English.`
+      : SYSTEM_INSTRUCTION;
+
   let response;
 
   try {
@@ -121,7 +131,7 @@ export async function generateChatResponse({ userId, chat, userMessage }) {
       model: MODEL,
       contents,
       config: {
-        systemInstruction: SYSTEM_INSTRUCTION,
+        systemInstruction,
         temperature: 0.3,
         maxOutputTokens: MAX_OUTPUT_TOKENS,
       },

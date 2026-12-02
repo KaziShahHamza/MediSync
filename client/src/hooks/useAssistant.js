@@ -156,13 +156,14 @@ export function useAssistant() {
   }
 
   // Sends a text message through the active conversation.
-  async function handleSendMessage({ content }) {
+  async function handleSendMessage({ content, language = "en" }) {
     if (conversationLimitReached || sending) {
       return;
     }
 
     await sendMessage({
       content,
+      language,
     });
 
     setSuggestedPrompt("");
