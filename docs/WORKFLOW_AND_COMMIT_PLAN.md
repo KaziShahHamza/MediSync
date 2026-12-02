@@ -28,57 +28,57 @@ Companion execution guide to [plan.md](../plan.md). Lists every planned commit w
 - [x] 6. `docs: sync auth/encryption docs and mark Phase 6 complete for PR #8` — **(Neon + Low)** → *Open PR #8, then New Chat*
 
 ### Phase 7 — `perf/speed-bangla-ai-analytics` → **PR #10**
-- [ ] 1. `perf(client): lazy-load route pages, PDF export libraries, chart chunks, and compress icon_3.png` — **(Hydrogen + Low)**
-- [ ] 2. `perf(upload): add client Canvas image compression (1800px/1200px/512px) and unified uploadToCloudinary helper` — **(Hydrogen + Low)**
+- [ ] 1. `perf(client): lazy-load route pages, PDF export libraries, chart chunks, and compress icon_3.png` — **(Neon + Low)**
+- [ ] 2. `perf(upload): add client Canvas image compression (1800px/1200px/512px) and unified uploadToCloudinary helper` — **(Neon + Low)**
 - [ ] 3. `feat(ai): add English/Bangla language toggle for dashboard summary, document OCR, and AI chat` — **(Hydrogen + Low)**
-- [ ] 4. `feat(analytics): integrate Google Analytics 4 (SPA route tracking) plus Vercel Analytics and Speed Insights` — **(Neon + Low)**
-- [ ] 5. `docs(plan): mark Phase 7 complete for PR #10` — **(Neon + Low)** → *Open PR #10, then New Chat*
+- [ ] 4. `feat(analytics): integrate Google Analytics 4 (SPA route tracking) plus Vercel Analytics and Speed Insights` — **(Hydrogen + Low)**
+- [ ] 5. `docs(plan): mark Phase 7 complete for PR #10` — **(Hydrogen + Low)** → *Open PR #10, then New Chat*
 
 ### Phase 8 — `feat/auth-google-otp-demo` → **PR #11**
 - [ ] 1. `feat(email): add Resend API + Brevo HTTPS fallback email service and migrate emergency alerts` — **(Hydrogen + Medium)**
-- [ ] 2. `feat(auth): add authenticated password update and 6-digit SHA-256 email OTP password reset` — **(Carbon + Medium)**
-- [ ] 3. `feat(auth): add Google Identity Services login on client and verifyIdToken endpoint on server` — **(Carbon + Medium)**
-- [ ] 4. `feat(demo): seed 3-5 read-only demo personas, mutation-blocking middleware, and login quick-pick` — **(Carbon + Medium)**
+- [ ] 2. `feat(auth): add authenticated password update and 6-digit SHA-256 email OTP password reset` — **(Neon + Medium)**
+- [ ] 3. `feat(auth): add Google Identity Services login on client and verifyIdToken endpoint on server` — **(Neon + Medium)**
+- [ ] 4. `feat(demo): seed 3-5 read-only demo personas, mutation-blocking middleware, and login quick-pick` — **(Neon + Medium)**
 - [ ] 5. `feat(guest): add 2h writable guest sessions, node-cron expiry cleanup, and AI/upload quota guards` — **(Carbon + Medium)**
-- [ ] 6. `docs: update README.md with Resend/Brevo, Google/OTP, and demo docs and mark Phase 8 complete for PR #11` — **(Neon + Low)** → *Open PR #11, then New Chat*
+- [ ] 6. `docs: update README.md with Resend/Brevo, Google/OTP, and demo docs and mark Phase 8 complete for PR #11` — **(Hydrogen + Low)** → *Open PR #11, then New Chat*
 
 ### Phase 9 — `feat/ui-redesign-<slice>` (Dark Mode + Motion + PDF) → **PRs #12a–d**
-*(Use 1 New Chat per slice PR; propose layout/PNG mockup with **Carbon + Medium**, then code JSX/CSS in 2-page short commits)*
+*(Use 1 New Chat per slice PR; propose layout/PNG mockup with **Neon + Medium**, then code JSX/CSS in 2-page short commits)*
 - **PR #12a** (`feat/ui-foundation-and-home`):
-  - [ ] 1. `feat(theme): add semantic Light/Dark CSS variables ([data-theme="dark"], Light default) and LazyMotion setup` — **(Carbon + Medium)**
-  - [ ] 2. `feat(ui): redesign Navbar, Footer, and Home landing page for desktop/mobile + dark mode` — **(Hydrogen + Medium)**
-  - [ ] 3. `feat(ui): redesign Login, Signup, and Forgot Password pages for desktop/mobile + dark mode` — **(Hydrogen + Low)**
+  - [ ] 1. `feat(theme): add semantic Light/Dark CSS variables ([data-theme="dark"], Light default) and LazyMotion setup` — **(Neon + Medium)**
+  - [ ] 2. `feat(ui): redesign Navbar, Footer, and Home landing page for desktop/mobile + dark mode` — **(Neon + Low)**
+  - [ ] 3. `feat(ui): redesign Login, Signup, and Forgot Password pages for desktop/mobile + dark mode` — **(Neon + Low)**
 - **PR #12b** (`feat/ui-dashboard-health-ai`):
-  - [ ] 1. `feat(ui): redesign Dashboard and Health tracking charts for desktop/mobile + dark mode` — **(Hydrogen + Medium)**
-  - [ ] 2. `feat(ui): redesign Lifestyle assessment and AI Assistant for desktop/mobile + dark mode` — **(Hydrogen + Medium)**
+  - [ ] 1. `feat(ui): redesign Dashboard and Health tracking charts for desktop/mobile + dark mode` — **(Neon + Low)**
+  - [ ] 2. `feat(ui): redesign Lifestyle assessment and AI Assistant for desktop/mobile + dark mode` — **(Neon + Low)**
 - **PR #12c** (`feat/ui-records-blood-settings`):
-  - [ ] 1. `feat(ui): redesign Medicines and Doctors pages for desktop/mobile + dark mode` — **(Hydrogen + Medium)**
-  - [ ] 2. `feat(ui): redesign Prescriptions and Reports pages for desktop/mobile + dark mode` — **(Hydrogen + Low)**
-  - [ ] 3. `feat(ui): redesign Blood donor/requests and Profile/Settings pages for desktop/mobile + dark mode` — **(Hydrogen + Medium)**
+  - [ ] 1. `feat(ui): redesign Medicines and Doctors pages for desktop/mobile + dark mode` — **(Neon + Low)**
+  - [ ] 2. `feat(ui): redesign Prescriptions and Reports pages for desktop/mobile + dark mode` — **(Neon + Low)**
+  - [ ] 3. `feat(ui): redesign Blood donor/requests and Profile/Settings pages for desktop/mobile + dark mode` — **(Neon + Low)**
 - **PR #12d** (`feat/pdf-card-and-readme`):
-  - [ ] 1. `feat(export): redesign server pdfkit Health Report and client Emergency Card with NotoSansBengali` — **(Hydrogen + Medium)**
-  - [ ] 2. `docs(readme): final showcase README with screenshots, demo accounts, and architecture summary` — **(Neon + Low)**
+  - [ ] 1. `feat(export): redesign server pdfkit Health Report and client Emergency Card with NotoSansBengali` — **(Neon + Medium)**
+  - [ ] 2. `docs(readme): final showcase README with screenshots, demo accounts, and architecture summary` — **(Hydrogen + Low)**
 
 ### Phase 10 — `feat/pwa-and-test-suite` → **PR #13**
-- [ ] 1. `feat(pwa): configure vite-plugin-pwa with installable manifest and NetworkOnly rule for /api/*` — **(Carbon + Medium)**
+- [ ] 1. `feat(pwa): configure vite-plugin-pwa with installable manifest and NetworkOnly rule for /api/*` — **(Neon + Low)**
 - [ ] 2. `test(server): add Vitest unit tests for scoring, BMI, Zod schemas, and AES-256-GCM encryption` — **(Hydrogen + Low)**
-- [ ] 3. `test(api): add Supertest auth, req.userId isolation, and demo read-only tests and wire into CI` — **(Hydrogen + Medium)**
-- [ ] 4. `docs(plan): mark Phase 10 complete for PR #13` — **(Neon + Low)** → *Open PR #13, then New Chat*
+- [ ] 3. `test(api): add Supertest auth, req.userId isolation, and demo read-only tests and wire into CI` — **(Neon + Medium)**
+- [ ] 4. `docs(plan): mark Phase 10 complete for PR #13` — **(Hydrogen + Low)** → *Open PR #13, then New Chat*
 
 ### Phase 11 — `feat/ts-foundation` (~35 Core Contract Files, `allowJs: true`) → **PR #14**
-- [ ] 1. `chore(ts): configure server/client tsconfig.json (allowJs, strict), tsx runner, and CI typecheck` — **(Carbon + Medium)**
-- [ ] 2. `refactor(server): convert Zod validators to TypeScript with exported z.infer types` — **(Hydrogen + Low)**
-- [ ] 3. `refactor(server): convert middlewares and security/email utilities to TypeScript` — **(Hydrogen + Low)**
-- [ ] 4. `refactor(server): convert user, profile, medicine, doctor, and health Mongoose models to TypeScript` — **(Hydrogen + Low)**
-- [ ] 5. `refactor(server): convert AI, blood, lifestyle, prescription, report, and emergency models to TypeScript` — **(Hydrogen + Low)**
-- [ ] 6. `refactor(client): convert apiClient and shared API contract types to TypeScript` — **(Hydrogen + Low)**
-- [ ] 7. `docs(plan): mark Phase 11 complete for PR #14` — **(Neon + Low)** → *Open PR #14, then New Chat*
+- [ ] 1. `chore(ts): configure server/client tsconfig.json (allowJs, strict), tsx runner, and CI typecheck` — **(Neon + Low)**
+- [ ] 2. `refactor(server): convert Zod validators to TypeScript with exported z.infer types` — **(Neon + Low)**
+- [ ] 3. `refactor(server): convert middlewares and security/email utilities to TypeScript` — **(Neon + Low)**
+- [ ] 4. `refactor(server): convert user, profile, medicine, doctor, and health Mongoose models to TypeScript` — **(Neon + Low)**
+- [ ] 5. `refactor(server): convert AI, blood, lifestyle, prescription, report, and emergency models to TypeScript` — **(Neon + Low)**
+- [ ] 6. `refactor(client): convert apiClient and shared API contract types to TypeScript` — **(Neon + Low)**
+- [ ] 7. `docs(plan): mark Phase 11 complete for PR #14` — **(Hydrogen + Low)** → *Open PR #14, then New Chat*
 
 ### Phase 12 (Optional) — `feat/*` → **PR #15+**
 - [ ] **PR #15a (Optional — Image-to-Form Fill)**: `feat(ai): add Gemini structured JSON auto-fill for Medicine and Health Log forms with user review` — **(Hydrogen + Medium)**
 - [ ] **PR #15b (Optional — TanStack Query)**: `refactor(client): adopt TanStack Query per feature hook` — **(Hydrogen + Low)**
-- [ ] **PR #15c (Optional — Full 257-File TypeScript Migration)**: `refactor(ts): migrate remaining server services/controllers and client JSX slices to TypeScript` — **(Hydrogen + Low)** *(batch ~8 files per commit)*
-- [ ] **PR #15d (Optional — Full Bangla UI `i18n`)**: `feat(i18n): extract client strings with react-i18next (en/bn)` — **(Neon + Low)** *(batch by page)*
+- [ ] **PR #15c (Optional — Full 257-File TypeScript Migration)**: `refactor(ts): migrate remaining server services/controllers and client JSX slices to TypeScript` — **(Neon + Low)** *(batch ~8 files per commit)*
+- [ ] **PR #15d (Optional — Full Bangla UI `i18n`)**: `feat(i18n): extract client strings with react-i18next (en/bn)` — **(Hydrogen + Low)** *(batch by page)*
 
 ---
 
