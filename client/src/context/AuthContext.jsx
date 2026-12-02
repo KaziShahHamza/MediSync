@@ -12,12 +12,17 @@ import {
 } from "react";
 
 import apiClient, { UNAUTHORIZED_EVENT } from "../utils/apiClient";
+import { setCurrentUserRole } from "../utils/uploadToCloudinary";
 
 const AuthContext = createContext(null);
 
 export function AuthProvider({ children }) {
   const [user, setUser] = useState(null);
   const [authLoading, setAuthLoading] = useState(true);
+
+  useEffect(() => {
+    setCurrentUserRole(user?.role || null);
+  }, [user]);
 
   // Revalidate the httpOnly cookie session on initial app load.
   useEffect(() => {

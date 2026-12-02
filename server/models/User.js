@@ -51,6 +51,24 @@ const userSchema = new mongoose.Schema(
       default: "user",
     },
 
+    guestExpiresAt: {
+      type: Date,
+      default: null,
+      index: true,
+    },
+
+    guestAiRequestsUsed: {
+      type: Number,
+      default: 0,
+      min: 0,
+    },
+
+    guestUploadsUsed: {
+      type: Number,
+      default: 0,
+      min: 0,
+    },
+
     profilePhotoUrl: {
       type: String,
       default: "",

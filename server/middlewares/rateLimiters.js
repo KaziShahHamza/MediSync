@@ -6,6 +6,19 @@
 import { rateLimit, ipKeyGenerator } from "express-rate-limit";
 
 const FIFTEEN_MINUTES_MS = 15 * 60 * 1000;
+const ONE_HOUR_MS = 60 * 60 * 1000;
+
+// Caps writable guest session creation to 3 per IP per hour to prevent bot abuse.
+export const guestCreationLimiter = rateLimit({
+  windowMs: ONE_HOUR_MS,
+  limit: 3,
+  standardHeaders: true,
+  legacyHeaders: false,
+  message: {
+    message:
+      "Guest session limit reached for this network. Please try a Read-Only Demo or create a free account.",
+  },
+});
 
 // Caps login and signup attempts per IP address within a 15-minute window.
 export const authRateLimiter = rateLimit({

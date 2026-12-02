@@ -15,6 +15,8 @@ import {
 } from "../services/passwordService.js";
 import { authenticateWithGoogle } from "../services/googleAuthService.js";
 import { listDemoPersonas, loginDemoPersona } from "../services/demoService.js";
+import { createGuestSession } from "../services/guestService.js";
+import { checkGuestUploadAllowance } from "../middlewares/guestQuotaGuard.js";
 import { clearAuthCookie, setAuthCookie } from "../utils/authCookie.js";
 
 // Handle user registration requests and issue an httpOnly session cookie.
@@ -142,6 +144,49 @@ export async function forgotPassword(req, res) {
 
     return res.status(500).json({
       message: "Failed to process password reset request",
+    });
+  }
+}
+
+// Provision a 2-hour writable guest session with an httpOnly session cookie.
+export async function guestLogin(req, res) {
+  try {
+    const result = await createGuestSession();
+
+    if (result.error) {
+      return res.status(result.status).json({ message: result.error });
+    }
+
+    setAuthCookie(req, res, result.token, { maxAge: result.maxAge });
+
+    return res.status(201).json({
+      token: result.token,
+      user: result.user,
+    });
+  } catch (error) {
+    console.error("Guest session creation error:", error);
+
+    return res.status(500).json({
+      message: "Failed to start guest session",
+    });
+  }
+}
+
+// Check remaining Cloudinary upload quota before a guest uploads an image.
+export async function getGuestUploadAllowance(req, res) {
+  try {
+    const result = await checkGuestUploadAllowance(req.userId);
+
+    if (result.error) {
+      return res.status(result.status).json({ message: result.error });
+    }
+
+    return res.json(result);
+  } catch (error) {
+    console.error("Guest upload allowance check error:", error);
+
+    return res.status(500).json({
+      message: "Failed to check upload allowance",
     });
   }
 }

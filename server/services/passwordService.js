@@ -92,6 +92,13 @@ export async function changeUserPassword(
     return { error: "User not found.", status: 404 };
   }
 
+  if (user.role && user.role !== "user") {
+    return {
+      error: "Password updates are not available for demo or guest sessions.",
+      status: 403,
+    };
+  }
+
   if (user.password) {
     if (!currentPassword) {
       return { error: "Current password is required.", status: 400 };
@@ -128,8 +135,8 @@ export async function requestPasswordResetOtp(email) {
 
   const user = await User.findOne({ email: normalizedEmail });
 
-  // Avoid leaking whether an email address is registered.
-  if (!user) {
+  // Avoid leaking whether an email address is registered or belongs to demo/guest.
+  if (!user || (user.role && user.role !== "user")) {
     return genericResponse;
   }
 

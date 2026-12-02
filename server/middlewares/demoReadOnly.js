@@ -14,6 +14,7 @@ const ALLOWED_DEMO_AUTH_PATHS = new Set([
   "/auth/signup",
   "/auth/google",
   "/auth/demo",
+  "/auth/guest",
   "/auth/forgot-password",
   "/auth/reset-password",
 ]);

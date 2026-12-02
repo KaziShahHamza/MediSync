@@ -11,6 +11,8 @@ import {
   googleLogin,
   getDemoPersonas,
   demoLogin,
+  guestLogin,
+  getGuestUploadAllowance,
   getMe,
   logout,
   changePassword,
@@ -21,6 +23,7 @@ import auth from "../middlewares/auth.js";
 import {
   authRateLimiter,
   authSessionLimiter,
+  guestCreationLimiter,
 } from "../middlewares/rateLimiters.js";
 import validate from "../middlewares/validate.js";
 import {
@@ -54,6 +57,17 @@ router.get("/demo-personas", authSessionLimiter, getDemoPersonas);
 
 // Log in as a selected read-only demo persona.
 router.post("/demo", authRateLimiter, validate(demoLoginSchema), demoLogin);
+
+// Start a 2-hour writable guest session capped per IP per hour.
+router.post("/guest", guestCreationLimiter, guestLogin);
+
+// Verify remaining Cloudinary upload quota for active guest sessions.
+router.get(
+  "/guest/upload-allowance",
+  authSessionLimiter,
+  auth,
+  getGuestUploadAllowance,
+);
 
 // Return the currently authenticated user profile from session cookie or Bearer token.
 router.get("/me", authSessionLimiter, auth, getMe);
