@@ -1,13 +1,14 @@
 // client/src/pages/Dashboard.jsx
 
-// Renders the main MediSync dashboard.
-// Combines health data, AI summary information, records, and quick actions.
+// Renders the main MediSync dashboard with greeting, AI summary, vitals, records, and shortcuts.
+// Wraps sections in lightweight motion primitives while keeping all data fetching in useDashboard.
 
 import { useAuth } from "../context/AuthContext";
 import { useLifestyle } from "../context/LifestyleContext";
 
 import useDashboard from "../hooks/useDashboard";
 
+import { FadeInSection, PageTransition } from "../components/motion/MotionPrimitives";
 import DashboardHeader from "../components/dashboard/DashboardHeader";
 import DashboardSummary from "../components/dashboard/DashboardSummary";
 import DashboardHealthOverview from "../components/dashboard/DashboardHealthOverview";
@@ -34,21 +35,26 @@ export default function Dashboard() {
     handleExportPDF,
   } = useDashboard();
 
-  // Displays the initial dashboard loading state.
+  // Displays a structured skeleton matching the dashboard layout while loading.
   if (!data) {
     return (
-      <div className="container page">
-        <div className="grid gap-6 md:grid-cols-3">
-          <div className="skeleton-card h-32" />
-          <div className="skeleton-card h-32" />
-          <div className="skeleton-card h-32" />
+      <div className="container py-5 sm:py-6 space-y-6">
+        <div className="skeleton-card h-24 rounded-2xl" />
+        <div className="grid gap-5 xl:grid-cols-[6fr_4fr]">
+          <div className="skeleton-card h-56 rounded-2xl" />
+          <div className="skeleton-card h-56 rounded-2xl" />
+        </div>
+        <div className="grid gap-5 md:grid-cols-3">
+          <div className="skeleton-card h-36 rounded-2xl" />
+          <div className="skeleton-card h-36 rounded-2xl" />
+          <div className="skeleton-card h-36 rounded-2xl" />
         </div>
       </div>
     );
   }
 
   return (
-    <div className="container page">
+    <PageTransition className="container py-5 sm:py-6 space-y-7">
       {/* Dashboard greeting and export controls. */}
       <DashboardHeader
         user={user}
@@ -59,7 +65,7 @@ export default function Dashboard() {
       />
 
       {/* AI and lifestyle summary section. */}
-      <section className="section">
+      <section>
         <DashboardSummary
           aiSummary={aiSummary}
           aiGeneratedAt={aiGeneratedAt}
@@ -72,24 +78,24 @@ export default function Dashboard() {
       </section>
 
       {/* Latest health metrics and trends. */}
-      <section className="section">
+      <FadeInSection>
         <DashboardHealthOverview health={data.health} />
-      </section>
+      </FadeInSection>
 
       {/* Record counts and recent health records. */}
-      <section className="section">
+      <FadeInSection>
         <DashboardRecords summary={data.summary} />
-      </section>
+      </FadeInSection>
 
       {/* Quick access to nearby healthcare services through Google Maps. */}
-      <section className="section">
+      <FadeInSection>
         <DashboardNearbyServices />
-      </section>
+      </FadeInSection>
 
       {/* Navigation shortcuts for common dashboard actions. */}
-      <section className="section">
+      <FadeInSection>
         <DashboardQuickActions />
-      </section>
-    </div>
+      </FadeInSection>
+    </PageTransition>
   );
 }

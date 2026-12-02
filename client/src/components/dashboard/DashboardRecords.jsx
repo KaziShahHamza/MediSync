@@ -1,67 +1,92 @@
 // client/src/components/dashboard/DashboardRecords.jsx
 
 // Displays summary counts for medicines, doctors, and prescription records.
-// Uses a reusable card component for consistent dashboard presentation.
+// Uses centered visual hierarchy with a full-width action footer for balanced cards.
 
-import { FileImage, Pill, Stethoscope } from "lucide-react";
+import { ArrowRight, FileImage, Pill, Stethoscope } from "lucide-react";
+import { Link } from "react-router-dom";
+
+import {
+  InteractiveCard,
+  StaggerItem,
+  StaggerList,
+} from "../motion/MotionPrimitives";
 
 export default function DashboardRecords({ summary }) {
   // Render the dashboard record summary section.
   return (
     <>
-      <div className="section-header">
+      <div className="mb-4 flex items-center justify-between gap-4">
         <h2 className="section-title">Health Records Summary</h2>
       </div>
 
-      <div className="grid md:grid-cols-3 gap-6">
-        <RecordCard
-          title="Medicines"
-          count={summary.medicines}
-          linkText="View Medicines"
-          icon={Pill}
-        />
+      <StaggerList className="grid gap-5 md:grid-cols-3">
+        <StaggerItem>
+          <RecordCard
+            title="Medicines"
+            count={summary.medicines}
+            linkText="Manage Medicines"
+            to="/medicines"
+            icon={Pill}
+          />
+        </StaggerItem>
 
-        <RecordCard
-          title="Doctors"
-          count={summary.doctors}
-          linkText="View Doctors"
-          icon={Stethoscope}
-        />
+        <StaggerItem>
+          <RecordCard
+            title="Doctors"
+            count={summary.doctors}
+            linkText="View Doctors"
+            to="/doctors"
+            icon={Stethoscope}
+          />
+        </StaggerItem>
 
-        <RecordCard
-          title="Prescriptions"
-          count={summary.prescriptions}
-          linkText="View Prescriptions"
-          icon={FileImage}
-        />
-      </div>
+        <StaggerItem>
+          <RecordCard
+            title="Prescriptions"
+            count={summary.prescriptions}
+            linkText="View Prescriptions"
+            to="/prescriptions"
+            icon={FileImage}
+          />
+        </StaggerItem>
+      </StaggerList>
     </>
   );
 }
 
-// Render a reusable record count card with its associated icon.
-function RecordCard({ title, count, linkText, icon: Icon }) {
-  // Display the record count and its available shortcut action.
+// Render a horizontal record summary card with icon, label, count, and action footer.
+function RecordCard({ title, count, linkText, to, icon: Icon }) {
   return (
-    <div className="card">
-      <div className="flex items-start justify-between">
-        <div>
-          <p className="text-sm font-medium text-slate-500">{title}</p>
+    <Link to={to} className="block h-full">
+      <InteractiveCard className="card group flex h-full flex-col justify-between overflow-hidden !p-0 transition hover:border-[var(--color-border-accent)]">
+        <div className="flex items-center justify-between gap-4 px-5 py-4">
+          <div className="flex items-center gap-3.5">
+            <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-[var(--color-primary-soft)] text-[var(--color-primary)]">
+              <Icon size={21} />
+            </div>
 
-          <p className="text-4xl font-bold text-slate-900 mt-3">{count}</p>
+            <div>
+              <p className="text-base font-semibold text-[var(--color-heading)]">
+                {title}
+              </p>
+              <p className="text-xs text-[var(--color-muted)]">Saved records</p>
+            </div>
+          </div>
+
+          <p className="text-3xl font-bold tracking-tight tabular-nums text-[var(--color-heading)]">
+            {count}
+          </p>
         </div>
 
-        <div className="icon-wrapper">
-          <Icon size={22} className="text-blue-600" />
+        <div className="flex items-center justify-between border-t border-[var(--color-border)] bg-[var(--color-surface-muted)] px-5 py-2.5 text-sm font-semibold text-[var(--color-primary)] transition group-hover:bg-[var(--color-primary-soft)]">
+          <span>{linkText}</span>
+          <ArrowRight
+            size={15}
+            className="transition group-hover:translate-x-0.5"
+          />
         </div>
-      </div>
-
-      <button
-        type="button"
-        className="mt-6 inline-flex items-center gap-2 text-sm font-medium text-blue-600 hover:text-blue-700 transition duration-150"
-      >
-        {linkText}
-      </button>
-    </div>
+      </InteractiveCard>
+    </Link>
   );
 }
