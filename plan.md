@@ -8,7 +8,7 @@ This document tracks the prioritized roadmap for **MediSync**, ordered from **Cr
 
 - **Stack & TypeScript**: Keep **React 19 + Vite + Express 5 + Mongoose 9** (no Next.js). Adopt **TypeScript incrementally** (`allowJs: true`) in Phase 11 for the **~35 core contract files** first (validators, middlewares, models, `apiClient` + types), keeping full 257-file `.ts`/`.tsx` migration optional in Phase 12 *after* UI redesign.
 - **Production environment**: Frontend on **Vercel**, Backend on **Render** (`512 MB` RAM—no headless Chromium; outbound SMTP ports blocked on Free Tier), DB on **MongoDB Atlas**, AI via **Gemini API**, Transactional Email over HTTPS via **Resend API + Brevo HTTPS fallback** (works on Render Free Tier without requiring a paid custom domain).
-- **Git & PR workflow**: Never commit directly to `main`. Use one short-lived branch per phase off `main`, make **short focused commits (~2–5 mins / <10 files per commit, pausing after every commit)**, open **one PR only when the full phase is complete**, and delete the branch after merge (max 1–3 active branches).
+- **Git, Branch & Release Tagging**: Never commit directly to `main`. Keep **1–2 active branches** (`main` + 1 short-lived phase branch, deleted after merge). Make **short focused commits (~2–5 mins / <10 files per commit, pausing after every commit)**, open **one PR only when the full phase/slice is complete**, and cut annotated Git release tags on `main` at major milestones (`v0.5.0`–`v0.8.0` backfilled; upcoming: `v0.9.0` after all of Phase 9 merges, `v0.10.0` after Phase 10, `v1.0.0` after Phase 11).
 - **Code & file-size standard**: Follow [AGENTS.md](AGENTS.md) (`// <filepath>` line 1, 2–3 line `//` summary, `//` comments only in JS/JSX/TS/TSX, and **<350 lines** per file).
 
 ---
@@ -82,7 +82,8 @@ This document tracks the prioritized roadmap for **MediSync**, ordered from **Cr
 | Roadmap Replan (UI-first & low-token tiers) | `docs/replan-roadmap-and-models` | `ce01064` | [#9](https://github.com/KaziShahHamza/MediSync/pull/9) | Merged |
 | Phase 7 (Speed, AI Bangla toggle & GA4/Vercel Analytics) | `perf/speed-bangla-ai-analytics` | `2e65498`, `214a2be`, `78dc860`, `ef2c9e3` | [#12](https://github.com/KaziShahHamza/MediSync/pull/12) | Merged |
 | Phase 8 (Resend/Brevo email, OTP, Google, Demo & Guest) | `feat/auth-google-otp-demo` | `4211fce`, `1be7790`, `d230535`, `3a308dd`, `0dad8d0` | [#13](https://github.com/KaziShahHamza/MediSync/pull/13) | Merged |
-| Phase 9 (UI/UX + Dark Mode + Motion + PDF/Card + README) | `feat/ui-redesign-*` (4 slice PRs) | 15 focused live-reviewed commits (JS/JSX) | Planned: #14a–d | Pending |
-| Phase 10 (PWA & Vitest + Supertest suite) | `feat/pwa-and-test-suite` | 4 short commits (see workflow guide) | Planned: #15 | Pending |
-| Phase 11 (Incremental TypeScript foundation — ~35 files) | `feat/ts-foundation` | 7 short commits (see workflow guide) | Planned: #16 | Pending |
+| Phase 9a (Theme, Motion, Navbar/Mobile/Footer, Home & Auth) | `feat/ui-foundation-and-home` | `9af6bd4`, `45df75c`, `3a975d3`, `d26cbf0` | [#15](https://github.com/KaziShahHamza/MediSync/pull/15) | Merged |
+| Phase 9b–d (Dashboard, Health, AI, Records, Blood, PDF & README) | `feat/ui-*` (3 remaining slice PRs) | 11 focused live-reviewed commits (JS/JSX) | Planned: #14b–d | In Progress (`v0.9.0` after all merge) |
+| Phase 10 (PWA & Vitest + Supertest suite) | `feat/pwa-and-test-suite` | 4 short commits (see workflow guide) | Planned: #16 | Pending (`v0.10.0`) |
+| Phase 11 (Incremental TypeScript foundation — ~35 files) | `feat/ts-foundation` | 7 short commits (see workflow guide) | Planned: #17 | Pending (`v1.0.0`) |
 | Phase 12 (Optional: Form Fill, Query, Full TS & `i18n`) | `feat/*` | Optional slice commits | Planned: #17+ | Optional |
