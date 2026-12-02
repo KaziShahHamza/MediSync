@@ -9,6 +9,7 @@ import { Link, useNavigate } from "react-router-dom";
 import { useAuth } from "../context/AuthContext";
 import AuthLayout from "../components/AuthLayout";
 import GoogleAuthButton from "../components/auth/GoogleAuthButton";
+import DemoPersonaPicker from "../components/auth/DemoPersonaPicker";
 import apiClient from "../utils/apiClient";
 import { validateLoginForm } from "../utils/auth/authValidation";
 
@@ -138,6 +139,8 @@ export default function Login() {
           </Link>
         </p>
       </form>
+
+      <DemoPersonaPicker disabled={loading} onError={setError} />
     </AuthLayout>
   );
 }

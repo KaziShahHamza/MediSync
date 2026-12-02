@@ -9,6 +9,8 @@ import {
   signup,
   login,
   googleLogin,
+  getDemoPersonas,
+  demoLogin,
   getMe,
   logout,
   changePassword,
@@ -25,6 +27,7 @@ import {
   loginSchema,
   signupSchema,
   googleAuthSchema,
+  demoLoginSchema,
   changePasswordSchema,
   forgotPasswordSchema,
   resetPasswordSchema,
@@ -45,6 +48,12 @@ router.post(
   validate(googleAuthSchema),
   googleLogin,
 );
+
+// List available read-only demo personas for the login quick-pick UI.
+router.get("/demo-personas", authSessionLimiter, getDemoPersonas);
+
+// Log in as a selected read-only demo persona.
+router.post("/demo", authRateLimiter, validate(demoLoginSchema), demoLogin);
 
 // Return the currently authenticated user profile from session cookie or Bearer token.
 router.get("/me", authSessionLimiter, auth, getMe);

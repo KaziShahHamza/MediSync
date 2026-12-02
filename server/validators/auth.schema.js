@@ -74,3 +74,11 @@ export const googleAuthSchema = z.strictObject({
     .trim()
     .min(1, { message: "Google credential token is required." }),
 });
+
+export const demoLoginSchema = z.strictObject({
+  personaKey: z
+    .string()
+    .trim()
+    .min(1, { message: "Demo persona key is required." })
+    .max(40, { message: "Invalid demo persona key." }),
+});

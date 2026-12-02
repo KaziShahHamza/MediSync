@@ -45,6 +45,12 @@ const userSchema = new mongoose.Schema(
       trim: true,
     },
 
+    role: {
+      type: String,
+      enum: ["user", "demo", "guest"],
+      default: "user",
+    },
+
     profilePhotoUrl: {
       type: String,
       default: "",

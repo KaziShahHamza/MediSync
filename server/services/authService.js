@@ -17,6 +17,7 @@ export function createSafeUserData(user) {
     username: user.username,
     email: user.email,
     profilePhotoUrl: user.profilePhotoUrl || "",
+    role: user.role || "user",
     hasPassword: Boolean(user.password),
     googleLinked: Boolean(user.googleId),
   };

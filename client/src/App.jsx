@@ -28,6 +28,7 @@ import Navbar, {
 
 import Footer from "./components/footer/Footer";
 import AnalyticsTracker from "./components/analytics/AnalyticsTracker";
+import DemoModeBanner from "./components/auth/DemoModeBanner";
 
 // Lazily load route pages so each view is fetched on demand.
 const Home = lazy(() => import("./pages/Home"));
@@ -99,6 +100,7 @@ export default function App() {
                       <ScrollToTop />
 
                       <Navbar />
+                      <DemoModeBanner />
 
                       <main>
                         <Suspense fallback={<RouteFallback />}>

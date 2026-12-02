@@ -11,6 +11,7 @@ import cors from "cors";
 import helmet from "helmet";
 
 import sanitizeMongo from "./middlewares/sanitizeMongo.js";
+import demoReadOnly from "./middlewares/demoReadOnly.js";
 import { aiRouteLimiter } from "./middlewares/rateLimiters.js";
 
 import authRoutes from "./routes/auth.routes.js";
@@ -87,6 +88,9 @@ async function connectDB() {
     process.exit(1);
   }
 }
+
+// Enforce read-only protection on all non-GET API routes for demo personas.
+app.use("/api", demoReadOnly);
 
 // Register application API routes.
 app.use("/api/dashboard", dashboardRoutes);

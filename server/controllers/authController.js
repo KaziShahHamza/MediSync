@@ -14,6 +14,7 @@ import {
   resetPasswordWithOtp,
 } from "../services/passwordService.js";
 import { authenticateWithGoogle } from "../services/googleAuthService.js";
+import { listDemoPersonas, loginDemoPersona } from "../services/demoService.js";
 import { clearAuthCookie, setAuthCookie } from "../utils/authCookie.js";
 
 // Handle user registration requests and issue an httpOnly session cookie.
@@ -141,6 +142,33 @@ export async function forgotPassword(req, res) {
 
     return res.status(500).json({
       message: "Failed to process password reset request",
+    });
+  }
+}
+
+// Return public metadata for the seeded read-only demo personas.
+export function getDemoPersonas(_req, res) {
+  return res.json({ personas: listDemoPersonas() });
+}
+
+// Authenticate a visitor into a selected read-only demo persona.
+export async function demoLogin(req, res) {
+  try {
+    const { personaKey } = req.body;
+    const result = await loginDemoPersona(personaKey);
+
+    if (result.error) {
+      return res.status(result.status).json({ message: result.error });
+    }
+
+    setAuthCookie(req, res, result.token);
+
+    return res.json(result);
+  } catch (error) {
+    console.error("Demo login error:", error);
+
+    return res.status(500).json({
+      message: "Demo login failed",
     });
   }
 }
