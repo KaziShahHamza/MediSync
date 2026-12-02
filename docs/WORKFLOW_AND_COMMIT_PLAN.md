@@ -42,22 +42,27 @@ Companion execution guide to [plan.md](../plan.md). Lists every planned commit w
 - [x] 5. `feat(guest): add 2h writable guest sessions, node-cron expiry cleanup, and AI/upload quota guards` — **(Carbon + Medium)**
 - [x] 6. `docs: update README.md with Resend/Brevo, Google/OTP, and demo docs and mark Phase 8 complete for PR #13` — **(Hydrogen + Low)** → *Open PR #13, then New Chat*
 
-### Phase 9 — `feat/ui-redesign-<slice>` (Dark Mode + Motion + PDF) → **PRs #14a–d**
-*(Use 1 New Chat per slice PR; propose layout/PNG mockup with **Neon + Medium**, then code JSX/CSS in 2-page short commits)*
+### Phase 9 — `feat/ui-redesign-<slice>` (Live-Review UI + Dark Mode + Motion + PDF, JS/JSX) → **PRs #14a–d**
+*(Use 1 New Chat per slice PR. No Figma/PNG/HTML preview mockups—edit the real JS/JSX pages directly, let the user review live in `npm run dev`, apply any requested tweaks, and commit once approved. Palette: Royal Blue `#2563EB`, Sky Blue `#38BDF8`, Ice Blue `#F0F9FF`, Dark Charcoal `#1E293B`, Warm Coral `#F43F5E`; Dark Mode `[data-theme="dark"]` with `#0F172A`/`#1E293B` surfaces, Light default.)*
 - **PR #14a** (`feat/ui-foundation-and-home`):
-  - [ ] 1. `feat(theme): add semantic Light/Dark CSS variables ([data-theme="dark"], Light default) and LazyMotion setup` — **(Neon + Medium)**
-  - [ ] 2. `feat(ui): redesign Navbar, Footer, and Home landing page for desktop/mobile + dark mode` — **(Neon + Low)**
-  - [ ] 3. `feat(ui): redesign Login, Signup, and Forgot Password pages for desktop/mobile + dark mode` — **(Neon + Low)**
+  - [ ] 1. `feat(theme): add semantic Light/Dark palette tokens, ThemeContext, and LazyMotion primitives` — **(Neon + Medium)**
+  - [ ] 2. `feat(ui): redesign Navbar, Footer, and mobile bottom-tab + drawer navigation` — **(Neon + Medium)**
+  - [ ] 3. `feat(ui): redesign Home landing page for desktop/mobile, dark mode, and subtle motion` — **(Neon + Low)**
+  - [ ] 4. `feat(ui): redesign Login, Signup, and Forgot Password pages` — **(Neon + Low)**
 - **PR #14b** (`feat/ui-dashboard-health-ai`):
-  - [ ] 1. `feat(ui): redesign Dashboard and Health tracking charts for desktop/mobile + dark mode` — **(Neon + Low)**
-  - [ ] 2. `feat(ui): redesign Lifestyle assessment and AI Assistant for desktop/mobile + dark mode` — **(Neon + Low)**
+  - [ ] 1. `feat(ui): redesign Dashboard layout, summary cards, and quick actions` — **(Neon + Low)**
+  - [ ] 2. `feat(ui): redesign Health tracking page and dark-mode-aware Chart.js visuals` — **(Neon + Low)**
+  - [ ] 3. `feat(ui): redesign Lifestyle Score assessment and breakdown views` — **(Neon + Low)**
+  - [ ] 4. `feat(ui): redesign AI Assistant chat interface and mobile drawer` — **(Neon + Low)**
 - **PR #14c** (`feat/ui-records-blood-settings`):
-  - [ ] 1. `feat(ui): redesign Medicines and Doctors pages for desktop/mobile + dark mode` — **(Neon + Low)**
-  - [ ] 2. `feat(ui): redesign Prescriptions and Reports pages for desktop/mobile + dark mode` — **(Neon + Low)**
-  - [ ] 3. `feat(ui): redesign Blood donor/requests and Profile/Settings pages for desktop/mobile + dark mode` — **(Neon + Low)**
+  - [ ] 1. `feat(ui): redesign Medicines and Doctors pages` — **(Neon + Low)**
+  - [ ] 2. `feat(ui): redesign Prescriptions and Reports pages` — **(Neon + Low)**
+  - [ ] 3. `feat(ui): redesign Blood Search and Blood Request pages (Warm Coral urgent accents)` — **(Neon + Low)**
+  - [ ] 4. `feat(ui): redesign Profile and Settings pages (including Appearance theme controls)` — **(Neon + Low)**
 - **PR #14d** (`feat/pdf-card-and-readme`):
-  - [ ] 1. `feat(export): redesign server pdfkit Health Report and client Emergency Card with NotoSansBengali` — **(Neon + Medium)**
-  - [ ] 2. `docs(readme): final showcase README with screenshots, demo accounts, and architecture summary` — **(Hydrogen + Low)**
+  - [ ] 1. `feat(export): redesign server pdfkit Health Report with new palette and NotoSansBengali` — **(Neon + Medium)**
+  - [ ] 2. `feat(export): redesign client Emergency Card PDF with Warm Coral triage accents and NotoSansBengali` — **(Neon + Medium)**
+  - [ ] 3. `docs(readme): update README showcase with new screenshots, demo guide, and mark Phase 9 complete` — **(Hydrogen + Low)**
 
 ### Phase 10 — `feat/pwa-and-test-suite` → **PR #15**
 - [ ] 1. `feat(pwa): configure vite-plugin-pwa with installable manifest and NetworkOnly rule for /api/*` — **(Neon + Low)**

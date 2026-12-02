@@ -45,8 +45,10 @@ This document tracks the prioritized roadmap for **MediSync**, ordered from **Cr
 - [x] Update `README.md` with Resend/Brevo, Google/OTP, demo, and env var docs.
 
 ### Phase 9 — Desktop/Mobile UI/UX Redesign, Dark Mode, Motion & Exports (`feat/ui-redesign-*` | UI-First · Med · Low–Med Token)
-- [ ] **UI/UX + Dark Mode + Motion**: Propose layout/PNG mockups in `figma/pages/` per slice; upon approval, update desktop/mobile layouts in **2-page short commits** alongside semantic Light/Dark CSS variables (`[data-theme="dark"]` in `variables.css`, Light default) and lightweight `motion/react` (`LazyMotion`, `prefers-reduced-motion`).
-- [ ] **PDF & Emergency Card redesign**: Refresh server `pdfkit` Health Report (`server/utils/pdf/`) and client Emergency Card (`client/src/utils/emergencyCard/`) with `NotoSansBengali` typography to match the updated UI.
+- [ ] **UI/UX + Dark Mode + Motion (Direct Live-Review Workflow, JS/JSX)**: Skip Figma/PNG/HTML preview mockups to save tokens—edit real pages directly on each slice branch, preview live in `npm run dev`, apply requested tweaks, and commit once approved.
+  - **Palette & Dark Mode**: Royal Blue (`#2563EB`), Sky Blue (`#38BDF8`), Ice Blue (`#F0F9FF`), Dark Charcoal (`#1E293B`), and Warm Coral (`#F43F5E`) mapped to semantic Light/Dark CSS variables (`[data-theme="dark"]` in `variables.css` with `#0F172A` / `#1E293B` dark surfaces; Light default, `localStorage` persisted, toggled in Navbar & Settings).
+  - **Minimal Motion & Mobile Nav**: Add lightweight `motion/react` (`LazyMotion` + `domAnimation`, respecting `prefers-reduced-motion`) + CSS hover/focus transitions, and a mobile sticky header + bottom tab bar (`Dashboard`, `Health`, `Medicines`, `AI`, `More`) + slide-over drawer.
+- [ ] **PDF & Emergency Card redesign**: Refresh server `pdfkit` Health Report (`server/utils/pdf/`) and client Emergency Card (`client/src/utils/emergencyCard/`) in separate commits with the new palette (Warm Coral urgent accents) and `NotoSansBengali` typography.
 - [ ] **Final `README.md` showcase**: Add updated screenshots, demo login guide, and security/architecture highlights.
 
 ### Phase 10 — PWA & Vitest + Supertest Suite (`feat/pwa-and-test-suite` | Post-UI Hardening · Easy–Med · Low Token)
@@ -78,9 +80,9 @@ This document tracks the prioritized roadmap for **MediSync**, ordered from **Cr
 | Phase 5 (Server security, SSRF & full Zod) | `fix/server-security-and-zod` | `67ae2bc`, `b07cbd9`, `0aa76e6`, `b9b297d` | [#7](https://github.com/KaziShahHamza/MediSync/pull/7) | Merged |
 | Phase 6 (`httpOnly` cookies, AES-256 & `apiClient`) | `feat/cookie-auth-and-encryption` | `4103f3d`, `759b566`, `7c5c045`, `24a468e`, `d997235`, `a4b1597` | [#8](https://github.com/KaziShahHamza/MediSync/pull/8) | Merged |
 | Roadmap Replan (UI-first & low-token tiers) | `docs/replan-roadmap-and-models` | `ce01064` | [#9](https://github.com/KaziShahHamza/MediSync/pull/9) | Merged |
-| Phase 7 (Speed, AI Bangla toggle & GA4/Vercel Analytics) | `perf/speed-bangla-ai-analytics` | `2e65498`, `214a2be`, `78dc860`, `ef2c9e3` | #12 | Ready for PR |
-| Phase 8 (Resend/Brevo email, OTP, Google, Demo & Guest) | `feat/auth-google-otp-demo` | `4211fce`, `1be7790`, `d230535`, `3a308dd`, `0dad8d0` | #13 | Ready for PR |
-| Phase 9 (UI/UX + Motion + PDF/Card + README) | `feat/ui-redesign-*` (4 slice PRs) | 2-page short commits per slice | Planned: #14a–d | Pending |
+| Phase 7 (Speed, AI Bangla toggle & GA4/Vercel Analytics) | `perf/speed-bangla-ai-analytics` | `2e65498`, `214a2be`, `78dc860`, `ef2c9e3` | [#12](https://github.com/KaziShahHamza/MediSync/pull/12) | Merged |
+| Phase 8 (Resend/Brevo email, OTP, Google, Demo & Guest) | `feat/auth-google-otp-demo` | `4211fce`, `1be7790`, `d230535`, `3a308dd`, `0dad8d0` | [#13](https://github.com/KaziShahHamza/MediSync/pull/13) | Merged |
+| Phase 9 (UI/UX + Dark Mode + Motion + PDF/Card + README) | `feat/ui-redesign-*` (4 slice PRs) | 15 focused live-reviewed commits (JS/JSX) | Planned: #14a–d | Pending |
 | Phase 10 (PWA & Vitest + Supertest suite) | `feat/pwa-and-test-suite` | 4 short commits (see workflow guide) | Planned: #15 | Pending |
 | Phase 11 (Incremental TypeScript foundation — ~35 files) | `feat/ts-foundation` | 7 short commits (see workflow guide) | Planned: #16 | Pending |
 | Phase 12 (Optional: Form Fill, Query, Full TS & `i18n`) | `feat/*` | Optional slice commits | Planned: #17+ | Optional |
