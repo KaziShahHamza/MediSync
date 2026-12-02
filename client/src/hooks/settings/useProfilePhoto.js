@@ -4,9 +4,7 @@
 // Uploads images directly to Cloudinary and persists photo metadata via apiClient.
 
 import apiClient from "../../utils/apiClient";
-
-const CLOUD_NAME = import.meta.env.VITE_CLOUDINARY_CLOUD_NAME;
-const UPLOAD_PRESET = import.meta.env.VITE_CLOUDINARY_UPLOAD_PRESET;
+import { uploadToCloudinary } from "../../utils/uploadToCloudinary";
 
 export default function useProfilePhoto({
   userInfo,
@@ -34,35 +32,19 @@ export default function useProfilePhoto({
     setPhotoLoading(true);
 
     try {
-      const formData = new FormData();
-
-      formData.append("file", file);
-      formData.append("upload_preset", UPLOAD_PRESET);
-      formData.append("folder", "MediSync/profile-photos");
-
-      // Upload the image directly to Cloudinary.
-      const uploadResponse = await fetch(
-        `https://api.cloudinary.com/v1_1/${CLOUD_NAME}/image/upload`,
-        {
-          method: "POST",
-          body: formData,
-        },
-      );
-
-      const uploadData = await uploadResponse.json();
-
-      if (!uploadResponse.ok) {
-        throw new Error(
-          uploadData?.error?.message || "Failed to upload profile photo.",
-        );
-      }
+      // Compress and upload the profile photo to Cloudinary (512px @ 0.80).
+      const { secureUrl, publicId } = await uploadToCloudinary(file, {
+        folder: "MediSync/profile-photos",
+        preset: "profilePhoto",
+        errorMessage: "Failed to upload profile photo.",
+      });
 
       // Save the uploaded photo metadata to the user account.
       const saveData = await apiClient("/api/profile/photo", {
         method: "PUT",
         body: {
-          profilePhotoUrl: uploadData.secure_url,
-          profilePhotoPublicId: uploadData.public_id,
+          profilePhotoUrl: secureUrl,
+          profilePhotoPublicId: publicId,
         },
       });
 
