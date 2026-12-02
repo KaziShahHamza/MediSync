@@ -6,6 +6,7 @@ import express from "express";
 
 import auth from "../middlewares/auth.js";
 import validate from "../middlewares/validate.js";
+import { guestUploadQuotaGuard } from "../middlewares/guestQuotaGuard.js";
 
 import {
   getProfile,
@@ -30,6 +31,7 @@ router.put(
   "/photo",
   auth,
   validate(profilePhotoSchema),
+  guestUploadQuotaGuard,
   updateProfilePhotoController,
 );
 

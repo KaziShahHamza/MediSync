@@ -8,6 +8,8 @@ import jwt from "jsonwebtoken";
 export const AUTH_COOKIE_NAME = "medisync_token";
 export const JWT_EXPIRES_IN = "7d";
 export const AUTH_COOKIE_MAX_AGE_MS = 7 * 24 * 60 * 60 * 1000;
+export const GUEST_JWT_EXPIRES_IN = "2h";
+export const GUEST_COOKIE_MAX_AGE_MS = 2 * 60 * 60 * 1000;
 
 // Parses a raw Cookie request header into a key-value map without throwing on malformed values.
 export function parseCookies(cookieHeader) {
@@ -42,7 +44,10 @@ export function parseCookies(cookieHeader) {
 }
 
 // Builds httpOnly, SameSite=Lax, and environment-aware Secure cookie attributes.
-export function buildAuthCookieOptions(req, { includeMaxAge = true } = {}) {
+export function buildAuthCookieOptions(
+  req,
+  { includeMaxAge = true, maxAge = AUTH_COOKIE_MAX_AGE_MS } = {},
+) {
   const isSecureRequest =
     process.env.NODE_ENV === "production" || Boolean(req?.secure);
 
@@ -54,15 +59,19 @@ export function buildAuthCookieOptions(req, { includeMaxAge = true } = {}) {
   };
 
   if (includeMaxAge) {
-    options.maxAge = AUTH_COOKIE_MAX_AGE_MS;
+    options.maxAge = maxAge;
   }
 
   return options;
 }
 
 // Issues the signed JWT inside an httpOnly session cookie on the response.
-export function setAuthCookie(req, res, token) {
-  res.cookie(AUTH_COOKIE_NAME, token, buildAuthCookieOptions(req));
+export function setAuthCookie(req, res, token, { maxAge } = {}) {
+  res.cookie(
+    AUTH_COOKIE_NAME,
+    token,
+    buildAuthCookieOptions(req, maxAge ? { maxAge } : {}),
+  );
 }
 
 // Clears the httpOnly session cookie on logout or invalid session recovery.

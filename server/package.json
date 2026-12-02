@@ -6,7 +6,8 @@
   "type": "module",
   "scripts": {
     "dev": "node server.js",
-    "start": "node server.js"
+    "start": "node server.js",
+    "seed:demo": "node scripts/seedDemoPersonas.js"
   },
   "author": "",
   "license": "ISC",
@@ -19,11 +20,11 @@
     "dotenv": "^17.4.2",
     "express": "^5.2.1",
     "express-rate-limit": "^8.7.5",
+    "google-auth-library": "^11.3.4",
     "helmet": "^8.3.0",
     "jsonwebtoken": "^9.0.3",
     "mongoose": "^9.0.2",
     "node-cron": "^4.2.1",
-    "nodemailer": "^10.0.10",
     "pdfkit": "^0.20.2",
     "zod": "^4.6.5"
   }

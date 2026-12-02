@@ -3,8 +3,17 @@
 // Compresses images client-side via HTML5 Canvas before uploading to Cloudinary.
 // Centralizes unsigned Cloudinary uploads with presets tuned per MediSync image type.
 
+import apiClient from "./apiClient";
+
 const CLOUD_NAME = import.meta.env.VITE_CLOUDINARY_CLOUD_NAME;
 const UPLOAD_PRESET = import.meta.env.VITE_CLOUDINARY_UPLOAD_PRESET;
+
+let currentUserRole = null;
+
+// Syncs the authenticated user's role so demo/guest upload guards run pre-upload.
+export function setCurrentUserRole(role) {
+  currentUserRole = role || null;
+}
 
 // Compression presets balancing visual/OCR clarity against upload payload size.
 export const IMAGE_UPLOAD_PRESETS = {
@@ -110,6 +119,16 @@ export async function uploadToCloudinary(
 ) {
   if (!file) {
     throw new Error("No image file provided.");
+  }
+
+  if (currentUserRole === "demo") {
+    throw new Error(
+      "Demo accounts are read-only. Create a free account or start a guest session to upload images.",
+    );
+  }
+
+  if (currentUserRole === "guest") {
+    await apiClient("/api/auth/guest/upload-allowance");
   }
 
   if (!CLOUD_NAME || !UPLOAD_PRESET) {

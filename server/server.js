@@ -11,7 +11,9 @@ import cors from "cors";
 import helmet from "helmet";
 
 import sanitizeMongo from "./middlewares/sanitizeMongo.js";
+import demoReadOnly from "./middlewares/demoReadOnly.js";
 import { aiRouteLimiter } from "./middlewares/rateLimiters.js";
+import { startGuestCleanupCron } from "./services/guestService.js";
 
 import authRoutes from "./routes/auth.routes.js";
 import medicineRoutes from "./routes/medicine.routes.js";
@@ -82,11 +84,15 @@ async function connectDB() {
   try {
     await mongoose.connect(process.env.MONGO_URI);
     console.log("MongoDB connected");
+    startGuestCleanupCron();
   } catch (error) {
     console.error("MongoDB connection error:", error);
     process.exit(1);
   }
 }
+
+// Enforce read-only protection on all non-GET API routes for demo personas.
+app.use("/api", demoReadOnly);
 
 // Register application API routes.
 app.use("/api/dashboard", dashboardRoutes);

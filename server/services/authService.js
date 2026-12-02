@@ -17,13 +17,17 @@ export function createSafeUserData(user) {
     username: user.username,
     email: user.email,
     profilePhotoUrl: user.profilePhotoUrl || "",
+    role: user.role || "user",
+    guestExpiresAt: user.guestExpiresAt || null,
+    hasPassword: Boolean(user.password),
+    googleLinked: Boolean(user.googleId),
   };
 }
 
-// Signs a 7-day authentication JWT carrying the canonical { id: user._id } payload.
-export function signAuthToken(userId) {
+// Signs an authentication JWT carrying the canonical { id: user._id } payload.
+export function signAuthToken(userId, { expiresIn = JWT_EXPIRES_IN } = {}) {
   return jwt.sign({ id: userId }, process.env.JWT_SECRET, {
-    expiresIn: JWT_EXPIRES_IN,
+    expiresIn,
   });
 }
 
@@ -32,6 +36,14 @@ export async function getAuthenticatedUser(userId) {
   const user = await User.findById(userId);
 
   if (!user) {
+    return null;
+  }
+
+  if (
+    user.role === "guest" &&
+    user.guestExpiresAt &&
+    user.guestExpiresAt.getTime() <= Date.now()
+  ) {
     return null;
   }
 
@@ -103,6 +115,15 @@ export async function loginUser({ identifier, password }) {
     return {
       error: "User not found",
       status: 404,
+    };
+  }
+
+  // Guard Google-only accounts that have not yet set a local password.
+  if (!user.password) {
+    return {
+      error:
+        "This account uses Google Sign-In. Please continue with Google or reset your password.",
+      status: 400,
     };
   }
 

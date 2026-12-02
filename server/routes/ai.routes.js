@@ -7,6 +7,7 @@ import express from "express";
 
 import auth from "../middlewares/auth.js";
 import { aiGenerationLimiter } from "../middlewares/rateLimiters.js";
+import { guestAiQuotaGuard } from "../middlewares/guestQuotaGuard.js";
 import { validateAIChatMessage } from "../middlewares/aiChatValidation.js";
 
 import {
@@ -26,12 +27,18 @@ const router = express.Router();
 
 // Register cached and manual AI summary endpoints.
 router.get("/summary", auth, getAISummary);
-router.post("/summary/generate", auth, aiGenerationLimiter, generateAISummary);
+router.post(
+  "/summary/generate",
+  auth,
+  aiGenerationLimiter,
+  guestAiQuotaGuard,
+  generateAISummary,
+);
 
 // Register AI chat management endpoints.
 router.get("/chats", auth, getAIChats);
 router.get("/chats/:chatId", auth, getAIChat);
-router.post("/chats", auth, aiGenerationLimiter, createAIChat);
+router.post("/chats", auth, aiGenerationLimiter, guestAiQuotaGuard, createAIChat);
 
 // Validate and rate-limit chat messages before reaching the controller.
 router.post(
@@ -39,6 +46,7 @@ router.post(
   auth,
   aiGenerationLimiter,
   validateAIChatMessage,
+  guestAiQuotaGuard,
   sendAIChatMessage,
 );
 

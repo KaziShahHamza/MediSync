@@ -32,7 +32,41 @@ const userSchema = new mongoose.Schema(
 
     password: {
       type: String,
-      required: true,
+      required: function requirePasswordUnlessGoogle() {
+        return !this.googleId;
+      },
+      default: "",
+    },
+
+    googleId: {
+      type: String,
+      unique: true,
+      sparse: true,
+      trim: true,
+    },
+
+    role: {
+      type: String,
+      enum: ["user", "demo", "guest"],
+      default: "user",
+    },
+
+    guestExpiresAt: {
+      type: Date,
+      default: null,
+      index: true,
+    },
+
+    guestAiRequestsUsed: {
+      type: Number,
+      default: 0,
+      min: 0,
+    },
+
+    guestUploadsUsed: {
+      type: Number,
+      default: 0,
+      min: 0,
     },
 
     profilePhotoUrl: {
@@ -45,6 +79,21 @@ const userSchema = new mongoose.Schema(
       type: String,
       default: "",
       trim: true,
+    },
+
+    passwordResetOtpHash: {
+      type: String,
+      default: "",
+    },
+
+    passwordResetOtpExpiresAt: {
+      type: Date,
+      default: null,
+    },
+
+    passwordResetOtpAttempts: {
+      type: Number,
+      default: 0,
     },
   },
   { timestamps: true },

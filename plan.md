@@ -36,13 +36,13 @@ This document tracks the prioritized roadmap for **MediSync**, ordered from **Cr
 - [x] **Visitor & speed analytics**: Add **Google Analytics 4 (`VITE_GA_MEASUREMENT_ID`) with automatic React Router SPA route-change tracking** alongside `@vercel/analytics` + `@vercel/speed-insights`.
 
 ### Phase 8 — HTTPS Email (`Resend` + `Brevo`), OTP Reset, Google Login & Demo/Guest Modes (`feat/auth-google-otp-demo` | High · Easy–Med · Low–Med Token)
-- [ ] **HTTPS Transactional Email (`Resend` + `Brevo` fallback)**: Replace Nodemailer Gmail SMTP (blocked on Render Free Tier) with a unified HTTPS `emailService.js` using **Resend API** for verified recipients/domains + **Brevo HTTPS API fallback** so OTPs and Emergency Alerts work for all users without requiring a custom domain.
-- [ ] **Update & Forgot Password**: Add authenticated Change Password in Settings + Forgot Password via 6-digit SHA-256 hashed email OTP (10-min expiry, max 5 attempts).
-- [ ] **Login with Google**: Add `@react-oauth/google` + `google-auth-library` `verifyIdToken` (`POST /api/auth/google`), making `User.password` optional when `googleId` is linked.
-- [ ] **Demo Personas & Guest Session**:
+- [x] **HTTPS Transactional Email (`Resend` + `Brevo` fallback)**: Replace Nodemailer Gmail SMTP (blocked on Render Free Tier) with a unified HTTPS `emailService.js` using **Resend API** for verified recipients/domains + **Brevo HTTPS API fallback** so OTPs and Emergency Alerts work for all users without requiring a custom domain.
+- [x] **Update & Forgot Password**: Add authenticated Change Password in Settings + Forgot Password via 6-digit SHA-256 hashed email OTP (10-min expiry, max 5 attempts).
+- [x] **Login with Google**: Add `@react-oauth/google` + `google-auth-library` `verifyIdToken` (`POST /api/auth/google`), making `User.password` optional when `googleId` is linked.
+- [x] **Demo Personas & Guest Session**:
   - Seed **3–5 Read-Only Demo Personas** (`role: "demo"`, mutation-blocking middleware on non-`GET` routes).
   - Add **2-hour Writable Guest Session** (`role: "guest"`, IP rate-limited, `node-cron` expiry cleanup of user + owned records, and Cloudinary/Gemini quota guard to prevent bot abuse).
-- [ ] Update `README.md` with Resend/Brevo, Google/OTP, demo, and env var docs.
+- [x] Update `README.md` with Resend/Brevo, Google/OTP, demo, and env var docs.
 
 ### Phase 9 — Desktop/Mobile UI/UX Redesign, Dark Mode, Motion & Exports (`feat/ui-redesign-*` | UI-First · Med · Low–Med Token)
 - [ ] **UI/UX + Dark Mode + Motion**: Propose layout/PNG mockups in `figma/pages/` per slice; upon approval, update desktop/mobile layouts in **2-page short commits** alongside semantic Light/Dark CSS variables (`[data-theme="dark"]` in `variables.css`, Light default) and lightweight `motion/react` (`LazyMotion`, `prefers-reduced-motion`).
@@ -79,7 +79,7 @@ This document tracks the prioritized roadmap for **MediSync**, ordered from **Cr
 | Phase 6 (`httpOnly` cookies, AES-256 & `apiClient`) | `feat/cookie-auth-and-encryption` | `4103f3d`, `759b566`, `7c5c045`, `24a468e`, `d997235`, `a4b1597` | [#8](https://github.com/KaziShahHamza/MediSync/pull/8) | Merged |
 | Roadmap Replan (UI-first & low-token tiers) | `docs/replan-roadmap-and-models` | `ce01064` | [#9](https://github.com/KaziShahHamza/MediSync/pull/9) | Merged |
 | Phase 7 (Speed, AI Bangla toggle & GA4/Vercel Analytics) | `perf/speed-bangla-ai-analytics` | `2e65498`, `214a2be`, `78dc860`, `ef2c9e3` | #12 | Ready for PR |
-| Phase 8 (Resend/Brevo email, OTP, Google, Demo & Guest) | `feat/auth-google-otp-demo` | 6 short commits (see workflow guide) | Planned: #13 | Pending |
+| Phase 8 (Resend/Brevo email, OTP, Google, Demo & Guest) | `feat/auth-google-otp-demo` | `4211fce`, `1be7790`, `d230535`, `3a308dd`, `0dad8d0` | #13 | Ready for PR |
 | Phase 9 (UI/UX + Motion + PDF/Card + README) | `feat/ui-redesign-*` (4 slice PRs) | 2-page short commits per slice | Planned: #14a–d | Pending |
 | Phase 10 (PWA & Vitest + Supertest suite) | `feat/pwa-and-test-suite` | 4 short commits (see workflow guide) | Planned: #15 | Pending |
 | Phase 11 (Incremental TypeScript foundation — ~35 files) | `feat/ts-foundation` | 7 short commits (see workflow guide) | Planned: #16 | Pending |

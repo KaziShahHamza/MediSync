@@ -82,7 +82,15 @@ export async function checkHealthLogForEmergency(healthLog) {
     };
   }
 
-  const user = await User.findById(healthLog.user).select("name").lean();
+  const user = await User.findById(healthLog.user).select("name role").lean();
+
+  if (user?.role === "guest" || user?.role === "demo") {
+    return {
+      triggered: true,
+      emailed: false,
+      reason: "Emergency email delivery is disabled for demo and guest sessions.",
+    };
+  }
 
   const userName = user?.name?.trim() || "Your contact";
 

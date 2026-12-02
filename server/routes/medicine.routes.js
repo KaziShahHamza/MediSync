@@ -7,6 +7,7 @@ import express from "express";
 
 import auth from "../middlewares/auth.js";
 import validate from "../middlewares/validate.js";
+import { createGuestUploadQuotaGuard } from "../middlewares/guestQuotaGuard.js";
 import {
   createMedicineSchema,
   updateMedicineSchema,
@@ -23,15 +24,30 @@ import {
 } from "../controllers/medicine/medicineManagementController.js";
 
 const router = express.Router();
+const medicineImageQuotaGuard = createGuestUploadQuotaGuard({
+  onlyWhenBodyField: "imageUrl",
+});
 
 // Fetches the authenticated user's medicines.
 router.get("/", auth, getMedicines);
 
 // Creates a new medicine for the authenticated user.
-router.post("/", auth, validate(createMedicineSchema), createMedicineController);
+router.post(
+  "/",
+  auth,
+  validate(createMedicineSchema),
+  medicineImageQuotaGuard,
+  createMedicineController,
+);
 
 // Updates an existing medicine owned by the authenticated user.
-router.put("/:id", auth, validate(updateMedicineSchema), updateMedicine);
+router.put(
+  "/:id",
+  auth,
+  validate(updateMedicineSchema),
+  medicineImageQuotaGuard,
+  updateMedicine,
+);
 
 // Deletes an existing medicine owned by the authenticated user.
 router.delete("/:id", auth, deleteMedicineController);

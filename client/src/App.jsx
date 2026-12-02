@@ -28,11 +28,13 @@ import Navbar, {
 
 import Footer from "./components/footer/Footer";
 import AnalyticsTracker from "./components/analytics/AnalyticsTracker";
+import DemoModeBanner from "./components/auth/DemoModeBanner";
 
 // Lazily load route pages so each view is fetched on demand.
 const Home = lazy(() => import("./pages/Home"));
 const Login = lazy(() => import("./pages/Login"));
 const Signup = lazy(() => import("./pages/Signup"));
+const ForgotPassword = lazy(() => import("./pages/ForgotPassword"));
 const Profile = lazy(() => import("./pages/Profile"));
 const Medicines = lazy(() => import("./pages/Medicines"));
 const Health = lazy(() => import("./pages/Health"));
@@ -98,6 +100,7 @@ export default function App() {
                       <ScrollToTop />
 
                       <Navbar />
+                      <DemoModeBanner />
 
                       <main>
                         <Suspense fallback={<RouteFallback />}>
@@ -106,6 +109,10 @@ export default function App() {
                           <Route path="/" element={<Home />} />
                           <Route path="/login" element={<Login />} />
                           <Route path="/signup" element={<Signup />} />
+                          <Route
+                            path="/forgot-password"
+                            element={<ForgotPassword />}
+                          />
                           <Route
                             path="/lifestyle"
                             element={<LifestyleScore />}

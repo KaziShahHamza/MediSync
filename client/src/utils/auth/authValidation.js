@@ -1,6 +1,10 @@
-// Provides authentication form normalization and immediate client validation.
+// client/src/utils/auth/authValidation.js
+
+// Provides authentication and password form normalization and client validation.
+// Mirrors server-side Zod constraints for immediate inline feedback.
 
 const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+const OTP_PATTERN = /^\d{6}$/;
 
 function addError(errors, field, message) {
   if (!errors[field]) {
@@ -76,6 +80,99 @@ export function validateLoginForm(values) {
 
   if (!normalized.password) {
     addError(errors, "password", "Password is required.");
+  }
+
+  return { values: normalized, errors };
+}
+
+export function validateChangePasswordForm(values) {
+  const normalized = {
+    currentPassword: values?.currentPassword ?? "",
+    newPassword: values?.newPassword ?? "",
+    confirmPassword: values?.confirmPassword ?? "",
+  };
+
+  const errors = {};
+
+  if (!normalized.currentPassword) {
+    addError(errors, "currentPassword", "Current password is required.");
+  }
+
+  if (!normalized.newPassword) {
+    addError(errors, "newPassword", "New password is required.");
+  } else if (normalized.newPassword.length < 8) {
+    addError(
+      errors,
+      "newPassword",
+      "Password must be at least 8 characters long.",
+    );
+  } else if (normalized.newPassword.length > 128) {
+    addError(errors, "newPassword", "Password cannot exceed 128 characters.");
+  } else if (normalized.newPassword === normalized.currentPassword) {
+    addError(
+      errors,
+      "newPassword",
+      "New password must be different from your current password.",
+    );
+  }
+
+  if (normalized.confirmPassword !== normalized.newPassword) {
+    addError(errors, "confirmPassword", "Passwords do not match.");
+  }
+
+  return { values: normalized, errors };
+}
+
+export function validateForgotPasswordForm(values) {
+  const normalized = {
+    email: values?.email?.trim().toLowerCase() || "",
+  };
+
+  const errors = {};
+
+  if (!normalized.email) {
+    addError(errors, "email", "Email is required.");
+  } else if (normalized.email.length > 254) {
+    addError(errors, "email", "Email address is too long.");
+  } else if (!EMAIL_PATTERN.test(normalized.email)) {
+    addError(errors, "email", "Please provide a valid email address.");
+  }
+
+  return { values: normalized, errors };
+}
+
+export function validateResetPasswordForm(values) {
+  const normalized = {
+    email: values?.email?.trim().toLowerCase() || "",
+    otp: values?.otp?.trim() || "",
+    newPassword: values?.newPassword ?? "",
+    confirmPassword: values?.confirmPassword ?? "",
+  };
+
+  const errors = {};
+
+  if (!normalized.email || !EMAIL_PATTERN.test(normalized.email)) {
+    addError(errors, "email", "Please provide a valid email address.");
+  }
+
+  if (!OTP_PATTERN.test(normalized.otp)) {
+    addError(errors, "otp", "Reset code must be a 6-digit number.");
+  }
+
+  if (!normalized.newPassword) {
+    addError(errors, "newPassword", "New password is required.");
+  } else if (normalized.newPassword.length < 8) {
+    addError(
+      errors,
+      "newPassword",
+      "Password must be at least 8 characters long.",
+    );
+  } else if (normalized.newPassword.length > 128) {
+    addError(errors, "newPassword", "Password cannot exceed 128 characters.");
+  }
+
+  if (normalized.confirmPassword !== normalized.newPassword) {
+    addError(errors, "confirmPassword", "Passwords do not match.");
   }
 
   return { values: normalized, errors };
