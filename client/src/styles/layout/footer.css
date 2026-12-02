@@ -1,11 +1,22 @@
 /* client/src/styles/layout/footer.css */
 
-/* Defines the global MediSync footer layout and visual styling. */
-/* Uses the existing slate, blue, white, and spacing conventions from the application. */
-/* Keeps footer-specific styles isolated from general layout and navigation styles. */
+/* Defines the global MediSync footer layout and Light/Dark visual styling. */
+/* Uses semantic surface, text, border, Royal Blue, and Warm Coral tokens. */
+/* Leaves breathing room on mobile when the authenticated bottom nav is visible. */
 
 .site-footer {
-  @apply border-t border-slate-200 bg-slate-50;
+  @apply border-t transition-colors duration-150;
+
+  background-color: var(--color-ice);
+  border-color: var(--color-border);
+}
+
+[data-theme="dark"] .site-footer {
+  background-color: #0b1220;
+}
+
+.site-footer-auth-pad {
+  @apply pb-18 lg:pb-0;
 }
 
 .site-footer-main {
@@ -21,27 +32,39 @@
 }
 
 .site-footer-logo-image {
-  @apply h-12 w-12 rounded-xl object-cover;
+  @apply h-11 w-11 rounded-xl object-cover ring-1 ring-sky-200 dark:ring-slate-700;
 }
 
 .site-footer-title {
-  @apply text-lg font-bold leading-tight text-slate-900;
+  @apply text-lg font-bold leading-tight;
+
+  color: var(--color-heading);
 }
 
 .site-footer-tagline {
-  @apply mt-0.5 text-xs text-slate-500;
+  @apply mt-0.5 text-xs;
+
+  color: var(--color-muted);
 }
 
 .site-footer-description {
-  @apply mt-5 max-w-md text-sm leading-relaxed text-slate-600;
+  @apply mt-4 max-w-md text-sm leading-relaxed;
+
+  color: var(--color-secondary);
 }
 
 .site-footer-security {
-  @apply mt-5 inline-flex items-center gap-2 text-xs font-medium text-slate-500;
+  @apply mt-5 inline-flex items-center gap-2 rounded-full border px-3 py-1.5 text-xs font-medium;
+
+  background-color: var(--color-surface);
+  border-color: var(--color-border-accent);
+  color: var(--color-secondary);
 }
 
 .site-footer-security svg {
-  @apply shrink-0 text-blue-600;
+  @apply shrink-0;
+
+  color: var(--color-primary);
 }
 
 .site-footer-column {
@@ -49,7 +72,9 @@
 }
 
 .site-footer-heading {
-  @apply text-sm font-semibold text-slate-900;
+  @apply text-xs font-semibold uppercase tracking-wider;
+
+  color: var(--color-heading);
 }
 
 .site-footer-links {
@@ -57,11 +82,21 @@
 }
 
 .site-footer-link {
-  @apply inline-flex w-fit items-center gap-2 rounded-lg py-1 text-sm text-slate-500 transition-colors duration-150;
+  @apply inline-flex w-fit items-center gap-2 rounded-lg py-1 text-sm transition-colors duration-150;
+
+  color: var(--color-secondary);
 }
 
 .site-footer-link:hover {
-  @apply text-blue-600;
+  color: var(--color-primary);
+}
+
+.site-footer-link-urgent:hover {
+  color: var(--color-danger);
+}
+
+.site-footer-link-urgent svg {
+  color: var(--color-danger);
 }
 
 .site-footer-link svg {
@@ -69,7 +104,10 @@
 }
 
 .site-footer-bottom {
-  @apply flex flex-col gap-3 border-t border-slate-200 py-6 text-xs text-slate-500 md:flex-row md:items-center md:justify-between;
+  @apply flex flex-col gap-3 border-t py-6 text-xs md:flex-row md:items-center md:justify-between;
+
+  border-color: var(--color-border);
+  color: var(--color-muted);
 }
 
 .site-footer-disclaimer {

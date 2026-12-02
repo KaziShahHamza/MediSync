@@ -1,33 +1,100 @@
 /* client/src/styles/layout/navigation-mobile.css */
 
-/* Defines the mobile navigation toggle and expanded navigation menu. */
-/* Keeps mobile navigation behavior independent from desktop navigation. */
-/* Existing navigation class names are preserved for compatibility. */
+/* Defines mobile header toggle, slide-over drawer, and fixed bottom tab bar styles. */
+/* Keeps authenticated mobile navigation app-like with safe-area padding support. */
+/* Uses semantic Light and Dark theme variables for consistent contrast. */
 
 .navbar-mobile-toggle {
-  @apply flex items-center justify-center w-10 h-10 rounded-xl border border-slate-200 bg-white text-slate-600 transition-colors duration-150;
+  @apply flex items-center justify-center w-10 h-10 rounded-xl border transition-colors duration-150 cursor-pointer;
+
+  background-color: var(--color-surface);
+  border-color: var(--color-border);
+  color: var(--color-secondary);
 }
 
 .navbar-mobile-toggle:hover {
-  @apply bg-blue-50 text-blue-600 border-blue-200;
+  background-color: var(--color-ice);
+  border-color: var(--color-border-accent);
+  color: var(--color-primary);
 }
 
-.navbar-mobile-menu {
-  @apply border-t border-slate-200 bg-white;
+.mobile-drawer-backdrop {
+  @apply fixed inset-0 z-50 backdrop-blur-[2px];
+
+  background-color: var(--color-overlay);
+}
+
+.mobile-drawer-panel {
+  @apply fixed inset-y-0 right-0 z-50 flex w-full max-w-[310px] flex-col border-l shadow-2xl;
+
+  background-color: var(--color-surface);
+  border-color: var(--color-border);
+}
+
+.mobile-drawer-section-label {
+  @apply px-3 pt-4 pb-1.5 text-[11px] font-semibold uppercase tracking-wider;
+
+  color: var(--color-muted);
 }
 
 .navbar-mobile-list {
-  @apply flex flex-col gap-1;
+  @apply flex flex-col gap-0.5;
 }
 
 .navbar-mobile-list .nav-link {
-  @apply w-full justify-start border-b-0 px-4 py-3 h-auto rounded-xl;
+  @apply w-full justify-start px-3.5 py-2.5 h-auto rounded-xl;
 }
 
 .navbar-mobile-logout {
-  @apply text-red-500 mt-2;
+  color: var(--color-danger);
 }
 
 .navbar-mobile-logout:hover {
-  @apply bg-red-50 text-red-600;
+  background-color: var(--color-danger-soft);
+  color: var(--color-danger);
+}
+
+/* Fixed mobile bottom navigation bar for authenticated sessions */
+.mobile-bottom-nav {
+  @apply fixed inset-x-0 bottom-0 z-40 border-t backdrop-blur-md;
+
+  background-color: rgba(255, 255, 255, 0.94);
+  border-color: var(--color-border);
+  padding-bottom: env(safe-area-inset-bottom, 0px);
+}
+
+[data-theme="dark"] .mobile-bottom-nav {
+  background-color: rgba(15, 23, 42, 0.94);
+}
+
+.mobile-bottom-nav-grid {
+  @apply mx-auto grid h-16 max-w-lg grid-cols-5 items-stretch px-1;
+}
+
+.mobile-bottom-tab {
+  @apply relative flex flex-col items-center justify-center gap-1 text-[11px] font-medium transition-colors duration-150 cursor-pointer;
+
+  color: var(--color-muted);
+}
+
+.mobile-bottom-tab:hover {
+  color: var(--color-primary);
+}
+
+.mobile-bottom-tab-indicator {
+  @apply absolute top-0 h-0.5 w-8 rounded-full opacity-0 transition-opacity duration-150;
+
+  background-color: var(--color-primary);
+}
+
+.mobile-bottom-tab-active {
+  color: var(--color-primary);
+}
+
+.mobile-bottom-tab-active .mobile-bottom-tab-indicator {
+  @apply opacity-100;
+}
+
+.mobile-bottom-tab-label {
+  @apply leading-none;
 }

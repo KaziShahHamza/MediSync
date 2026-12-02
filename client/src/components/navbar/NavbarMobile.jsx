@@ -1,27 +1,34 @@
 // client/src/components/navbar/NavbarMobile.jsx
 
-// Renders responsive mobile navigation controls and the navigation drawer.
-// Separates the compact header controls from the full mobile menu.
+// Renders compact mobile header controls and the animated slide-over navigation drawer.
+// Organizes routes into Health, Medical Records, Urgent Blood Network, and Account sections.
 
-import { Link } from "react-router-dom";
+import { Link, useLocation } from "react-router-dom";
+import { AnimatePresence, m as Motion } from "motion/react";
 import {
   Activity,
+  Coffee,
   Droplets,
   FileBarChart,
   FileImage,
   LayoutDashboard,
   LogOut,
   Menu,
+  Moon,
   Pill,
   Settings,
-  Stethoscope,
-  UserRound,
   Sparkles,
-  Coffee,
+  Stethoscope,
+  Sun,
+  UserRound,
   X,
 } from "lucide-react";
 
-// Renders mobile header controls or the expanded navigation drawer.
+import { useTheme } from "../../context/ThemeContext";
+import ThemeToggle from "./ThemeToggle";
+
+const DRAWER_EASE = [0.22, 1, 0.36, 1];
+
 export default function NavbarMobile({
   user,
   username,
@@ -31,125 +38,201 @@ export default function NavbarMobile({
   headerOnly = false,
   drawerOnly = false,
 }) {
-  // Closes the mobile drawer after selecting a navigation route.
+  const { pathname } = useLocation();
+  const { isDark, toggleTheme } = useTheme();
+
   const handleNavigation = () => {
     setMobileOpen(false);
   };
 
-  // Creates a reusable mobile navigation link.
-  const navItem = (path, label, Icon) => (
-    <Link to={path} onClick={handleNavigation} className="nav-link">
-      <Icon size={18} strokeWidth={2} />
-      <span>{label}</span>
-    </Link>
-  );
+  const navItem = (path, label, Icon, urgent = false) => {
+    const active = pathname === path;
 
-  // Renders the compact controls inside the main navbar row.
+    return (
+      <Link
+        to={path}
+        onClick={handleNavigation}
+        className={`nav-link ${active ? "nav-link-active" : ""} ${
+          urgent ? "nav-link-urgent" : ""
+        }`}
+      >
+        <Icon size={18} strokeWidth={2} />
+        <span>{label}</span>
+      </Link>
+    );
+  };
+
+  // Compact controls rendered inside the sticky mobile top bar.
   if (headerOnly) {
     return (
-      <div className="flex items-center gap-3 lg:hidden">
-        {/* Authenticated user greeting */}
-        {user && (
-          <span className="max-w-[140px] truncate text-sm font-medium text-slate-700">
-            Welcome, {username}
-          </span>
+      <div className="flex items-center gap-2 lg:hidden">
+        <ThemeToggle />
+
+        {!user && (
+          <Link to="/login" className="btn-primary !h-10 !px-3.5 !text-xs">
+            Login
+          </Link>
         )}
 
-        {!user ? (
-          <>
-            {/* Public blood navigation */}
-            <Link to="/blood-need" className="nav-link">
-              Need Blood?
-            </Link>
-
-            <Link to="/login" className="nav-link">
-              Login
-            </Link>
-
-            <Link to="/signup" className="btn-primary">
-              Sign Up
-            </Link>
-          </>
-        ) : (
-          /* Mobile drawer toggle */
-          <button
-            type="button"
-            onClick={() => setMobileOpen((value) => !value)}
-            className="navbar-mobile-toggle"
-            aria-label={mobileOpen ? "Close menu" : "Open menu"}
-            aria-expanded={mobileOpen}
-          >
-            {mobileOpen ? (
-              <X size={22} strokeWidth={2} />
-            ) : (
-              <Menu size={22} strokeWidth={2} />
-            )}
-          </button>
-        )}
+        <button
+          type="button"
+          onClick={() => setMobileOpen((value) => !value)}
+          className="navbar-mobile-toggle"
+          aria-label={mobileOpen ? "Close menu" : "Open menu"}
+          aria-expanded={mobileOpen}
+        >
+          {mobileOpen ? (
+            <X size={20} strokeWidth={2} />
+          ) : (
+            <Menu size={20} strokeWidth={2} />
+          )}
+        </button>
       </div>
     );
   }
 
-  // Renders the expanded mobile navigation drawer.
+  // Animated right-side slide-over drawer.
   if (drawerOnly) {
+    const userInitial = (username?.[0] || "U").toUpperCase();
+
     return (
-      <>
+      <AnimatePresence>
         {mobileOpen && (
-          <div className="navbar-mobile-menu lg:hidden">
-            <nav className="container py-4">
-              {/* Mobile navigation route collection */}
-              <div className="navbar-mobile-list">
-                {navItem("/blood-search", "Find Donor", Droplets)}
-                {navItem("/blood-request", "Post Blood Request", Sparkles)}
+          <div className="lg:hidden">
+            {/* Dimmed backdrop */}
+            <Motion.div
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+              exit={{ opacity: 0 }}
+              transition={{ duration: 0.18 }}
+              onClick={handleNavigation}
+              className="mobile-drawer-backdrop"
+              aria-hidden="true"
+            />
 
+            {/* Slide-over drawer panel */}
+            <Motion.aside
+              role="dialog"
+              aria-modal="true"
+              aria-label="Mobile navigation menu"
+              initial={{ x: "100%" }}
+              animate={{ x: 0 }}
+              exit={{ x: "100%" }}
+              transition={{ duration: 0.24, ease: DRAWER_EASE }}
+              className="mobile-drawer-panel"
+            >
+              {/* Drawer header */}
+              <div className="flex items-center justify-between border-b border-slate-200 px-4 py-3.5 dark:border-slate-700">
                 {user ? (
-                  <>
-                    {navItem("/dashboard", "Dashboard", LayoutDashboard)}
-                    {navItem("/health", "Health Charts", Activity)}
-                    {navItem("/assistant", "AI Chat", Sparkles)}
-                    {navItem("/lifestyle", "Lifestyle Score", Coffee)}
-                    {navItem("/medicines", "My Medicines", Pill)}
-                    {navItem("/doctors", "My Doctors", Stethoscope)}
-                    {navItem("/prescriptions", "My Prescriptions", FileImage)}
-                    {navItem("/reports", "My Reports", FileBarChart)}
-                    {navItem("/profile", "Profile", UserRound)}
-                    {navItem("/settings", "Settings", Settings)}
-
-                    {/* Mobile logout action */}
-                    <button
-                      type="button"
-                      onClick={onLogout}
-                      className="nav-link navbar-mobile-logout"
-                    >
-                      <LogOut size={18} strokeWidth={2} />
-                      <span>Logout</span>
-                    </button>
-                  </>
+                  <div className="flex min-w-0 items-center gap-2.5">
+                    <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-blue-600/10 text-sm font-bold text-blue-600 dark:bg-blue-500/20 dark:text-blue-400">
+                      {userInitial}
+                    </span>
+                    <div className="min-w-0">
+                      <p className="truncate text-sm font-semibold text-slate-900 dark:text-slate-50">
+                        {username}
+                      </p>
+                      <p className="text-xs text-slate-500 dark:text-slate-400">
+                        MediSync Account
+                      </p>
+                    </div>
+                  </div>
                 ) : (
-                  <>
-                    {/* Public authentication routes */}
-                    <Link
-                      to="/login"
-                      onClick={handleNavigation}
-                      className="nav-link"
-                    >
-                      Login
-                    </Link>
+                  <span className="text-base font-bold text-slate-900 dark:text-slate-50">
+                    MediSync Menu
+                  </span>
+                )}
 
-                    <Link
-                      to="/signup"
-                      onClick={handleNavigation}
-                      className="nav-link"
-                    >
-                      Create Account
-                    </Link>
+                <button
+                  type="button"
+                  onClick={handleNavigation}
+                  className="navbar-mobile-toggle !h-9 !w-9"
+                  aria-label="Close navigation menu"
+                >
+                  <X size={18} strokeWidth={2} />
+                </button>
+              </div>
+
+              {/* Scrollable route sections */}
+              <nav className="flex-1 overflow-y-auto px-3 pb-6">
+                {user && (
+                  <>
+                    <p className="mobile-drawer-section-label">Health & AI</p>
+                    <div className="navbar-mobile-list">
+                      {navItem("/dashboard", "Dashboard", LayoutDashboard)}
+                      {navItem("/health", "Health Charts", Activity)}
+                      {navItem("/assistant", "AI Assistant", Sparkles)}
+                      {navItem("/lifestyle", "Lifestyle Score", Coffee)}
+                    </div>
+
+                    <p className="mobile-drawer-section-label">Medical Records</p>
+                    <div className="navbar-mobile-list">
+                      {navItem("/medicines", "My Medicines", Pill)}
+                      {navItem("/doctors", "My Doctors", Stethoscope)}
+                      {navItem("/prescriptions", "My Prescriptions", FileImage)}
+                      {navItem("/reports", "My Reports", FileBarChart)}
+                    </div>
                   </>
                 )}
-              </div>
-            </nav>
+
+                <p className="mobile-drawer-section-label">Urgent Blood Network</p>
+                <div className="navbar-mobile-list">
+                  {navItem("/blood-search", "Search Blood Donors", Droplets, true)}
+                  {navItem("/blood-request", "Post Blood Request", Droplets, true)}
+                  {!user && navItem("/lifestyle", "Lifestyle Score", Coffee)}
+                </div>
+
+                <p className="mobile-drawer-section-label">
+                  {user ? "Account & Appearance" : "Get Started"}
+                </p>
+                <div className="navbar-mobile-list">
+                  <button
+                    type="button"
+                    onClick={toggleTheme}
+                    className="nav-link"
+                  >
+                    {isDark ? <Sun size={18} /> : <Moon size={18} />}
+                    <span>{isDark ? "Switch to Light Mode" : "Switch to Dark Mode"}</span>
+                  </button>
+
+                  {user ? (
+                    <>
+                      {navItem("/profile", "Profile", UserRound)}
+                      {navItem("/settings", "Settings", Settings)}
+
+                      <button
+                        type="button"
+                        onClick={onLogout}
+                        className="nav-link navbar-mobile-logout mt-1"
+                      >
+                        <LogOut size={18} strokeWidth={2} />
+                        <span>Logout</span>
+                      </button>
+                    </>
+                  ) : (
+                    <div className="mt-2 flex flex-col gap-2 px-1">
+                      <Link
+                        to="/login"
+                        onClick={handleNavigation}
+                        className="btn-secondary w-full"
+                      >
+                        Login
+                      </Link>
+                      <Link
+                        to="/signup"
+                        onClick={handleNavigation}
+                        className="btn-primary w-full"
+                      >
+                        Create Account
+                      </Link>
+                    </div>
+                  )}
+                </div>
+              </nav>
+            </Motion.aside>
           </div>
         )}
-      </>
+      </AnimatePresence>
     );
   }
 
