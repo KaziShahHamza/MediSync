@@ -17,6 +17,8 @@ export function createSafeUserData(user) {
     username: user.username,
     email: user.email,
     profilePhotoUrl: user.profilePhotoUrl || "",
+    hasPassword: Boolean(user.password),
+    googleLinked: Boolean(user.googleId),
   };
 }
 
@@ -103,6 +105,15 @@ export async function loginUser({ identifier, password }) {
     return {
       error: "User not found",
       status: 404,
+    };
+  }
+
+  // Guard Google-only accounts that have not yet set a local password.
+  if (!user.password) {
+    return {
+      error:
+        "This account uses Google Sign-In. Please continue with Google or reset your password.",
+      status: 400,
     };
   }
 

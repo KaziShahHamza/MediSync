@@ -8,6 +8,7 @@ import { Link, useNavigate } from "react-router-dom";
 
 import { useAuth } from "../context/AuthContext";
 import AuthLayout from "../components/AuthLayout";
+import GoogleAuthButton from "../components/auth/GoogleAuthButton";
 import apiClient from "../utils/apiClient";
 import { validateLoginForm } from "../utils/auth/authValidation";
 
@@ -120,6 +121,12 @@ export default function Login() {
         >
           {loading ? "Logging in..." : "Login"}
         </button>
+
+        <GoogleAuthButton
+          mode="signin"
+          disabled={loading}
+          onError={setError}
+        />
 
         <p className="text-center text-sm text-slate-600">
           Don't have an account?

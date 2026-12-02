@@ -8,6 +8,7 @@ import express from "express";
 import {
   signup,
   login,
+  googleLogin,
   getMe,
   logout,
   changePassword,
@@ -23,6 +24,7 @@ import validate from "../middlewares/validate.js";
 import {
   loginSchema,
   signupSchema,
+  googleAuthSchema,
   changePasswordSchema,
   forgotPasswordSchema,
   resetPasswordSchema,
@@ -35,6 +37,14 @@ router.post("/signup", authRateLimiter, validate(signupSchema), signup);
 
 // Authenticate an existing user account and issue an httpOnly session cookie.
 router.post("/login", authRateLimiter, validate(loginSchema), login);
+
+// Authenticate or register via Google Identity Services ID token.
+router.post(
+  "/google",
+  authRateLimiter,
+  validate(googleAuthSchema),
+  googleLogin,
+);
 
 // Return the currently authenticated user profile from session cookie or Bearer token.
 router.get("/me", authSessionLimiter, auth, getMe);

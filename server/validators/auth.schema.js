@@ -67,3 +67,10 @@ export const resetPasswordSchema = z.strictObject({
   otp: otpSchema,
   newPassword: passwordSchema,
 });
+
+export const googleAuthSchema = z.strictObject({
+  credential: z
+    .string()
+    .trim()
+    .min(1, { message: "Google credential token is required." }),
+});

@@ -13,6 +13,7 @@ import {
   requestPasswordResetOtp,
   resetPasswordWithOtp,
 } from "../services/passwordService.js";
+import { authenticateWithGoogle } from "../services/googleAuthService.js";
 import { clearAuthCookie, setAuthCookie } from "../utils/authCookie.js";
 
 // Handle user registration requests and issue an httpOnly session cookie.
@@ -140,6 +141,28 @@ export async function forgotPassword(req, res) {
 
     return res.status(500).json({
       message: "Failed to process password reset request",
+    });
+  }
+}
+
+// Verify a Google ID token and issue an httpOnly session cookie.
+export async function googleLogin(req, res) {
+  try {
+    const { credential } = req.body;
+    const result = await authenticateWithGoogle(credential);
+
+    if (result.error) {
+      return res.status(result.status).json({ message: result.error });
+    }
+
+    setAuthCookie(req, res, result.token);
+
+    return res.json(result);
+  } catch (error) {
+    console.error("Google login error:", error);
+
+    return res.status(500).json({
+      message: "Google login failed",
     });
   }
 }

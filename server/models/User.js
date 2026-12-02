@@ -32,7 +32,17 @@ const userSchema = new mongoose.Schema(
 
     password: {
       type: String,
-      required: true,
+      required: function requirePasswordUnlessGoogle() {
+        return !this.googleId;
+      },
+      default: "",
+    },
+
+    googleId: {
+      type: String,
+      unique: true,
+      sparse: true,
+      trim: true,
     },
 
     profilePhotoUrl: {
