@@ -1,18 +1,32 @@
 // server/routes/auth.routes.js
 
 // Defines authentication endpoints with Zod payload validation and IP rate limiting.
-// Connects signup, login, session revalidation (/me), and logout routes to auth controllers.
+// Connects signup, login, session, password update, and OTP reset routes to controllers.
 
 import express from "express";
 
-import { signup, login, getMe, logout } from "../controllers/authController.js";
+import {
+  signup,
+  login,
+  getMe,
+  logout,
+  changePassword,
+  forgotPassword,
+  resetPassword,
+} from "../controllers/authController.js";
 import auth from "../middlewares/auth.js";
 import {
   authRateLimiter,
   authSessionLimiter,
 } from "../middlewares/rateLimiters.js";
 import validate from "../middlewares/validate.js";
-import { loginSchema, signupSchema } from "../validators/auth.schema.js";
+import {
+  loginSchema,
+  signupSchema,
+  changePasswordSchema,
+  forgotPasswordSchema,
+  resetPasswordSchema,
+} from "../validators/auth.schema.js";
 
 const router = express.Router();
 
@@ -27,5 +41,30 @@ router.get("/me", authSessionLimiter, auth, getMe);
 
 // Clear the httpOnly session cookie on logout.
 router.post("/logout", authSessionLimiter, logout);
+
+// Update the authenticated user's password from account settings.
+router.patch(
+  "/password",
+  authRateLimiter,
+  auth,
+  validate(changePasswordSchema),
+  changePassword,
+);
+
+// Send a 6-digit SHA-256 hashed password reset OTP to the user's email.
+router.post(
+  "/forgot-password",
+  authRateLimiter,
+  validate(forgotPasswordSchema),
+  forgotPassword,
+);
+
+// Verify the 6-digit OTP and replace the user's password.
+router.post(
+  "/reset-password",
+  authRateLimiter,
+  validate(resetPasswordSchema),
+  resetPassword,
+);
 
 export default router;

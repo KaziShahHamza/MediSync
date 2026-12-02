@@ -33,6 +33,7 @@ import AnalyticsTracker from "./components/analytics/AnalyticsTracker";
 const Home = lazy(() => import("./pages/Home"));
 const Login = lazy(() => import("./pages/Login"));
 const Signup = lazy(() => import("./pages/Signup"));
+const ForgotPassword = lazy(() => import("./pages/ForgotPassword"));
 const Profile = lazy(() => import("./pages/Profile"));
 const Medicines = lazy(() => import("./pages/Medicines"));
 const Health = lazy(() => import("./pages/Health"));
@@ -106,6 +107,10 @@ export default function App() {
                           <Route path="/" element={<Home />} />
                           <Route path="/login" element={<Login />} />
                           <Route path="/signup" element={<Signup />} />
+                          <Route
+                            path="/forgot-password"
+                            element={<ForgotPassword />}
+                          />
                           <Route
                             path="/lifestyle"
                             element={<LifestyleScore />}

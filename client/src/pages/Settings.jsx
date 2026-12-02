@@ -8,6 +8,7 @@ import PersonalInfoSection from "../components/settings/PersonalInfoSection";
 import MedicalInfoSection from "../components/settings/MedicalInfoSection";
 import EmergencyContactsSection from "../components/settings/EmergencyContactsSection";
 import BloodDonationSection from "../components/settings/BloodDonationSection";
+import ChangePasswordSection from "../components/settings/ChangePasswordSection";
 
 import useSettingsForm from "../hooks/settings/useSettingsForm";
 
@@ -110,6 +111,11 @@ export default function Settings() {
           </button>
         </div>
       </form>
+
+      {/* Account security settings */}
+      <div className="mt-10">
+        <ChangePasswordSection />
+      </div>
     </div>
   );
 }

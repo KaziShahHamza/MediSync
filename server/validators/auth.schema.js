@@ -1,4 +1,7 @@
-// Defines request schemas for authentication endpoints.
+// server/validators/auth.schema.js
+
+// Defines Zod request validation schemas for authentication and password endpoints.
+// Enforces email normalization, password strength, and 6-digit OTP format rules.
 
 import { z } from "zod";
 
@@ -12,11 +15,17 @@ const usernameSchema = requiredText(
 
 const passwordSchema = z
   .string()
-  .min(8, { message: "Password must be at least 8 characters long." });
+  .min(8, { message: "Password must be at least 8 characters long." })
+  .max(128, { message: "Password cannot exceed 128 characters." });
 
-const signupEmailSchema = emailSchema
+const normalizedEmailSchema = emailSchema
   .min(1, { message: "Email is required." })
   .transform((value) => value.toLowerCase());
+
+const otpSchema = z
+  .string()
+  .trim()
+  .regex(/^\d{6}$/, { message: "Reset code must be a 6-digit number." });
 
 export const signupSchema = z.strictObject({
   name: requiredText(
@@ -25,7 +34,7 @@ export const signupSchema = z.strictObject({
     "Name cannot exceed 50 characters.",
   ),
   username: usernameSchema,
-  email: signupEmailSchema,
+  email: normalizedEmailSchema,
   password: passwordSchema,
 });
 
@@ -42,4 +51,19 @@ export const loginSchema = z.strictObject({
     )
     .transform((value) => (value.includes("@") ? value.toLowerCase() : value)),
   password: z.string().min(1, { message: "Password is required." }),
+});
+
+export const changePasswordSchema = z.strictObject({
+  currentPassword: z.string().optional().default(""),
+  newPassword: passwordSchema,
+});
+
+export const forgotPasswordSchema = z.strictObject({
+  email: normalizedEmailSchema,
+});
+
+export const resetPasswordSchema = z.strictObject({
+  email: normalizedEmailSchema,
+  otp: otpSchema,
+  newPassword: passwordSchema,
 });
