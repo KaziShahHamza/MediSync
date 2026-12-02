@@ -35,7 +35,7 @@ Companion execution guide to [plan.md](../plan.md). Lists every planned commit w
 - [x] 5. `docs(plan): mark Phase 7 complete for PR #12` — **(Hydrogen + Low)** → *Open PR #12, then New Chat*
 
 ### Phase 8 — `feat/auth-google-otp-demo` → **PR #13**
-- [ ] 1. `feat(email): add Resend API + Brevo HTTPS fallback email service and migrate emergency alerts` — **(Hydrogen + Medium)**
+- [x] 1. `feat(email): add Resend API + Brevo HTTPS fallback email service and migrate emergency alerts` — **(Hydrogen + Medium)**
 - [ ] 2. `feat(auth): add authenticated password update and 6-digit SHA-256 email OTP password reset` — **(Neon + Medium)**
 - [ ] 3. `feat(auth): add Google Identity Services login on client and verifyIdToken endpoint on server` — **(Neon + Medium)**
 - [ ] 4. `feat(demo): seed 3-5 read-only demo personas, mutation-blocking middleware, and login quick-pick` — **(Neon + Medium)**

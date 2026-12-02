@@ -1,17 +1,7 @@
 // server/utils/emergency/emergencyEmail.js
 
-// Creates the Gmail transporter and builds email content for critical health alerts.
-// Keeps email formatting and external mail configuration separate from delivery logic.
-
-import nodemailer from "nodemailer";
-
-export const transporter = nodemailer.createTransport({
-  service: "gmail",
-  auth: {
-    user: process.env.GMAIL_USER,
-    pass: process.env.GMAIL_APP_PASSWORD,
-  },
-});
+// Builds email subject and text content for critical health alerts.
+// Keeps alert formatting separate from HTTPS email provider delivery logic.
 
 const timingLabels = {
   fasting: "Fasting",

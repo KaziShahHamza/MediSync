@@ -1,12 +1,10 @@
 // server/services/emergencyEmailService.js
 
-// Sends emergency health alerts through the configured Gmail account.
+// Sends emergency health alerts through the unified HTTPS email service.
 // Validates recipients, builds alert content, and returns delivery results.
 
-import {
-  transporter,
-  buildEmailContent,
-} from "../utils/emergency/emergencyEmail.js";
+import { buildEmailContent } from "../utils/emergency/emergencyEmail.js";
+import { sendEmail } from "./emailService.js";
 
 // Sends an emergency email to all valid emergency contacts using BCC.
 export async function sendEmergencyEmails({
@@ -16,13 +14,6 @@ export async function sendEmergencyEmails({
   userName,
   pronouns,
 }) {
-  // Validate the required Gmail configuration before attempting delivery.
-  if (!process.env.GMAIL_USER || !process.env.GMAIL_APP_PASSWORD) {
-    throw new Error(
-      "Gmail credentials are not configured in environment variables.",
-    );
-  }
-
   // Keep only non-empty, unique email addresses from the provided recipients.
   const validRecipients = [
     ...new Set(
@@ -52,9 +43,7 @@ export async function sendEmergencyEmails({
 
   try {
     // Send one email while keeping all emergency contacts hidden in BCC.
-    const info = await transporter.sendMail({
-      from: `"${process.env.GMAIL_USER}" <${process.env.GMAIL_USER}>`,
-      to: process.env.GMAIL_USER,
+    const info = await sendEmail({
       bcc: validRecipients,
       subject: email.subject,
       text: email.text,
@@ -68,6 +57,7 @@ export async function sendEmergencyEmails({
         recipient,
         success: true,
         messageId: info.messageId,
+        provider: info.provider,
       })),
     };
   } catch (error) {
