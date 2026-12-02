@@ -30,10 +30,10 @@ This document tracks the prioritized roadmap for **MediSync**, ordered from **Cr
 > **UI-First & Balanced-Token Policy**: Security & auth foundations (Phases 5–6) are complete. Next we finish **Speed/Analytics (Phase 7)**, **Email/OTP/Google/Demo (Phase 8)**, and **UI/UX + Dark Mode (Phase 9)** so the full site is usable and polished before **PWA + Tests (Phase 10)** and **Incremental TypeScript (Phase 11)**. See [docs/WORKFLOW_AND_COMMIT_PLAN.md](docs/WORKFLOW_AND_COMMIT_PLAN.md) for the **Neon / Hydrogen / targeted Carbon (Medium)** model & effort guide.
 
 ### Phase 7 — Quick Wins: Speed, Image Compression, AI Bangla Toggle & Analytics (`perf/speed-bangla-ai-analytics` | High · Easy · Low Token)
-- [ ] **Bundle speed**: Convert page imports in `App.jsx` to `React.lazy()` + `<Suspense>`, dynamically `import()` `jspdf`/`html2canvas`, split `chart.js` in `vite.config.js`, and compress `1.35 MB` `icon_3.png`.
-- [ ] **Client-side image compression before Cloudinary**: Add zero-dependency browser Canvas compression + unified `uploadToCloudinary.js` (`1800px @ 0.82` for Prescriptions/Reports so OCR stays sharp, `1200px @ 0.80` for Medicines, `512px @ 0.80` for Profile Photos—shrinking 10 MB 4K uploads to ~250–350 KB).
-- [ ] **AI Bangla response toggle**: Add `EN | বাংলা` language option to Dashboard AI Summary (`aiHealthSummaryPrompt.js`), Prescription/Report OCR (`medicalDocumentPrompts.js`), and AI Chat header (`aiChatPrompt.js` already supports Bangla/Banglish).
-- [ ] **Visitor & speed analytics**: Add **Google Analytics 4 (`VITE_GA_MEASUREMENT_ID`) with automatic React Router SPA route-change tracking** alongside `@vercel/analytics` + `@vercel/speed-insights`.
+- [x] **Bundle speed**: Convert page imports in `App.jsx` to `React.lazy()` + `<Suspense>`, dynamically `import()` `jspdf`/`html2canvas`, split `chart.js` in `vite.config.js`, and compress `1.35 MB` `icon_3.png`.
+- [x] **Client-side image compression before Cloudinary**: Add zero-dependency browser Canvas compression + unified `uploadToCloudinary.js` (`1800px @ 0.82` for Prescriptions/Reports so OCR stays sharp, `1200px @ 0.80` for Medicines, `512px @ 0.80` for Profile Photos—shrinking 10 MB 4K uploads to ~250–350 KB).
+- [x] **AI Bangla response toggle**: Add `EN | বাংলা` language option to Dashboard AI Summary (`aiHealthSummaryPrompt.js`), Prescription/Report OCR (`medicalDocumentPrompts.js`), and AI Chat header (`aiChatPrompt.js` already supports Bangla/Banglish).
+- [x] **Visitor & speed analytics**: Add **Google Analytics 4 (`VITE_GA_MEASUREMENT_ID`) with automatic React Router SPA route-change tracking** alongside `@vercel/analytics` + `@vercel/speed-insights`.
 
 ### Phase 8 — HTTPS Email (`Resend` + `Brevo`), OTP Reset, Google Login & Demo/Guest Modes (`feat/auth-google-otp-demo` | High · Easy–Med · Low–Med Token)
 - [ ] **HTTPS Transactional Email (`Resend` + `Brevo` fallback)**: Replace Nodemailer Gmail SMTP (blocked on Render Free Tier) with a unified HTTPS `emailService.js` using **Resend API** for verified recipients/domains + **Brevo HTTPS API fallback** so OTPs and Emergency Alerts work for all users without requiring a custom domain.
@@ -78,9 +78,9 @@ This document tracks the prioritized roadmap for **MediSync**, ordered from **Cr
 | Phase 5 (Server security, SSRF & full Zod) | `fix/server-security-and-zod` | `67ae2bc`, `b07cbd9`, `0aa76e6`, `b9b297d` | [#7](https://github.com/KaziShahHamza/MediSync/pull/7) | Merged |
 | Phase 6 (`httpOnly` cookies, AES-256 & `apiClient`) | `feat/cookie-auth-and-encryption` | `4103f3d`, `759b566`, `7c5c045`, `24a468e`, `d997235`, `a4b1597` | [#8](https://github.com/KaziShahHamza/MediSync/pull/8) | Merged |
 | Roadmap Replan (UI-first & low-token tiers) | `docs/replan-roadmap-and-models` | `ce01064` | [#9](https://github.com/KaziShahHamza/MediSync/pull/9) | Merged |
-| Phase 7 (Speed, AI Bangla toggle & GA4/Vercel Analytics) | `perf/speed-bangla-ai-analytics` | 5 short commits (see workflow guide) | Planned: #10 | Pending |
-| Phase 8 (Resend/Brevo email, OTP, Google, Demo & Guest) | `feat/auth-google-otp-demo` | 6 short commits (see workflow guide) | Planned: #11 | Pending |
-| Phase 9 (UI/UX + Motion + PDF/Card + README) | `feat/ui-redesign-*` (4 slice PRs) | 2-page short commits per slice | Planned: #12a–d | Pending |
-| Phase 10 (PWA & Vitest + Supertest suite) | `feat/pwa-and-test-suite` | 4 short commits (see workflow guide) | Planned: #13 | Pending |
-| Phase 11 (Incremental TypeScript foundation — ~35 files) | `feat/ts-foundation` | 7 short commits (see workflow guide) | Planned: #14 | Pending |
-| Phase 12 (Optional: Form Fill, Query, Full TS & `i18n`) | `feat/*` | Optional slice commits | Planned: #15+ | Optional |
+| Phase 7 (Speed, AI Bangla toggle & GA4/Vercel Analytics) | `perf/speed-bangla-ai-analytics` | `2e65498`, `214a2be`, `78dc860`, `ef2c9e3` | #12 | Ready for PR |
+| Phase 8 (Resend/Brevo email, OTP, Google, Demo & Guest) | `feat/auth-google-otp-demo` | 6 short commits (see workflow guide) | Planned: #13 | Pending |
+| Phase 9 (UI/UX + Motion + PDF/Card + README) | `feat/ui-redesign-*` (4 slice PRs) | 2-page short commits per slice | Planned: #14a–d | Pending |
+| Phase 10 (PWA & Vitest + Supertest suite) | `feat/pwa-and-test-suite` | 4 short commits (see workflow guide) | Planned: #15 | Pending |
+| Phase 11 (Incremental TypeScript foundation — ~35 files) | `feat/ts-foundation` | 7 short commits (see workflow guide) | Planned: #16 | Pending |
+| Phase 12 (Optional: Form Fill, Query, Full TS & `i18n`) | `feat/*` | Optional slice commits | Planned: #17+ | Optional |

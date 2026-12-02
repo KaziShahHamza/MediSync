@@ -4,10 +4,12 @@
 // Displays errors, loading states, messages, suggestions, and conversation limits.
 // Keeps conversation presentation separate from page-level assistant state management.
 
+import { useState } from "react";
 import { X } from "lucide-react";
 
 import { DEFAULT_MESSAGE_LIMIT } from "../../utils/chatbotHelpers";
 
+import AiLanguageToggle from "../common/AiLanguageToggle";
 import ChatMessage from "./ChatMessage";
 import ChatInput from "./ChatInput";
 import ChatEmptyState from "./ChatEmptyState";
@@ -27,8 +29,22 @@ export default function AssistantChat({
   onSuggestion,
   onSendMessage,
 }) {
+  const [aiLanguage, setAiLanguage] = useState("en");
+
   return (
     <section className="flex min-h-0 min-w-0 flex-1 flex-col overflow-hidden bg-white">
+      {/* Compact chat header with AI response language toggle. */}
+      <div className="flex shrink-0 items-center justify-between border-b border-slate-200 px-4 py-2.5 sm:px-6">
+        <span className="truncate text-sm font-medium text-slate-700">
+          {currentChat?.title || "MediSync AI Assistant"}
+        </span>
+
+        <AiLanguageToggle
+          value={aiLanguage}
+          onChange={setAiLanguage}
+          disabled={sending}
+        />
+      </div>
       {/* Displays assistant errors when present. */}
       {error && !errorDismissed && (
         <div className="flex shrink-0 items-start gap-3 border-b border-red-100 bg-red-50 px-4 py-3 text-sm text-red-700 sm:px-6">
@@ -110,7 +126,9 @@ export default function AssistantChat({
             disabled={!currentChat || loadingChat || conversationLimitReached}
             loading={sending}
             initialContent={suggestedPrompt}
-            onSend={onSendMessage}
+            onSend={(payload) =>
+              onSendMessage({ ...payload, language: aiLanguage })
+            }
           />
 
           <p className="mt-1 text-center text-[11px] leading-4 text-red-400">

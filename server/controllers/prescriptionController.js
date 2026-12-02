@@ -85,6 +85,7 @@ export async function analyzePrescription(req, res) {
     const summary = await generateMedicalDocumentSummary(
       prescription.imageUrl,
       "prescription",
+      req.body?.language,
     );
 
     prescription.aiSummary = summary;

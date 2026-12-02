@@ -11,7 +11,7 @@ import AIChat, {
 import { generateChatResponse } from "./aiChatService.js";
 
 // Creates a user message and generates the corresponding assistant response.
-export async function addAIChatMessage({ userId, chatId, content }) {
+export async function addAIChatMessage({ userId, chatId, content, language }) {
   const chat = await AIChat.findOne({
     _id: chatId,
     user: userId,
@@ -61,6 +61,7 @@ export async function addAIChatMessage({ userId, chatId, content }) {
     userId,
     chat,
     userMessage: trimmedContent,
+    language,
   });
 
   if (!assistantResponse?.trim()) {

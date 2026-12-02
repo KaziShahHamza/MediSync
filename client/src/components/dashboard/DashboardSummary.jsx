@@ -7,6 +7,7 @@ import { useEffect, useState } from "react";
 import { HeartPulse, RefreshCw } from "lucide-react";
 
 import LifestyleScoreCard from "../health/LifestyleScoreCard";
+import AiLanguageToggle from "../common/AiLanguageToggle";
 
 const COOLDOWN_MS = 10 * 60 * 1000;
 
@@ -47,6 +48,7 @@ function AISummaryCard({
   onGenerate,
 }) {
   const [now, setNow] = useState(() => Date.now());
+  const [aiLanguage, setAiLanguage] = useState("en");
 
   // Update the current timestamp while a summary cooldown is active.
   useEffect(() => {
@@ -82,12 +84,20 @@ function AISummaryCard({
 
   return (
     <div className="card">
-      <div className="mb-5 flex items-center gap-3">
-        <div className="icon-wrapper">
-          <HeartPulse size={22} className="text-blue-600" />
+      <div className="mb-5 flex items-center justify-between gap-3">
+        <div className="flex items-center gap-3">
+          <div className="icon-wrapper">
+            <HeartPulse size={22} className="text-blue-600" />
+          </div>
+
+          <h3 className="card-title">AI Weekly Health Summary</h3>
         </div>
 
-        <h3 className="card-title">AI Weekly Health Summary</h3>
+        <AiLanguageToggle
+          value={aiLanguage}
+          onChange={setAiLanguage}
+          disabled={generating}
+        />
       </div>
 
       {loading ? (
@@ -114,7 +124,7 @@ function AISummaryCard({
       <div className="mt-5">
         <button
           type="button"
-          onClick={onGenerate}
+          onClick={() => onGenerate(aiLanguage)}
           disabled={generating || cooldownActive}
           className="inline-flex items-center justify-center gap-2 rounded-xl border border-slate-200 px-4 py-2.5 text-sm font-medium text-slate-700 transition hover:bg-slate-50 disabled:cursor-not-allowed disabled:opacity-50"
           title={cooldownActive ? `Try again in ${formatRemainingTime()}` : ""}

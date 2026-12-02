@@ -6,12 +6,10 @@
 import { createContext, useCallback, useEffect, useState } from "react";
 
 import apiClient from "../utils/apiClient";
+import { uploadToCloudinary } from "../utils/uploadToCloudinary";
 import { useAuth } from "./AuthContext";
 
 const MedicineContext = createContext(null);
-
-const CLOUD_NAME = import.meta.env.VITE_CLOUDINARY_CLOUD_NAME;
-const UPLOAD_PRESET = import.meta.env.VITE_CLOUDINARY_UPLOAD_PRESET;
 
 export const MAX_MEDICINES_PER_USER = 10;
 
@@ -39,38 +37,18 @@ export function MedicineProvider({ children }) {
     }
   }, [user]);
 
-  // Uploads a medicine image directly to Cloudinary.
+  // Compresses and uploads a medicine image directly to Cloudinary (1200px @ 0.80).
   async function uploadMedicineImage(file) {
     if (!file) {
       return null;
     }
 
-    if (!CLOUD_NAME || !UPLOAD_PRESET) {
-      throw new Error("Cloudinary configuration is missing.");
-    }
+    const { secureUrl } = await uploadToCloudinary(file, {
+      preset: "medicine",
+      errorMessage: "Failed to upload medicine image.",
+    });
 
-    const formData = new FormData();
-
-    formData.append("file", file);
-    formData.append("upload_preset", UPLOAD_PRESET);
-
-    const response = await fetch(
-      `https://api.cloudinary.com/v1_1/${CLOUD_NAME}/image/upload`,
-      {
-        method: "POST",
-        body: formData,
-      },
-    );
-
-    const data = await response.json();
-
-    if (!response.ok) {
-      throw new Error(
-        data?.error?.message || "Failed to upload medicine image.",
-      );
-    }
-
-    return data.secure_url;
+    return secureUrl;
   }
 
   // Saves a new or existing medicine using the appropriate API method.

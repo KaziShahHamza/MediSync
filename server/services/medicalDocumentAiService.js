@@ -23,10 +23,14 @@ async function prepareImage(imageUrl) {
 }
 
 // Generates a summary for a supported medical document type.
-export async function generateMedicalDocumentSummary(imageUrl, documentType) {
+export async function generateMedicalDocumentSummary(
+  imageUrl,
+  documentType,
+  language = "en",
+) {
   const { base64Image, mimeType } = await prepareImage(imageUrl);
 
-  const prompt = getMedicalDocumentPrompt(documentType);
+  const prompt = getMedicalDocumentPrompt(documentType, language);
 
   // Send the prepared image and prompt to Gemini.
   const response = await ai.models.generateContent({

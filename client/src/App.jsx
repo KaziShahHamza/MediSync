@@ -10,7 +10,7 @@ import {
   Outlet,
   useLocation,
 } from "react-router-dom";
-import { useEffect } from "react";
+import { Suspense, lazy, useEffect } from "react";
 
 import { AuthProvider } from "./context/AuthContext";
 import { MedicineProvider } from "./context/MedicineContext";
@@ -27,22 +27,37 @@ import Navbar, {
 } from "./components/navbar/Navbar";
 
 import Footer from "./components/footer/Footer";
+import AnalyticsTracker from "./components/analytics/AnalyticsTracker";
 
-import Home from "./pages/Home";
-import Login from "./pages/Login";
-import Signup from "./pages/Signup";
-import Profile from "./pages/Profile";
-import Medicines from "./pages/Medicines";
-import Health from "./pages/Health";
-import Prescriptions from "./pages/Prescriptions";
-import Reports from "./pages/Reports";
-import Doctors from "./pages/Doctors";
-import Dashboard from "./pages/Dashboard";
-import Settings from "./pages/Settings";
-import LifestyleScore from "./pages/LifestyleScore";
-import Assistant from "./pages/Assistant";
-import BloodSearch from "./pages/BloodSearch";
-import BloodRequest from "./pages/BloodRequest";
+// Lazily load route pages so each view is fetched on demand.
+const Home = lazy(() => import("./pages/Home"));
+const Login = lazy(() => import("./pages/Login"));
+const Signup = lazy(() => import("./pages/Signup"));
+const Profile = lazy(() => import("./pages/Profile"));
+const Medicines = lazy(() => import("./pages/Medicines"));
+const Health = lazy(() => import("./pages/Health"));
+const Prescriptions = lazy(() => import("./pages/Prescriptions"));
+const Reports = lazy(() => import("./pages/Reports"));
+const Doctors = lazy(() => import("./pages/Doctors"));
+const Dashboard = lazy(() => import("./pages/Dashboard"));
+const Settings = lazy(() => import("./pages/Settings"));
+const LifestyleScore = lazy(() => import("./pages/LifestyleScore"));
+const Assistant = lazy(() => import("./pages/Assistant"));
+const BloodSearch = lazy(() => import("./pages/BloodSearch"));
+const BloodRequest = lazy(() => import("./pages/BloodRequest"));
+
+// Displays a lightweight fallback while a lazy-loaded route chunk is fetched.
+function RouteFallback() {
+  return (
+    <div
+      role="status"
+      aria-live="polite"
+      className="flex min-h-[50vh] items-center justify-center text-sm text-slate-500"
+    >
+      Loading...
+    </div>
+  );
+}
 
 // Renders the global footer on every page except the assistant workspace.
 function AppFooter() {
@@ -79,12 +94,14 @@ export default function App() {
                 <DoctorProvider>
                   <ChatbotProvider>
                     <BrowserRouter>
+                      <AnalyticsTracker />
                       <ScrollToTop />
 
                       <Navbar />
 
                       <main>
-                        <Routes>
+                        <Suspense fallback={<RouteFallback />}>
+                          <Routes>
                           {/* Public application routes. */}
                           <Route path="/" element={<Home />} />
                           <Route path="/login" element={<Login />} />
@@ -123,7 +140,8 @@ export default function App() {
                             <Route path="/profile" element={<Profile />} />
                             <Route path="/settings" element={<Settings />} />
                           </Route>
-                        </Routes>
+                          </Routes>
+                        </Suspense>
                       </main>
 
                       <AppFooter />

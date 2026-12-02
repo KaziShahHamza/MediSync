@@ -7,9 +7,7 @@ import { useState } from "react";
 
 import apiClient from "../utils/apiClient";
 import { validateMedicalRecordUpload } from "../utils/medicalRecordValidation";
-
-const CLOUD_NAME = import.meta.env.VITE_CLOUDINARY_CLOUD_NAME;
-const UPLOAD_PRESET = import.meta.env.VITE_CLOUDINARY_UPLOAD_PRESET;
+import { uploadToCloudinary } from "../utils/uploadToCloudinary";
 
 export default function useMedicalRecordPage({
   records,
@@ -62,7 +60,7 @@ export default function useMedicalRecordPage({
   };
 
   // Upload an image, save its record, and trigger AI analysis.
-  async function handleUpload() {
+  async function handleUpload(language = "en") {
     setFormError("");
 
     if (limitReached) {
@@ -87,25 +85,12 @@ export default function useMedicalRecordPage({
     setUploadStatus("Uploading image...");
 
     try {
-      const formData = new FormData();
-
-      formData.append("file", file);
-      formData.append("upload_preset", UPLOAD_PRESET);
-      formData.append("folder", config.folder);
-
-      const uploadResponse = await fetch(
-        `https://api.cloudinary.com/v1_1/${CLOUD_NAME}/image/upload`,
-        {
-          method: "POST",
-          body: formData,
-        },
-      );
-
-      const uploadData = await uploadResponse.json().catch(() => ({}));
-
-      if (!uploadResponse.ok) {
-        throw new Error(uploadData.error?.message || "Failed to upload image.");
-      }
+      // Compress and upload the medical document image to Cloudinary (1800px @ 0.82 for OCR).
+      const { secureUrl } = await uploadToCloudinary(file, {
+        folder: config.folder,
+        preset: "medicalDocument",
+        errorMessage: "Failed to upload image.",
+      });
 
       setUploadStatus("Saving medical record...");
 
@@ -113,7 +98,7 @@ export default function useMedicalRecordPage({
         method: "POST",
         body: {
           title: title.trim(),
-          imageUrl: uploadData.secure_url,
+          imageUrl: secureUrl,
         },
       });
 
@@ -123,6 +108,7 @@ export default function useMedicalRecordPage({
       try {
         await apiClient(`${config.apiPath}/${record._id}/analyze`, {
           method: "POST",
+          body: { language },
         });
       } catch (analysisError) {
         console.error("AI analysis failed:", analysisError);
