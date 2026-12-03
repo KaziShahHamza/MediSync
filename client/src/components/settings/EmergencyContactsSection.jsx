@@ -1,7 +1,9 @@
 // client/src/components/settings/EmergencyContactsSection.jsx
 
-// Renders the emergency contacts section within profile settings.
+// Renders the emergency contacts section within profile settings in Light/Dark mode.
 // Supports adding, editing, and removing up to three emergency contacts.
+
+import { Plus, Trash2 } from "lucide-react";
 
 import {
   ProfileInput,
@@ -19,35 +21,33 @@ export default function EmergencyContactsSection({
   const emergencyContacts = form.emergencyContacts || [];
   const canAddContact = emergencyContacts.length < 3;
 
-  // Renders dynamic emergency contact forms and management actions.
   return (
     <ProfileSection
       title="Emergency Contacts"
       description="People who can be contacted when you need urgent support."
     >
-      {/* Dynamic emergency contact cards */}
-      <div className="space-y-5">
+      <div className="space-y-4">
         {emergencyContacts.map((contact, index) => (
           <div
             key={contact._id || `emergency-contact-${index}`}
-            className="rounded-xl border border-slate-200 p-5"
+            className="rounded-xl border border-[var(--color-border)] bg-[var(--color-surface-muted)]/50 p-4"
           >
-            {/* Contact header and removal action */}
-            <div className="flex items-center justify-between mb-5">
-              <h3 className="font-semibold text-slate-800">
+            <div className="mb-3.5 flex items-center justify-between border-b border-[var(--color-border)] pb-3">
+              <h3 className="text-sm font-semibold text-[var(--color-heading)]">
                 Emergency Contact {index + 1}
               </h3>
 
               <button
                 type="button"
                 onClick={() => onRemove(index)}
-                className="text-sm text-red-600 hover:text-red-700"
+                className="inline-flex items-center gap-1.5 rounded-lg border border-[var(--color-danger-border)] bg-[var(--color-danger-soft)]/70 px-2.5 py-1 text-xs font-semibold text-[var(--color-danger)] transition hover:bg-[var(--color-danger-soft)]"
               >
+                <Trash2 size={13} />
                 Remove
               </button>
             </div>
 
-            <div className="grid md:grid-cols-2 gap-5">
+            <div className="grid gap-3.5 md:grid-cols-2">
               <ProfileSelect
                 label="Relation"
                 value={contact.relation}
@@ -90,14 +90,18 @@ export default function EmergencyContactsSection({
           </div>
         ))}
 
-        {/* Add-contact action remains available below the three-contact limit */}
         {canAddContact && (
-          <button type="button" onClick={onAdd} className="btn-primary">
-            + Add Emergency Contact
+          <button
+            type="button"
+            onClick={onAdd}
+            className="inline-flex items-center gap-1.5 rounded-xl border border-dashed border-[var(--color-primary)]/50 bg-[var(--color-primary-soft)]/40 px-4 py-2.5 text-sm font-semibold text-[var(--color-primary)] transition hover:bg-[var(--color-primary-soft)]"
+          >
+            <Plus size={16} />
+            Add Emergency Contact
           </button>
         )}
 
-        <p className="text-sm text-slate-500">
+        <p className="text-xs text-[var(--color-muted)]">
           You can add up to 3 emergency contacts. Each contact must have a phone
           number or email address.
         </p>

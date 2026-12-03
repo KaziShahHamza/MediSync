@@ -4,6 +4,7 @@
 // Validates password rules client-side and submits to PATCH /api/auth/password.
 
 import { useState } from "react";
+import { Lock } from "lucide-react";
 
 import { ProfileInput, ProfileSection } from "../profile/ProfileFields";
 import apiClient from "../../utils/apiClient";
@@ -147,8 +148,9 @@ export default function ChangePasswordSection() {
           <button
             type="submit"
             disabled={saving}
-            className="btn-primary disabled:opacity-60"
+            className="inline-flex items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-[#2563EB] to-[#0EA5E9] px-6 py-2.5 text-sm font-semibold text-white shadow-sm transition hover:brightness-105 disabled:cursor-not-allowed disabled:opacity-50"
           >
+            <Lock size={16} />
             {saving ? "Updating..." : "Update Password"}
           </button>
         </div>
