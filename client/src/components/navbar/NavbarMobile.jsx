@@ -172,75 +172,83 @@ export default function NavbarMobile({
                 {user && (
                   <>
                     <p className="mobile-drawer-section-label">Health & AI</p>
-                    <div className="navbar-mobile-list">
-                      {navItem("/dashboard", "Dashboard", LayoutDashboard)}
-                      {navItem("/health", "Health Charts", Activity)}
-                      {navItem("/assistant", "AI Assistant", Sparkles)}
-                      {navItem("/lifestyle", "Lifestyle Score", Coffee)}
+                    <div className="mobile-drawer-group">
+                      <div className="navbar-mobile-list">
+                        {navItem("/dashboard", "Dashboard", LayoutDashboard)}
+                        {navItem("/health", "Health Charts", Activity)}
+                        {navItem("/assistant", "AI Assistant", Sparkles)}
+                        {navItem("/lifestyle", "Lifestyle Score", Coffee)}
+                      </div>
                     </div>
 
                     <p className="mobile-drawer-section-label">Medical Records</p>
-                    <div className="navbar-mobile-list">
-                      {navItem("/medicines", "My Medicines", Pill)}
-                      {navItem("/doctors", "My Doctors", Stethoscope)}
-                      {navItem("/prescriptions", "My Prescriptions", FileImage)}
-                      {navItem("/reports", "My Reports", FileBarChart)}
+                    <div className="mobile-drawer-group">
+                      <div className="navbar-mobile-list">
+                        {navItem("/medicines", "My Medicines", Pill)}
+                        {navItem("/doctors", "My Doctors", Stethoscope)}
+                        {navItem("/prescriptions", "My Prescriptions", FileImage)}
+                        {navItem("/reports", "My Reports", FileBarChart)}
+                      </div>
                     </div>
                   </>
                 )}
 
                 <p className="mobile-drawer-section-label">Urgent Blood Network</p>
-                <div className="navbar-mobile-list">
-                  {navItem("/blood-search", "Search Blood Donors", Droplets, true)}
-                  {navItem("/blood-request", "Post Blood Request", Droplets, true)}
-                  {!user && navItem("/lifestyle", "Lifestyle Score", Coffee)}
+                <div className="mobile-drawer-group mobile-drawer-group-urgent">
+                  <div className="navbar-mobile-list">
+                    {navItem("/blood-search", "Search Blood Donors", Droplets, true)}
+                    {navItem("/blood-request", "Post Blood Request", Droplets, true)}
+                    {!user && navItem("/lifestyle", "Lifestyle Score", Coffee)}
+                  </div>
                 </div>
 
                 <p className="mobile-drawer-section-label">
                   {user ? "Account & Appearance" : "Get Started"}
                 </p>
-                <div className="navbar-mobile-list">
-                  <button
-                    type="button"
-                    onClick={toggleTheme}
-                    className="nav-link"
-                  >
-                    {isDark ? <Sun size={18} /> : <Moon size={18} />}
-                    <span>{isDark ? "Switch to Light Mode" : "Switch to Dark Mode"}</span>
-                  </button>
+                <div className="mobile-drawer-group">
+                  <div className="navbar-mobile-list">
+                    <button
+                      type="button"
+                      onClick={toggleTheme}
+                      className="nav-link"
+                    >
+                      {isDark ? <Sun size={18} /> : <Moon size={18} />}
+                      <span>{isDark ? "Switch to Light Mode" : "Switch to Dark Mode"}</span>
+                    </button>
 
-                  {user ? (
-                    <>
-                      {navItem("/profile", "Profile", UserRound)}
-                      {navItem("/settings", "Settings", Settings)}
+                    {user ? (
+                      <>
+                        {navItem("/profile", "Profile", UserRound)}
+                        {navItem("/settings", "Settings", Settings)}
 
-                      <button
-                        type="button"
-                        onClick={onLogout}
-                        className="nav-link navbar-mobile-logout mt-1"
-                      >
-                        <LogOut size={18} strokeWidth={2} />
-                        <span>Logout</span>
-                      </button>
-                    </>
-                  ) : (
-                    <div className="mt-2 flex flex-col gap-2 px-1">
-                      <Link
-                        to="/login"
-                        onClick={handleNavigation}
-                        className="btn-secondary w-full"
-                      >
-                        Login
-                      </Link>
-                      <Link
-                        to="/signup"
-                        onClick={handleNavigation}
-                        className="btn-primary w-full"
-                      >
-                        Create Account
-                      </Link>
-                    </div>
-                  )}
+                        <button
+                          type="button"
+                          onClick={onLogout}
+                          className="nav-link navbar-mobile-logout mt-1"
+                        >
+                          <LogOut size={18} strokeWidth={2} />
+                          <span>Logout</span>
+                        </button>
+                      </>
+                    ) : (
+                      <div className="mt-2 flex flex-col gap-2 px-1">
+                        <Link
+                          to="/login"
+                          onClick={handleNavigation}
+                          className="btn-secondary w-full"
+                        >
+                          Login
+                        </Link>
+                        <Link
+                          to="/signup"
+                          onClick={handleNavigation}
+                          className="btn-primary w-full"
+                        >
+                          Create Account
+                        </Link>
+                      </div>
+                    )}
+                  </div>
                 </div>
               </nav>
             </Motion.aside>

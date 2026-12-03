@@ -35,9 +35,39 @@ export function ProtectedRoute({ children }) {
 }
 
 // Provides the shared wrapper used by desktop navbar dropdown menus.
+// Auto-closes the menu when a dropdown item is clicked or Escape is pressed.
 export function NavbarDropdown({ children, className = "" }) {
+  const [forceClosed, setForceClosed] = useState(false);
+
+  const handleClick = (event) => {
+    // Close immediately when clicking a link or action inside the dropdown panel.
+    if (event.target.closest(".navbar-dropdown a, .navbar-dropdown button")) {
+      setForceClosed(true);
+      if (document.activeElement instanceof HTMLElement) {
+        document.activeElement.blur();
+      }
+    }
+  };
+
+  const handleKeyDown = (event) => {
+    if (event.key === "Escape") {
+      setForceClosed(true);
+      if (document.activeElement instanceof HTMLElement) {
+        document.activeElement.blur();
+      }
+    }
+  };
+
   return (
-    <div className={`navbar-dropdown-wrapper ${className}`}>{children}</div>
+    <div
+      className={`navbar-dropdown-wrapper ${forceClosed ? "navbar-dropdown-closed" : ""} ${className}`}
+      onClick={handleClick}
+      onKeyDown={handleKeyDown}
+      onMouseLeave={() => setForceClosed(false)}
+      onFocus={() => setForceClosed(false)}
+    >
+      {children}
+    </div>
   );
 }
 

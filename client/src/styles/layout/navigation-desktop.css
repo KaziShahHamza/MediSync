@@ -5,14 +5,25 @@
 /* Supports both hover and keyboard focus-within for accessible dropdown menus. */
 
 .site-header {
-  @apply sticky top-0 z-50 border-b backdrop-blur-md transition-colors duration-150;
+  @apply sticky top-0 z-50 border-b transition-colors duration-150;
 
-  background-color: rgba(255, 255, 255, 0.9);
   border-color: var(--color-border);
 }
 
-[data-theme="dark"] .site-header {
-  background-color: rgba(15, 23, 42, 0.88);
+/* Render header blur on a pseudo-element so nested dropdowns can blur page content */
+.site-header::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background-color: rgba(255, 255, 255, 0.64);
+  -webkit-backdrop-filter: blur(12px) saturate(180%);
+  backdrop-filter: blur(12px) saturate(180%);
+}
+
+[data-theme="dark"] .site-header::before {
+  background-color: rgba(15, 23, 42, 0.64);
 }
 
 .nav-link {
@@ -51,9 +62,21 @@
 .navbar-dropdown {
   @apply absolute right-0 top-[calc(100%+6px)] w-60 rounded-2xl border p-2;
 
-  background-color: var(--color-card);
-  border-color: var(--color-border);
-  box-shadow: var(--shadow-card-hover);
+  background-color: rgba(255, 255, 255, 0.66);
+  border-color: rgba(255, 255, 255, 0.55);
+  box-shadow:
+    var(--shadow-card-hover),
+    inset 0 1px 0 rgba(255, 255, 255, 0.5);
+  -webkit-backdrop-filter: blur(12px) saturate(180%);
+  backdrop-filter: blur(12px) saturate(180%);
+}
+
+[data-theme="dark"] .navbar-dropdown {
+  background-color: rgba(15, 23, 42, 0.66);
+  border-color: rgba(148, 163, 184, 0.22);
+  box-shadow:
+    var(--shadow-card-hover),
+    inset 0 1px 0 rgba(255, 255, 255, 0.08);
 }
 
 .navbar-dropdown-account {
@@ -117,8 +140,8 @@
     visibility 150ms ease;
 }
 
-.navbar-dropdown-wrapper:hover .navbar-dropdown,
-.navbar-dropdown-wrapper:focus-within .navbar-dropdown {
+.navbar-dropdown-wrapper:not(.navbar-dropdown-closed):hover .navbar-dropdown,
+.navbar-dropdown-wrapper:not(.navbar-dropdown-closed):focus-within .navbar-dropdown {
   @apply visible opacity-100 translate-y-0 pointer-events-auto;
 }
 

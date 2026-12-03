@@ -59,7 +59,7 @@ export default function MedicineForm({
   return (
     <form onSubmit={handleSubmit} className="flex min-h-0 flex-1 flex-col">
       {/* Sticky header with gradient icon badge and close button. */}
-      <div className="flex shrink-0 items-start justify-between gap-4 border-b border-[var(--color-border)] bg-[var(--color-surface)] px-5 py-4 sm:px-6">
+      <div className="flex shrink-0 items-start justify-between gap-4 border-b border-[var(--color-border)] bg-transparent px-5 py-4 sm:px-6">
         <div className="flex items-center gap-3">
           <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-gradient-to-br from-[#2563EB] to-[#38BDF8] text-white shadow-xs">
             <Pill size={18} />
@@ -143,7 +143,7 @@ export default function MedicineForm({
       </div>
 
       {/* Sticky footer with Cancel and gradient Save CTA. */}
-      <div className="flex shrink-0 flex-col-reverse gap-3 border-t border-[var(--color-border)] bg-[var(--color-surface)] px-5 py-4 sm:flex-row sm:justify-end sm:px-6">
+      <div className="flex shrink-0 flex-col-reverse gap-3 border-t border-[var(--color-border)] bg-transparent px-5 py-4 sm:flex-row sm:justify-end sm:px-6">
         <button
           type="button"
           onClick={onCancel}

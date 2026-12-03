@@ -49,12 +49,12 @@ export default function BloodRequestModal({
         }
       }}
       ariaLabelledBy="blood-request-modal-title"
-      panelClassName={`flex max-h-[92vh] w-full flex-col overflow-hidden rounded-2xl border border-[var(--color-border)] bg-[var(--color-surface)] shadow-2xl ${
+      panelClassName={`glass-modal-panel flex max-h-[92vh] w-full flex-col overflow-hidden rounded-2xl border shadow-2xl ${
         hasManagementToken ? "max-w-xl" : "max-w-3xl"
       }`}
     >
       {/* Sticky header with Warm Coral icon badge and close button. */}
-      <div className="flex shrink-0 items-start justify-between gap-4 border-b border-[var(--color-border)] bg-[var(--color-surface)] px-5 py-4 sm:px-6">
+      <div className="flex shrink-0 items-start justify-between gap-4 border-b border-[var(--color-border)] bg-transparent px-5 py-4 sm:px-6">
         <div className="flex items-center gap-3">
           <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-gradient-to-br from-[#F43F5E] to-[#FB7185] text-white shadow-xs">
             <Droplets size={18} />
@@ -133,7 +133,7 @@ export default function BloodRequestModal({
           </div>
 
           {/* Sticky footer with Cancel and Warm Coral submit CTA. */}
-          <div className="flex shrink-0 flex-col-reverse gap-3 border-t border-[var(--color-border)] bg-[var(--color-surface)] px-5 py-4 sm:flex-row sm:justify-end sm:px-6">
+          <div className="flex shrink-0 flex-col-reverse gap-3 border-t border-[var(--color-border)] bg-transparent px-5 py-4 sm:flex-row sm:justify-end sm:px-6">
             <button
               type="button"
               onClick={onClose}
