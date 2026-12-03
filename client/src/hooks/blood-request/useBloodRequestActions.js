@@ -139,12 +139,6 @@ export default function useBloodRequestActions({
       return;
     }
 
-    const confirmed = window.confirm(
-      "Are you sure you want to delete this blood request?",
-    );
-
-    if (!confirmed) return;
-
     try {
       await apiClient(`/api/blood/requests/${request.id}`, {
         method: "DELETE",
@@ -163,7 +157,7 @@ export default function useBloodRequestActions({
       );
 
       const nextTotalPages = Math.max(
-        Math.ceil(nextTotalRequests / (pagination.limit || 20)),
+        Math.ceil(nextTotalRequests / (pagination.limit || 25)),
         1,
       );
 

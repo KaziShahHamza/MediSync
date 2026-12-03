@@ -57,7 +57,7 @@ Companion execution guide to [plan.md](../plan.md). Lists every planned commit w
 - **PR #14c** (`feat/ui-records-blood-settings`):
   - [x] 1. `feat(ui): redesign Medicines and Doctors pages` — **(Neon + Low)**
   - [x] 2. `feat(ui): redesign Prescriptions and Reports pages` — **(Neon + Low)**
-  - [ ] 3. `feat(ui): redesign Blood Search and Blood Request pages (Warm Coral urgent accents)` — **(Neon + Low)**
+  - [x] 3. `feat(ui): redesign Blood Search and Blood Request pages (Warm Coral urgent accents)` — **(Neon + Low)**
   - [ ] 4. `feat(ui): redesign Profile and Settings pages (including Appearance theme controls)` — **(Neon + Low)**
 - **PR #14c.5 — Pre-Screenshot Polish Pass** (`feat/ui-polish-home-auth-dashboard`):
   - [ ] 1. `feat(ui): polish Navbar, Footer, mobile nav, and theme/motion tokens for full gradient consistency` — **(Neon + Low)**

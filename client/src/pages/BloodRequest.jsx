@@ -1,17 +1,20 @@
 // client/src/pages/BloodRequest.jsx
 
-// Renders the blood request management page.
-// Connects blood request state and actions to the request UI.
+// Renders the compact blood request board with Warm Coral urgent accents.
+// Connects blood request state, animated modals, and management actions.
 
+import { useState } from "react";
 import { Droplets, Plus } from "lucide-react";
 
+import ConfirmDeleteModal from "../components/common/ConfirmDeleteModal";
 import BloodRequestList from "../components/blood/blood-request/BloodRequestList";
 import BloodRequestModal from "../components/blood/blood-request/BloodRequestModal";
 import ManagementTokenModal from "../components/blood/blood-request/ManagementTokenModal";
+import { PageTransition } from "../components/motion/MotionPrimitives";
 
 import useBloodRequests from "../hooks/blood-request/useBloodRequests";
+import { getManagementToken } from "../utils/blood/bloodRequestStorage";
 
-// Provides blood request creation and management controls.
 export default function BloodRequest() {
   const {
     user,
@@ -36,7 +39,6 @@ export default function BloodRequest() {
     managementToken,
     copied,
     copyManagementToken,
-
     managementTokenModalOpen,
     managementTokenRequest,
     managementTokenAction,
@@ -44,37 +46,58 @@ export default function BloodRequest() {
     managementTokenError,
     handleManagementTokenSubmit,
     closeManagementTokenModal,
+    currentPage,
+    totalPages,
+    totalRequests,
+    handlePageChange,
   } = useBloodRequests();
 
+  const [deleteTarget, setDeleteTarget] = useState(null);
+  const [deleting, setDeleting] = useState(false);
+
+  // Opens confirmation modal when authorized, or token modal for guests.
+  function requestDelete(request) {
+    const isOwner = Boolean(user && request.isOwner);
+    const hasToken = Boolean(!user && getManagementToken(request.id));
+
+    if (!isOwner && !hasToken) {
+      handleDeleteRequest(request);
+      return;
+    }
+
+    setDeleteTarget(request);
+  }
+
+  async function confirmDelete() {
+    if (!deleteTarget) return;
+
+    setDeleting(true);
+    try {
+      await handleDeleteRequest(deleteTarget);
+      setDeleteTarget(null);
+    } finally {
+      setDeleting(false);
+    }
+  }
+
   return (
-    <main className="container py-10 lg:py-14">
-      {/* Page heading and blood request introduction. */}
-      <div className="page-header">
-        <div className="mb-4 inline-flex h-12 w-12 items-center justify-center rounded-xl bg-red-50 text-red-600">
-          <Droplets size={25} strokeWidth={2} />
-        </div>
-
-        <h1 className="page-title">Blood Request</h1>
-
-        <p className="page-description max-w-2xl">
-          Post a blood requirement and manage your active blood requests.
-        </p>
-      </div>
-
-      {/* Provides the primary action for creating a blood request. */}
-      <section className="card mb-8 p-6 lg:p-8">
-        <div className="flex flex-col gap-5 md:flex-row md:items-center md:justify-between">
-          <div className="flex items-start gap-4">
-            <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-red-50 text-red-600">
-              <Plus size={21} />
+    <PageTransition>
+      <main className="container space-y-5 py-6">
+        {/* Compact page header with inline Warm Coral Post Blood Request CTA. */}
+        <header className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
+          <div className="flex items-start gap-3.5">
+            <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl bg-gradient-to-br from-[#F43F5E] to-[#FB7185] text-white shadow-sm">
+              <Droplets size={21} />
             </div>
 
             <div>
-              <h2 className="card-title">Need Blood?</h2>
+              <h1 className="text-2xl font-bold tracking-tight text-[var(--color-heading)]">
+                Blood Requests
+              </h1>
 
-              <p className="text-muted mt-1 max-w-2xl text-sm">
-                Post a blood requirement and let available donors find you. No
-                account is required.
+              <p className="mt-0.5 text-sm text-[var(--color-muted)]">
+                Post an urgent blood requirement or respond to active requests
+                near you. No account required.
               </p>
             </div>
           </div>
@@ -82,32 +105,34 @@ export default function BloodRequest() {
           <button
             type="button"
             onClick={openRequestModal}
-            className="btn-primary"
+            className="inline-flex shrink-0 items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-[#F43F5E] to-[#E11D48] px-4 py-2.5 text-sm font-semibold text-white shadow-sm transition hover:brightness-105"
           >
             <Plus size={17} />
             Post Blood Request
           </button>
-        </div>
-      </section>
+        </header>
 
-      {/* Displays errors encountered while loading requests. */}
-      {requestsError && (
-        <div className="alert alert-danger mb-8">{requestsError}</div>
-      )}
+        {requestsError && (
+          <div className="rounded-xl border border-[var(--color-danger-border)] bg-[var(--color-danger-soft)] px-4 py-3 text-sm text-[var(--color-danger)]">
+            {requestsError}
+          </div>
+        )}
 
-      {/* Displays existing blood requests and their actions. */}
-      <BloodRequestList
-        requests={bloodRequests}
-        loading={requestsLoading}
-        onEdit={handleEditRequest}
-        onDelete={handleDeleteRequest}
-        user={user}
-        onCreate={openRequestModal}
-      />
+        <BloodRequestList
+          requests={bloodRequests}
+          loading={requestsLoading}
+          onEdit={handleEditRequest}
+          onDelete={requestDelete}
+          user={user}
+          onCreate={openRequestModal}
+          currentPage={currentPage}
+          totalPages={totalPages}
+          totalRequests={totalRequests}
+          onPageChange={handlePageChange}
+        />
 
-      {/* Displays the request form modal when active. */}
-      {requestModalOpen && (
         <BloodRequestModal
+          open={requestModalOpen}
           user={user}
           editingRequest={editingRequest}
           requestForm={requestForm}
@@ -124,11 +149,9 @@ export default function BloodRequest() {
           onCopyToken={copyManagementToken}
           onClose={closeRequestModal}
         />
-      )}
 
-      {/* Displays the management token verification modal when guest access is required. */}
-      {managementTokenModalOpen && (
         <ManagementTokenModal
+          open={managementTokenModalOpen}
           request={managementTokenRequest}
           action={managementTokenAction}
           submitting={managementTokenSubmitting}
@@ -136,7 +159,17 @@ export default function BloodRequest() {
           onSubmit={handleManagementTokenSubmit}
           onClose={closeManagementTokenModal}
         />
-      )}
-    </main>
+
+        <ConfirmDeleteModal
+          open={Boolean(deleteTarget)}
+          title="Delete Blood Request?"
+          message="Are you really sure you want to delete this blood request? This action cannot be undone."
+          confirmLabel="Delete Request"
+          loading={deleting}
+          onConfirm={confirmDelete}
+          onCancel={() => setDeleteTarget(null)}
+        />
+      </main>
+    </PageTransition>
   );
 }

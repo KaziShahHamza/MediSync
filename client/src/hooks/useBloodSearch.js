@@ -8,7 +8,7 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import { districtsData } from "../data/districtsData";
 import apiClient from "../utils/apiClient";
 
-const DONORS_PER_PAGE = 20;
+const DONORS_PER_PAGE = 25;
 
 export default function useBloodSearch() {
   // Store donor search filters and result state.

@@ -1,16 +1,14 @@
-// client/src/components/blood/BloodRequestItem.jsx
+// client/src/components/blood/blood-request/BloodRequestItem.jsx
 
-// Renders an individual blood request with responsive desktop and mobile layouts.
-// Highlights requests the current user can manage and provides responsive
-// contact, edit, and delete actions.
+// Renders a compact blood request row with Warm Coral urgent accents.
+// Highlights manageable requests and provides responsive contact, edit, and delete actions.
 
-import { Clock, Droplets, Phone, Pencil, Trash2 } from "lucide-react";
+import { Building2, Droplets, MapPin, Pencil, Phone, Trash2 } from "lucide-react";
 
 import {
   formatExpiry,
   formatTimeAgo,
 } from "../../../utils/blood/bloodRequestHelpers";
-
 import { getManagementToken } from "../../../utils/blood/bloodRequestStorage";
 
 export default function BloodRequestItem({ request, user, onEdit, onDelete }) {
@@ -18,34 +16,33 @@ export default function BloodRequestItem({ request, user, onEdit, onDelete }) {
   const hasVerifiedManagementToken = Boolean(
     !user && getManagementToken(request.id),
   );
-
   const canManage = isOwner || hasVerifiedManagementToken;
 
   const managementActionClass =
-    "inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-lg border border-slate-200 bg-white text-slate-500 shadow-sm transition-opacity hover:border-slate-300 hover:bg-slate-50 hover:text-slate-700 lg:opacity-0 lg:pointer-events-none lg:group-hover:opacity-100 lg:group-hover:pointer-events-auto lg:group-focus-within:opacity-100 lg:group-focus-within:pointer-events-auto";
+    "inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-lg border border-[var(--color-border)] bg-[var(--color-surface)] text-[var(--color-muted)] transition hover:border-[var(--color-primary)] hover:bg-[var(--color-primary-soft)] hover:text-[var(--color-primary)]";
 
   return (
     <div
-      className={`group px-5 py-5 md:px-6 ${
-        canManage ? "border-l-4 border-blue-500 bg-blue-50" : ""
+      className={`group px-4 py-3.5 transition hover:bg-[var(--color-surface-muted)]/60 ${
+        canManage
+          ? "border-l-4 border-[var(--color-primary)] bg-[var(--color-primary-soft)]/35"
+          : ""
       }`}
     >
-      {/* Desktop request layout. */}
-      <div className="hidden lg:grid lg:grid-cols-[1fr_1fr_1.5fr_1.8fr_1fr_1fr] gap-4 items-center">
-        <div className="flex items-center gap-3">
-          <div className="w-10 h-10 rounded-xl bg-red-50 text-red-600 flex items-center justify-center">
-            <Droplets size={19} />
-          </div>
+      {/* Compact desktop layout. */}
+      <div className="hidden lg:grid lg:grid-cols-[0.95fr_1.15fr_1.3fr_1.7fr_1fr_auto] lg:items-center lg:gap-4">
+        <div className="flex items-center gap-2.5">
+          <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-[var(--color-danger-soft)] text-[var(--color-danger)]">
+            <Droplets size={17} />
+          </span>
 
-          <div>
-            <p className="text-lg font-bold text-slate-900">
+          <div className="min-w-0">
+            <p className="text-base font-bold text-[var(--color-heading)]">
               {request.bloodGroup}
             </p>
 
-            <p className="text-xs text-slate-500">Blood group</p>
-
             {canManage && (
-              <span className="text-xs mt-1 p-1.5 rounded-2xl bg-gray-400/50 text-gray-800">
+              <span className="inline-block rounded-full bg-[var(--color-primary-soft)] px-2 py-0.5 text-[10px] font-semibold text-[var(--color-primary)]">
                 My request
               </span>
             )}
@@ -53,52 +50,49 @@ export default function BloodRequestItem({ request, user, onEdit, onDelete }) {
         </div>
 
         <div>
-          <p className="text-sm font-semibold text-slate-800">
-            {request.bagsNeeded} bag
-            {request.bagsNeeded !== 1 ? "s" : ""}
+          <p className="text-sm font-semibold text-[var(--color-heading)]">
+            {request.bagsNeeded} bag{request.bagsNeeded !== 1 ? "s" : ""}
           </p>
 
           <span
-            className={`badge mt-1 ${
-              request.compensationOffered ? "badge-success" : ""
+            className={`mt-1 inline-block rounded-full px-2 py-0.5 text-[11px] font-medium ${
+              request.compensationOffered
+                ? "bg-[var(--color-success-soft)] text-[var(--color-success)]"
+                : "bg-[var(--color-surface-muted)] text-[var(--color-muted)]"
             }`}
           >
-            {request.compensationOffered
-              ? "Travel cost offered"
-              : "No compensation"}
+            {request.compensationOffered ? "Travel cost" : "No compensation"}
           </span>
         </div>
 
-        <div>
-          <p className="text-sm font-medium text-slate-800">
+        <div className="min-w-0">
+          <p className="truncate text-sm font-medium text-[var(--color-heading)]">
             {request.district}
           </p>
-
-          <p className="text-xs text-muted mt-1">{request.upazila}</p>
+          <p className="truncate text-xs text-[var(--color-muted)]">
+            {request.upazila}
+          </p>
         </div>
 
-        <div>
-          <p className="text-sm font-semibold text-slate-800">
+        <div className="min-w-0">
+          <p className="truncate text-sm font-medium text-[var(--color-heading)]">
             {request.hospital?.name}
           </p>
-
-          <p className="text-xs text-muted mt-1 line-clamp-2">
+          <p className="truncate text-xs text-[var(--color-muted)]">
             {request.hospital?.address}
           </p>
         </div>
 
         <div>
-          <p className="text-xs text-slate-500">
+          <p className="text-xs font-medium text-[var(--color-secondary)]">
             {formatTimeAgo(request.createdAt)}
           </p>
-
-          <p className="text-xs text-slate-400 mt-1">
+          <p className="mt-0.5 text-[11px] text-[var(--color-muted)]">
             {formatExpiry(request.expiresAt)}
           </p>
         </div>
 
-        {/* Contact and management actions stay on the same line. */}
-        <div className="flex items-center justify-end gap-2">
+        <div className="flex items-center justify-end gap-1.5">
           <button
             type="button"
             onClick={() => onEdit(request)}
@@ -106,128 +100,104 @@ export default function BloodRequestItem({ request, user, onEdit, onDelete }) {
             aria-label="Edit blood request"
             title="Edit request"
           >
-            <Pencil size={16} />
+            <Pencil size={14} />
           </button>
 
           <button
             type="button"
             onClick={() => onDelete(request)}
-            className={`${managementActionClass} hover:border-red-200 hover:bg-red-50 hover:text-red-600`}
+            className={`${managementActionClass} hover:border-[var(--color-danger-border)] hover:bg-[var(--color-danger-soft)] hover:text-[var(--color-danger)]`}
             aria-label="Delete blood request"
             title="Delete request"
           >
-            <Trash2 size={16} />
+            <Trash2 size={14} />
           </button>
 
-          <a href={`tel:${request.contactPhone}`} className="btn-primary">
-            <Phone size={16} />
+          <a
+            href={`tel:${request.contactPhone}`}
+            className="inline-flex items-center gap-1.5 rounded-xl bg-gradient-to-r from-[#F43F5E] to-[#E11D48] px-3.5 py-1.5 text-xs font-semibold text-white shadow-xs transition hover:brightness-105"
+          >
+            <Phone size={13} />
             Call
           </a>
         </div>
       </div>
 
-      {/* Mobile request layout. */}
-      <div className="lg:hidden">
-        <div className="flex items-start justify-between gap-4">
+      {/* Compact mobile layout. */}
+      <div className="space-y-3 lg:hidden">
+        <div className="flex items-start justify-between gap-3">
           <div className="flex items-center gap-3">
-            <div className="w-11 h-11 rounded-xl bg-red-50 text-red-600 flex items-center justify-center shrink-0">
-              <Droplets size={20} />
-            </div>
+            <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[var(--color-danger-soft)] text-sm font-bold text-[var(--color-danger)]">
+              {request.bloodGroup}
+            </span>
 
             <div>
-              <p className="text-xl font-bold text-slate-900">
-                {request.bloodGroup}
-              </p>
+              <div className="flex flex-wrap items-center gap-2">
+                <p className="text-sm font-semibold text-[var(--color-heading)]">
+                  {request.bagsNeeded} bag{request.bagsNeeded !== 1 ? "s" : ""}
+                </p>
 
-              <p className="text-xs text-slate-500">
-                {request.bagsNeeded} bag
-                {request.bagsNeeded !== 1 ? "s" : ""}
-              </p>
+                {canManage && (
+                  <span className="rounded-full bg-[var(--color-primary-soft)] px-2 py-0.5 text-[10px] font-semibold text-[var(--color-primary)]">
+                    My request
+                  </span>
+                )}
+              </div>
 
-              {canManage && (
-                <span className="text-xs mt-1 p-1.5 rounded-2xl bg-gray-400/50 text-gray-800">
-                  My request
-                </span>
-              )}
+              <p className="mt-0.5 text-xs text-[var(--color-muted)]">
+                {formatTimeAgo(request.createdAt)} ·{" "}
+                {formatExpiry(request.expiresAt)}
+              </p>
             </div>
           </div>
 
-          <span className="text-xs text-slate-400">
-            {formatTimeAgo(request.createdAt)}
-          </span>
-        </div>
-
-        <div className="mt-5 space-y-4">
-          <div>
-            <p className="small-label">Location</p>
-
-            <p className="text-sm font-medium text-slate-800 mt-1">
-              {request.district}
-              {" • "}
-              {request.upazila}
-            </p>
-          </div>
-
-          <div>
-            <p className="small-label">Hospital</p>
-
-            <p className="text-sm font-semibold text-slate-800 mt-1">
-              {request.hospital?.name}
-            </p>
-
-            <p className="text-xs text-muted mt-1">
-              {request.hospital?.address}
-            </p>
-          </div>
-
-          <div className="flex flex-wrap items-center gap-2">
-            <span
-              className={`badge ${
-                request.compensationOffered ? "badge-success" : ""
-              }`}
+          <div className="flex items-center gap-1">
+            <button
+              type="button"
+              onClick={() => onEdit(request)}
+              className="rounded-lg p-1.5 text-[var(--color-muted)] hover:bg-[var(--color-primary-soft)] hover:text-[var(--color-primary)]"
+              aria-label="Edit blood request"
             >
-              {request.compensationOffered
-                ? "Travel cost offered"
-                : "No compensation"}
-            </span>
+              <Pencil size={15} />
+            </button>
 
-            <span className="badge">
-              <Clock size={13} />
-              {formatExpiry(request.expiresAt)}
-            </span>
+            <button
+              type="button"
+              onClick={() => onDelete(request)}
+              className="rounded-lg p-1.5 text-[var(--color-muted)] hover:bg-[var(--color-danger-soft)] hover:text-[var(--color-danger)]"
+              aria-label="Delete blood request"
+            >
+              <Trash2 size={15} />
+            </button>
           </div>
         </div>
 
-        {/* Contact and management actions stay on the same line on mobile. */}
-        <div className="mt-5 flex items-center gap-2">
-          <button
-            type="button"
-            onClick={() => onEdit(request)}
-            className={managementActionClass}
-            aria-label="Edit blood request"
-            title="Edit request"
-          >
-            <Pencil size={16} />
-          </button>
+        <div className="space-y-1.5 text-xs text-[var(--color-secondary)]">
+          <p className="flex items-center gap-1.5">
+            <MapPin size={13} className="shrink-0 text-[var(--color-muted)]" />
+            <span>
+              {request.district}, {request.upazila}
+            </span>
+          </p>
 
-          <button
-            type="button"
-            onClick={() => onDelete(request)}
-            className={`${managementActionClass} hover:border-red-200 hover:bg-red-50 hover:text-red-600`}
-            aria-label="Delete blood request"
-            title="Delete request"
-          >
-            <Trash2 size={16} />
-          </button>
-
-          <a
-            href={`tel:${request.contactPhone}`}
-            className="btn-primary flex-1"
-          >
-            <Phone size={17} />
-            Call Requester
-          </a>
+          {request.hospital?.name && (
+            <p className="flex items-center gap-1.5">
+              <Building2
+                size={13}
+                className="shrink-0 text-[var(--color-muted)]"
+              />
+              <span className="truncate">{request.hospital.name}</span>
+            </p>
+          )}
         </div>
+
+        <a
+          href={`tel:${request.contactPhone}`}
+          className="inline-flex w-full items-center justify-center gap-1.5 rounded-xl bg-gradient-to-r from-[#F43F5E] to-[#E11D48] py-2 text-xs font-semibold text-white shadow-xs"
+        >
+          <Phone size={14} />
+          Call
+        </a>
       </div>
     </div>
   );

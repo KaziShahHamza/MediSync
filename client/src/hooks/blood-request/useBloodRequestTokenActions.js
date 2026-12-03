@@ -4,7 +4,10 @@
 
 import { useState } from "react";
 
-import { saveManagementToken } from "../../utils/blood/bloodRequestStorage";
+import {
+  getManagementToken,
+  saveManagementToken,
+} from "../../utils/blood/bloodRequestStorage";
 import apiClient from "../../utils/apiClient";
 
 export default function useBloodRequestTokenActions({
@@ -109,7 +112,14 @@ export default function useBloodRequestTokenActions({
     }
   };
 
+  // Reads the stored management token for a given blood request.
+  const getRequestToken = (request) => {
+    if (!request?.id) return "";
+    return getManagementToken(request.id) || "";
+  };
+
   return {
+    getRequestToken,
     openManagementTokenModal,
     closeManagementTokenModal,
     handleManagementTokenSubmit,

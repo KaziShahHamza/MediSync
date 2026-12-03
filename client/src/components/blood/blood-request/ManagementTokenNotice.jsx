@@ -1,55 +1,53 @@
-// client/src/components/blood/ManagementTokenNotice.jsx
+// client/src/components/blood/blood-request/ManagementTokenNotice.jsx
 
 // Displays the private management token generated for an anonymous blood request.
-// Provides a copy action so the requester can retain the token.
+// Uses semantic Light/Dark tokens with a prominent copy action.
 
-import { CheckCircle2, Copy, ShieldCheck } from "lucide-react";
+import { Check, CheckCircle2, Copy, ShieldCheck } from "lucide-react";
 
 export default function ManagementTokenNotice({
   managementToken,
   copied,
   onCopy,
 }) {
-  // Avoid rendering the notice when no management token is available.
   if (!managementToken) return null;
 
-  // Select the copy button label based on the current copy state.
-  const copyLabel = copied ? "Copied" : "Copy Code";
-
   return (
-    <div className="alert alert-success mb-6">
+    <div className="rounded-2xl border border-[var(--color-success)]/35 bg-[var(--color-success-soft)] p-5">
       <div className="flex items-start gap-3">
-        <CheckCircle2 size={20} className="mt-0.5 shrink-0" />
+        <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[var(--color-success)]/15 text-[var(--color-success)]">
+          <CheckCircle2 size={22} />
+        </div>
 
         <div className="min-w-0 flex-1">
-          <p className="font-semibold">
-            Your blood request was posted successfully.
+          <h3 className="text-base font-semibold text-[var(--color-heading)]">
+            Blood request posted!
+          </h3>
+
+          <p className="mt-1 text-sm text-[var(--color-secondary)]">
+            Save this private token. You will need it to edit or delete this
+            request later.
           </p>
 
-          <p className="mt-1 text-sm">
-            Save this private management code. You can use it to edit or delete
-            this request later.
-          </p>
+          <div className="mt-4 flex flex-col gap-2.5 sm:flex-row sm:items-center">
+            <div className="flex min-w-0 flex-1 items-center gap-2.5 rounded-xl border border-[var(--color-border)] bg-[var(--color-surface)] px-3.5 py-2.5">
+              <ShieldCheck
+                size={17}
+                className="shrink-0 text-[var(--color-primary)]"
+              />
 
-          {/* Display the private token and its copy control. */}
-          <div className="mt-3 flex flex-col gap-2 sm:flex-row sm:items-center">
-            <div className="flex min-w-0 items-center gap-2 rounded-lg border border-slate-200 bg-white px-3 py-2">
-              <ShieldCheck size={17} className="shrink-0 text-sky-600" />
-
-              <code className="min-w-0 flex-1 break-all text-sm font-semibold text-slate-800">
+              <code className="min-w-0 flex-1 break-all text-xs font-semibold text-[var(--color-heading)] sm:text-sm">
                 {managementToken}
               </code>
             </div>
 
-            {/* Copy the management token through the parent handler. */}
             <button
               type="button"
               onClick={onCopy}
-              className="btn-secondary inline-flex items-center justify-center gap-2"
+              className="inline-flex shrink-0 items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-[#2563EB] to-[#0EA5E9] px-4 py-2.5 text-sm font-semibold text-white shadow-sm transition hover:brightness-105"
             >
-              <Copy size={16} />
-
-              {copyLabel}
+              {copied ? <Check size={16} /> : <Copy size={16} />}
+              {copied ? "Copied!" : "Copy Token"}
             </button>
           </div>
         </div>

@@ -1,6 +1,6 @@
-// client/src/components/blood/DonorResults.jsx
+// client/src/components/blood/find-donor/DonorResults.jsx
 
-// Renders paginated donor search results after a search has been performed.
+// Renders compact paginated donor search results in Light/Dark mode.
 // Handles populated results, compact pagination controls, and the no-match state.
 
 import { ChevronLeft, ChevronRight, Droplets } from "lucide-react";
@@ -9,51 +9,37 @@ import DonorResultItem from "./DonorResultItem";
 
 // Builds a compact list of page numbers and ellipsis markers.
 function getPaginationItems(currentPage, totalPages) {
-  const pages = [];
-
-  // Display every page when the total number of pages is small.
   if (totalPages <= 7) {
     return Array.from({ length: totalPages }, (_, index) => index + 1);
   }
 
-  // Always show the first page.
-  pages.push(1);
+  const pages = [1];
 
-  // Show the pages around the current page.
   if (currentPage <= 4) {
-    pages.push(2, 3, 4, 5);
-
-    pages.push("ellipsis-right");
-
-    pages.push(totalPages);
-
+    pages.push(2, 3, 4, 5, "ellipsis-right", totalPages);
     return pages;
   }
 
-  // Show the last pages when the current page is near the end.
   if (currentPage >= totalPages - 3) {
-    pages.push("ellipsis-left");
-
     pages.push(
+      "ellipsis-left",
       totalPages - 4,
       totalPages - 3,
       totalPages - 2,
       totalPages - 1,
       totalPages,
     );
-
     return pages;
   }
 
-  // Show a compact range around the current page.
-  pages.push("ellipsis-left");
-
-  pages.push(currentPage - 1, currentPage, currentPage + 1);
-
-  pages.push("ellipsis-right");
-
-  pages.push(totalPages);
-
+  pages.push(
+    "ellipsis-left",
+    currentPage - 1,
+    currentPage,
+    currentPage + 1,
+    "ellipsis-right",
+    totalPages,
+  );
   return pages;
 }
 
@@ -67,7 +53,6 @@ export default function DonorResults({
   totalPages,
   onPageChange,
 }) {
-  // Hide the result section until a completed search can be displayed.
   if (!searched || loading || error) {
     return null;
   }
@@ -75,35 +60,36 @@ export default function DonorResults({
   const paginationItems = getPaginationItems(currentPage, totalPages);
 
   return (
-    <section>
-      {/* Render the result heading and total matching donor count. */}
-      <div className="flex items-center justify-between gap-4 mb-5">
-        <div>
-          <h2 className="section-title text-xl">Available Donors</h2>
+    <section className="space-y-3">
+      <div className="flex items-center justify-between gap-3">
+        <h2 className="text-base font-semibold text-[var(--color-heading)]">
+          Available Donors
+        </h2>
 
-          <p className="text-sm text-muted mt-1">
-            {totalDonors} donor
-            {totalDonors !== 1 ? "s" : ""} found.
-          </p>
-        </div>
+        <span className="rounded-full border border-[var(--color-border)] bg-[var(--color-surface)] px-2.5 py-0.5 text-xs font-medium text-[var(--color-muted)]">
+          {totalDonors} donor{totalDonors !== 1 ? "s" : ""} found
+        </span>
       </div>
 
-      {/* Switch between matching donor results and the empty state. */}
       {totalDonors > 0 ? (
         <>
-          <div className="card overflow-hidden">
-            <div className="hidden md:grid md:grid-cols-[1.2fr_1.5fr_1.5fr_1.2fr] gap-4 px-6 py-4 bg-slate-50 border-b border-slate-200">
-              <p className="small-label">Blood Group</p>
-
-              <p className="small-label">District</p>
-
-              <p className="small-label">Upazila</p>
-
-              <p className="small-label text-right">Contact</p>
+          <div className="overflow-hidden rounded-2xl border border-[var(--color-border)] bg-[var(--color-surface)] shadow-[var(--shadow-card)]">
+            <div className="hidden border-b border-[var(--color-border)] bg-[var(--color-surface-muted)] px-4 py-2.5 md:grid md:grid-cols-[1fr_1.4fr_1.6fr_auto] md:items-center md:gap-4">
+              <p className="text-xs font-semibold uppercase tracking-wider text-[var(--color-muted)]">
+                Blood Group
+              </p>
+              <p className="text-xs font-semibold uppercase tracking-wider text-[var(--color-muted)]">
+                District
+              </p>
+              <p className="text-xs font-semibold uppercase tracking-wider text-[var(--color-muted)]">
+                Upazila
+              </p>
+              <p className="text-right text-xs font-semibold uppercase tracking-wider text-[var(--color-muted)]">
+                Contact
+              </p>
             </div>
 
-            {/* Render the donors returned for the current page. */}
-            <div className="divide-y divide-slate-200">
+            <div className="divide-y divide-[var(--color-border)]">
               {donors.map((donor, index) => (
                 <DonorResultItem
                   key={`${donor.bloodGroup}-${donor.district}-${donor.upazila}-${index}`}
@@ -113,84 +99,78 @@ export default function DonorResults({
             </div>
           </div>
 
-          {/* Render compact pagination controls when multiple pages exist. */}
           {totalPages > 1 && (
             <nav
-              className="flex flex-wrap items-center justify-center gap-2 mt-6"
+              className="flex flex-wrap items-center justify-center gap-1.5 pt-2"
               aria-label="Donor results pagination"
             >
-              {/* Previous page button. */}
               <button
                 type="button"
                 onClick={() => onPageChange(currentPage - 1)}
                 disabled={currentPage === 1}
-                className="btn-secondary"
+                className="inline-flex items-center gap-1 rounded-xl border border-[var(--color-border)] bg-[var(--color-surface)] px-3 py-1.5 text-xs font-medium text-[var(--color-text)] transition hover:bg-[var(--color-surface-muted)] disabled:opacity-40"
                 aria-label="Go to previous page"
               >
-                <ChevronLeft size={17} />
+                <ChevronLeft size={15} />
                 <span className="hidden sm:inline">Previous</span>
               </button>
 
-              {/* Compact page number controls. */}
-              <div className="flex items-center gap-1">
-                {paginationItems.map((item, index) => {
-                  // Render an ellipsis without making it interactive.
-                  if (typeof item === "string") {
-                    return (
-                      <span
-                        key={`${item}-${index}`}
-                        className="flex h-10 min-w-8 items-center justify-center px-1 text-sm text-muted"
-                        aria-hidden="true"
-                      >
-                        ...
-                      </span>
-                    );
-                  }
-
+              {paginationItems.map((item, index) => {
+                if (typeof item === "string") {
                   return (
-                    <button
-                      key={item}
-                      type="button"
-                      onClick={() => onPageChange(item)}
-                      aria-current={currentPage === item ? "page" : undefined}
-                      aria-label={`Go to page ${item}`}
-                      className={
-                        currentPage === item
-                          ? "btn-primary min-w-10 justify-center"
-                          : "btn-secondary min-w-10 justify-center"
-                      }
+                    <span
+                      key={`${item}-${index}`}
+                      className="px-2 text-xs text-[var(--color-muted)]"
+                      aria-hidden="true"
                     >
-                      {item}
-                    </button>
+                      ...
+                    </span>
                   );
-                })}
-              </div>
+                }
 
-              {/* Next page button. */}
+                return (
+                  <button
+                    key={item}
+                    type="button"
+                    onClick={() => onPageChange(item)}
+                    aria-current={currentPage === item ? "page" : undefined}
+                    aria-label={`Go to page ${item}`}
+                    className={`min-w-8 rounded-xl px-2.5 py-1.5 text-xs font-semibold transition ${
+                      currentPage === item
+                        ? "bg-[var(--color-danger)] text-white shadow-xs"
+                        : "border border-[var(--color-border)] bg-[var(--color-surface)] text-[var(--color-text)] hover:bg-[var(--color-surface-muted)]"
+                    }`}
+                  >
+                    {item}
+                  </button>
+                );
+              })}
+
               <button
                 type="button"
                 onClick={() => onPageChange(currentPage + 1)}
                 disabled={currentPage === totalPages}
-                className="btn-secondary"
+                className="inline-flex items-center gap-1 rounded-xl border border-[var(--color-border)] bg-[var(--color-surface)] px-3 py-1.5 text-xs font-medium text-[var(--color-text)] transition hover:bg-[var(--color-surface-muted)] disabled:opacity-40"
                 aria-label="Go to next page"
               >
                 <span className="hidden sm:inline">Next</span>
-                <ChevronRight size={17} />
+                <ChevronRight size={15} />
               </button>
             </nav>
           )}
         </>
       ) : (
-        <div className="empty-state">
-          <div className="empty-state-icon">
+        <div className="rounded-2xl border border-dashed border-[var(--color-border-strong)] bg-[var(--color-surface)] p-10 text-center">
+          <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-2xl bg-[var(--color-danger-soft)] text-[var(--color-danger)]">
             <Droplets size={22} />
           </div>
 
-          <h3 className="empty-state-title">No donors found</h3>
+          <h3 className="mt-3 text-base font-semibold text-[var(--color-heading)]">
+            No matching donors found
+          </h3>
 
-          <p className="empty-state-description">
-            No available donors match your selected blood group, location, and
-            compensation preference.
+          <p className="mx-auto mt-1 max-w-sm text-sm text-[var(--color-muted)]">
+            Try broadening your district, upazila, or compensation filters.
           </p>
         </div>
       )}

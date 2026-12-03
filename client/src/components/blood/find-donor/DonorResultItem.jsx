@@ -1,92 +1,71 @@
-// client/src/components/blood/DonorResultItem.jsx
+// client/src/components/blood/find-donor/DonorResultItem.jsx
 
-// Renders an individual donor result with responsive layouts.
-// Provides donor location details and direct contact access.
+// Renders a compact donor result row with Warm Coral blood-group badge.
+// Provides direct phone contact on both desktop and mobile layouts.
 
 import { Droplets, MapPin, Phone } from "lucide-react";
 
 export default function DonorResultItem({ donor }) {
-  // Build the donor's direct phone contact destination.
   const phoneHref = `tel:${donor.bloodDonationContactNumber}`;
 
   return (
-    <div className="px-5 py-5 md:px-6">
-      {/* Render the structured donor row on medium and larger screens. */}
-      <div className="hidden md:grid md:grid-cols-[1.2fr_1.5fr_1.5fr_1.2fr] gap-4 items-center">
-        <div className="flex items-center gap-3">
-          <div className="w-10 h-10 rounded-lg bg-sky-50 text-sky-600 flex items-center justify-center shrink-0">
-            <Droplets size={19} />
-          </div>
+    <div className="px-4 py-3 transition hover:bg-[var(--color-surface-muted)]/60">
+      {/* Compact desktop row. */}
+      <div className="hidden md:grid md:grid-cols-[1fr_1.4fr_1.6fr_auto] md:items-center md:gap-4">
+        <div className="flex items-center gap-2.5">
+          <span className="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-[var(--color-danger-soft)] text-[var(--color-danger)]">
+            <Droplets size={16} />
+          </span>
 
-          <span className="text-lg font-bold text-slate-900">
+          <span className="text-sm font-bold text-[var(--color-heading)]">
             {donor.bloodGroup}
           </span>
         </div>
 
-        <div className="flex items-center gap-2">
-          <MapPin size={17} className="text-slate-400 shrink-0" />
-
-          <span className="text-sm font-medium text-slate-800">
-            {donor.district}
-          </span>
+        <div className="flex items-center gap-1.5 text-sm text-[var(--color-text)]">
+          <MapPin size={14} className="shrink-0 text-[var(--color-muted)]" />
+          <span className="truncate">{donor.district}</span>
         </div>
 
-        <div className="flex items-center gap-2">
-          <MapPin size={17} className="text-slate-400 shrink-0" />
-
-          <span className="text-sm font-medium text-slate-800">
-            {donor.upazila}
-          </span>
+        <div className="flex items-center gap-1.5 text-sm text-[var(--color-secondary)]">
+          <MapPin size={14} className="shrink-0 text-[var(--color-muted)]" />
+          <span className="truncate">{donor.upazila}</span>
         </div>
 
-        {/* Provide direct phone contact for desktop users. */}
         <div className="flex justify-end">
-          <a href={phoneHref} className="btn-primary">
-            <Phone size={16} />
+          <a
+            href={phoneHref}
+            className="inline-flex items-center gap-1.5 rounded-xl bg-gradient-to-r from-[#2563EB] to-[#0EA5E9] px-3.5 py-1.5 text-xs font-semibold text-white shadow-xs transition hover:brightness-105"
+          >
+            <Phone size={13} />
             Contact
           </a>
         </div>
       </div>
 
-      {/* Render a stacked donor card on small screens. */}
-      <div className="md:hidden">
-        <div className="flex items-center gap-3">
-          <div className="w-11 h-11 rounded-xl bg-sky-50 text-sky-600 flex items-center justify-center shrink-0">
-            <Droplets size={20} />
-          </div>
+      {/* Compact mobile row. */}
+      <div className="flex items-center justify-between gap-3 md:hidden">
+        <div className="flex min-w-0 items-center gap-3">
+          <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[var(--color-danger-soft)] text-sm font-bold text-[var(--color-danger)]">
+            {donor.bloodGroup}
+          </span>
 
-          <div>
-            <p className="text-xs text-slate-500">Blood Group</p>
-
-            <p className="text-xl font-bold text-slate-900">
-              {donor.bloodGroup}
-            </p>
-          </div>
-        </div>
-
-        {/* Display the donor's location details for mobile users. */}
-        <div className="mt-4 grid grid-cols-2 gap-4">
-          <div>
-            <p className="text-xs text-slate-500">District</p>
-
-            <p className="text-sm font-medium text-slate-800 mt-1">
+          <div className="min-w-0">
+            <p className="truncate text-sm font-semibold text-[var(--color-heading)]">
               {donor.district}
             </p>
-          </div>
-
-          <div>
-            <p className="text-xs text-slate-500">Upazila</p>
-
-            <p className="text-sm font-medium text-slate-800 mt-1">
+            <p className="truncate text-xs text-[var(--color-muted)]">
               {donor.upazila}
             </p>
           </div>
         </div>
 
-        {/* Provide a full-width contact action on mobile. */}
-        <a href={phoneHref} className="btn-primary w-full mt-5">
-          <Phone size={17} />
-          Contact Donor
+        <a
+          href={phoneHref}
+          className="inline-flex shrink-0 items-center gap-1.5 rounded-xl bg-gradient-to-r from-[#2563EB] to-[#0EA5E9] px-3.5 py-2 text-xs font-semibold text-white shadow-xs"
+        >
+          <Phone size={13} />
+          Call
         </a>
       </div>
     </div>
