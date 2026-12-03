@@ -1,16 +1,14 @@
 // client/src/components/doctor/DoctorFormSection.jsx
 
-// Provides a reusable section wrapper for doctor form fields.
+// Provides a reusable elevated section wrapper for doctor form fields.
 // Supports optional layout classes for responsive form placement.
 
 export default function DoctorFormSection({ title, children, className = "" }) {
-  // Combine caller-provided layout classes with the section element.
-  const sectionClassName = className;
-
-  // Render the section heading and its child form content.
   return (
-    <section className={sectionClassName}>
-      <h3 className="mb-3 text-sm font-semibold uppercase tracking-wide text-slate-500">
+    <section
+      className={`flex flex-col rounded-2xl border border-[var(--color-border)] bg-[var(--color-surface-muted)]/50 p-4 sm:p-5 ${className}`}
+    >
+      <h3 className="mb-4 text-xs font-semibold uppercase tracking-wider text-[var(--color-muted)]">
         {title}
       </h3>
 

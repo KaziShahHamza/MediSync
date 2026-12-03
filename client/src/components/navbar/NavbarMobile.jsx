@@ -24,6 +24,7 @@ import {
   X,
 } from "lucide-react";
 
+import { useProfile } from "../../context/ProfileContext";
 import { useTheme } from "../../context/ThemeContext";
 import ThemeToggle from "./ThemeToggle";
 
@@ -39,7 +40,10 @@ export default function NavbarMobile({
   drawerOnly = false,
 }) {
   const { pathname } = useLocation();
+  const { userInfo } = useProfile();
   const { isDark, toggleTheme } = useTheme();
+  const profilePhotoUrl = userInfo?.profilePhotoUrl;
+  const headerInitial = (username?.[0] || "U").toUpperCase();
 
   const handleNavigation = () => {
     setMobileOpen(false);
@@ -66,12 +70,32 @@ export default function NavbarMobile({
   if (headerOnly) {
     return (
       <div className="flex items-center gap-2 lg:hidden">
-        <ThemeToggle />
-
-        {!user && (
-          <Link to="/login" className="btn-primary !h-10 !px-3.5 !text-xs">
-            Login
+        {user ? (
+          <Link
+            to="/profile"
+            onClick={handleNavigation}
+            className="inline-flex h-10 max-w-[140px] items-center gap-2 rounded-xl border border-[var(--color-border)] bg-[var(--color-surface-muted)] px-2.5 text-xs font-semibold text-[var(--color-heading)] transition hover:border-[var(--color-primary)]"
+          >
+            {profilePhotoUrl ? (
+              <img
+                src={profilePhotoUrl}
+                alt={username || "Profile"}
+                className="h-6 w-6 shrink-0 rounded-lg object-cover"
+              />
+            ) : (
+              <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-lg bg-[var(--color-primary-soft)] text-xs font-bold text-[var(--color-primary)]">
+                {headerInitial}
+              </span>
+            )}
+            <span className="truncate">{username}</span>
           </Link>
+        ) : (
+          <>
+            <ThemeToggle />
+            <Link to="/login" className="btn-primary !h-10 !px-3.5 !text-xs">
+              Login
+            </Link>
+          </>
         )}
 
         <button
@@ -93,8 +117,6 @@ export default function NavbarMobile({
 
   // Animated right-side slide-over drawer.
   if (drawerOnly) {
-    const userInitial = (username?.[0] || "U").toUpperCase();
-
     return (
       <AnimatePresence>
         {mobileOpen && (
@@ -121,27 +143,19 @@ export default function NavbarMobile({
               transition={{ duration: 0.24, ease: DRAWER_EASE }}
               className="mobile-drawer-panel"
             >
-              {/* Drawer header */}
-              <div className="flex items-center justify-between border-b border-slate-200 px-4 py-3.5 dark:border-slate-700">
-                {user ? (
-                  <div className="flex min-w-0 items-center gap-2.5">
-                    <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-blue-600/10 text-sm font-bold text-blue-600 dark:bg-blue-500/20 dark:text-blue-400">
-                      {userInitial}
-                    </span>
-                    <div className="min-w-0">
-                      <p className="truncate text-sm font-semibold text-slate-900 dark:text-slate-50">
-                        {username}
-                      </p>
-                      <p className="text-xs text-slate-500 dark:text-slate-400">
-                        MediSync Account
-                      </p>
-                    </div>
+              {/* Drawer header with Theme Toggle swapped in */}
+              <div className="flex items-center justify-between border-b border-[var(--color-border)] px-4 py-3.5">
+                <div className="flex items-center gap-2.5">
+                  <ThemeToggle />
+                  <div className="min-w-0">
+                    <p className="text-sm font-semibold text-[var(--color-heading)]">
+                      {isDark ? "Dark Mode" : "Light Mode"}
+                    </p>
+                    <p className="text-xs text-[var(--color-muted)]">
+                      Appearance
+                    </p>
                   </div>
-                ) : (
-                  <span className="text-base font-bold text-slate-900 dark:text-slate-50">
-                    MediSync Menu
-                  </span>
-                )}
+                </div>
 
                 <button
                   type="button"

@@ -1,6 +1,6 @@
 // client/src/components/medicine/MedicineTreatment.jsx
 
-// Handles medicine treatment dates and active treatment status.
+// Handles medicine treatment dates and active treatment status in Light/Dark mode.
 // Provides month and year controls for treatment duration.
 
 import { CalendarDays } from "lucide-react";
@@ -34,25 +34,23 @@ export default function MedicineTreatment({
 
   return (
     <section className="space-y-4">
-      {/* Displays the treatment period section header. */}
       <div>
         <div className="flex items-center gap-2">
-          <CalendarDays size={18} className="text-sky-600" />
+          <CalendarDays size={17} className="text-[var(--color-primary)]" />
 
-          <h3 className="text-sm font-semibold text-slate-900">
+          <h3 className="text-sm font-semibold text-[var(--color-heading)]">
             Treatment period
           </h3>
         </div>
 
-        <p className="mt-1 text-sm text-slate-500">
+        <p className="mt-0.5 text-xs text-[var(--color-muted)]">
           Set when the medicine treatment started and whether you are still
           taking it.
         </p>
       </div>
 
-      {/* Provides the treatment start month and year selectors. */}
       <div>
-        <p className="mb-2 text-sm font-medium text-slate-700">
+        <p className="mb-2 text-sm font-medium text-[var(--color-heading)]">
           Treatment started
         </p>
 
@@ -89,30 +87,28 @@ export default function MedicineTreatment({
         </div>
       </div>
 
-      {/* Controls whether the medicine treatment is currently active. */}
-      <label className="flex cursor-pointer items-center gap-3 rounded-xl border border-slate-200 p-4">
+      <label className="flex cursor-pointer items-center gap-3 rounded-xl border border-[var(--color-border)] bg-[var(--color-surface-muted)] p-4">
         <input
           type="checkbox"
           checked={isActive}
           onChange={(event) => setIsActive(event.target.checked)}
-          className="h-4 w-4 rounded border-slate-300 text-sky-600 focus:ring-sky-500"
+          className="h-4 w-4 rounded border-[var(--color-border-strong)] accent-[var(--color-primary)]"
         />
 
         <div>
-          <p className="text-sm font-medium text-slate-800">
+          <p className="text-sm font-medium text-[var(--color-heading)]">
             I am currently taking this medicine
           </p>
 
-          <p className="mt-0.5 text-xs text-slate-500">
-            Uncheck this when the treatment has been completed.
+          <p className="mt-0.5 text-xs text-[var(--color-muted)]">
+            Uncheck this to mark it as a past medicine.
           </p>
         </div>
       </label>
 
-      {/* Displays end-date controls only for completed treatments. */}
       {!isActive && (
         <div>
-          <p className="mb-2 text-sm font-medium text-slate-700">
+          <p className="mb-2 text-sm font-medium text-[var(--color-heading)]">
             Treatment ended
           </p>
 

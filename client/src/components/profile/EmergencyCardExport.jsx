@@ -1,10 +1,10 @@
 // client/src/components/profile/EmergencyCardExport.jsx
 
-// Renders the emergency-card export section for the user's profile.
+// Renders a compact, dark-mode-aware Emergency Card PDF export action.
 // Handles PDF generation state, errors, and download actions.
 
 import { useState } from "react";
-import { Download, FileText } from "lucide-react";
+import { Download, ShieldAlert } from "lucide-react";
 
 import { generateEmergencyCardPdf } from "../../utils/emergencyCard/emergencyCardPdf";
 
@@ -12,7 +12,6 @@ export default function EmergencyCardExport({ profile, userInfo }) {
   const [generating, setGenerating] = useState(false);
   const [error, setError] = useState("");
 
-  // Generates the emergency card PDF while preventing duplicate requests.
   const handleDownload = async () => {
     if (generating) return;
 
@@ -23,49 +22,48 @@ export default function EmergencyCardExport({ profile, userInfo }) {
       await generateEmergencyCardPdf(profile, userInfo);
     } catch (err) {
       console.error("Failed to generate emergency card PDF:", err);
-      setError("Unable to generate the PDF. Please try again.");
+      setError("Unable to generate PDF. Please try again.");
     } finally {
       setGenerating(false);
     }
   };
 
-  // Displays the export information and PDF download action.
   return (
-    <section className="card p-6 m-3">
-      {/* Export card header and download action */}
-      <div className="flex flex-col gap-5 sm:flex-row sm:items-start sm:justify-between">
-        <div className="flex gap-4">
-          <div className="surface-muted w-11 h-11 rounded-xl flex items-center justify-center shrink-0">
-            <FileText size={21} className="text-sky-600" />
-          </div>
-
-          <div>
-            <h2 className="card-title text-xl">MediSync Emergency Card</h2>
-
-            <p className="text-sm text-muted mt-1 max-w-2xl">
-              Keep a printed copy in your wallet.
-            </p>
-          </div>
+    <div className="flex flex-col gap-2 rounded-xl border border-[var(--color-border)] bg-[var(--color-surface-muted)] p-3.5 sm:flex-row sm:items-center sm:justify-between sm:gap-4">
+      <div className="flex items-center gap-3">
+        <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-[var(--color-danger-soft)] text-[var(--color-danger)]">
+          <ShieldAlert size={18} />
         </div>
 
-        {/* PDF generation trigger */}
+        <div className="min-w-0">
+          <p className="text-sm font-semibold text-[var(--color-heading)]">
+            MediSync Emergency Card
+          </p>
+
+          <p className="text-xs text-[var(--color-muted)]">
+            Download a wallet-ready PDF with your blood group & emergency
+            contacts.
+          </p>
+        </div>
+      </div>
+
+      <div className="shrink-0">
         <button
           type="button"
           onClick={handleDownload}
           disabled={generating}
-          className="btn-primary inline-flex items-center justify-center gap-2 whitespace-nowrap disabled:opacity-60 disabled:cursor-not-allowed"
+          className="inline-flex w-full items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-[#2563EB] to-[#0EA5E9] px-4 py-2 text-xs font-semibold whitespace-nowrap text-white shadow-sm transition hover:brightness-105 disabled:cursor-not-allowed disabled:opacity-60 sm:w-auto"
         >
-          <Download size={17} />
-
-          {generating ? "Generating PDF..." : "Download Emergency Card"}
+          <Download size={15} />
+          {generating ? "Generating..." : "Download Card"}
         </button>
-      </div>
 
-      {error && (
-        <p className="mt-3 text-sm text-red-600" role="alert">
-          {error}
-        </p>
-      )}
-    </section>
+        {error && (
+          <p className="mt-1.5 text-xs text-[var(--color-danger)]" role="alert">
+            {error}
+          </p>
+        )}
+      </div>
+    </div>
   );
 }

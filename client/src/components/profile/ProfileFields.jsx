@@ -1,7 +1,7 @@
 // client/src/components/profile/ProfileFields.jsx
 
-// Provides reusable input, select, and section components for profile forms.
-// Keeps profile-specific form presentation components together.
+// Provides reusable input, select, and section components for profile/settings forms.
+// Uses semantic Light and Dark theme tokens consistently across all settings sections.
 
 export function ProfileInput({
   label,
@@ -16,7 +16,7 @@ export function ProfileInput({
     <div>
       <label
         htmlFor={inputId}
-        className="mb-2 block text-sm font-medium text-slate-700"
+        className="mb-1.5 block text-sm font-medium text-[var(--color-heading)]"
       >
         {label}
       </label>
@@ -26,7 +26,7 @@ export function ProfileInput({
         id={inputId}
         disabled={disabled}
         className={`input w-full ${
-          disabled ? "!cursor-not-allowed !bg-gray-100 !text-slate-500" : ""
+          disabled ? "cursor-not-allowed opacity-60" : ""
         } ${className}`}
       />
     </div>
@@ -40,7 +40,7 @@ export function ProfileSelect({ label, id, children, ...props }) {
     <div>
       <label
         htmlFor={selectId}
-        className="mb-2 block text-sm font-medium text-slate-700"
+        className="mb-1.5 block text-sm font-medium text-[var(--color-heading)]"
       >
         {label}
       </label>
@@ -54,12 +54,16 @@ export function ProfileSelect({ label, id, children, ...props }) {
 
 export function ProfileSection({ title, description, children }) {
   return (
-    <section className="rounded-2xl border border-slate-200 bg-white p-6">
-      <div className="mb-5">
-        <h2 className="text-xl font-semibold text-slate-800">{title}</h2>
+    <section className="rounded-2xl border border-[var(--color-border)] bg-[var(--color-surface)] p-4 shadow-[var(--shadow-card)] sm:p-5">
+      <div className="mb-4">
+        <h2 className="text-base font-semibold text-[var(--color-heading)]">
+          {title}
+        </h2>
 
         {description && (
-          <p className="mt-1 text-sm text-slate-500">{description}</p>
+          <p className="mt-0.5 text-xs text-[var(--color-muted)] sm:text-sm">
+            {description}
+          </p>
         )}
       </div>
 

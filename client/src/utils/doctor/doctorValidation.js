@@ -37,6 +37,17 @@ export function validateDoctorForm(cleanedForm) {
   }
 
   for (const [index, chamber] of chambers.entries()) {
+    const phone = String(chamber?.phone || "").trim();
+
+    if (phone) {
+      const digitsOnly = phone.replace(/\D/g, "");
+      const validFormat = /^[+]?[0-9\s-]{7,20}$/.test(phone);
+
+      if (!validFormat || digitsOnly.length < 7 || digitsOnly.length > 15) {
+        return `Chamber ${index + 1} phone number must be valid (e.g., 01XXXXXXXXX).`;
+      }
+    }
+
     if (chamber.visitFee !== null && chamber.visitFee !== undefined) {
       const fee = Number(chamber.visitFee);
 

@@ -20,7 +20,7 @@ import apiClient from "../../utils/apiClient";
 
 import useBloodRequestActions from "./useBloodRequestActions";
 
-const REQUESTS_PER_PAGE = 20;
+const REQUESTS_PER_PAGE = 25;
 
 export default function useBloodRequests() {
   const { user } = useAuth();

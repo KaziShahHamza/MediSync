@@ -1,7 +1,7 @@
 // client/src/components/medicine/modal/MedicineImageModalContent.jsx
 
-// Renders the complete visual layout of the medicine details modal.
-// Displays treatment, dosage, pricing, status, and medicine image information.
+// Renders the animated, dark-mode-aware medicine details modal.
+// Displays treatment, dosage, pricing, status, and zoomable medicine image.
 
 import {
   CalendarDays,
@@ -12,10 +12,10 @@ import {
   X,
 } from "lucide-react";
 
+import { AnimatedModal } from "../../motion/MotionPrimitives";
 import MedicineImageViewer from "../MedicineImageViewer";
 
 import { formatMedicinePrice } from "../../../utils/medicine/medicineCalculations";
-
 import {
   formatDateLong,
   formatDosageTime,
@@ -34,224 +34,250 @@ export default function MedicineImageModalContent({
   onClose,
   onZoomIn,
   onZoomOut,
-  onOverlayClick,
 }) {
   return (
-    <div
-      className="fixed inset-0 z-50 flex items-center justify-center bg-slate-950/70 p-4"
-      onMouseDown={onOverlayClick}
-      role="dialog"
-      aria-modal="true"
-      aria-label={`${medicine.name} details`}
+    <AnimatedModal
+      open={Boolean(medicine)}
+      onBackdropClick={onClose}
+      ariaLabel={medicine ? `${medicine.name} details` : "Medicine details"}
+      panelClassName="flex max-h-[92vh] w-full max-w-5xl flex-col overflow-hidden rounded-2xl border border-[var(--color-border)] bg-[var(--color-surface)] shadow-2xl"
     >
-      <div className="flex max-h-[92vh] w-full max-w-5xl flex-col overflow-hidden rounded-2xl bg-white shadow-xl">
-        {/* Displays medicine identity, type, and modal close action. */}
-        <div className="flex shrink-0 items-center justify-between border-b border-slate-100 px-5 py-4">
-          <div className="min-w-0">
-            <div className="flex flex-wrap items-center gap-2">
-              <div className="flex items-center gap-2">
-                <Pill size={18} className="text-sky-600" />
-
-                <h2 className="truncate text-base font-semibold text-slate-900">
-                  {medicine.name || "Medicine details"}
-                </h2>
+      {medicine && (
+        <>
+          {/* Modal header with gradient pill badge, medicine identity, and close button. */}
+          <div className="flex shrink-0 items-center justify-between border-b border-[var(--color-border)] bg-[var(--color-surface)] px-5 py-4 sm:px-6">
+            <div className="flex min-w-0 items-center gap-3">
+              <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-gradient-to-br from-[#2563EB] to-[#38BDF8] text-white shadow-xs">
+                <Pill size={18} />
               </div>
 
-              <span className="rounded-full bg-slate-100 px-2.5 py-1 text-xs font-medium text-slate-600">
-                {getMedicineTypeLabel(medicine.type)}
-              </span>
-            </div>
+              <div className="min-w-0">
+                <div className="flex flex-wrap items-center gap-2">
+                  <h2 className="truncate text-base font-semibold text-[var(--color-heading)] sm:text-lg">
+                    {medicine.name || "Medicine details"}
+                  </h2>
 
-            <p className="mt-1 text-xs text-slate-500">
-              Detailed medicine information
-            </p>
-          </div>
+                  <span className="rounded-full bg-[var(--color-surface-muted)] px-2.5 py-0.5 text-xs font-medium text-[var(--color-secondary)]">
+                    {getMedicineTypeLabel(medicine.type)}
+                  </span>
 
-          {/* Provides the primary modal close control. */}
-          <button
-            type="button"
-            onClick={onClose}
-            className="ml-4 shrink-0 rounded-lg p-2 text-slate-400 transition hover:bg-slate-100 hover:text-slate-700"
-            aria-label="Close medicine details"
-          >
-            <X size={20} />
-          </button>
-        </div>
-
-        {/* Separates the medicine image viewer from detailed information. */}
-        <div className="grid min-h-0 overflow-y-auto lg:grid-cols-2">
-          <div className="p-5">
-            <MedicineImageViewer
-              imageUrl={medicine.imageUrl}
-              medicineName={medicine.name}
-              zoom={zoom}
-              onZoomIn={onZoomIn}
-              onZoomOut={onZoomOut}
-            />
-          </div>
-
-          <div className="space-y-5 border-t border-slate-100 p-5 lg:border-l lg:border-t-0">
-            {/* Presents treatment start, current status, and completion date. */}
-            <div>
-              <div className="mb-3 flex items-center gap-2">
-                <CalendarDays size={17} className="text-sky-600" />
-
-                <h3 className="text-sm font-semibold text-slate-900">
-                  Treatment period
-                </h3>
-              </div>
-
-              <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-1 xl:grid-cols-2">
-                <div className="rounded-xl bg-slate-50 p-3">
-                  <p className="text-xs text-slate-500">Started</p>
-
-                  <p className="mt-1 text-sm font-medium text-slate-800">
-                    {formatDateLong(medicine.startDate)}
-                  </p>
+                  <span
+                    className={`rounded-full px-2.5 py-0.5 text-xs font-medium ${
+                      isActive
+                        ? "bg-[var(--color-success-soft)] text-[var(--color-success)]"
+                        : "bg-[var(--color-surface-muted)] text-[var(--color-muted)]"
+                    }`}
+                  >
+                    {isActive ? "Currently taking" : "Past medicine"}
+                  </span>
                 </div>
 
-                <div className="rounded-xl bg-slate-50 p-3">
-                  <p className="text-xs text-slate-500">Status</p>
-
-                  <p className="mt-1 text-sm font-medium text-slate-800">
-                    {isActive ? "Currently taking" : "Completed"}
-                  </p>
-                </div>
-
-                {/* Shows the end date only for completed treatments. */}
-                {!isActive && (
-                  <div className="rounded-xl bg-slate-50 p-3 sm:col-span-2 lg:col-span-1 xl:col-span-2">
-                    <p className="text-xs text-slate-500">Ended</p>
-
-                    <p className="mt-1 text-sm font-medium text-slate-800">
-                      {formatDateLong(medicine.endDate)}
-                    </p>
-                  </div>
-                )}
+                <p className="mt-0.5 text-xs text-[var(--color-muted)]">
+                  Detailed medicine information and cost breakdown
+                </p>
               </div>
             </div>
 
-            {/* Displays dosage schedule details for strip-based medicines. */}
-            {isStripMedicine && (
+            <button
+              type="button"
+              onClick={onClose}
+              className="ml-4 shrink-0 rounded-lg p-2 text-[var(--color-muted)] transition hover:bg-[var(--color-surface-muted)] hover:text-[var(--color-heading)]"
+              aria-label="Close medicine details"
+            >
+              <X size={20} />
+            </button>
+          </div>
+
+          {/* Two-column body: image viewer + structured clinical/pricing details. */}
+          <div className="grid min-h-0 overflow-y-auto lg:grid-cols-2">
+            <div className="p-5">
+              <MedicineImageViewer
+                imageUrl={medicine.imageUrl}
+                medicineName={medicine.name}
+                zoom={zoom}
+                onZoomIn={onZoomIn}
+                onZoomOut={onZoomOut}
+              />
+            </div>
+
+            <div className="space-y-5 border-t border-[var(--color-border)] p-5 lg:border-t-0 lg:border-l">
+              {/* Treatment period summary. */}
               <div>
                 <div className="mb-3 flex items-center gap-2">
-                  <Clock3 size={17} className="text-sky-600" />
+                  <CalendarDays
+                    size={16}
+                    className="text-[var(--color-primary)]"
+                  />
 
-                  <h3 className="text-sm font-semibold text-slate-900">
-                    Dosage schedule
+                  <h3 className="text-xs font-semibold uppercase tracking-wider text-[var(--color-muted)]">
+                    Treatment period
                   </h3>
                 </div>
 
-                {dosage.length > 0 ? (
-                  <div className="space-y-2">
-                    {dosage.map((item) => (
-                      <div
-                        key={item.time}
-                        className="flex items-center justify-between rounded-xl border border-slate-100 bg-slate-50 px-3 py-2.5"
-                      >
-                        <span className="text-sm font-medium text-slate-700">
-                          {formatDosageTime(item.time)}
-                        </span>
-
-                        <span className="text-sm text-slate-500">
-                          {item.quantity}{" "}
-                          {Number(item.quantity) === 1 ? "piece" : "pieces"}
-                        </span>
-                      </div>
-                    ))}
-                  </div>
-                ) : (
-                  <p className="rounded-xl bg-slate-50 px-3 py-3 text-sm text-slate-500">
-                    No dosage schedule recorded.
-                  </p>
-                )}
-              </div>
-            )}
-
-            {/* Displays pricing information based on the medicine pricing model. */}
-            <div>
-              <div className="mb-3 flex items-center gap-2">
-                <CircleDollarSign size={17} className="text-sky-600" />
-
-                <h3 className="text-sm font-semibold text-slate-900">
-                  Pricing
-                </h3>
-              </div>
-
-              {isStripMedicine ? (
                 <div className="grid gap-3 sm:grid-cols-2">
-                  <div className="rounded-xl bg-slate-50 p-3">
-                    <p className="text-xs text-slate-500">Price per strip</p>
+                  <div className="rounded-xl border border-[var(--color-border)] bg-[var(--color-surface-muted)] p-3">
+                    <p className="text-xs text-[var(--color-muted)]">Started</p>
 
-                    <p className="mt-1 text-sm font-semibold text-slate-800">
-                      ৳{formatMedicinePrice(medicine.pricePerStrip)}
+                    <p className="mt-1 text-sm font-semibold text-[var(--color-heading)]">
+                      {formatDateLong(medicine.startDate)}
                     </p>
                   </div>
 
-                  <div className="rounded-xl bg-slate-50 p-3">
-                    <p className="text-xs text-slate-500">Pieces per strip</p>
+                  <div className="rounded-xl border border-[var(--color-border)] bg-[var(--color-surface-muted)] p-3">
+                    <p className="text-xs text-[var(--color-muted)]">Status</p>
 
-                    <p className="mt-1 flex items-center gap-1.5 text-sm font-semibold text-slate-800">
-                      <Package size={14} />
-                      {medicine.piecesPerStrip || 0}
+                    <p className="mt-1 text-sm font-semibold text-[var(--color-heading)]">
+                      {isActive ? "Currently taking" : "Past medicine"}
                     </p>
                   </div>
 
-                  <div className="rounded-xl bg-slate-50 p-3">
-                    <p className="text-xs text-slate-500">Price per piece</p>
+                  {!isActive && (
+                    <div className="rounded-xl border border-[var(--color-border)] bg-[var(--color-surface-muted)] p-3 sm:col-span-2">
+                      <p className="text-xs text-[var(--color-muted)]">Ended</p>
 
-                    <p className="mt-1 text-sm font-semibold text-slate-800">
-                      ৳{formatMedicinePrice(pricePerPiece)}
-                    </p>
-                  </div>
-
-                  <div className="rounded-xl bg-slate-50 p-3">
-                    <p className="text-xs text-slate-500">Monthly usage</p>
-
-                    <p className="mt-1 text-sm font-semibold text-slate-800">
-                      {monthlyPieces} pieces
-                    </p>
-                  </div>
+                      <p className="mt-1 text-sm font-semibold text-[var(--color-heading)]">
+                        {formatDateLong(medicine.endDate)}
+                      </p>
+                    </div>
+                  )}
                 </div>
-              ) : (
-                <div className="grid gap-3 sm:grid-cols-2">
-                  <div className="rounded-xl bg-slate-50 p-3">
-                    <p className="text-xs text-slate-500">Price per unit</p>
+              </div>
 
-                    <p className="mt-1 text-sm font-semibold text-slate-800">
-                      ৳{formatMedicinePrice(medicine.pricePerUnit)}
-                    </p>
+              {/* Dosage schedule for strip-based medicines. */}
+              {isStripMedicine && (
+                <div>
+                  <div className="mb-3 flex items-center gap-2">
+                    <Clock3
+                      size={16}
+                      className="text-[var(--color-primary)]"
+                    />
+
+                    <h3 className="text-xs font-semibold uppercase tracking-wider text-[var(--color-muted)]">
+                      Dosage schedule
+                    </h3>
                   </div>
 
-                  <div className="rounded-xl bg-slate-50 p-3">
-                    <p className="text-xs text-slate-500">Monthly usage</p>
+                  {dosage.length > 0 ? (
+                    <div className="space-y-2">
+                      {dosage.map((item) => (
+                        <div
+                          key={item.time}
+                          className="flex items-center justify-between rounded-xl border border-[var(--color-border)] bg-[var(--color-surface-muted)] px-3.5 py-2.5"
+                        >
+                          <span className="text-sm font-medium text-[var(--color-heading)]">
+                            {formatDosageTime(item.time)}
+                          </span>
 
-                    <p className="mt-1 text-sm font-semibold text-slate-800">
-                      {monthlyPieces} units
+                          <span className="text-sm text-[var(--color-secondary)]">
+                            {item.quantity}{" "}
+                            {Number(item.quantity) === 1 ? "piece" : "pieces"}
+                          </span>
+                        </div>
+                      ))}
+                    </div>
+                  ) : (
+                    <p className="rounded-xl border border-[var(--color-border)] bg-[var(--color-surface-muted)] px-3.5 py-3 text-sm text-[var(--color-muted)]">
+                      No dosage schedule recorded.
                     </p>
-                  </div>
+                  )}
                 </div>
               )}
 
-              {/* Highlights the calculated estimated monthly medicine cost. */}
-              <div className="mt-3 flex items-center justify-between rounded-xl border border-sky-100 bg-sky-50 px-4 py-3">
-                <span className="text-sm text-slate-600">
-                  Estimated monthly cost
-                </span>
+              {/* Pricing and monthly estimate breakdown. */}
+              <div>
+                <div className="mb-3 flex items-center gap-2">
+                  <CircleDollarSign
+                    size={16}
+                    className="text-[var(--color-primary)]"
+                  />
 
-                <span className="text-base font-bold text-sky-700">
-                  ৳{formatMedicinePrice(monthlyCost)}
-                </span>
+                  <h3 className="text-xs font-semibold uppercase tracking-wider text-[var(--color-muted)]">
+                    Pricing
+                  </h3>
+                </div>
+
+                {isStripMedicine ? (
+                  <div className="grid gap-3 sm:grid-cols-2">
+                    <div className="rounded-xl border border-[var(--color-border)] bg-[var(--color-surface-muted)] p-3">
+                      <p className="text-xs text-[var(--color-muted)]">
+                        Price per strip
+                      </p>
+
+                      <p className="mt-1 text-sm font-semibold text-[var(--color-heading)]">
+                        {formatMedicinePrice(medicine.pricePerStrip)}
+                      </p>
+                    </div>
+
+                    <div className="rounded-xl border border-[var(--color-border)] bg-[var(--color-surface-muted)] p-3">
+                      <p className="text-xs text-[var(--color-muted)]">
+                        Pieces per strip
+                      </p>
+
+                      <p className="mt-1 flex items-center gap-1.5 text-sm font-semibold text-[var(--color-heading)]">
+                        <Package size={14} className="text-[var(--color-primary)]" />
+                        {medicine.piecesPerStrip || 0}
+                      </p>
+                    </div>
+
+                    <div className="rounded-xl border border-[var(--color-border)] bg-[var(--color-surface-muted)] p-3">
+                      <p className="text-xs text-[var(--color-muted)]">
+                        Price per piece
+                      </p>
+
+                      <p className="mt-1 text-sm font-semibold text-[var(--color-heading)]">
+                        {formatMedicinePrice(pricePerPiece)}
+                      </p>
+                    </div>
+
+                    <div className="rounded-xl border border-[var(--color-border)] bg-[var(--color-surface-muted)] p-3">
+                      <p className="text-xs text-[var(--color-muted)]">
+                        Monthly usage
+                      </p>
+
+                      <p className="mt-1 text-sm font-semibold text-[var(--color-heading)]">
+                        {monthlyPieces}{" "}
+                        {monthlyPieces === 1 ? "piece" : "pieces"}
+                      </p>
+                    </div>
+                  </div>
+                ) : (
+                  <div className="grid gap-3 sm:grid-cols-2">
+                    <div className="rounded-xl border border-[var(--color-border)] bg-[var(--color-surface-muted)] p-3">
+                      <p className="text-xs text-[var(--color-muted)]">
+                        Price per unit
+                      </p>
+
+                      <p className="mt-1 text-sm font-semibold text-[var(--color-heading)]">
+                        {formatMedicinePrice(medicine.pricePerUnit)}
+                      </p>
+                    </div>
+
+                    <div className="rounded-xl border border-[var(--color-border)] bg-[var(--color-surface-muted)] p-3">
+                      <p className="text-xs text-[var(--color-muted)]">
+                        Units per month
+                      </p>
+
+                      <p className="mt-1 text-sm font-semibold text-[var(--color-heading)]">
+                        {monthlyPieces} {monthlyPieces === 1 ? "unit" : "units"}
+                      </p>
+                    </div>
+                  </div>
+                )}
+
+                <div className="mt-3 flex items-center justify-between rounded-xl border border-[var(--color-border-accent)] bg-[var(--color-primary-soft)] px-4 py-3">
+                  <span className="text-sm font-medium text-[var(--color-heading)]">
+                    Estimated monthly cost
+                  </span>
+
+                  <span className="text-base font-bold text-[var(--color-primary)]">
+                    {formatMedicinePrice(monthlyCost)}
+                  </span>
+                </div>
               </div>
             </div>
-
-            <p className="border-t border-slate-100 pt-4 text-xs leading-5 text-slate-400">
-              Monthly cost is an estimate based on the recorded dosage or
-              monthly usage and the medicine price entered in MediSync.
-            </p>
           </div>
-        </div>
-      </div>
-    </div>
+        </>
+      )}
+    </AnimatedModal>
   );
 }

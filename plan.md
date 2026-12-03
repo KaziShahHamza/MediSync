@@ -83,7 +83,8 @@ This document tracks the prioritized roadmap for **MediSync**, ordered from **Cr
 | Phase 7 (Speed, AI Bangla toggle & GA4/Vercel Analytics) | `perf/speed-bangla-ai-analytics` | `2e65498`, `214a2be`, `78dc860`, `ef2c9e3` | [#12](https://github.com/KaziShahHamza/MediSync/pull/12) | Merged |
 | Phase 8 (Resend/Brevo email, OTP, Google, Demo & Guest) | `feat/auth-google-otp-demo` | `4211fce`, `1be7790`, `d230535`, `3a308dd`, `0dad8d0` | [#13](https://github.com/KaziShahHamza/MediSync/pull/13) | Merged |
 | Phase 9a (Theme, Motion, Navbar/Mobile/Footer, Home & Auth) | `feat/ui-foundation-and-home` | `9af6bd4`, `45df75c`, `3a975d3`, `d26cbf0` | [#15](https://github.com/KaziShahHamza/MediSync/pull/15) | Merged |
-| Phase 9b–d (Dashboard, Health, AI, Records, Blood, PDF & README) | `feat/ui-*` (3 remaining slice PRs) | 11 focused live-reviewed commits (JS/JSX) | Planned: #14b–d | In Progress (`v0.9.0` after all merge) |
+| Phase 9b (Dashboard, Health/Charts, Lifestyle & AI Assistant) | `feat/ui-dashboard-health-ai` | `70c217f`, `f1c7616`, `6003bae`, `d605edb` | [#17](https://github.com/KaziShahHamza/MediSync/pull/17) | Merged |
+| Phase 9c–d (Records, Blood, Settings, Polish Pass, PDF & README) | `feat/ui-*` (3 remaining slice PRs) | 11 focused live-reviewed commits (JS/JSX) | Planned: #14c, #14c.5, #14d | In Progress (`v0.9.0` after all merge) |
 | Phase 10 (PWA & Vitest + Supertest suite) | `feat/pwa-and-test-suite` | 4 short commits (see workflow guide) | Planned: #16 | Pending (`v0.10.0`) |
 | Phase 11 (Incremental TypeScript foundation — ~35 files) | `feat/ts-foundation` | 7 short commits (see workflow guide) | Planned: #17 | Pending (`v1.0.0`) |
 | Phase 12 (Optional: Form Fill, Query, Full TS & `i18n`) | `feat/*` | Optional slice commits | Planned: #17+ | Optional |

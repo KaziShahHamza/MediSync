@@ -1,9 +1,9 @@
-// client/src/components/blood/BloodRequestLocation.jsx
+// client/src/components/blood/blood-request/BloodRequestLocation.jsx
 
-// Renders district, upazila, hospital, and custom hospital fields.
+// Renders compact district, upazila, and hospital fields in Light/Dark mode.
 // Resolves available hospitals from the selected Bangladesh district.
 
-import { Hospital, MapPin } from "lucide-react";
+import { MapPin } from "lucide-react";
 
 import { districtsData } from "../../../data/districtsData";
 import hospitalsData from "../../../data/hospitalsData";
@@ -20,25 +20,29 @@ export default function BloodRequestLocation({
   const selectedHospitalList = hospitalsData[requestForm.district] || [];
 
   return (
-    <>
-      <div className="mb-8">
-        <div className="mb-5 flex items-center gap-3">
-          <div className="icon-wrapper">
-            <MapPin size={19} className="icon-primary" />
-          </div>
-
-          <div>
-            <h3 className="font-semibold text-slate-900">Location</h3>
-
-            <p className="mt-0.5 text-xs text-muted">
-              Where is the blood needed?
-            </p>
-          </div>
+    <div className="mt-4 rounded-2xl border border-[var(--color-border)] bg-[var(--color-surface-muted)]/50 p-3.5 sm:p-4">
+      <div className="mb-3 flex items-center gap-2.5">
+        <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-[var(--color-primary-soft)] text-[var(--color-primary)]">
+          <MapPin size={16} />
         </div>
 
-        <div className="grid gap-5 md:grid-cols-2">
+        <div>
+          <h3 className="text-sm font-semibold text-[var(--color-heading)]">
+            Location & Hospital
+          </h3>
+          <p className="text-xs text-[var(--color-muted)]">
+            Where should donors go?
+          </p>
+        </div>
+      </div>
+
+      <div className="space-y-3">
+        <div className="grid grid-cols-2 gap-3">
           <div>
-            <label htmlFor="request-district" className="mb-2 block">
+            <label
+              htmlFor="request-district"
+              className="mb-1 block text-xs font-medium text-[var(--color-secondary)]"
+            >
               District *
             </label>
 
@@ -47,7 +51,7 @@ export default function BloodRequestLocation({
               name="district"
               value={requestForm.district}
               onChange={onRequestChange}
-              className="input"
+              className="input py-2 text-sm"
               required
             >
               <option value="">Select district</option>
@@ -61,7 +65,10 @@ export default function BloodRequestLocation({
           </div>
 
           <div>
-            <label htmlFor="request-upazila" className="mb-2 block">
+            <label
+              htmlFor="request-upazila"
+              className="mb-1 block text-xs font-medium text-[var(--color-secondary)]"
+            >
               Upazila *
             </label>
 
@@ -71,7 +78,7 @@ export default function BloodRequestLocation({
               value={requestForm.upazila}
               onChange={onRequestChange}
               disabled={!requestForm.district}
-              className="input disabled:bg-slate-100 disabled:text-slate-400"
+              className="input py-2 text-sm disabled:cursor-not-allowed disabled:opacity-50"
               required
             >
               <option value="">
@@ -88,23 +95,12 @@ export default function BloodRequestLocation({
             </select>
           </div>
         </div>
-      </div>
-
-      <div className="mb-8">
-        <div className="mb-5 flex items-center gap-3">
-          <div className="icon-wrapper">
-            <Hospital size={19} className="icon-primary" />
-          </div>
-
-          <div>
-            <h3 className="font-semibold text-slate-900">Hospital</h3>
-
-            <p className="mt-0.5 text-xs text-muted">Where should donors go?</p>
-          </div>
-        </div>
 
         <div>
-          <label htmlFor="hospital" className="mb-2 block">
+          <label
+            htmlFor="hospital"
+            className="mb-1 block text-xs font-medium text-[var(--color-secondary)]"
+          >
             Hospital *
           </label>
 
@@ -113,7 +109,7 @@ export default function BloodRequestLocation({
             value={hospitalSelectValue}
             onChange={onHospitalChange}
             disabled={!requestForm.district}
-            className="input disabled:bg-slate-100 disabled:text-slate-400"
+            className="input py-2 text-sm disabled:cursor-not-allowed disabled:opacity-50"
             required
           >
             <option value="">
@@ -133,9 +129,12 @@ export default function BloodRequestLocation({
         </div>
 
         {hospitalSelectValue === OTHER_HOSPITAL && (
-          <div className="mt-5 grid gap-5 md:grid-cols-2">
+          <div className="grid gap-3 sm:grid-cols-2">
             <div>
-              <label htmlFor="hospital-name" className="mb-2 block">
+              <label
+                htmlFor="hospital-name"
+                className="mb-1 block text-xs font-medium text-[var(--color-secondary)]"
+              >
                 Hospital Name *
               </label>
 
@@ -145,7 +144,7 @@ export default function BloodRequestLocation({
                 type="text"
                 value={requestForm.hospitalName}
                 onChange={onRequestChange}
-                className="input"
+                className="input py-2 text-sm"
                 placeholder="Enter hospital name"
                 maxLength="200"
                 required
@@ -153,7 +152,10 @@ export default function BloodRequestLocation({
             </div>
 
             <div>
-              <label htmlFor="hospital-address" className="mb-2 block">
+              <label
+                htmlFor="hospital-address"
+                className="mb-1 block text-xs font-medium text-[var(--color-secondary)]"
+              >
                 Hospital Address *
               </label>
 
@@ -163,7 +165,7 @@ export default function BloodRequestLocation({
                 type="text"
                 value={requestForm.hospitalAddress}
                 onChange={onRequestChange}
-                className="input"
+                className="input py-2 text-sm"
                 placeholder="Enter hospital address"
                 maxLength="500"
                 required
@@ -173,17 +175,17 @@ export default function BloodRequestLocation({
         )}
 
         {hospitalSelectValue !== OTHER_HOSPITAL && requestForm.hospitalName && (
-          <div className="surface-muted mt-4 p-4">
-            <p className="text-sm font-semibold text-slate-800">
+          <div className="rounded-xl border border-[var(--color-border)] bg-[var(--color-surface)] px-3.5 py-2.5">
+            <p className="text-sm font-semibold text-[var(--color-heading)]">
               {requestForm.hospitalName}
             </p>
 
-            <p className="mt-1 text-xs text-muted">
+            <p className="mt-0.5 text-xs text-[var(--color-muted)]">
               {requestForm.hospitalAddress}
             </p>
           </div>
         )}
       </div>
-    </>
+    </div>
   );
 }

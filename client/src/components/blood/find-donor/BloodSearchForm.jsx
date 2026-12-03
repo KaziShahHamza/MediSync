@@ -1,64 +1,39 @@
-// client/src/components/blood/BloodSearchForm.jsx
+// client/src/components/blood/find-donor/BloodSearchForm.jsx
 
-// Renders the donor search filter form.
-// Supports blood group, district, upazila, and compensation filtering.
+// Renders the compact donor search filter bar in Light/Dark mode.
+// Supports blood group, district, upazila, and travel compensation filtering.
 
 import { RotateCcw, Search } from "lucide-react";
+
 import { BLOOD_GROUPS } from "../../../utils/blood/bloodRequestHelpers";
 import { districtsData } from "../../../data/districtsData";
 
 export default function BloodSearchForm({
   bloodGroup,
   setBloodGroup,
-
   district,
   setDistrict,
-
   upazila,
   setUpazila,
-
   compensation,
   setCompensation,
-
   upazilas,
-
   loading,
-
   onSearch,
   onReset,
 }) {
-  // Submit the active search filters through the parent handler.
-  const handleSubmit = (event) => {
-    onSearch(event);
-  };
-
-  // Reset all search filters through the parent handler.
-  const handleReset = () => {
-    onReset();
-  };
-
   return (
-    <section className="card p-6 lg:p-8 mb-8">
-      {/* Render the search form heading and supporting description. */}
-      <div className="flex items-center gap-3 mb-6">
-        <div className="w-10 h-10 rounded-xl bg-sky-50 text-sky-600 flex items-center justify-center">
-          <Search size={20} />
-        </div>
-
-        <div>
-          <h2 className="card-title">Find a Blood Donor</h2>
-
-          <p className="text-sm text-muted mt-1">
-            Search by blood group, location, and compensation.
-          </p>
-        </div>
-      </div>
-
-      <form onSubmit={handleSubmit}>
-        {/* Render all donor filtering controls in a responsive grid. */}
-        <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-4">
+    <section className="rounded-2xl border border-[var(--color-border)] bg-[var(--color-surface)] p-3 shadow-[var(--shadow-card)] sm:p-3.5">
+      <form
+        onSubmit={onSearch}
+        className="flex flex-col gap-2.5 lg:flex-row lg:items-end"
+      >
+        <div className="grid grid-cols-2 gap-2 lg:flex-1 lg:grid-cols-4 lg:gap-2.5">
           <div>
-            <label htmlFor="blood-group" className="small-label block mb-2">
+            <label
+              htmlFor="blood-group"
+              className="mb-1 block text-[11px] font-medium text-[var(--color-muted)]"
+            >
               Blood Group
             </label>
 
@@ -66,11 +41,10 @@ export default function BloodSearchForm({
               id="blood-group"
               value={bloodGroup}
               onChange={(event) => setBloodGroup(event.target.value)}
-              className="input"
+              className="w-full rounded-xl border border-[var(--color-border-strong)] bg-[var(--color-surface)] !px-3 !py-2 text-xs text-[var(--color-text)]"
             >
               <option value="">All blood groups</option>
 
-              {/* Populate blood group options from the shared constants. */}
               {BLOOD_GROUPS.map((group) => (
                 <option key={group} value={group}>
                   {group}
@@ -80,7 +54,10 @@ export default function BloodSearchForm({
           </div>
 
           <div>
-            <label htmlFor="district" className="small-label block mb-2">
+            <label
+              htmlFor="district"
+              className="mb-1 block text-[11px] font-medium text-[var(--color-muted)]"
+            >
               District
             </label>
 
@@ -88,11 +65,10 @@ export default function BloodSearchForm({
               id="district"
               value={district}
               onChange={(event) => setDistrict(event.target.value)}
-              className="input"
+              className="w-full rounded-xl border border-[var(--color-border-strong)] bg-[var(--color-surface)] !px-3 !py-2 text-xs text-[var(--color-text)]"
             >
               <option value="">All districts</option>
 
-              {/* Populate district options from the location dataset. */}
               {districtsData.map((item) => (
                 <option key={item.name} value={item.name}>
                   {item.name}
@@ -102,7 +78,10 @@ export default function BloodSearchForm({
           </div>
 
           <div>
-            <label htmlFor="upazila" className="small-label block mb-2">
+            <label
+              htmlFor="upazila"
+              className="mb-1 block text-[11px] font-medium text-[var(--color-muted)]"
+            >
               Upazila
             </label>
 
@@ -111,13 +90,12 @@ export default function BloodSearchForm({
               value={upazila}
               onChange={(event) => setUpazila(event.target.value)}
               disabled={!district}
-              className="input disabled:bg-slate-100 disabled:text-slate-400"
+              className="w-full rounded-xl border border-[var(--color-border-strong)] bg-[var(--color-surface)] !px-3 !py-2 text-xs text-[var(--color-text)] disabled:cursor-not-allowed disabled:opacity-50"
             >
               <option value="">
                 {district ? "All upazilas" : "Select district first"}
               </option>
 
-              {/* Populate upazilas for the selected district. */}
               {upazilas.map((item) => (
                 <option key={item} value={item}>
                   {item}
@@ -127,15 +105,18 @@ export default function BloodSearchForm({
           </div>
 
           <div>
-            <label htmlFor="compensation" className="small-label block mb-2">
-              Will you Provide travel cost? (সম্মানী)
+            <label
+              htmlFor="compensation"
+              className="mb-1 block text-[11px] font-medium text-[var(--color-muted)]"
+            >
+              Travel cost? (সম্মানী)
             </label>
 
             <select
               id="compensation"
               value={compensation}
               onChange={(event) => setCompensation(event.target.value)}
-              className="input"
+              className="w-full rounded-xl border border-[var(--color-border-strong)] bg-[var(--color-surface)] !px-3 !py-2 text-xs text-[var(--color-text)]"
             >
               <option value="">Any</option>
               <option value="yes">Yes</option>
@@ -144,21 +125,23 @@ export default function BloodSearchForm({
           </div>
         </div>
 
-        {/* Render search and reset actions for the active filters. */}
-        <div className="flex flex-wrap gap-3 mt-6">
-          <button type="submit" className="btn-primary" disabled={loading}>
-            <Search size={17} />
-
+        <div className="flex shrink-0 items-center gap-2">
+          <button
+            type="submit"
+            disabled={loading}
+            className="inline-flex h-9 flex-1 items-center justify-center gap-1.5 rounded-xl bg-gradient-to-r from-[#F43F5E] to-[#E11D48] px-3.5 text-xs font-semibold whitespace-nowrap text-white shadow-sm transition hover:brightness-105 disabled:cursor-not-allowed disabled:opacity-50 lg:flex-initial"
+          >
+            <Search size={14} />
             {loading ? "Searching..." : "Find Donors"}
           </button>
 
           <button
             type="button"
-            onClick={handleReset}
-            className="btn-secondary"
+            onClick={onReset}
             disabled={loading}
+            className="inline-flex h-9 items-center justify-center gap-1.5 rounded-xl border border-[var(--color-border)] bg-[var(--color-surface)] px-3 text-xs font-medium whitespace-nowrap text-[var(--color-text)] transition hover:bg-[var(--color-surface-muted)] disabled:opacity-50"
           >
-            <RotateCcw size={16} />
+            <RotateCcw size={14} />
             Reset
           </button>
         </div>

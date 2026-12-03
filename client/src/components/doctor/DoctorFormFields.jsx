@@ -35,7 +35,7 @@ export function SelectField({
   // Render normalized options while ignoring completely empty entries.
   return (
     <div>
-      <label className="mb-1.5 block text-sm font-medium text-slate-700">
+      <label className="mb-1.5 block text-sm font-medium text-[var(--color-heading)]">
         {label}
       </label>
 
@@ -73,20 +73,21 @@ export function MultiSelect({
   value = [],
   onChange,
   placeholder = "Select options",
+  className = "",
 }) {
   // Build the selectable option list from normalized values.
   return (
-    <div>
-      <label className="mb-1.5 block text-sm font-medium text-slate-700">
+    <div className={`flex flex-col ${className}`}>
+      <label className="mb-1.5 block text-sm font-medium text-[var(--color-heading)]">
         {label}
       </label>
 
-      <div className="relative">
+      <div className="relative flex flex-1 flex-col">
         <select
           multiple
           value={value}
           onChange={onChange}
-          className="input min-h-28 appearance-none pr-10"
+          className="input min-h-40 flex-1 appearance-none pr-10"
         >
           {options.map((option, index) => {
             const optionValue = getOptionValue(option);

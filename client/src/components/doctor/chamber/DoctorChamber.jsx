@@ -1,7 +1,7 @@
-// client/src/components/doctor/DoctorChamber.jsx
+// client/src/components/doctor/chamber/DoctorChamber.jsx
 
 // Displays a doctor's chamber location, contact, fee, days, and visiting time.
-// Supports compact and standard display modes for different dashboard layouts.
+// Supports compact and standard display modes with Light and Dark theme tokens.
 
 import {
   Building2,
@@ -37,21 +37,20 @@ export default function DoctorChamber({ chamber, index = 0, compact = false }) {
     chamber.visitFee !== undefined &&
     chamber.visitFee !== "";
 
-  // Render the chamber details using the selected display size.
   return (
     <div
-      className={`rounded-xl border border-slate-200 bg-slate-50 ${
+      className={`rounded-xl border border-[var(--color-border)] bg-[var(--color-surface-muted)] ${
         compact ? "p-3" : "p-4"
       }`}
     >
       <div className="flex items-start gap-3">
-        <div className="mt-0.5 shrink-0 rounded-lg bg-white p-2 text-blue-600 shadow-sm">
+        <div className="mt-0.5 shrink-0 rounded-lg border border-[var(--color-border)] bg-[var(--color-surface)] p-2 text-[var(--color-primary)] shadow-xs">
           <Building2 size={compact ? 16 : 18} />
         </div>
 
         <div className="min-w-0 flex-1">
           <h4
-            className={`font-semibold text-slate-800 ${
+            className={`font-semibold text-[var(--color-heading)] ${
               compact ? "text-sm" : "text-base"
             }`}
           >
@@ -59,55 +58,57 @@ export default function DoctorChamber({ chamber, index = 0, compact = false }) {
           </h4>
 
           {chamber.district && (
-            <p className="mt-0.5 text-xs text-slate-500">{chamber.district}</p>
+            <p className="mt-0.5 text-xs text-[var(--color-muted)]">
+              {chamber.district}
+            </p>
           )}
         </div>
       </div>
 
-      <div className={`mt-3 space-y-2 ${compact ? "text-xs" : "text-sm"}`}>
+      <div
+        className={`mt-3 space-y-2 text-[var(--color-secondary)] ${
+          compact ? "text-xs" : "text-sm"
+        }`}
+      >
         {chamber.address && (
-          <div className="flex items-start gap-2 text-slate-600">
+          <div className="flex items-start gap-2">
             <MapPin
               size={compact ? 14 : 16}
-              className="mt-0.5 shrink-0 text-slate-400"
+              className="mt-0.5 shrink-0 text-[var(--color-muted)]"
             />
-
             <span>{chamber.address}</span>
           </div>
         )}
 
         {chamber.phone && (
-          <div className="flex items-center gap-2 text-slate-600">
+          <div className="flex items-center gap-2">
             <Phone
               size={compact ? 14 : 16}
-              className="shrink-0 text-slate-400"
+              className="shrink-0 text-[var(--color-muted)]"
             />
-
             <span>{chamber.phone}</span>
           </div>
         )}
 
         {chamber.serialNumber && (
-          <div className="flex items-center gap-2 text-slate-600">
+          <div className="flex items-center gap-2">
             <Stethoscope
               size={compact ? 14 : 16}
-              className="shrink-0 text-slate-400"
+              className="shrink-0 text-[var(--color-muted)]"
             />
-
             <span>Serial: {chamber.serialNumber}</span>
           </div>
         )}
 
         {hasVisitFee && (
-          <div className="flex items-center gap-2 text-slate-600">
+          <div className="flex items-center gap-2">
             <CircleDollarSign
               size={compact ? 14 : 16}
-              className="shrink-0 text-slate-400"
+              className="shrink-0 text-[var(--color-muted)]"
             />
-
             <span>
               Visit fee:{" "}
-              <strong className="font-medium text-slate-700">
+              <strong className="font-semibold text-[var(--color-heading)]">
                 ৳{formatVisitFee(chamber.visitFee)}
               </strong>
             </span>
@@ -115,10 +116,10 @@ export default function DoctorChamber({ chamber, index = 0, compact = false }) {
         )}
 
         {visitingDays.length > 0 && (
-          <div className="flex items-start gap-2 text-slate-600">
+          <div className="flex items-start gap-2">
             <Clock
               size={compact ? 14 : 16}
-              className="mt-0.5 shrink-0 text-slate-400"
+              className="mt-0.5 shrink-0 text-[var(--color-muted)]"
             />
 
             <div>
@@ -140,7 +141,7 @@ export default function DoctorChamber({ chamber, index = 0, compact = false }) {
         !chamber.serialNumber &&
         !hasVisitFee &&
         visitingDays.length === 0 && (
-          <p className="mt-3 text-xs text-slate-400">
+          <p className="mt-3 text-xs text-[var(--color-muted)]">
             No additional chamber information available.
           </p>
         )}

@@ -24,6 +24,7 @@ import {
 
 import { NavbarDropdown } from "./Navbar";
 import ThemeToggle from "./ThemeToggle";
+import { useProfile } from "../../context/ProfileContext";
 
 export default function NavbarDesktop({
   user,
@@ -51,6 +52,8 @@ export default function NavbarDesktop({
 
   const isAccountActive = pathname === "/profile" || pathname === "/settings";
 
+  const { userInfo } = useProfile();
+  const profilePhotoUrl = userInfo?.profilePhotoUrl;
   const userInitial = (username?.[0] || "U").toUpperCase();
 
   return (
@@ -239,9 +242,17 @@ export default function NavbarDesktop({
               type="button"
               className={`navbar-account ${isAccountActive ? "navbar-account-active" : ""}`}
             >
-              <span className="flex h-6 w-6 items-center justify-center rounded-lg bg-blue-600/10 text-xs font-bold text-blue-600 dark:bg-blue-500/20 dark:text-blue-400">
-                {userInitial}
-              </span>
+              {profilePhotoUrl ? (
+                <img
+                  src={profilePhotoUrl}
+                  alt={username || "Profile"}
+                  className="h-6 w-6 rounded-lg object-cover"
+                />
+              ) : (
+                <span className="flex h-6 w-6 items-center justify-center rounded-lg bg-[var(--color-primary-soft)] text-xs font-bold text-[var(--color-primary)]">
+                  {userInitial}
+                </span>
+              )}
               <span className="max-w-[120px] truncate">{username}</span>
               <ChevronDown size={15} strokeWidth={2} />
             </button>
