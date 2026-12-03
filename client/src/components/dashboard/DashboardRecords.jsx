@@ -1,92 +1,176 @@
 // client/src/components/dashboard/DashboardRecords.jsx
 
-// Displays summary counts for medicines, doctors, and prescription records.
-// Uses centered visual hierarchy with a full-width action footer for balanced cards.
+// Renders interactive read-only Prescriptions and Reports cards on the Dashboard.
+// Matches the Active Medicines and My Doctors card layout with click-to-open detail modals.
+// Displays each document's title and upload date in a two-column row on mobile and desktop.
 
-import { ArrowRight, FileImage, Pill, Stethoscope } from "lucide-react";
+import { useState } from "react";
+import {
+  ArrowRight,
+  CalendarDays,
+  ChevronRight,
+  FileBarChart,
+  FileImage,
+} from "lucide-react";
 import { Link } from "react-router-dom";
 
-import {
-  InteractiveCard,
-  StaggerItem,
-  StaggerList,
-} from "../motion/MotionPrimitives";
+import MedicalRecordModal from "../medical-record/MedicalRecordModal";
 
-export default function DashboardRecords({ summary }) {
-  // Render the dashboard record summary section.
+const RECORD_CONFIGS = {
+  prescription: { singular: "prescription" },
+  report: { singular: "report" },
+};
+
+function formatRecordDate(value) {
+  if (!value) {
+    return "No date";
+  }
+
+  const parsed = new Date(value);
+  if (Number.isNaN(parsed.getTime())) {
+    return "No date";
+  }
+
+  return parsed.toLocaleDateString(undefined, {
+    day: "numeric",
+    month: "short",
+    year: "numeric",
+  });
+}
+
+export default function DashboardRecords({
+  prescriptions = [],
+  reports = [],
+}) {
+  const [selectedRecord, setSelectedRecord] = useState(null);
+  const [selectedType, setSelectedType] = useState("prescription");
+
+  const openRecord = (record, type) => {
+    setSelectedType(type);
+    setSelectedRecord(record);
+  };
+
   return (
     <>
       <div className="mb-4 flex items-center justify-between gap-4">
         <h2 className="section-title">Health Records Summary</h2>
       </div>
 
-      <StaggerList className="grid gap-5 md:grid-cols-3">
-        <StaggerItem>
-          <RecordCard
-            title="Medicines"
-            count={summary.medicines}
-            linkText="Manage Medicines"
-            to="/medicines"
-            icon={Pill}
-          />
-        </StaggerItem>
+      <div className="grid gap-5 lg:grid-cols-2">
+        <RecordListCard
+          title="Prescriptions"
+          subtitle="Uploaded prescription documents"
+          items={prescriptions}
+          emptyText="No prescriptions uploaded yet."
+          manageLabel="Manage Prescriptions"
+          to="/prescriptions"
+          icon={FileImage}
+          onSelect={(item) => openRecord(item, "prescription")}
+        />
 
-        <StaggerItem>
-          <RecordCard
-            title="Doctors"
-            count={summary.doctors}
-            linkText="View Doctors"
-            to="/doctors"
-            icon={Stethoscope}
-          />
-        </StaggerItem>
+        <RecordListCard
+          title="Reports"
+          subtitle="Uploaded lab & diagnostic reports"
+          items={reports}
+          emptyText="No reports uploaded yet."
+          manageLabel="Manage Reports"
+          to="/reports"
+          icon={FileBarChart}
+          onSelect={(item) => openRecord(item, "report")}
+        />
+      </div>
 
-        <StaggerItem>
-          <RecordCard
-            title="Prescriptions"
-            count={summary.prescriptions}
-            linkText="View Prescriptions"
-            to="/prescriptions"
-            icon={FileImage}
-          />
-        </StaggerItem>
-      </StaggerList>
+      {/* Read-only frosted detail modal opened directly from the Dashboard. */}
+      <MedicalRecordModal
+        record={selectedRecord}
+        config={RECORD_CONFIGS[selectedType]}
+        onClose={() => setSelectedRecord(null)}
+      />
     </>
   );
 }
 
-// Render a horizontal record summary card with icon, label, count, and action footer.
-function RecordCard({ title, count, linkText, to, icon: Icon }) {
+// Renders a read-only interactive list card for prescriptions or reports.
+function RecordListCard({
+  title,
+  subtitle,
+  items,
+  emptyText,
+  manageLabel,
+  to,
+  icon: Icon,
+  onSelect,
+}) {
   return (
-    <Link to={to} className="block h-full">
-      <InteractiveCard className="card group flex h-full flex-col justify-between overflow-hidden !p-0 transition hover:border-[var(--color-border-accent)]">
-        <div className="flex items-center justify-between gap-4 px-5 py-4">
-          <div className="flex items-center gap-3.5">
-            <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-[var(--color-primary-soft)] text-[var(--color-primary)]">
-              <Icon size={21} />
+    <section className="card flex flex-col justify-between overflow-hidden !p-0">
+      <div>
+        <div className="flex items-center justify-between gap-2 border-b border-[var(--color-border)] px-4 py-4 sm:px-5">
+          <div className="flex min-w-0 items-center gap-3">
+            <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[var(--color-primary-soft)] text-[var(--color-primary)]">
+              <Icon size={20} />
             </div>
 
-            <div>
-              <p className="text-base font-semibold text-[var(--color-heading)]">
-                {title}
+            <div className="min-w-0">
+              <div className="flex items-center gap-2">
+                <h3 className="truncate text-base font-semibold text-[var(--color-heading)]">
+                  {title}
+                </h3>
+                <span className="shrink-0 rounded-full bg-[var(--color-surface-muted)] px-2 py-0.5 text-xs font-semibold tabular-nums text-[var(--color-muted)]">
+                  {items.length}
+                </span>
+              </div>
+              <p className="truncate text-xs text-[var(--color-muted)]">
+                {subtitle}
               </p>
-              <p className="text-xs text-[var(--color-muted)]">Saved records</p>
             </div>
           </div>
 
-          <p className="text-3xl font-bold tracking-tight tabular-nums text-[var(--color-heading)]">
-            {count}
-          </p>
+          <Link
+            to={to}
+            className="inline-flex shrink-0 items-center gap-1 rounded-xl border border-[var(--color-border)] bg-[var(--color-surface-muted)] px-2.5 py-1.5 text-xs font-semibold whitespace-nowrap text-[var(--color-primary)] transition hover:border-[var(--color-border-accent)] hover:bg-[var(--color-primary-soft)] sm:px-3"
+          >
+            <span>{manageLabel}</span>
+            <ArrowRight size={13} />
+          </Link>
         </div>
 
-        <div className="flex items-center justify-between border-t border-[var(--color-border)] bg-[var(--color-surface-muted)] px-5 py-2.5 text-sm font-semibold text-[var(--color-primary)] transition group-hover:bg-[var(--color-primary-soft)]">
-          <span>{linkText}</span>
-          <ArrowRight
-            size={15}
-            className="transition group-hover:translate-x-0.5"
-          />
-        </div>
-      </InteractiveCard>
-    </Link>
+        {items.length === 0 ? (
+          <div className="px-5 py-8 text-center text-sm text-[var(--color-muted)]">
+            {emptyText}
+          </div>
+        ) : (
+          <ul className="divide-y divide-[var(--color-border)]">
+            {items.map((item) => (
+              <li key={item._id}>
+                <button
+                  type="button"
+                  onClick={() => onSelect(item)}
+                  className="group flex w-full cursor-pointer items-center justify-between gap-3 px-4 py-3.5 text-left transition-colors duration-150 hover:bg-[var(--color-surface-muted)]/80 sm:px-5"
+                >
+                  <p className="min-w-0 flex-1 truncate text-sm font-semibold text-[var(--color-heading)] transition-colors group-hover:text-[var(--color-primary)]">
+                    {item.title || `Untitled ${title.slice(0, -1)}`}
+                  </p>
+
+                  <div className="flex shrink-0 items-center gap-2">
+                    <span className="inline-flex items-center gap-1 rounded-lg border border-[var(--color-border)] bg-[var(--color-surface-muted)] px-2 py-1 text-[11px] font-medium whitespace-nowrap text-[var(--color-muted)]">
+                      <CalendarDays
+                        size={11}
+                        className="text-[var(--color-primary)]"
+                      />
+                      <span>Uploaded on: {formatRecordDate(item.createdAt)}</span>
+                    </span>
+
+                    <ChevronRight
+                      size={15}
+                      className="shrink-0 text-[var(--color-muted)] transition-transform duration-150 group-hover:translate-x-0.5 group-hover:text-[var(--color-primary)]"
+                    />
+                  </div>
+                </button>
+              </li>
+            ))}
+          </ul>
+        )}
+      </div>
+    </section>
   );
 }

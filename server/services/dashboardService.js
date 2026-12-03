@@ -8,6 +8,7 @@ import HealthLog from "../models/HealthLog.js";
 import Medicine from "../models/Medicine.js";
 import Doctor from "../models/Doctor.js";
 import Prescription from "../models/Prescription.js";
+import Report from "../models/Report.js";
 
 import { calculateBMI, getBMICategory } from "../utils/healthCalculations.js";
 
@@ -46,18 +47,34 @@ export async function getDashboardData(userId) {
     type: "weight",
   }).sort({ createdAt: -1 });
 
-  // Count the user's main health-management resources.
-  const medicineCount = await Medicine.countDocuments({
-    user: userId,
-  });
-
-  const doctorCount = await Doctor.countDocuments({
-    user: userId,
-  });
-
-  const prescriptionCount = await Prescription.countDocuments({
-    user: userId,
-  });
+  // Count the user's main health-management resources and fetch read-only care lists.
+  const [
+    medicineCount,
+    doctorCount,
+    prescriptionCount,
+    reportCount,
+    activeMedicines,
+    doctors,
+    prescriptions,
+    reports,
+  ] = await Promise.all([
+    Medicine.countDocuments({ user: userId }),
+    Doctor.countDocuments({ user: userId }),
+    Prescription.countDocuments({ user: userId }),
+    Report.countDocuments({ user: userId }),
+    Medicine.find({ user: userId, isActive: { $ne: false } })
+      .sort({ createdAt: -1 })
+      .lean(),
+    Doctor.find({ user: userId })
+      .sort({ createdAt: -1 })
+      .lean(),
+    Prescription.find({ user: userId })
+      .sort({ createdAt: -1 })
+      .lean(),
+    Report.find({ user: userId })
+      .sort({ createdAt: -1 })
+      .lean(),
+  ]);
 
   // Calculate BMI from the latest weight and profile height.
   const bmiValue = calculateBMI(latestWeight?.weight, profile?.height);
@@ -116,6 +133,12 @@ export async function getDashboardData(userId) {
       medicines: medicineCount,
       doctors: doctorCount,
       prescriptions: prescriptionCount,
+      reports: reportCount,
     },
+
+    activeMedicines,
+    doctors,
+    prescriptions,
+    reports,
   };
 }

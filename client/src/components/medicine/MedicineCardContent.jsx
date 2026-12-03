@@ -38,7 +38,7 @@ export default function MedicineCardContent({
     <InteractiveCard className="h-full">
       <article
         onClick={onCardClick}
-        className="flex h-full cursor-pointer flex-col overflow-hidden rounded-2xl border border-[var(--color-border)] bg-[var(--color-surface)] p-5 shadow-[var(--shadow-card)] transition hover:border-[var(--color-border-accent)] hover:shadow-[var(--shadow-card-hover)]"
+        className="group flex h-full cursor-pointer flex-col overflow-hidden rounded-2xl border border-[var(--color-border)] bg-[var(--color-surface)] p-5 shadow-[var(--shadow-card)] transition hover:border-[var(--color-border-accent)] hover:shadow-[var(--shadow-card-hover)]"
         role="button"
         tabIndex={0}
         onKeyDown={(event) => {
@@ -111,9 +111,9 @@ export default function MedicineCardContent({
                   </div>
                 </div>
 
-                {/* Quick edit and delete actions. */}
+                {/* Quick edit and delete actions (revealed on hover on desktop). */}
                 <div
-                  className="flex shrink-0 items-center gap-0.5"
+                  className="flex shrink-0 items-center gap-0.5 transition-opacity duration-150 lg:opacity-0 lg:group-hover:opacity-100 lg:group-focus-within:opacity-100"
                   onClick={onStopCardClick}
                 >
                   <button

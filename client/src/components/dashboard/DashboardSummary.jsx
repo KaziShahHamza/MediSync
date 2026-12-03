@@ -89,27 +89,19 @@ function AISummaryCard({
   return (
     <div className="card flex flex-col justify-between">
       <div>
-        <div className="mb-5 flex flex-wrap items-center justify-between gap-3">
-          <div className="flex items-center gap-3">
-            <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-[var(--color-primary-soft)] text-[var(--color-primary)]">
-              <HeartPulse size={22} />
-            </div>
-
-            <div className="min-w-0">
-              <h3 className="text-lg font-semibold text-[var(--color-heading)]">
-                AI Weekly Health Summary
-              </h3>
-              <p className="truncate text-xs text-[var(--color-muted)]">
-                Overview from your latest health logs
-              </p>
-            </div>
+        <div className="mb-5 flex items-center gap-3">
+          <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-[var(--color-primary-soft)] text-[var(--color-primary)]">
+            <HeartPulse size={22} />
           </div>
 
-          <AiLanguageToggle
-            value={aiLanguage}
-            onChange={setAiLanguage}
-            disabled={generating}
-          />
+          <div className="min-w-0">
+            <h3 className="text-lg font-semibold text-[var(--color-heading)]">
+              AI Weekly Health Summary
+            </h3>
+            <p className="truncate text-xs text-[var(--color-muted)]">
+              Overview from your latest health logs
+            </p>
+          </div>
         </div>
 
         {loading ? (
@@ -139,21 +131,31 @@ function AISummaryCard({
       </div>
 
       <div className="mt-5 flex flex-wrap items-center justify-between gap-3 border-t border-[var(--color-border)] pt-4">
-        <button
-          type="button"
-          onClick={() => onGenerate(aiLanguage)}
-          disabled={generating || cooldownActive}
-          className="inline-flex items-center justify-center gap-1.5 rounded-lg border border-[var(--color-border)] bg-[var(--color-surface-muted)] px-3 py-1.5 text-xs font-semibold text-[var(--color-heading)] transition hover:border-[var(--color-primary)] hover:bg-[var(--color-primary-soft)] hover:text-[var(--color-primary)] disabled:cursor-not-allowed disabled:opacity-50"
-          title={cooldownActive ? `Try again in ${formatRemainingTime()}` : ""}
-        >
-          <RefreshCw size={14} className={generating ? "animate-spin" : ""} />
+        <div className="flex flex-wrap items-center gap-2">
+          <button
+            type="button"
+            onClick={() => onGenerate(aiLanguage)}
+            disabled={generating || cooldownActive}
+            className="inline-flex items-center justify-center gap-1.5 rounded-lg border border-[var(--color-border)] bg-[var(--color-surface-muted)] px-3 py-1.5 text-xs font-semibold text-[var(--color-heading)] transition hover:border-[var(--color-primary)] hover:bg-[var(--color-primary-soft)] hover:text-[var(--color-primary)] disabled:cursor-not-allowed disabled:opacity-50"
+            title={
+              cooldownActive ? `Try again in ${formatRemainingTime()}` : ""
+            }
+          >
+            <RefreshCw size={14} className={generating ? "animate-spin" : ""} />
 
-          {generating
-            ? "Generating..."
-            : summary
-              ? "Generate New Summary"
-              : "Generate Summary"}
-        </button>
+            {generating
+              ? "Generating..."
+              : summary
+                ? "Generate New Summary"
+                : "Generate Summary"}
+          </button>
+
+          <AiLanguageToggle
+            value={aiLanguage}
+            onChange={setAiLanguage}
+            disabled={generating || cooldownActive}
+          />
+        </div>
 
         <div className="flex flex-col items-start gap-1 text-xs text-[var(--color-muted)] sm:items-end">
           {generatedAt && (

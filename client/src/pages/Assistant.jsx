@@ -71,7 +71,7 @@ export default function Assistant() {
                   animate={{ opacity: 1 }}
                   exit={{ opacity: 0 }}
                   transition={{ duration: 0.18 }}
-                  className="absolute inset-0 bg-[var(--color-overlay)] backdrop-blur-[2px]"
+                  className="absolute inset-0 bg-slate-950/25 dark:bg-slate-950/35"
                   onClick={() => setSidebarOpen(false)}
                 />
 
@@ -80,7 +80,7 @@ export default function Assistant() {
                   animate={{ x: 0 }}
                   exit={{ x: "-100%" }}
                   transition={{ duration: 0.24, ease: [0.22, 1, 0.36, 1] }}
-                  className="relative flex h-full w-[85%] max-w-sm flex-col overflow-hidden border-r border-[var(--color-border)] bg-[var(--color-surface)] shadow-2xl"
+                  className="mobile-drawer-panel !left-0 !right-auto !w-[85%] !max-w-sm overflow-hidden !border-l-0 !border-r"
                 >
                   <AssistantSidebar
                     chats={chats}

@@ -180,7 +180,7 @@ export default function MedicineList({
             </p>
           </div>
         ) : (
-          <StaggerList className="grid items-stretch gap-4 lg:grid-cols-2">
+          <StaggerList className="grid items-stretch gap-4 md:grid-cols-2 lg:grid-cols-3">
             {filteredMedicines.map((medicine) => (
               <StaggerItem key={medicine._id} className="h-full">
                 <MedicineCard
@@ -199,6 +199,8 @@ export default function MedicineList({
       <MedicineImageModal
         medicine={selectedMedicine}
         onClose={handleCloseModal}
+        onEdit={onEdit}
+        onDelete={onDelete}
       />
     </>
   );

@@ -22,11 +22,68 @@ export default function useDashboard() {
   const [time, setTime] = useState(new Date());
 
   // Load the dashboard data once when the hook mounts.
+  // Falls back to individual endpoints if the backend hasn't restarted with the expanded payload yet.
   useEffect(() => {
     async function fetchDashboard() {
       try {
         const result = await apiClient("/api/dashboard");
-        setData(result);
+
+        const needsFallback =
+          !Array.isArray(result?.activeMedicines) ||
+          !Array.isArray(result?.doctors) ||
+          !Array.isArray(result?.prescriptions) ||
+          !Array.isArray(result?.reports) ||
+          typeof result?.summary?.reports !== "number";
+
+        if (!needsFallback) {
+          setData(result);
+          return;
+        }
+
+        const [medicinesRes, doctorsRes, prescriptionsRes, reportsRes] =
+          await Promise.allSettled([
+            apiClient("/api/medicines"),
+            apiClient("/api/doctors"),
+            apiClient("/api/prescriptions"),
+            apiClient("/api/reports"),
+          ]);
+
+        const medicinesList =
+          medicinesRes.status === "fulfilled" && Array.isArray(medicinesRes.value)
+            ? medicinesRes.value
+            : [];
+        const doctorsList =
+          doctorsRes.status === "fulfilled" && Array.isArray(doctorsRes.value)
+            ? doctorsRes.value
+            : [];
+        const prescriptionsList =
+          prescriptionsRes.status === "fulfilled" &&
+          Array.isArray(prescriptionsRes.value)
+            ? prescriptionsRes.value
+            : [];
+        const reportsList =
+          reportsRes.status === "fulfilled" && Array.isArray(reportsRes.value)
+            ? reportsRes.value
+            : [];
+
+        setData({
+          ...result,
+          summary: {
+            ...result?.summary,
+            reports:
+              typeof result?.summary?.reports === "number"
+                ? result.summary.reports
+                : reportsList.length,
+          },
+          activeMedicines: Array.isArray(result?.activeMedicines)
+            ? result.activeMedicines
+            : medicinesList.filter((item) => item?.isActive !== false),
+          doctors: Array.isArray(result?.doctors) ? result.doctors : doctorsList,
+          prescriptions: Array.isArray(result?.prescriptions)
+            ? result.prescriptions
+            : prescriptionsList,
+          reports: Array.isArray(result?.reports) ? result.reports : reportsList,
+        });
       } catch (err) {
         console.error("Dashboard loading failed:", err);
       }

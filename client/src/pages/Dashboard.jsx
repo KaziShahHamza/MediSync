@@ -12,6 +12,7 @@ import { FadeInSection, PageTransition } from "../components/motion/MotionPrimit
 import DashboardHeader from "../components/dashboard/DashboardHeader";
 import DashboardSummary from "../components/dashboard/DashboardSummary";
 import DashboardHealthOverview from "../components/dashboard/DashboardHealthOverview";
+import DashboardCareOverview from "../components/dashboard/DashboardCareOverview";
 import DashboardRecords from "../components/dashboard/DashboardRecords";
 import DashboardNearbyServices from "../components/dashboard/DashboardNearbyServices";
 import DashboardQuickActions from "../components/dashboard/DashboardQuickActions";
@@ -82,9 +83,20 @@ export default function Dashboard() {
         <DashboardHealthOverview health={data.health} />
       </FadeInSection>
 
-      {/* Record counts and recent health records. */}
+      {/* Read-only active medicines and saved doctors overview. */}
       <FadeInSection>
-        <DashboardRecords summary={data.summary} />
+        <DashboardCareOverview
+          activeMedicines={data.activeMedicines}
+          doctors={data.doctors}
+        />
+      </FadeInSection>
+
+      {/* Interactive read-only prescriptions and lab reports overview. */}
+      <FadeInSection>
+        <DashboardRecords
+          prescriptions={data.prescriptions}
+          reports={data.reports}
+        />
       </FadeInSection>
 
       {/* Quick access to nearby healthcare services through Google Maps. */}

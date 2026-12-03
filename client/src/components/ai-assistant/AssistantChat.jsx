@@ -1,14 +1,12 @@
 // client/src/components/ai-assistant/AssistantChat.jsx
 
-// Renders the active assistant conversation, mobile drawer bar, and compact composer.
-// Hides the redundant chat title bar on desktop while keeping the language toggle accessible.
+// Renders the active assistant conversation, mobile drawer bar, and minimal composer.
+// Keeps the composer floating over the chat background without an extra bar container.
 
-import { useState } from "react";
 import { PanelLeft, X } from "lucide-react";
 
 import { DEFAULT_MESSAGE_LIMIT } from "../../utils/chatbotHelpers";
 
-import AiLanguageToggle from "../common/AiLanguageToggle";
 import ChatMessage from "./ChatMessage";
 import ChatInput from "./ChatInput";
 import ChatEmptyState from "./ChatEmptyState";
@@ -29,12 +27,10 @@ export default function AssistantChat({
   onSuggestion,
   onSendMessage,
 }) {
-  const [aiLanguage, setAiLanguage] = useState("en");
-
   return (
-    <section className="flex min-h-0 min-w-0 flex-1 flex-col overflow-hidden bg-[var(--color-surface)]">
-      {/* Mobile-only compact chat header with drawer trigger and language toggle. */}
-      <div className="flex h-12 shrink-0 items-center justify-between gap-3 border-b border-[var(--color-border)] px-3.5 lg:hidden">
+    <section className="flex min-h-0 min-w-0 flex-1 flex-col overflow-hidden bg-[var(--color-bg)]">
+      {/* Mobile-only compact chat header with drawer trigger. */}
+      <div className="flex h-12 shrink-0 items-center justify-between gap-3 border-b border-[var(--color-border)] bg-[var(--color-surface)] px-3.5 lg:hidden">
         <div className="flex min-w-0 items-center gap-2.5">
           {onOpenSidebar && (
             <button
@@ -51,12 +47,6 @@ export default function AssistantChat({
             {currentChat?.title || "MediSync AI Assistant"}
           </span>
         </div>
-
-        <AiLanguageToggle
-          value={aiLanguage}
-          onChange={setAiLanguage}
-          disabled={sending}
-        />
       </div>
 
       {/* Displays assistant errors when present. */}
@@ -115,9 +105,9 @@ export default function AssistantChat({
         )}
       </div>
 
-      {/* Compact fixed message composer at the bottom of the workspace. */}
-      <div className="shrink-0 border-t border-[var(--color-border)] bg-[var(--color-surface)]">
-        <div className="mx-auto w-full max-w-[720px] px-3.5 py-2 sm:px-6 sm:py-2.5">
+      {/* Minimal floating message composer at the bottom of the workspace. */}
+      <div className="shrink-0 bg-[var(--color-bg)]">
+        <div className="mx-auto w-full max-w-[720px] px-3.5 pt-1 pb-2.5 sm:px-6 sm:pb-3">
           {conversationLimitReached && (
             <div className="mb-2 rounded-xl border border-[var(--color-border-accent)] bg-[var(--color-panel)] px-3 py-1.5 text-center">
               <p className="text-xs font-semibold text-[var(--color-heading)]">
@@ -127,36 +117,25 @@ export default function AssistantChat({
             </div>
           )}
 
-          <div className="mb-1.5 flex items-center justify-between gap-2">
-            <p className="text-xs text-[var(--color-muted)]">
-              {conversationLimitReached
-                ? "Create a new chat to continue."
-                : `${currentUserMessageCount}/${DEFAULT_MESSAGE_LIMIT} messages used`}
-            </p>
-
-            {/* Desktop language toggle kept compact right above the composer. */}
-            <div className="hidden lg:block">
-              <AiLanguageToggle
-                value={aiLanguage}
-                onChange={setAiLanguage}
-                disabled={sending}
-              />
-            </div>
-          </div>
-
           <ChatInput
             disabled={!currentChat || loadingChat || conversationLimitReached}
             loading={sending}
             initialContent={suggestedPrompt}
-            onSend={(payload) =>
-              onSendMessage({ ...payload, language: aiLanguage })
-            }
+            onSend={onSendMessage}
           />
 
-          <p className="mt-1.5 text-center text-xs leading-4 text-[var(--color-danger)]">
-            MediSync Health Assistant provides general health information and is
-            not an alternative for a doctor.
-          </p>
+          <div className="mt-1.5 flex items-center justify-between gap-2 px-1">
+            <p className="min-w-0 truncate text-[11px] leading-4 text-[var(--color-danger)]">
+              MediSync AI provides general info and is not a substitute for a
+              doctor.
+            </p>
+
+            <p className="shrink-0 whitespace-nowrap text-[11px] font-medium text-[var(--color-muted)]">
+              {conversationLimitReached
+                ? "Limit reached"
+                : `${currentUserMessageCount}/${DEFAULT_MESSAGE_LIMIT} messages used`}
+            </p>
+          </div>
         </div>
       </div>
     </section>

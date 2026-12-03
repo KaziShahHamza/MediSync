@@ -10,6 +10,7 @@ import {
   GraduationCap,
   Pencil,
   Stethoscope,
+  Trash2,
   X,
 } from "lucide-react";
 
@@ -29,7 +30,7 @@ function Section({ title, children }) {
   );
 }
 
-export default function DoctorModal({ doctor, onClose, onEdit }) {
+export default function DoctorModal({ doctor, onClose, onEdit, onDelete }) {
   const degrees = doctor?.degrees || [];
   const specialities = doctor?.specialities || [];
   const chambers = doctor?.chambers || [];
@@ -46,16 +47,26 @@ export default function DoctorModal({ doctor, onClose, onEdit }) {
     onEdit(doctor);
   }
 
+  // Close the details modal before opening the delete confirmation dialog.
+  function handleDelete() {
+    if (!doctor?._id || !onDelete) {
+      return;
+    }
+
+    onClose();
+    onDelete(doctor._id);
+  }
+
   return (
     <AnimatedModal
       open={Boolean(doctor)}
       onBackdropClick={onClose}
       ariaLabelledBy="doctor-modal-title"
-      panelClassName="flex max-h-[90vh] w-full max-w-3xl flex-col overflow-hidden rounded-2xl border border-[var(--color-border)] bg-[var(--color-surface)] shadow-2xl"
+      panelClassName="glass-modal-panel flex max-h-[90vh] w-full max-w-3xl flex-col overflow-hidden rounded-2xl border shadow-2xl"
     >
       {doctor && (
         <>
-          <div className="flex shrink-0 items-start justify-between gap-4 border-b border-[var(--color-border)] bg-[var(--color-surface)] px-5 py-4 sm:px-6">
+          <div className="flex shrink-0 items-start justify-between gap-4 border-b border-[var(--color-border)] bg-transparent px-5 py-4 sm:px-6">
             <div className="flex min-w-0 items-start gap-3">
               <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-gradient-to-br from-[#2563EB] to-[#38BDF8] text-white shadow-xs">
                 <Stethoscope size={18} />
@@ -154,23 +165,40 @@ export default function DoctorModal({ doctor, onClose, onEdit }) {
             )}
           </div>
 
-          <div className="flex shrink-0 justify-end gap-3 border-t border-[var(--color-border)] bg-[var(--color-surface)] px-5 py-4 sm:px-6">
-            <button
-              type="button"
-              onClick={onClose}
-              className="rounded-xl border border-[var(--color-border)] bg-[var(--color-surface)] px-4 py-2 text-sm font-medium text-[var(--color-text)] transition hover:bg-[var(--color-surface-muted)]"
-            >
-              Close
-            </button>
+          <div className="flex shrink-0 flex-wrap items-center justify-between gap-3 border-t border-[var(--color-border)] bg-transparent px-5 py-4 sm:px-6">
+            {onDelete ? (
+              <button
+                type="button"
+                onClick={handleDelete}
+                className="inline-flex items-center gap-2 rounded-xl border border-[var(--color-danger-border)] bg-[var(--color-danger-soft)] px-4 py-2 text-sm font-medium text-[var(--color-danger)] transition hover:bg-[var(--color-danger)] hover:text-white"
+              >
+                <Trash2 size={16} />
+                Delete
+              </button>
+            ) : (
+              <span />
+            )}
 
-            <button
-              type="button"
-              onClick={handleEdit}
-              className="inline-flex items-center gap-2 rounded-xl bg-gradient-to-r from-[#2563EB] to-[#0EA5E9] px-4 py-2 text-sm font-semibold text-white shadow-sm transition hover:brightness-105"
-            >
-              <Pencil size={16} />
-              Edit Doctor
-            </button>
+            <div className="flex items-center gap-3">
+              <button
+                type="button"
+                onClick={onClose}
+                className="rounded-xl border border-[var(--color-border)] bg-[var(--color-surface)] px-4 py-2 text-sm font-medium text-[var(--color-text)] transition hover:bg-[var(--color-surface-muted)]"
+              >
+                Close
+              </button>
+
+              {onEdit && (
+                <button
+                  type="button"
+                  onClick={handleEdit}
+                  className="inline-flex items-center gap-2 rounded-xl bg-gradient-to-r from-[#2563EB] to-[#0EA5E9] px-4 py-2 text-sm font-semibold text-white shadow-sm transition hover:brightness-105"
+                >
+                  <Pencil size={16} />
+                  Edit Doctor
+                </button>
+              )}
+            </div>
           </div>
         </>
       )}
