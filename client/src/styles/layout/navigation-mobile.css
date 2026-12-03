@@ -116,9 +116,10 @@
 }
 
 .mobile-bottom-tab-indicator {
-  @apply absolute top-0 h-0.5 w-8 rounded-full opacity-0 transition-opacity duration-150;
+  @apply absolute top-0 h-[3px] w-9 rounded-full opacity-0 transition-opacity duration-150;
 
   background-color: var(--color-primary);
+  background-image: var(--gradient-brand);
 }
 
 .mobile-bottom-tab-active {

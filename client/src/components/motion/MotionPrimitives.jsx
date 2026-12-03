@@ -12,8 +12,7 @@ import {
   m as Motion,
 } from "motion/react";
 
-// Shared clinical-grade easing curve for crisp, restrained UI motion.
-const EASE_STANDARD = [0.22, 1, 0.36, 1];
+import { EASE_STANDARD, MOTION_DURATION } from "./motionTokens";
 
 // Wraps the application with LazyMotion and OS reduced-motion enforcement.
 export function MotionRoot({ children }) {
@@ -32,7 +31,7 @@ export function PageTransition({ children, className = "" }) {
     <Motion.div
       initial={{ opacity: 0, y: 8 }}
       animate={{ opacity: 1, y: 0 }}
-      transition={{ duration: 0.22, ease: EASE_STANDARD }}
+      transition={{ duration: MOTION_DURATION.base, ease: EASE_STANDARD }}
       className={className}
     >
       {children}
@@ -47,7 +46,7 @@ export function FadeInSection({ children, className = "", delay = 0 }) {
       initial={{ opacity: 0, y: 12 }}
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true, amount: 0.15 }}
-      transition={{ duration: 0.28, delay, ease: EASE_STANDARD }}
+      transition={{ duration: MOTION_DURATION.slow, delay, ease: EASE_STANDARD }}
       className={className}
     >
       {children}
@@ -101,7 +100,7 @@ export function InteractiveCard({ children, className = "", ...props }) {
     <Motion.div
       whileHover={{ y: -2 }}
       whileTap={{ scale: 0.99 }}
-      transition={{ duration: 0.16, ease: EASE_STANDARD }}
+      transition={{ duration: MOTION_DURATION.fast, ease: EASE_STANDARD }}
       className={className}
       {...props}
     >

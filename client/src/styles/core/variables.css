@@ -14,6 +14,18 @@
   --color-accent: #38bdf8;
   --color-accent-soft: #e0f2fe;
 
+  /* Cohesive Royal Blue -> Sky Blue & Warm Coral gradients */
+  --gradient-brand: linear-gradient(135deg, #2563eb 0%, #0ea5e9 55%, #38bdf8 100%);
+  --gradient-brand-hover: linear-gradient(135deg, #1d4ed8 0%, #0284c7 55%, #0ea5e9 100%);
+  --gradient-brand-soft: linear-gradient(
+    135deg,
+    rgba(37, 99, 235, 0.09) 0%,
+    rgba(56, 189, 248, 0.13) 100%
+  );
+  --gradient-urgent: linear-gradient(135deg, #f43f5e 0%, #e11d48 100%);
+  --gradient-footer: linear-gradient(180deg, #f0f9ff 0%, #f8fafc 100%);
+  --shadow-primary-glow: 0 8px 20px -6px rgba(37, 99, 235, 0.35);
+
   /* Surfaces & panels */
   --color-bg: #f8fafc;
   --color-surface: #ffffff;
@@ -60,6 +72,18 @@
   --color-primary-soft: rgba(59, 130, 246, 0.16);
   --color-accent: #38bdf8;
   --color-accent-soft: rgba(56, 189, 248, 0.14);
+
+  /* Cohesive Royal Blue -> Sky Blue & Warm Coral gradients */
+  --gradient-brand: linear-gradient(135deg, #2563eb 0%, #0ea5e9 55%, #38bdf8 100%);
+  --gradient-brand-hover: linear-gradient(135deg, #3b82f6 0%, #38bdf8 60%, #7dd3fc 100%);
+  --gradient-brand-soft: linear-gradient(
+    135deg,
+    rgba(59, 130, 246, 0.18) 0%,
+    rgba(56, 189, 248, 0.14) 100%
+  );
+  --gradient-urgent: linear-gradient(135deg, #fb7185 0%, #f43f5e 100%);
+  --gradient-footer: linear-gradient(180deg, #0b1220 0%, #0f172a 100%);
+  --shadow-primary-glow: 0 8px 22px -6px rgba(56, 189, 248, 0.28);
 
   /* Surfaces & panels (Deep Slate canvas + Dark Charcoal cards) */
   --color-bg: #0f172a;

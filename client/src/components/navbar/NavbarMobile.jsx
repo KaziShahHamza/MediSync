@@ -26,9 +26,8 @@ import {
 
 import { useProfile } from "../../context/ProfileContext";
 import { useTheme } from "../../context/ThemeContext";
+import { EASE_STANDARD, MOTION_DURATION } from "../motion/motionTokens";
 import ThemeToggle from "./ThemeToggle";
-
-const DRAWER_EASE = [0.22, 1, 0.36, 1];
 
 export default function NavbarMobile({
   user,
@@ -140,7 +139,7 @@ export default function NavbarMobile({
               initial={{ x: "100%" }}
               animate={{ x: 0 }}
               exit={{ x: "100%" }}
-              transition={{ duration: 0.24, ease: DRAWER_EASE }}
+              transition={{ duration: MOTION_DURATION.base, ease: EASE_STANDARD }}
               className="mobile-drawer-panel"
             >
               {/* Drawer header with Theme Toggle swapped in */}

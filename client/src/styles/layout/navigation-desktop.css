@@ -47,6 +47,7 @@
 
 .nav-link-active {
   background-color: var(--color-primary-soft);
+  background-image: var(--gradient-brand-soft);
   border-color: var(--color-border-accent);
   color: var(--color-primary);
 }
@@ -96,6 +97,7 @@
 
 .navbar-dropdown-item-active {
   background-color: var(--color-primary-soft);
+  background-image: var(--gradient-brand-soft);
   color: var(--color-primary);
 }
 
@@ -160,6 +162,7 @@
 
 .navbar-account-active {
   background-color: var(--color-primary-soft);
+  background-image: var(--gradient-brand-soft);
   border-color: var(--color-border-accent);
   color: var(--color-primary);
 }

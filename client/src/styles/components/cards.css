@@ -122,12 +122,19 @@
 
 .btn-primary {
   background-color: var(--color-primary);
+  background-image: var(--gradient-brand);
   color: #ffffff;
-  box-shadow: 0 1px 2px rgba(37, 99, 235, 0.25);
+  box-shadow: var(--shadow-primary-glow);
 }
 
 .btn-primary:hover {
   background-color: var(--color-primary-hover);
+  background-image: var(--gradient-brand-hover);
+  transform: translateY(-1px);
+}
+
+.btn-primary:active {
+  transform: translateY(0) scale(0.985);
 }
 
 .btn-secondary {
@@ -142,11 +149,13 @@
 
 .btn-danger {
   background-color: var(--color-danger);
+  background-image: var(--gradient-urgent);
   color: #ffffff;
 }
 
 .btn-danger:hover {
   background-color: var(--color-danger-hover);
+  filter: brightness(1.04);
 }
 
 .btn-icon {
