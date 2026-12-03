@@ -1,7 +1,7 @@
 // client/src/components/ai-assistant/ChatMessage.jsx
 
-// Renders individual user and assistant text messages with timestamps.
-// Uses semantic Light/Dark tokens, gradient user bubbles, and clickable WhatsApp numbers.
+// Renders individual user and assistant chat messages with timestamps.
+// Formats assistant Markdown (lists, bold, headings) and clickable WhatsApp phone links.
 
 import { Bot, User } from "lucide-react";
 import { m as Motion } from "motion/react";
@@ -9,25 +9,20 @@ import { m as Motion } from "motion/react";
 import { openEmergencyWhatsApp } from "../../utils/emergencyWhatsApp";
 import { formatDateAndTime } from "../../utils/formatDateTime";
 
-// Converts assistant phone numbers into clickable WhatsApp actions.
-function renderText(text, isUser) {
+// Matches common Bangladesh mobile number formats.
+const PHONE_REGEX =
+  /(?:\+?880[\s-]?1[3-9][\s-]?\d{2}[\s-]?\d{6}|01[3-9][\s-]?\d{2}[\s-]?\d{6})/g;
+
+// Converts recognized phone numbers in plain text into clickable WhatsApp actions.
+function renderPhoneLinks(text, keyPrefix) {
   if (!text) {
     return null;
   }
 
-  if (isUser) {
-    return text;
-  }
-
-  // Matches common Bangladesh mobile number formats.
-  const phoneRegex =
-    /(?:\+?880[\s-]?1[3-9][\s-]?\d{2}[\s-]?\d{6}|01[3-9][\s-]?\d{2}[\s-]?\d{6})/g;
-
   const parts = [];
   let lastIndex = 0;
 
-  // Preserves normal text while replacing recognized phone numbers.
-  for (const match of text.matchAll(phoneRegex)) {
+  for (const match of text.matchAll(PHONE_REGEX)) {
     const phone = match[0];
     const start = match.index;
 
@@ -37,7 +32,7 @@ function renderText(text, isUser) {
 
     parts.push(
       <button
-        key={`${phone}-${start}`}
+        key={`${keyPrefix}-${phone}-${start}`}
         type="button"
         onClick={() => openEmergencyWhatsApp(phone)}
         className="font-semibold text-[var(--color-primary)] underline decoration-[var(--color-border-accent)] underline-offset-2 transition hover:text-[var(--color-primary-hover)]"
@@ -55,6 +50,125 @@ function renderText(text, isUser) {
   }
 
   return parts;
+}
+
+// Renders inline **bold** segments alongside clickable WhatsApp phone links.
+function renderInlineContent(text, keyPrefix) {
+  const segments = String(text || "").split(/(\*\*[^*]+\*\*)/g);
+
+  return segments.map((segment, index) => {
+    if (
+      segment.startsWith("**") &&
+      segment.endsWith("**") &&
+      segment.length > 4
+    ) {
+      return (
+        <strong
+          key={`${keyPrefix}-b-${index}`}
+          className="font-semibold text-[var(--color-heading)]"
+        >
+          {renderPhoneLinks(segment.slice(2, -2), `${keyPrefix}-b-${index}`)}
+        </strong>
+      );
+    }
+
+    return (
+      <span key={`${keyPrefix}-t-${index}`}>
+        {renderPhoneLinks(segment, `${keyPrefix}-t-${index}`)}
+      </span>
+    );
+  });
+}
+
+// Formats assistant Markdown blocks (headings, bullet/numbered lists, paragraphs).
+function AssistantMarkdown({ content }) {
+  const lines = String(content || "").split(/\r?\n/);
+  const blocks = [];
+  let currentList = null;
+
+  function flushList() {
+    if (currentList && currentList.items.length > 0) {
+      blocks.push(currentList);
+    }
+    currentList = null;
+  }
+
+  for (const rawLine of lines) {
+    const line = rawLine.trim();
+    if (!line) {
+      flushList();
+      continue;
+    }
+
+    if (/^[-*•]\s+/.test(line)) {
+      if (!currentList || currentList.ordered) {
+        flushList();
+        currentList = { type: "list", ordered: false, items: [] };
+      }
+      currentList.items.push(line.replace(/^[-*•]\s+/, ""));
+    } else if (/^\d+\.\s+/.test(line)) {
+      if (!currentList || !currentList.ordered) {
+        flushList();
+        currentList = { type: "list", ordered: true, items: [] };
+      }
+      currentList.items.push(line.replace(/^\d+\.\s+/, ""));
+    } else if (/^#{1,3}\s+/.test(line)) {
+      flushList();
+      blocks.push({ type: "heading", content: line.replace(/^#{1,3}\s+/, "") });
+    } else {
+      flushList();
+      blocks.push({ type: "paragraph", content: line });
+    }
+  }
+  flushList();
+
+  return (
+    <div className="space-y-2.5">
+      {blocks.map((block, blockIndex) => {
+        if (block.type === "heading") {
+          return (
+            <h4
+              key={`h-${blockIndex}`}
+              className="pt-1 text-xs font-semibold uppercase tracking-wider text-[var(--color-primary)]"
+            >
+              {renderInlineContent(block.content, `h-${blockIndex}`)}
+            </h4>
+          );
+        }
+
+        if (block.type === "list") {
+          return (
+            <ul key={`l-${blockIndex}`} className="space-y-1.5">
+              {block.items.map((item, itemIndex) => (
+                <li
+                  key={`li-${blockIndex}-${itemIndex}`}
+                  className="flex items-start gap-2.5"
+                >
+                  {block.ordered ? (
+                    <span className="mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-[var(--color-primary-soft)] text-[11px] font-semibold text-[var(--color-primary)]">
+                      {itemIndex + 1}
+                    </span>
+                  ) : (
+                    <span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-[var(--color-primary)]" />
+                  )}
+
+                  <span className="min-w-0 flex-1">
+                    {renderInlineContent(item, `li-${blockIndex}-${itemIndex}`)}
+                  </span>
+                </li>
+              ))}
+            </ul>
+          );
+        }
+
+        return (
+          <p key={`p-${blockIndex}`}>
+            {renderInlineContent(block.content, `p-${blockIndex}`)}
+          </p>
+        );
+      })}
+    </div>
+  );
 }
 
 export default function ChatMessage({ message, loading = false }) {
@@ -79,7 +193,6 @@ export default function ChatMessage({ message, loading = false }) {
     );
   }
 
-  // Renders the text message according to its role with subtle arrival motion.
   return (
     <Motion.div
       initial={{ opacity: 0, y: 8 }}
@@ -109,9 +222,15 @@ export default function ChatMessage({ message, loading = false }) {
               : "rounded-tl-md border border-[var(--color-border)] bg-[var(--color-surface)] text-[var(--color-text)] shadow-2xs"
           }`}
         >
-          <div className="whitespace-pre-wrap break-words">
-            {renderText(message.content, isUser)}
-          </div>
+          {isUser ? (
+            <div className="whitespace-pre-wrap break-words">
+              {message.content}
+            </div>
+          ) : (
+            <div className="break-words">
+              <AssistantMarkdown content={message.content} />
+            </div>
+          )}
         </div>
 
         {message.createdAt && (

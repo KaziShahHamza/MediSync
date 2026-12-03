@@ -1,14 +1,13 @@
-// client/src/components/medical-records/MedicalRecordUpload.jsx
+// client/src/components/medical-record/MedicalRecordUpload.jsx
 
-// Provides the medical record title and image upload controls.
-// Displays upload progress and the configured AI processing information.
+// Provides the redesigned medical record title and image upload panel.
+// Displays upload progress, AI language selector, and Light/Dark theme tokens.
 
 import { useState } from "react";
 import { Image as ImageIcon, Sparkles, Upload } from "lucide-react";
 
 import AiLanguageToggle from "../common/AiLanguageToggle";
 
-// Renders the sticky medical record upload form.
 export default function MedicalRecordUpload({
   config,
   title,
@@ -23,26 +22,27 @@ export default function MedicalRecordUpload({
 }) {
   const [aiLanguage, setAiLanguage] = useState("en");
 
-  // Uses the selected file name as the upload field preview when available.
   const fileName = file ? file.name : config.imagePlaceholder;
 
-  // Uses a consistent upload button label based on the current state.
   const buttonLabel = loading
     ? uploadStatus || "Processing..."
     : disabled
       ? `Maximum ${config.plural} reached`
       : config.uploadButton;
 
-  // Prevents all upload controls while processing or when the record limit is reached.
   const controlsDisabled = loading || disabled;
 
   return (
-    <aside className="card sticky top-24">
-      <div className="mb-6 flex items-start justify-between gap-3">
+    <aside className="sticky top-24 rounded-2xl border border-[var(--color-border)] bg-[var(--color-surface)] p-5 shadow-[var(--shadow-card)] sm:p-6">
+      <div className="mb-5 flex items-start justify-between gap-3">
         <div>
-          <h2 className="card-title">{config.uploadTitle}</h2>
+          <h2 className="text-base font-semibold text-[var(--color-heading)]">
+            {config.uploadTitle}
+          </h2>
 
-          <p className="text-sm text-slate-500">{config.uploadDescription}</p>
+          <p className="mt-1 text-xs text-[var(--color-muted)] sm:text-sm">
+            {config.uploadDescription}
+          </p>
         </div>
 
         <AiLanguageToggle
@@ -52,9 +52,11 @@ export default function MedicalRecordUpload({
         />
       </div>
 
-      <div className="space-y-5">
+      <div className="space-y-4">
         <div>
-          <label>{config.titleLabel}</label>
+          <label className="mb-1.5 block text-sm font-medium text-[var(--color-heading)]">
+            {config.titleLabel}
+          </label>
 
           <input
             type="text"
@@ -67,18 +69,25 @@ export default function MedicalRecordUpload({
         </div>
 
         <div>
-          <label>{config.imageLabel}</label>
+          <label className="mb-1.5 block text-sm font-medium text-[var(--color-heading)]">
+            {config.imageLabel}
+          </label>
 
           <label
-            className={`flex items-center gap-3 rounded-xl border border-dashed border-slate-300 px-4 py-4 transition duration-150 ${
+            className={`flex items-center gap-3 rounded-xl border-2 border-dashed border-[var(--color-border-strong)] bg-[var(--color-surface-muted)] px-4 py-4 transition duration-150 ${
               controlsDisabled
                 ? "cursor-not-allowed opacity-60"
-                : "cursor-pointer hover:border-blue-500 hover:bg-blue-50"
+                : "cursor-pointer hover:border-[var(--color-primary)] hover:bg-[var(--color-primary-soft)]"
             }`}
           >
-            <ImageIcon size={20} className="text-blue-600" />
+            <ImageIcon
+              size={20}
+              className="shrink-0 text-[var(--color-primary)]"
+            />
 
-            <span className="truncate text-sm text-slate-600">{fileName}</span>
+            <span className="truncate text-sm text-[var(--color-secondary)]">
+              {fileName}
+            </span>
 
             <input
               type="file"
@@ -91,19 +100,21 @@ export default function MedicalRecordUpload({
         </div>
 
         {loading && uploadStatus && (
-          <div className="flex items-center gap-3 rounded-xl border border-blue-100 bg-blue-50 px-4 py-3">
+          <div className="flex items-center gap-3 rounded-xl border border-[var(--color-border-accent)] bg-[var(--color-primary-soft)] px-4 py-3">
             <Sparkles
-              size={18}
-              className="shrink-0 animate-pulse text-blue-600"
+              size={17}
+              className="shrink-0 animate-pulse text-[var(--color-primary)]"
             />
 
-            <p className="text-sm text-blue-700">{uploadStatus}</p>
+            <p className="text-xs font-medium text-[var(--color-primary)] sm:text-sm">
+              {uploadStatus}
+            </p>
           </div>
         )}
 
         {disabled && !loading && (
-          <div className="rounded-xl border border-slate-200 bg-slate-50 px-4 py-3">
-            <p className="text-sm text-slate-600">
+          <div className="rounded-xl border border-[var(--color-border)] bg-[var(--color-surface-muted)] px-4 py-3">
+            <p className="text-xs text-[var(--color-secondary)] sm:text-sm">
               You have reached the maximum of {config.plural} allowed. Delete an
               existing {config.singular} to upload a new one.
             </p>
@@ -111,20 +122,22 @@ export default function MedicalRecordUpload({
         )}
 
         {formError && (
-          <p className="text-sm font-medium text-red-600">{formError}</p>
+          <p className="text-sm font-medium text-[var(--color-danger)]">
+            {formError}
+          </p>
         )}
 
         <button
           type="button"
           onClick={() => onUpload(aiLanguage)}
           disabled={controlsDisabled}
-          className="btn-primary flex w-full items-center justify-center gap-2 disabled:cursor-not-allowed disabled:opacity-60"
+          className="inline-flex w-full items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-[#2563EB] to-[#0EA5E9] px-4 py-2.5 text-sm font-semibold text-white shadow-sm transition hover:brightness-105 disabled:cursor-not-allowed disabled:opacity-60"
         >
-          <Upload size={18} />
+          <Upload size={17} />
           {buttonLabel}
         </button>
 
-        <p className="text-xs leading-relaxed text-slate-400">
+        <p className="text-xs leading-relaxed text-[var(--color-muted)]">
           {config.aiDescription}
         </p>
       </div>
