@@ -21,9 +21,20 @@ body {
   color: var(--color-text);
   font-family: "Inter", system-ui, -apple-system, sans-serif;
   line-height: 1.6;
-  transition:
-    background-color 180ms ease,
-    color 180ms ease;
+}
+
+/* Suspend per-element transitions during theme switches to avoid repaint lag. */
+.theme-switching *,
+.theme-switching *::before,
+.theme-switching *::after {
+  transition: none !important;
+}
+
+/* Smooth GPU-composited crossfade for light/dark View Transitions. */
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation-duration: 220ms;
+  animation-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 ::selection {

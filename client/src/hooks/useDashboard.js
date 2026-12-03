@@ -176,13 +176,16 @@ export default function useDashboard() {
     }
   }, []);
 
-  // Derive the greeting from the current local hour.
+  // Derive the 4-part greeting (Morning 5-11, Afternoon 12-16, Evening 17-21, Night 22-4).
+  const hour = time.getHours();
   const greeting =
-    time.getHours() < 12
+    hour >= 5 && hour < 12
       ? "Morning"
-      : time.getHours() < 18
+      : hour >= 12 && hour < 17
         ? "Afternoon"
-        : "Evening";
+        : hour >= 17 && hour < 22
+          ? "Evening"
+          : "Night";
 
   return {
     data,

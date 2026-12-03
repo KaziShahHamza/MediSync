@@ -1,82 +1,154 @@
 // client/src/components/dashboard/DashboardHeader.jsx
 
-// Renders a compact dashboard greeting header with live time, ordinal date, and PDF export.
-// Shows 3 aligned pills on desktop and a compact 2-item bar on mobile for clean spacing.
+// Renders a compact, dynamic time-of-day hero greeting card with live clock, date, and daily tip.
+// Adapts ambient gradients, icons, and subtle motion across Morning, Afternoon, Evening, and Night.
 
-import { Calendar, Clock, Download } from "lucide-react";
+import { m as Motion } from "motion/react";
+import {
+  Calendar,
+  MoonStar,
+  Sparkles,
+  Sun,
+  Sunrise,
+  Sunset,
+} from "lucide-react";
 
+import { getDailyHealthTip } from "../../data/dashboard/dailyHealthTips";
 import { formatOrdinalDate, formatTime12h } from "../../utils/formatDateTime";
 
-export default function DashboardHeader({
-  user,
-  greeting,
-  time,
-  pdfLoading,
-  onExportPDF,
-}) {
+const PERIOD_THEMES = {
+  Morning: {
+    icon: Sunrise,
+    label: "Morning Check-in",
+    gradient:
+      "from-amber-400/18 via-sky-400/12 to-blue-600/10 dark:from-amber-500/18 dark:via-sky-500/12 dark:to-blue-700/15",
+    orb: "bg-amber-400/22 dark:bg-amber-400/15",
+    iconBadge: "from-amber-500 to-orange-400 text-white shadow-amber-500/20",
+    pill: "border-amber-500/25 bg-amber-500/10 text-amber-700 dark:text-amber-300",
+  },
+  Afternoon: {
+    icon: Sun,
+    label: "Afternoon Pulse",
+    gradient:
+      "from-sky-400/20 via-blue-500/12 to-cyan-400/10 dark:from-sky-500/18 dark:via-blue-600/14 dark:to-cyan-500/10",
+    orb: "bg-sky-400/22 dark:bg-sky-400/15",
+    iconBadge: "from-[#2563EB] to-[#38BDF8] text-white shadow-blue-500/25",
+    pill: "border-sky-500/25 bg-sky-500/10 text-sky-700 dark:text-sky-300",
+  },
+  Evening: {
+    icon: Sunset,
+    label: "Evening Wind-Down",
+    gradient:
+      "from-rose-400/16 via-indigo-400/12 to-blue-600/10 dark:from-rose-500/18 dark:via-indigo-500/15 dark:to-blue-800/15",
+    orb: "bg-rose-400/20 dark:bg-rose-500/15",
+    iconBadge: "from-[#F43F5E] to-[#FB7185] text-white shadow-rose-500/20",
+    pill: "border-rose-500/25 bg-rose-500/10 text-rose-700 dark:text-rose-300",
+  },
+  Night: {
+    icon: MoonStar,
+    label: "Peaceful Night",
+    gradient:
+      "from-indigo-500/18 via-blue-600/12 to-slate-500/10 dark:from-indigo-500/22 dark:via-blue-600/15 dark:to-slate-900/20",
+    orb: "bg-indigo-500/20 dark:bg-indigo-400/18",
+    iconBadge: "from-indigo-600 to-[#2563EB] text-white shadow-indigo-500/25",
+    pill: "border-indigo-500/25 bg-indigo-500/10 text-indigo-700 dark:text-indigo-300",
+  },
+};
+
+export default function DashboardHeader({ user, greeting, time }) {
+  const theme = PERIOD_THEMES[greeting] || PERIOD_THEMES.Morning;
+  const PeriodIcon = theme.icon;
+
   const formattedTime = formatTime12h(time);
-  const formattedDateShort = formatOrdinalDate(time, { short: true });
+  const [timeDigits, timeMeridiem = ""] = formattedTime.split(" ");
+  const formattedDateFull = formatOrdinalDate(time, { short: false });
+  const dailyTip = getDailyHealthTip(time);
 
-  // Render a compact dashboard greeting bar and aligned controls.
   return (
-    <section className="rounded-2xl border border-[var(--color-border)] bg-[var(--color-surface)] p-4 shadow-[var(--shadow-card)] sm:px-6 sm:py-5">
-      <div className="flex flex-col justify-between gap-4 lg:flex-row lg:items-center">
-        <div className="space-y-1">
-          <h1 className="text-xl font-bold tracking-tight text-[var(--color-heading)] sm:text-2xl">
-            Good {greeting}
-            {user?.name ? `, ${user.name}` : ""}
-          </h1>
+    <section className="group relative overflow-hidden rounded-3xl border border-[var(--color-border)] bg-[var(--color-surface)] p-4 shadow-[var(--shadow-card-hover)] transition-colors duration-200 hover:border-[var(--color-border-accent)] sm:px-6 sm:py-5">
+      {/* Dynamic time-of-day ambient gradient and gently breathing accent orb. */}
+      <div
+        aria-hidden="true"
+        className={`pointer-events-none absolute inset-0 bg-gradient-to-br ${theme.gradient}`}
+      />
+      <Motion.div
+        aria-hidden="true"
+        animate={{ scale: [1, 1.1, 1], opacity: [0.55, 0.85, 0.55] }}
+        transition={{ duration: 7, repeat: Infinity, ease: "easeInOut" }}
+        className={`pointer-events-none absolute -top-14 -right-10 h-48 w-48 rounded-full blur-3xl ${theme.orb}`}
+      />
+      <PeriodIcon
+        aria-hidden="true"
+        size={132}
+        strokeWidth={1.25}
+        className="pointer-events-none absolute -right-5 -bottom-7 text-[var(--color-heading)] opacity-[0.045] transition-transform duration-500 group-hover:scale-105 group-hover:-rotate-6 dark:opacity-[0.06]"
+      />
 
-          <p className="truncate text-xs text-[var(--color-muted)] sm:text-sm">
-            Vitals, AI insights, and medical records in one place.
-          </p>
+      <div className="relative flex flex-col justify-between gap-4 lg:flex-row lg:items-center lg:gap-6">
+        {/* Left: Period badge, full-wrap greeting, and compact rotating Today's Tip. */}
+        <div className="min-w-0 flex-1 space-y-2.5">
+          <div className="flex items-start gap-3 sm:items-center">
+            <Motion.div
+              whileHover={{ rotate: 8, scale: 1.06 }}
+              transition={{ duration: 0.2 }}
+              className={`flex h-10 w-10 shrink-0 items-center justify-center rounded-2xl bg-gradient-to-br shadow-md sm:h-11 sm:w-11 ${theme.iconBadge}`}
+            >
+              <PeriodIcon size={20} strokeWidth={2} />
+            </Motion.div>
+
+            <div className="min-w-0 flex-1">
+              <span
+                className={`inline-flex items-center gap-1 rounded-full border px-2 py-0.5 text-[11px] font-semibold tracking-wide ${theme.pill}`}
+              >
+                <Sparkles size={10} />
+                <span>{theme.label}</span>
+              </span>
+
+              <h1 className="mt-1 break-words text-xl font-bold leading-snug tracking-tight text-[var(--color-heading)] sm:text-2xl">
+                Good {greeting}
+                {user?.name ? `, ${user.name}` : ""}
+              </h1>
+            </div>
+          </div>
+
+          {/* Universal daily good-habit tip (rotates each calendar day). */}
+          <div className="inline-flex max-w-xl items-center gap-2 rounded-xl border border-white/60 bg-white/45 px-3 py-1.5 shadow-[inset_0_1px_0_rgba(255,255,255,0.6),0_4px_14px_rgba(15,23,42,0.06)] backdrop-blur-md backdrop-saturate-150 transition-colors duration-150 hover:border-[var(--color-border-accent)] dark:border-white/12 dark:bg-slate-900/45 dark:shadow-[inset_0_1px_0_rgba(255,255,255,0.08),0_4px_14px_rgba(2,6,23,0.28)]">
+            <span
+              aria-hidden="true"
+              className="flex h-5 w-5 shrink-0 items-center justify-center rounded-md bg-white/65 text-xs text-[var(--color-heading)] dark:bg-white/10"
+            >
+              {dailyTip.symbol}
+            </span>
+
+            <p className="min-w-0 text-xs leading-snug text-[var(--color-secondary)] sm:text-[13px]">
+              <span className="font-semibold text-[var(--color-heading)]">
+                Today&apos;s Tip:{" "}
+              </span>
+              <span>{dailyTip.text}</span>
+            </p>
+          </div>
         </div>
 
-        {/* Desktop: 3 aligned pills (Time, Date, Export Report). */}
-        <div className="hidden items-center gap-2.5 sm:flex">
-          <div className="inline-flex h-10 items-center gap-2 rounded-xl border border-[var(--color-border)] bg-[var(--color-surface-muted)] px-3.5 text-sm font-bold tabular-nums text-[var(--color-heading)]">
-            <Clock size={15} className="text-[var(--color-primary)]" />
-            <span>{formattedTime}</span>
-          </div>
-
-          <div className="inline-flex h-10 items-center gap-2 rounded-xl border border-[var(--color-border)] bg-[var(--color-surface-muted)] px-3.5 text-sm font-medium text-[var(--color-secondary)]">
-            <Calendar size={15} className="text-[var(--color-primary)]" />
-            <span>{formattedDateShort}</span>
-          </div>
-
-          <button
-            type="button"
-            onClick={onExportPDF}
-            disabled={pdfLoading}
-            className="inline-flex h-10 items-center gap-2 rounded-xl border border-[var(--color-border)] bg-[var(--color-surface-muted)] px-4 text-sm font-semibold text-[var(--color-heading)] transition hover:border-[var(--color-primary)] hover:bg-[var(--color-primary-soft)] hover:text-[var(--color-primary)] disabled:cursor-not-allowed disabled:opacity-50"
-          >
-            <Download size={15} className="text-[var(--color-primary)]" />
-            <span>{pdfLoading ? "Generating..." : "Export Report"}</span>
-          </button>
-        </div>
-
-        {/* Mobile: single-line combined time/date pill + Export Report button. */}
-        <div className="flex flex-nowrap items-center justify-between gap-2 sm:hidden">
-          <div className="inline-flex h-9 min-w-0 items-center gap-1.5 whitespace-nowrap rounded-xl border border-[var(--color-border)] bg-[var(--color-surface-muted)] px-2.5 text-[11px]">
-            <Clock size={13} className="shrink-0 text-[var(--color-primary)]" />
-            <span className="font-bold tabular-nums text-[var(--color-heading)]">
-              {formattedTime}
+        {/* Right: Prominent frosted-glass live clock & date display. */}
+        <div className="self-start rounded-2xl border border-white/60 bg-white/45 px-5 py-3 shadow-[inset_0_1px_0_rgba(255,255,255,0.6),0_6px_20px_rgba(15,23,42,0.07)] backdrop-blur-md backdrop-saturate-150 transition-colors duration-150 hover:border-[var(--color-border-accent)] dark:border-white/12 dark:bg-slate-900/45 dark:shadow-[inset_0_1px_0_rgba(255,255,255,0.08),0_6px_20px_rgba(2,6,23,0.3)] lg:self-auto lg:text-right">
+          <div className="flex items-baseline gap-2 lg:justify-end">
+            <span className="text-3xl font-bold tracking-tight tabular-nums text-[var(--color-heading)] sm:text-4xl">
+              {timeDigits}
             </span>
-            <span className="text-[var(--color-border-strong)]">·</span>
-            <span className="truncate font-medium text-[var(--color-muted)]">
-              {formattedDateShort}
-            </span>
+            {timeMeridiem && (
+              <span className="text-sm font-bold tracking-wider uppercase text-[var(--color-primary)] sm:text-base">
+                {timeMeridiem}
+              </span>
+            )}
           </div>
 
-          <button
-            type="button"
-            onClick={onExportPDF}
-            disabled={pdfLoading}
-            className="inline-flex h-9 shrink-0 items-center gap-1.5 whitespace-nowrap rounded-xl border border-[var(--color-border)] bg-[var(--color-surface-muted)] px-3 text-[11px] font-semibold text-[var(--color-heading)] transition hover:border-[var(--color-primary)] hover:bg-[var(--color-primary-soft)] hover:text-[var(--color-primary)] disabled:cursor-not-allowed disabled:opacity-50"
-          >
-            <Download size={13} className="text-[var(--color-primary)]" />
-            <span>{pdfLoading ? "Generating..." : "Export Report"}</span>
-          </button>
+          <div className="mt-1 flex items-center gap-1.5 text-xs font-medium text-[var(--color-muted)] sm:text-sm lg:justify-end">
+            <Calendar
+              size={14}
+              className="shrink-0 text-[var(--color-primary)]"
+            />
+            <span className="whitespace-nowrap">{formattedDateFull}</span>
+          </div>
         </div>
       </div>
     </section>
