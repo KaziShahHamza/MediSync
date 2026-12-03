@@ -4,9 +4,9 @@
 // Provides an accessible fallback when no image is available.
 
 import { useState } from "react";
-import { Expand, ImageOff, X } from "lucide-react";
+import { Expand, ImageOff } from "lucide-react";
 
-import { AnimatedModal } from "../motion/MotionPrimitives";
+import ImageLightboxModal from "../common/ImageLightboxModal";
 
 export default function MedicineImageViewer({ imageUrl, medicineName }) {
   const [lightboxOpen, setLightboxOpen] = useState(false);
@@ -50,28 +50,13 @@ export default function MedicineImageViewer({ imageUrl, medicineName }) {
         </span>
       </button>
 
-      {/* Full-size image lightbox modal. */}
-      <AnimatedModal
+      {/* Full-size frosted image lightbox with zoom and drag-to-pan. */}
+      <ImageLightboxModal
         open={lightboxOpen}
-        onBackdropClick={() => setLightboxOpen(false)}
-        ariaLabel={`${medicineName || "Medicine"} full-size image`}
-        panelClassName="relative max-h-[92vh] max-w-5xl overflow-hidden rounded-2xl border border-[var(--color-border)] bg-[var(--color-surface)] p-3 shadow-2xl"
-      >
-        <button
-          type="button"
-          onClick={() => setLightboxOpen(false)}
-          className="absolute top-3 right-3 z-10 rounded-xl border border-[var(--color-border)] bg-[var(--color-surface)]/90 p-2 text-[var(--color-heading)] shadow-md backdrop-blur-xs transition hover:bg-[var(--color-surface-muted)]"
-          aria-label="Close full-size image"
-        >
-          <X size={18} />
-        </button>
-
-        <img
-          src={imageUrl}
-          alt={medicineName || "Medicine"}
-          className="max-h-[85vh] w-auto max-w-full rounded-xl object-contain"
-        />
-      </AnimatedModal>
+        imageUrl={imageUrl}
+        title={medicineName || "Medicine"}
+        onClose={() => setLightboxOpen(false)}
+      />
     </>
   );
 }

@@ -12,7 +12,9 @@ import { FadeInSection, PageTransition } from "../components/motion/MotionPrimit
 import DashboardHeader from "../components/dashboard/DashboardHeader";
 import DashboardSummary from "../components/dashboard/DashboardSummary";
 import DashboardHealthOverview from "../components/dashboard/DashboardHealthOverview";
+import DashboardCareOverview from "../components/dashboard/DashboardCareOverview";
 import DashboardRecords from "../components/dashboard/DashboardRecords";
+import DashboardExports from "../components/dashboard/DashboardExports";
 import DashboardNearbyServices from "../components/dashboard/DashboardNearbyServices";
 import DashboardQuickActions from "../components/dashboard/DashboardQuickActions";
 
@@ -55,14 +57,8 @@ export default function Dashboard() {
 
   return (
     <PageTransition className="container py-5 sm:py-6 space-y-7">
-      {/* Dashboard greeting and export controls. */}
-      <DashboardHeader
-        user={user}
-        greeting={greeting}
-        time={time}
-        pdfLoading={pdfLoading}
-        onExportPDF={handleExportPDF}
-      />
+      {/* Compact dynamic time-of-day greeting hero. */}
+      <DashboardHeader user={user} greeting={greeting} time={time} />
 
       {/* AI and lifestyle summary section. */}
       <section>
@@ -82,9 +78,28 @@ export default function Dashboard() {
         <DashboardHealthOverview health={data.health} />
       </FadeInSection>
 
-      {/* Record counts and recent health records. */}
+      {/* Read-only active medicines and saved doctors overview. */}
       <FadeInSection>
-        <DashboardRecords summary={data.summary} />
+        <DashboardCareOverview
+          activeMedicines={data.activeMedicines}
+          doctors={data.doctors}
+        />
+      </FadeInSection>
+
+      {/* Interactive read-only prescriptions and lab reports overview. */}
+      <FadeInSection>
+        <DashboardRecords
+          prescriptions={data.prescriptions}
+          reports={data.reports}
+        />
+      </FadeInSection>
+
+      {/* Dedicated PDF export card for Health Report and Emergency Card. */}
+      <FadeInSection>
+        <DashboardExports
+          pdfLoading={pdfLoading}
+          onExportPDF={handleExportPDF}
+        />
       </FadeInSection>
 
       {/* Quick access to nearby healthcare services through Google Maps. */}

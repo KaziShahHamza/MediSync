@@ -42,7 +42,7 @@ export default function ConfirmDeleteModal({
         }
       }}
       ariaLabelledBy="confirm-delete-title"
-      panelClassName="w-full max-w-md overflow-hidden rounded-2xl border border-[var(--color-border)] bg-[var(--color-surface)] shadow-2xl"
+      panelClassName="glass-modal-panel w-full max-w-md overflow-hidden rounded-2xl border shadow-2xl"
     >
       <div className="p-6">
         <div className="flex items-start justify-between gap-4">

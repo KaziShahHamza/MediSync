@@ -13,6 +13,7 @@ import {
   X,
 } from "lucide-react";
 
+import ImageLightboxModal from "../common/ImageLightboxModal";
 import { AnimatedModal } from "../motion/MotionPrimitives";
 
 // Renders inline **bold** segments safely without dangerouslySetInnerHTML.
@@ -136,12 +137,12 @@ export default function MedicalRecordModal({ record, onClose, config }) {
         open={Boolean(record)}
         onBackdropClick={onClose}
         ariaLabelledBy="medical-record-modal-title"
-        panelClassName="flex max-h-[92vh] w-full max-w-6xl flex-col overflow-hidden rounded-2xl border border-[var(--color-border)] bg-[var(--color-surface)] shadow-2xl"
+        panelClassName="glass-modal-panel flex max-h-[92vh] w-full max-w-6xl flex-col overflow-hidden rounded-2xl border shadow-2xl"
       >
         {record && (
           <>
             {/* Modal header with document badge, title, date, and close button. */}
-            <div className="flex shrink-0 items-center justify-between gap-4 border-b border-[var(--color-border)] bg-[var(--color-surface)] px-5 py-4 sm:px-6">
+            <div className="flex shrink-0 items-center justify-between gap-4 border-b border-[var(--color-border)] bg-transparent px-5 py-4 sm:px-6">
               <div className="flex min-w-0 items-center gap-3">
                 <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-gradient-to-br from-[#2563EB] to-[#38BDF8] text-white shadow-xs">
                   <FileText size={18} />
@@ -245,32 +246,13 @@ export default function MedicalRecordModal({ record, onClose, config }) {
         )}
       </AnimatedModal>
 
-      {/* Full-size image lightbox modal. */}
-      <AnimatedModal
+      {/* Full-size frosted image lightbox with zoom and drag-to-pan. */}
+      <ImageLightboxModal
         open={Boolean(record) && lightboxOpen}
-        onBackdropClick={() => setLightboxOpen(false)}
-        ariaLabel={
-          record ? `${record.title} full-size image` : "Full-size image"
-        }
-        panelClassName="relative max-h-[92vh] max-w-5xl overflow-hidden rounded-2xl border border-[var(--color-border)] bg-[var(--color-surface)] p-3 shadow-2xl"
-      >
-        <button
-          type="button"
-          onClick={() => setLightboxOpen(false)}
-          className="absolute top-3 right-3 z-10 rounded-xl border border-[var(--color-border)] bg-[var(--color-surface)]/90 p-2 text-[var(--color-heading)] shadow-md backdrop-blur-xs transition hover:bg-[var(--color-surface-muted)]"
-          aria-label="Close full-size image"
-        >
-          <X size={18} />
-        </button>
-
-        {record && (
-          <img
-            src={record.imageUrl}
-            alt={record.title}
-            className="max-h-[85vh] w-auto max-w-full rounded-xl object-contain"
-          />
-        )}
-      </AnimatedModal>
+        imageUrl={record?.imageUrl}
+        title={record?.title}
+        onClose={() => setLightboxOpen(false)}
+      />
     </>
   );
 }

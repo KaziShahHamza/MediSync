@@ -14,7 +14,12 @@ import {
 
 import MedicineImageModalContent from "./MedicineImageModalContent";
 
-export default function MedicineImageModal({ medicine, onClose }) {
+export default function MedicineImageModal({
+  medicine,
+  onClose,
+  onEdit,
+  onDelete,
+}) {
   const [zoomState, setZoomState] = useState({
     medicineId: null,
     value: 1,
@@ -96,6 +101,8 @@ export default function MedicineImageModal({ medicine, onClose }) {
       isActive={isActive}
       zoom={zoom}
       onClose={onClose}
+      onEdit={onEdit}
+      onDelete={onDelete}
       onZoomIn={handleZoomIn}
       onZoomOut={handleZoomOut}
       onOverlayClick={handleOverlayClick}

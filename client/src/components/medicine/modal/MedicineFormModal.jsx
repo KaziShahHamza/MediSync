@@ -38,7 +38,7 @@ export default function MedicineFormModal({
       open={editing}
       onBackdropClick={onClose}
       ariaLabel={medicine ? "Edit medicine" : "Add medicine"}
-      panelClassName="flex max-h-[92vh] w-full max-w-3xl flex-col overflow-hidden rounded-2xl border border-[var(--color-border)] bg-[var(--color-surface)] shadow-2xl"
+      panelClassName="glass-modal-panel flex max-h-[92vh] w-full max-w-3xl flex-col overflow-hidden rounded-2xl border shadow-2xl"
     >
       {/* The key creates a fresh form state for each medicine. */}
       <MedicineForm

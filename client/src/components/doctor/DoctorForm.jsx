@@ -55,9 +55,9 @@ export default function DoctorForm({
       open={open}
       onBackdropClick={onClose}
       ariaLabelledBy="doctor-form-title"
-      panelClassName="flex max-h-[92vh] w-full max-w-5xl flex-col overflow-hidden rounded-2xl border border-[var(--color-border)] bg-[var(--color-surface)] shadow-2xl"
+      panelClassName="glass-modal-panel flex max-h-[92vh] w-full max-w-5xl flex-col overflow-hidden rounded-2xl border shadow-2xl"
     >
-      <div className="flex shrink-0 items-start justify-between gap-4 border-b border-[var(--color-border)] bg-[var(--color-surface)] px-5 py-4 sm:px-6">
+      <div className="flex shrink-0 items-start justify-between gap-4 border-b border-[var(--color-border)] bg-transparent px-5 py-4 sm:px-6">
         <div className="flex items-center gap-3">
           <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-gradient-to-br from-[#2563EB] to-[#38BDF8] text-white shadow-xs">
             <Stethoscope size={18} />
@@ -185,7 +185,7 @@ export default function DoctorForm({
         </form>
       </div>
 
-      <div className="flex shrink-0 items-center justify-between gap-3 border-t border-[var(--color-border)] bg-[var(--color-surface)] px-5 py-4 sm:px-6">
+      <div className="flex shrink-0 items-center justify-between gap-3 border-t border-[var(--color-border)] bg-transparent px-5 py-4 sm:px-6">
         <div className="min-w-0 flex-1">
           {formError && (
             <p className="text-sm font-medium text-[var(--color-danger)]">

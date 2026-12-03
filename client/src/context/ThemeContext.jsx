@@ -12,6 +12,7 @@ import {
   useMemo,
   useState,
 } from "react";
+import { flushSync } from "react-dom";
 
 const THEME_STORAGE_KEY = "medisync-theme";
 
@@ -31,6 +32,41 @@ function getInitialTheme() {
   }
 }
 
+// Applies the theme update cleanly using a GPU View Transition when supported.
+// Temporarily suspends per-element CSS transitions so all surfaces switch in sync.
+function applyThemeTransition(nextTheme, updateState) {
+  if (typeof document === "undefined") {
+    updateState(nextTheme);
+    return;
+  }
+
+  const root = document.documentElement;
+  const prefersReducedMotion =
+    window.matchMedia?.("(prefers-reduced-motion: reduce)")?.matches ?? false;
+
+  const commitTheme = () => {
+    root.dataset.theme = nextTheme;
+    flushSync(() => {
+      updateState(nextTheme);
+    });
+  };
+
+  root.classList.add("theme-switching");
+
+  if (!prefersReducedMotion && typeof document.startViewTransition === "function") {
+    const transition = document.startViewTransition(commitTheme);
+    transition.finished.finally(() => {
+      root.classList.remove("theme-switching");
+    });
+    return;
+  }
+
+  commitTheme();
+  window.requestAnimationFrame(() => {
+    root.classList.remove("theme-switching");
+  });
+}
+
 export function ThemeProvider({ children }) {
   const [theme, setThemeState] = useState(getInitialTheme);
 
@@ -47,12 +83,14 @@ export function ThemeProvider({ children }) {
   }, [theme]);
 
   const setTheme = useCallback((nextTheme) => {
-    setThemeState(nextTheme === "dark" ? "dark" : "light");
+    const normalized = nextTheme === "dark" ? "dark" : "light";
+    applyThemeTransition(normalized, setThemeState);
   }, []);
 
   const toggleTheme = useCallback(() => {
-    setThemeState((current) => (current === "dark" ? "light" : "dark"));
-  }, []);
+    const nextTheme = theme === "dark" ? "light" : "dark";
+    applyThemeTransition(nextTheme, setThemeState);
+  }, [theme]);
 
   const value = useMemo(
     () => ({

@@ -237,6 +237,7 @@ export default function Doctors() {
           doctor={selectedDoctor}
           onClose={() => setSelectedDoctor(null)}
           onEdit={handleEditDoctor}
+          onDelete={(id) => setDeleteTargetId(id)}
         />
 
         <ConfirmDeleteModal

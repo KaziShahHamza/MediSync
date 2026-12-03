@@ -19,22 +19,53 @@
 }
 
 .mobile-drawer-backdrop {
-  @apply fixed inset-0 z-50 backdrop-blur-[2px];
+  @apply fixed inset-0 z-50;
 
-  background-color: var(--color-overlay);
+  background-color: rgba(15, 23, 42, 0.25);
+}
+
+[data-theme="dark"] .mobile-drawer-backdrop {
+  background-color: rgba(2, 6, 23, 0.35);
 }
 
 .mobile-drawer-panel {
   @apply fixed inset-y-0 right-0 z-50 flex w-full max-w-[310px] flex-col border-l shadow-2xl;
 
-  background-color: var(--color-surface);
-  border-color: var(--color-border);
+  background-color: rgba(255, 255, 255, 0.58);
+  border-color: rgba(255, 255, 255, 0.55);
+  -webkit-backdrop-filter: blur(16px) saturate(180%);
+  backdrop-filter: blur(16px) saturate(180%);
+}
+
+[data-theme="dark"] .mobile-drawer-panel {
+  background-color: rgba(15, 23, 42, 0.56);
+  border-color: rgba(148, 163, 184, 0.22);
 }
 
 .mobile-drawer-section-label {
-  @apply px-3 pt-4 pb-1.5 text-[11px] font-semibold uppercase tracking-wider;
+  @apply px-2 pt-4 pb-1.5 text-[11px] font-semibold uppercase tracking-wider;
 
   color: var(--color-muted);
+}
+
+.mobile-drawer-group {
+  @apply rounded-2xl border p-1.5;
+
+  background-color: rgba(255, 255, 255, 0.28);
+  border-color: rgba(148, 163, 184, 0.28);
+}
+
+[data-theme="dark"] .mobile-drawer-group {
+  background-color: rgba(30, 41, 59, 0.28);
+  border-color: rgba(148, 163, 184, 0.18);
+}
+
+.mobile-drawer-group-urgent {
+  border-color: rgba(244, 63, 94, 0.28);
+}
+
+[data-theme="dark"] .mobile-drawer-group-urgent {
+  border-color: rgba(244, 63, 94, 0.35);
 }
 
 .navbar-mobile-list {
@@ -56,15 +87,18 @@
 
 /* Fixed mobile bottom navigation bar for authenticated sessions */
 .mobile-bottom-nav {
-  @apply fixed inset-x-0 bottom-0 z-40 border-t backdrop-blur-md;
+  @apply fixed inset-x-0 bottom-0 z-40 border-t;
 
-  background-color: rgba(255, 255, 255, 0.94);
-  border-color: var(--color-border);
+  background-color: rgba(255, 255, 255, 0.64);
+  border-color: rgba(255, 255, 255, 0.55);
   padding-bottom: env(safe-area-inset-bottom, 0px);
+  -webkit-backdrop-filter: blur(12px) saturate(180%);
+  backdrop-filter: blur(12px) saturate(180%);
 }
 
 [data-theme="dark"] .mobile-bottom-nav {
-  background-color: rgba(15, 23, 42, 0.94);
+  background-color: rgba(15, 23, 42, 0.64);
+  border-color: rgba(148, 163, 184, 0.22);
 }
 
 .mobile-bottom-nav-grid {
