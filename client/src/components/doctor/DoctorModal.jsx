@@ -1,7 +1,7 @@
 // client/src/components/doctor/DoctorModal.jsx
 
-// Displays complete doctor information in a modal.
-// Reuses stable section, DoctorInfo, and DoctorChamber components for doctor details.
+// Displays complete doctor information in an animated, dark-mode-aware modal.
+// Reuses DoctorInfo and DoctorChamber components for structured details.
 
 import {
   BadgeCheck,
@@ -9,9 +9,11 @@ import {
   CalendarDays,
   GraduationCap,
   Pencil,
+  Stethoscope,
   X,
 } from "lucide-react";
 
+import { AnimatedModal } from "../motion/MotionPrimitives";
 import DoctorChamber from "./chamber/DoctorChamber";
 import DoctorInfo from "./DoctorInfo";
 
@@ -19,9 +21,8 @@ import DoctorInfo from "./DoctorInfo";
 function Section({ title, children }) {
   return (
     <section>
-      {" "}
-      <h3 className="mb-3 text-sm font-semibold uppercase tracking-wide text-slate-500">
-        {title}{" "}
+      <h3 className="mb-3 text-xs font-semibold uppercase tracking-wider text-[var(--color-muted)]">
+        {title}
       </h3>
       {children}
     </section>
@@ -29,22 +30,15 @@ function Section({ title, children }) {
 }
 
 export default function DoctorModal({ doctor, onClose, onEdit }) {
-  // Do not render the modal when no doctor is selected.
-  if (!doctor) {
-    return null;
-  }
+  const degrees = doctor?.degrees || [];
+  const specialities = doctor?.specialities || [];
+  const chambers = doctor?.chambers || [];
 
-  // Normalize optional doctor collections before rendering.
-  const degrees = doctor.degrees || [];
-  const specialities = doctor.specialities || [];
-  const chambers = doctor.chambers || [];
-
-  // Check whether professional information has anything to display.
   const hasProfessionalInfo =
     degrees.length > 0 ||
-    Boolean(doctor.bmdcRegNo) ||
-    Boolean(doctor.primaryHospital) ||
-    Boolean(doctor.lastVisit);
+    Boolean(doctor?.bmdcRegNo) ||
+    Boolean(doctor?.primaryHospital) ||
+    Boolean(doctor?.lastVisit);
 
   // Close the details modal before opening the edit form.
   function handleEdit() {
@@ -52,129 +46,134 @@ export default function DoctorModal({ doctor, onClose, onEdit }) {
     onEdit(doctor);
   }
 
-  // Render the selected doctor's complete details modal.
   return (
-    <div
-      className="fixed inset-0 z-50 flex items-center justify-center bg-slate-900/50 p-4"
-      onMouseDown={onClose}
+    <AnimatedModal
+      open={Boolean(doctor)}
+      onBackdropClick={onClose}
+      ariaLabelledBy="doctor-modal-title"
+      panelClassName="flex max-h-[90vh] w-full max-w-3xl flex-col overflow-hidden rounded-2xl border border-[var(--color-border)] bg-[var(--color-surface)] shadow-2xl"
     >
-      <div
-        role="dialog"
-        aria-modal="true"
-        aria-labelledby="doctor-modal-title"
-        className="max-h-[90vh] w-full max-w-3xl overflow-y-auto rounded-2xl bg-white shadow-xl"
-        onMouseDown={(event) => event.stopPropagation()}
-      >
-        {" "}
-        <div className="sticky top-0 z-10 flex items-start justify-between gap-4 border-b border-slate-200 bg-white px-5 py-4 sm:px-6">
-          {" "}
-          <div className="min-w-0">
-            {" "}
-            <h2
-              id="doctor-modal-title"
-              className="text-xl font-semibold text-slate-900"
-            >
-              {doctor.name}{" "}
-            </h2>
-            {doctor.designation && (
-              <p className="mt-1 text-sm text-slate-500">
-                {doctor.designation}
-              </p>
-            )}
-            {specialities.length > 0 && (
-              <div className="mt-3 flex flex-wrap gap-2">
-                {specialities.map((speciality) => (
-                  <span
-                    key={speciality}
-                    className="rounded-full bg-blue-50 px-2.5 py-1 text-xs font-medium text-blue-700"
-                  >
-                    {speciality}
-                  </span>
-                ))}
+      {doctor && (
+        <>
+          <div className="flex shrink-0 items-start justify-between gap-4 border-b border-[var(--color-border)] bg-[var(--color-surface)] px-5 py-4 sm:px-6">
+            <div className="flex min-w-0 items-start gap-3">
+              <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-gradient-to-br from-[#2563EB] to-[#38BDF8] text-white shadow-xs">
+                <Stethoscope size={18} />
               </div>
+
+              <div className="min-w-0">
+                <h2
+                  id="doctor-modal-title"
+                  className="text-xl font-semibold text-[var(--color-heading)]"
+                >
+                  {doctor.name}
+                </h2>
+
+                {doctor.designation && (
+                  <p className="mt-0.5 text-sm text-[var(--color-muted)]">
+                    {doctor.designation}
+                  </p>
+                )}
+
+                {specialities.length > 0 && (
+                  <div className="mt-3 flex flex-wrap gap-2">
+                    {specialities.map((speciality) => (
+                      <span
+                        key={speciality}
+                        className="rounded-full bg-[var(--color-primary-soft)] px-2.5 py-0.5 text-xs font-medium text-[var(--color-primary)]"
+                      >
+                        {speciality}
+                      </span>
+                    ))}
+                  </div>
+                )}
+              </div>
+            </div>
+
+            <button
+              type="button"
+              onClick={onClose}
+              className="shrink-0 rounded-lg p-2 text-[var(--color-muted)] transition hover:bg-[var(--color-surface-muted)] hover:text-[var(--color-heading)]"
+              aria-label="Close doctor details"
+            >
+              <X size={20} />
+            </button>
+          </div>
+
+          <div className="min-h-0 flex-1 space-y-7 overflow-y-auto p-5 sm:p-6">
+            {hasProfessionalInfo && (
+              <Section title="Professional Information">
+                <div className="grid gap-3 sm:grid-cols-2">
+                  {doctor.bmdcRegNo && (
+                    <DoctorInfo
+                      icon={<BadgeCheck size={18} />}
+                      label="BMDC Registration"
+                      value={doctor.bmdcRegNo}
+                    />
+                  )}
+
+                  {degrees.length > 0 && (
+                    <DoctorInfo
+                      icon={<GraduationCap size={18} />}
+                      label="Degrees"
+                      value={degrees.join(", ")}
+                    />
+                  )}
+
+                  {doctor.primaryHospital && (
+                    <DoctorInfo
+                      icon={<Building2 size={18} />}
+                      label="Primary Hospital"
+                      value={doctor.primaryHospital}
+                    />
+                  )}
+
+                  {doctor.lastVisit && (
+                    <DoctorInfo
+                      icon={<CalendarDays size={18} />}
+                      label="Last Visit"
+                      value={String(doctor.lastVisit)}
+                    />
+                  )}
+                </div>
+              </Section>
+            )}
+
+            {chambers.length > 0 && (
+              <Section title="Chambers">
+                <div className="space-y-3">
+                  {chambers.map((chamber, index) => (
+                    <DoctorChamber
+                      key={`${doctor._id}-modal-chamber-${index}`}
+                      chamber={chamber}
+                      index={index}
+                    />
+                  ))}
+                </div>
+              </Section>
             )}
           </div>
-          <button
-            type="button"
-            onClick={onClose}
-            className="shrink-0 rounded-lg p-2 text-slate-400 transition hover:bg-slate-100 hover:text-slate-700"
-            aria-label="Close doctor details"
-          >
-            <X size={20} />
-          </button>
-        </div>
-        <div className="space-y-7 p-5 sm:p-6">
-          {hasProfessionalInfo && (
-            <Section title="Professional Information">
-              <div className="grid gap-3 sm:grid-cols-2">
-                {doctor.bmdcRegNo && (
-                  <DoctorInfo
-                    icon={<BadgeCheck size={18} />}
-                    label="BMDC Registration"
-                    value={doctor.bmdcRegNo}
-                  />
-                )}
 
-                {degrees.length > 0 && (
-                  <DoctorInfo
-                    icon={<GraduationCap size={18} />}
-                    label="Degrees"
-                    value={degrees.join(", ")}
-                  />
-                )}
+          <div className="flex shrink-0 justify-end gap-3 border-t border-[var(--color-border)] bg-[var(--color-surface)] px-5 py-4 sm:px-6">
+            <button
+              type="button"
+              onClick={onClose}
+              className="rounded-xl border border-[var(--color-border)] bg-[var(--color-surface)] px-4 py-2 text-sm font-medium text-[var(--color-text)] transition hover:bg-[var(--color-surface-muted)]"
+            >
+              Close
+            </button>
 
-                {doctor.primaryHospital && (
-                  <DoctorInfo
-                    icon={<Building2 size={18} />}
-                    label="Primary Hospital"
-                    value={doctor.primaryHospital}
-                  />
-                )}
-
-                {doctor.lastVisit && (
-                  <DoctorInfo
-                    icon={<CalendarDays size={18} />}
-                    label="Last Visit"
-                    value={String(doctor.lastVisit)}
-                  />
-                )}
-              </div>
-            </Section>
-          )}
-
-          {chambers.length > 0 && (
-            <Section title="Chambers">
-              <div className="space-y-3">
-                {chambers.map((chamber, index) => (
-                  <DoctorChamber
-                    key={`${doctor._id}-modal-chamber-${index}`}
-                    chamber={chamber}
-                    index={index}
-                  />
-                ))}
-              </div>
-            </Section>
-          )}
-        </div>
-        <div className="sticky bottom-0 flex justify-end gap-3 border-t border-slate-200 bg-white px-5 py-4 sm:px-6">
-          <button
-            type="button"
-            onClick={onClose}
-            className="rounded-lg border border-slate-300 px-4 py-2 text-sm font-medium text-slate-700 transition hover:bg-slate-50"
-          >
-            Close
-          </button>
-
-          <button
-            type="button"
-            onClick={handleEdit}
-            className="btn-primary flex items-center gap-2"
-          >
-            <Pencil size={16} />
-            Edit Doctor
-          </button>
-        </div>
-      </div>
-    </div>
+            <button
+              type="button"
+              onClick={handleEdit}
+              className="inline-flex items-center gap-2 rounded-xl bg-gradient-to-r from-[#2563EB] to-[#0EA5E9] px-4 py-2 text-sm font-semibold text-white shadow-sm transition hover:brightness-105"
+            >
+              <Pencil size={16} />
+              Edit Doctor
+            </button>
+          </div>
+        </>
+      )}
+    </AnimatedModal>
   );
 }

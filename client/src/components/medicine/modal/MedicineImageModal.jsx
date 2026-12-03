@@ -41,30 +41,26 @@ export default function MedicineImageModal({ medicine, onClose }) {
     };
   }, [medicine, onClose]);
 
-  if (!medicine) {
-    return null;
-  }
-
-  const medicineId = medicine._id;
+  const medicineId = medicine?._id;
 
   // Use the default zoom when this medicine has not been zoomed yet.
   const zoom = zoomState.medicineId === medicineId ? zoomState.value : 1;
 
-  const pricingType = getMedicinePricingType(medicine);
+  const pricingType = medicine ? getMedicinePricingType(medicine) : "strip";
   const isStripMedicine = pricingType === "strip";
 
-  const dosage = Array.isArray(medicine.dosage) ? medicine.dosage : [];
+  const dosage = Array.isArray(medicine?.dosage) ? medicine.dosage : [];
 
   const monthlyPieces = isStripMedicine
     ? getMonthlyMedicinePieces(dosage)
-    : Number(medicine.unitsPerMonth) || 0;
+    : Number(medicine?.unitsPerMonth) || 0;
 
   const pricePerPiece = isStripMedicine
-    ? getPricePerPiece(medicine.pricePerStrip, medicine.piecesPerStrip)
+    ? getPricePerPiece(medicine?.pricePerStrip, medicine?.piecesPerStrip)
     : 0;
 
-  const monthlyCost = getMedicineMonthlyCost(medicine);
-  const isActive = medicine.isActive !== false;
+  const monthlyCost = medicine ? getMedicineMonthlyCost(medicine) : 0;
+  const isActive = medicine?.isActive !== false;
 
   function handleZoomIn() {
     // Increase zoom only for the currently displayed medicine.

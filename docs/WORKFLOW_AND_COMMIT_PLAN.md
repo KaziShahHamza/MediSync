@@ -55,7 +55,7 @@ Companion execution guide to [plan.md](../plan.md). Lists every planned commit w
   - [x] 3. `feat(ui): redesign Lifestyle Score assessment and breakdown views` — **(Neon + Low)**
   - [x] 4. `feat(ui): redesign AI Assistant chat interface and mobile drawer` — **(Neon + Low)**
 - **PR #14c** (`feat/ui-records-blood-settings`):
-  - [ ] 1. `feat(ui): redesign Medicines and Doctors pages` — **(Neon + Low)**
+  - [x] 1. `feat(ui): redesign Medicines and Doctors pages` — **(Neon + Low)**
   - [ ] 2. `feat(ui): redesign Prescriptions and Reports pages` — **(Neon + Low)**
   - [ ] 3. `feat(ui): redesign Blood Search and Blood Request pages (Warm Coral urgent accents)` — **(Neon + Low)**
   - [ ] 4. `feat(ui): redesign Profile and Settings pages (including Appearance theme controls)` — **(Neon + Low)**

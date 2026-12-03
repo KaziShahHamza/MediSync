@@ -4,7 +4,13 @@
 // Keeps animations minimal, fast, and automatically disabled for prefers-reduced-motion.
 // Centralizes shared transitions so all redesigned MediSync pages feel cohesive.
 
-import { LazyMotion, MotionConfig, domAnimation, m as Motion } from "motion/react";
+import {
+  AnimatePresence,
+  LazyMotion,
+  MotionConfig,
+  domAnimation,
+  m as Motion,
+} from "motion/react";
 
 // Shared clinical-grade easing curve for crisp, restrained UI motion.
 const EASE_STANDARD = [0.22, 1, 0.36, 1];
@@ -101,5 +107,45 @@ export function InteractiveCard({ children, className = "", ...props }) {
     >
       {children}
     </Motion.div>
+  );
+}
+
+// Animates modal backdrop fade and dialog scale/settle on open and close.
+export function AnimatedModal({
+  open,
+  onBackdropClick,
+  ariaLabel,
+  ariaLabelledBy,
+  panelClassName = "",
+  children,
+}) {
+  return (
+    <AnimatePresence>
+      {open && (
+        <Motion.div
+          initial={{ opacity: 0 }}
+          animate={{ opacity: 1 }}
+          exit={{ opacity: 0 }}
+          transition={{ duration: 0.18, ease: EASE_STANDARD }}
+          className="fixed inset-0 z-50 flex items-center justify-center bg-[var(--color-overlay)] p-4 backdrop-blur-xs"
+          onMouseDown={onBackdropClick}
+          role="dialog"
+          aria-modal="true"
+          aria-label={ariaLabel}
+          aria-labelledby={ariaLabelledBy}
+        >
+          <Motion.div
+            initial={{ opacity: 0, scale: 0.96, y: 12 }}
+            animate={{ opacity: 1, scale: 1, y: 0 }}
+            exit={{ opacity: 0, scale: 0.96, y: 8 }}
+            transition={{ duration: 0.2, ease: EASE_STANDARD }}
+            className={panelClassName}
+            onMouseDown={(event) => event.stopPropagation()}
+          >
+            {children}
+          </Motion.div>
+        </Motion.div>
+      )}
+    </AnimatePresence>
   );
 }

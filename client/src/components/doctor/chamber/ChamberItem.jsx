@@ -1,6 +1,6 @@
-// client/src/components/doctor/ChamberItem.jsx
+// client/src/components/doctor/chamber/ChamberItem.jsx
 
-// Renders the fields and controls for one doctor chamber.
+// Renders the fields and controls for one doctor chamber in Light/Dark mode.
 // Handles hospital, contact, fee, visiting-day, and visiting-time inputs.
 
 import { Trash2 } from "lucide-react";
@@ -9,10 +9,27 @@ import {
   chamberHospitals,
   getChamberHospitalValue,
 } from "../../../utils/doctor/doctorFormUtils";
-
 import { getSelectedChamberHospital } from "../../../utils/doctor/doctorFunctions";
-
 import { TimeSelect, PeriodSelect } from "../DoctorFormFields";
+
+// Renders a reusable labeled input inside a chamber card.
+function Field({ label, value, onChange, placeholder, type = "text" }) {
+  return (
+    <div>
+      <label className="mb-1.5 block text-xs font-medium text-[var(--color-secondary)]">
+        {label}
+      </label>
+
+      <input
+        type={type}
+        value={value ?? ""}
+        onChange={(event) => onChange(event.target.value)}
+        placeholder={placeholder}
+        className="input"
+      />
+    </div>
+  );
+}
 
 export default function ChamberItem({
   chamber,
@@ -24,22 +41,23 @@ export default function ChamberItem({
   onTimeChange,
   onRemove,
 }) {
-  // Resolve the predefined hospital matching the chamber data.
   const selectedHospital = getSelectedChamberHospital(chamber);
 
-  // Render chamber information and editable visiting details.
   return (
-    <div className="rounded-xl border border-slate-200 bg-slate-50 p-4">
-      <div className="mb-4 flex items-center justify-between">
-        <h4 className="text-sm font-semibold text-slate-800">
+    <div className="space-y-4 rounded-xl border border-[var(--color-border)] bg-[var(--color-surface-muted)] p-4">
+      <div className="flex items-center justify-between border-b border-[var(--color-border)] pb-3">
+        <span className="inline-flex items-center gap-2 text-sm font-semibold text-[var(--color-heading)]">
+          <span className="flex h-6 w-6 items-center justify-center rounded-lg bg-[var(--color-primary-soft)] text-xs font-bold text-[var(--color-primary)]">
+            {index + 1}
+          </span>
           Chamber {index + 1}
-        </h4>
+        </span>
 
         {total > 1 && (
           <button
             type="button"
             onClick={() => onRemove(index)}
-            className="rounded-lg p-2 text-red-500 transition hover:bg-red-50"
+            className="rounded-lg p-1.5 text-[var(--color-muted)] transition hover:bg-[var(--color-danger-soft)] hover:text-[var(--color-danger)]"
             aria-label={`Remove chamber ${index + 1}`}
           >
             <Trash2 size={16} />
@@ -47,9 +65,11 @@ export default function ChamberItem({
         )}
       </div>
 
-      <div className="space-y-4 grid gap-4 lg:grid-cols-2">
+      <div className="grid gap-4 lg:grid-cols-2">
         <div>
-          <label>Chamber / Hospital</label>
+          <label className="mb-1.5 block text-xs font-medium text-[var(--color-secondary)]">
+            Chamber / Hospital
+          </label>
 
           <select
             value={
@@ -72,13 +92,28 @@ export default function ChamberItem({
         </div>
 
         <div className="grid gap-4 sm:grid-cols-2">
-          <Field
-            label="Phone"
-            value={chamber.phone}
-            onChange={(value) => onChange(index, "phone", value)}
-            placeholder="01XXXXXXXXX"
-            type="tel"
-          />
+          <div>
+            <label className="mb-1.5 block text-xs font-medium text-[var(--color-secondary)]">
+              Phone
+            </label>
+
+            <input
+              type="tel"
+              inputMode="tel"
+              maxLength={20}
+              value={chamber.phone ?? ""}
+              onChange={(event) => {
+                // Allow only phone characters (digits, +, spaces, hyphens).
+                const sanitized = event.target.value.replace(
+                  /[^0-9+\-\s]/g,
+                  "",
+                );
+                onChange(index, "phone", sanitized);
+              }}
+              placeholder="01XXXXXXXXX"
+              className="input"
+            />
+          </div>
 
           <Field
             label="Visit Fee"
@@ -92,48 +127,51 @@ export default function ChamberItem({
 
       <div className="grid gap-4 lg:grid-cols-3">
         <div>
-          <label>Address</label>
+          <label className="mb-1.5 block text-xs font-medium text-[var(--color-secondary)]">
+            Address
+          </label>
 
           <textarea
             value={chamber.address}
             onChange={(event) => onChange(index, "address", event.target.value)}
-            rows={2}
+            rows={3}
             placeholder="Full chamber address"
             className="input resize-none"
           />
         </div>
 
         <div>
-          <label>Visiting Days</label>
+          <label className="mb-1.5 block text-xs font-medium text-[var(--color-secondary)]">
+            Visiting Days
+          </label>
 
-          <div className="mt-2 grid grid-cols-2 gap-2 sm:grid-cols-2">
+          <div className="grid grid-cols-2 gap-2">
             {days.map((day) => {
               const checked = chamber.visitingDays.includes(day);
 
               return (
                 <label
                   key={day}
-                  className={`flex cursor-pointer items-center gap-2 rounded-lg border px-3 py-2 text-sm ${
+                  className={`flex cursor-pointer items-center gap-2 rounded-lg border px-2.5 py-2 text-xs font-medium transition ${
                     checked
-                      ? "border-blue-300 bg-blue-50 text-blue-700"
-                      : "border-slate-200 bg-white text-slate-600"
+                      ? "border-[var(--color-primary)] bg-[var(--color-primary-soft)] text-[var(--color-primary)]"
+                      : "border-[var(--color-border)] bg-[var(--color-surface)] text-[var(--color-secondary)] hover:border-[var(--color-border-strong)]"
                   }`}
                 >
                   <input
                     type="checkbox"
                     checked={checked}
                     onChange={(event) => {
-                      // Build the next visiting-day selection.
                       const nextDays = event.target.checked
                         ? [...chamber.visitingDays, day]
                         : chamber.visitingDays.filter((item) => item !== day);
 
                       onChange(index, "visitingDays", nextDays);
                     }}
-                    className="accent-blue-600"
+                    className="accent-[var(--color-primary)]"
                   />
 
-                  {day}
+                  <span className="truncate">{day}</span>
                 </label>
               );
             })}
@@ -141,9 +179,11 @@ export default function ChamberItem({
         </div>
 
         <div>
-          <label>Visiting Time</label>
+          <label className="mb-1.5 block text-xs font-medium text-[var(--color-secondary)]">
+            Visiting Time
+          </label>
 
-          <div className="mt-2 grid grid-cols-2 gap-2">
+          <div className="grid grid-cols-2 gap-2">
             <TimeSelect
               value={chamber.visitingTime?.startHour || "6"}
               onChange={(event) =>
@@ -174,24 +214,6 @@ export default function ChamberItem({
           </div>
         </div>
       </div>
-    </div>
-  );
-}
-
-// Provide a reusable labeled input for chamber fields.
-function Field({ label, value, onChange, placeholder, type = "text" }) {
-  // Render the shared chamber input control.
-  return (
-    <div>
-      <label>{label}</label>
-
-      <input
-        type={type}
-        value={value}
-        onChange={(event) => onChange(event.target.value)}
-        placeholder={placeholder}
-        className="input"
-      />
     </div>
   );
 }

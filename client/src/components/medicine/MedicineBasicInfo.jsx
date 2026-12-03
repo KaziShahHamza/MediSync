@@ -1,9 +1,9 @@
 // client/src/components/medicine/MedicineBasicInfo.jsx
 
-// Renders core medicine identity, dosage, and image fields.
+// Renders core medicine identity, dosage, and image fields in Light/Dark mode.
 // Keeps basic medicine information separate from the main form state.
 
-import { ImagePlus, Pill, X } from "lucide-react";
+import { ImagePlus, X } from "lucide-react";
 
 import {
   isStripMedicineType,
@@ -27,13 +27,13 @@ export default function MedicineBasicInfo({
   const currentImage = imagePreview || imageUrl;
 
   return (
-    <>
+    <div className="space-y-6">
       {/* Displays the medicine name and type fields. */}
-      <section className="grid grid-cols-1 gap-4 space-y-4 lg:grid-cols-2">
+      <section className="grid grid-cols-1 gap-4 lg:grid-cols-2">
         <div>
           <label
             htmlFor="medicineName"
-            className="mb-1.5 block text-sm font-medium text-slate-700"
+            className="mb-1.5 block text-sm font-medium text-[var(--color-heading)]"
           >
             Medicine name
           </label>
@@ -51,7 +51,7 @@ export default function MedicineBasicInfo({
         <div>
           <label
             htmlFor="medicineType"
-            className="mb-1.5 block text-sm font-medium text-slate-700"
+            className="mb-1.5 block text-sm font-medium text-[var(--color-heading)]"
           >
             Medicine type
           </label>
@@ -78,20 +78,19 @@ export default function MedicineBasicInfo({
 
       {/* Displays dosage scheduling only for strip-based medicines. */}
       {isStripMedicineType(type) && (
-        <section className="grid grid-cols-1 gap-4 space-y-4">
+        <section className="space-y-3">
           <div>
-            <h3 className="text-sm font-semibold text-slate-900">
+            <h3 className="text-sm font-semibold text-[var(--color-heading)]">
               Dosage schedule
             </h3>
 
-            <p className="mt-1 text-sm text-slate-500">
+            <p className="mt-0.5 text-xs text-[var(--color-muted)]">
               Select when you take this medicine and enter the quantity for each
               time.
             </p>
           </div>
 
-          {/* Renders selectable dosage times and their quantities. */}
-          <div className="grid grid-cols-1 gap-3 space-y-3 sm:grid-cols-2 lg:grid-cols-3">
+          <div className="grid grid-cols-1 gap-3 sm:grid-cols-3">
             {DOSAGE_OPTIONS.map((option) => {
               const selected = dosage.find(
                 (item) => item.time === option.value,
@@ -100,23 +99,27 @@ export default function MedicineBasicInfo({
               return (
                 <div
                   key={option.value}
-                  className="flex items-center gap-3 rounded-xl border border-slate-200 p-3"
+                  className={`flex items-center justify-between gap-2 rounded-xl border p-3 transition ${
+                    selected
+                      ? "border-[var(--color-primary)] bg-[var(--color-primary-soft)]"
+                      : "border-[var(--color-border)] bg-[var(--color-surface-muted)]"
+                  }`}
                 >
-                  <label className="flex flex-1 cursor-pointer items-center gap-3">
+                  <label className="flex flex-1 cursor-pointer items-center gap-2.5">
                     <input
                       type="checkbox"
                       checked={Boolean(selected)}
                       onChange={() => onToggleDosageTime(option.value)}
-                      className="h-4 w-4 rounded border-slate-300 text-sky-600 focus:ring-sky-500"
+                      className="h-4 w-4 rounded border-[var(--color-border-strong)] accent-[var(--color-primary)]"
                     />
 
-                    <span className="text-sm font-medium text-slate-800">
+                    <span className="text-sm font-medium text-[var(--color-heading)]">
                       {option.label}
                     </span>
                   </label>
 
                   {selected && (
-                    <div className="flex items-center gap-2">
+                    <div className="flex items-center gap-1.5">
                       <input
                         type="number"
                         min="1"
@@ -128,11 +131,13 @@ export default function MedicineBasicInfo({
                             event.target.value,
                           )
                         }
-                        className="input w-10 text-center"
+                        className="h-8 w-12 rounded-lg border border-[var(--color-border-strong)] bg-[var(--color-surface)] px-1.5 text-center text-sm font-medium text-[var(--color-text)]"
                         aria-label={`${option.label} dosage quantity`}
                       />
 
-                      <span className="text-xs text-slate-500">piece</span>
+                      <span className="text-xs text-[var(--color-muted)]">
+                        pc
+                      </span>
                     </div>
                   )}
                 </div>
@@ -143,45 +148,44 @@ export default function MedicineBasicInfo({
       )}
 
       {/* Provides medicine image upload and preview controls. */}
-      <section className="space-y-4">
+      <section className="space-y-3">
         <div>
-          <h3 className="text-sm font-semibold text-slate-900">
+          <h3 className="text-sm font-semibold text-[var(--color-heading)]">
             Medicine image
           </h3>
 
-          <p className="mt-1 text-sm text-slate-500">
-            Add an optional photo of the medicine.
+          <p className="mt-0.5 text-xs text-[var(--color-muted)]">
+            Add an optional photo of the medicine pack or strip.
           </p>
         </div>
 
-        {/* Shows the current image or the image upload area. */}
         {currentImage ? (
-          <div className="relative overflow-hidden rounded-xl border border-slate-200">
+          <div className="relative overflow-hidden rounded-xl border border-[var(--color-border)] bg-[var(--color-surface-muted)]">
             <img
               src={currentImage}
               alt={name || "Medicine"}
-              className="h-48 w-full bg-slate-50 object-contain"
+              className="h-48 w-full object-contain"
             />
 
             <button
               type="button"
               onClick={onRemoveImage}
-              className="absolute right-3 top-3 rounded-lg bg-white p-2 text-slate-500 shadow-sm transition hover:text-red-600"
+              className="absolute top-3 right-3 rounded-lg border border-[var(--color-border)] bg-[var(--color-surface)] p-2 text-[var(--color-muted)] shadow-sm transition hover:text-[var(--color-danger)]"
               aria-label="Remove medicine image"
             >
-              <X size={18} />
+              <X size={16} />
             </button>
           </div>
         ) : (
-          <label className="flex cursor-pointer flex-col items-center justify-center rounded-xl border-2 border-dashed border-slate-200 bg-slate-50 px-6 py-8 text-center transition hover:border-sky-300 hover:bg-sky-50">
-            <ImagePlus size={28} className="text-slate-400" />
+          <label className="flex cursor-pointer flex-col items-center justify-center rounded-xl border-2 border-dashed border-[var(--color-border-strong)] bg-[var(--color-surface-muted)] px-6 py-7 text-center transition hover:border-[var(--color-primary)] hover:bg-[var(--color-primary-soft)]">
+            <ImagePlus size={26} className="text-[var(--color-primary)]" />
 
-            <span className="mt-2 text-sm font-medium text-slate-700">
+            <span className="mt-2 text-sm font-medium text-[var(--color-heading)]">
               Add medicine image
             </span>
 
-            <span className="mt-1 text-xs text-slate-500">
-              JPG, PNG or other image up to 5MB
+            <span className="mt-1 text-xs text-[var(--color-muted)]">
+              JPG, PNG or WebP up to 5MB
             </span>
 
             <input
@@ -193,10 +197,9 @@ export default function MedicineBasicInfo({
           </label>
         )}
 
-        {/* Allows replacing an existing medicine image. */}
         {currentImage && (
-          <label className="btn-secondary inline-flex cursor-pointer items-center gap-2">
-            <ImagePlus size={17} />
+          <label className="inline-flex cursor-pointer items-center gap-2 rounded-xl border border-[var(--color-border)] bg-[var(--color-surface)] px-3.5 py-2 text-xs font-medium text-[var(--color-text)] transition hover:bg-[var(--color-surface-muted)]">
+            <ImagePlus size={15} />
             Change image
             <input
               type="file"
@@ -207,6 +210,6 @@ export default function MedicineBasicInfo({
           </label>
         )}
       </section>
-    </>
+    </div>
   );
 }

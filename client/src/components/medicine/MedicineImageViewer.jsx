@@ -1,30 +1,29 @@
 // client/src/components/medicine/MedicineImageViewer.jsx
 
-// Displays a medicine image with bounded zoom controls.
+// Displays a medicine image that opens in a full-size animated lightbox on click.
 // Provides an accessible fallback when no image is available.
 
-import { ImageOff, ZoomIn, ZoomOut } from "lucide-react";
+import { useState } from "react";
+import { Expand, ImageOff, X } from "lucide-react";
 
-export default function MedicineImageViewer({
-  imageUrl,
-  medicineName,
-  zoom,
-  onZoomIn,
-  onZoomOut,
-}) {
+import { AnimatedModal } from "../motion/MotionPrimitives";
+
+export default function MedicineImageViewer({ imageUrl, medicineName }) {
+  const [lightboxOpen, setLightboxOpen] = useState(false);
+
   // Shows an empty state when the medicine has no image.
   if (!imageUrl) {
     return (
-      <div className="flex h-full min-h-80 items-center justify-center rounded-xl bg-slate-50">
+      <div className="flex h-full min-h-72 items-center justify-center rounded-xl border border-[var(--color-border)] bg-[var(--color-surface-muted)]">
         <div className="text-center">
-          <ImageOff size={40} className="mx-auto text-slate-300" />
+          <ImageOff size={38} className="mx-auto text-[var(--color-muted)]" />
 
-          <p className="mt-3 text-sm font-medium text-slate-500">
+          <p className="mt-3 text-sm font-medium text-[var(--color-heading)]">
             No medicine image
           </p>
 
-          <p className="mt-1 text-xs text-slate-400">
-            No image was added for this medicine.
+          <p className="mt-1 text-xs text-[var(--color-muted)]">
+            No photo was added for this medicine.
           </p>
         </div>
       </div>
@@ -32,50 +31,47 @@ export default function MedicineImageViewer({
   }
 
   return (
-    <div className="relative flex min-h-80 items-center justify-center overflow-hidden rounded-xl bg-slate-50">
-      {/* Provides a scrollable viewport for the zoomed image. */}
-      <div className="flex h-full w-full items-center justify-center overflow-auto p-6">
+    <>
+      <button
+        type="button"
+        onClick={() => setLightboxOpen(true)}
+        className="group relative flex h-full min-h-72 w-full cursor-zoom-in items-center justify-center overflow-hidden rounded-xl border border-[var(--color-border)] bg-[var(--color-surface-muted)] p-5 transition hover:border-[var(--color-border-accent)]"
+        aria-label={`Open full-size image of ${medicineName || "medicine"}`}
+      >
         <img
           src={imageUrl}
           alt={medicineName || "Medicine"}
-          className="max-h-[520px] max-w-full object-contain transition-transform duration-200"
-          style={{
-            transform: `scale(${zoom})`,
-          }}
+          className="max-h-[440px] max-w-full rounded-lg object-contain transition-transform duration-200 group-hover:scale-[1.02]"
         />
-      </div>
 
-      {/* Provides bounded zoom controls over the image viewer. */}
-      <div className="absolute bottom-4 left-1/2 flex -translate-x-1/2 items-center gap-1 rounded-lg border border-slate-200 bg-white p-1 shadow-sm">
-        {/* Decreases the current image zoom level. */}
-        <button
-          type="button"
-          onClick={onZoomOut}
-          disabled={zoom <= 0.5}
-          className="rounded-md p-2 text-slate-500 transition hover:bg-slate-100 hover:text-slate-700 disabled:cursor-not-allowed disabled:opacity-40"
-          aria-label="Zoom out"
-          title="Zoom out"
-        >
-          <ZoomOut size={18} />
-        </button>
-
-        {/* Displays the current zoom percentage. */}
-        <span className="min-w-12 text-center text-xs font-medium text-slate-600">
-          {Math.round(zoom * 100)}%
+        <span className="absolute right-3 bottom-3 inline-flex items-center gap-1.5 rounded-lg border border-[var(--color-border)] bg-[var(--color-surface)]/90 px-2.5 py-1.5 text-xs font-medium text-[var(--color-heading)] shadow-sm backdrop-blur-xs">
+          <Expand size={13} className="text-[var(--color-primary)]" />
+          Click to enlarge
         </span>
+      </button>
 
-        {/* Increases the current image zoom level. */}
+      {/* Full-size image lightbox modal. */}
+      <AnimatedModal
+        open={lightboxOpen}
+        onBackdropClick={() => setLightboxOpen(false)}
+        ariaLabel={`${medicineName || "Medicine"} full-size image`}
+        panelClassName="relative max-h-[92vh] max-w-5xl overflow-hidden rounded-2xl border border-[var(--color-border)] bg-[var(--color-surface)] p-3 shadow-2xl"
+      >
         <button
           type="button"
-          onClick={onZoomIn}
-          disabled={zoom >= 3}
-          className="rounded-md p-2 text-slate-500 transition hover:bg-slate-100 hover:text-slate-700 disabled:cursor-not-allowed disabled:opacity-40"
-          aria-label="Zoom in"
-          title="Zoom in"
+          onClick={() => setLightboxOpen(false)}
+          className="absolute top-3 right-3 z-10 rounded-xl border border-[var(--color-border)] bg-[var(--color-surface)]/90 p-2 text-[var(--color-heading)] shadow-md backdrop-blur-xs transition hover:bg-[var(--color-surface-muted)]"
+          aria-label="Close full-size image"
         >
-          <ZoomIn size={18} />
+          <X size={18} />
         </button>
-      </div>
-    </div>
+
+        <img
+          src={imageUrl}
+          alt={medicineName || "Medicine"}
+          className="max-h-[85vh] w-auto max-w-full rounded-xl object-contain"
+        />
+      </AnimatedModal>
+    </>
   );
 }

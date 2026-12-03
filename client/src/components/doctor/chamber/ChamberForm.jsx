@@ -65,7 +65,7 @@ export default function ChamberForm({ form, setForm, days }) {
       <button
         type="button"
         onClick={handleAdd}
-        className="flex w-full items-center justify-center gap-2 rounded-xl border border-dashed border-blue-300 px-4 py-3 text-sm font-medium text-blue-600 transition hover:bg-blue-50"
+        className="flex w-full items-center justify-center gap-2 rounded-xl border border-dashed border-[var(--color-primary)]/50 bg-[var(--color-primary-soft)]/40 px-4 py-3 text-sm font-medium text-[var(--color-primary)] transition hover:bg-[var(--color-primary-soft)]"
       >
         <Plus size={17} />
         Add Another Chamber
