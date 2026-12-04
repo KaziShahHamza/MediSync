@@ -4,7 +4,7 @@
 // Reuses ProfileContext and generateEmergencyCardPdf alongside the server health report export.
 
 import { useState } from "react";
-import { Download, FileText, IdCard } from "lucide-react";
+import { Download, FileText, IdCard, Printer } from "lucide-react";
 
 import { useProfile } from "../../context/ProfileContext";
 import { generateEmergencyCardPdf } from "../../utils/emergencyCard/emergencyCardPdf";
@@ -51,10 +51,10 @@ export default function DashboardExports({ pdfLoading, onExportPDF }) {
 
             <div className="min-w-0 flex-1">
               <p className="truncate text-sm font-semibold text-[var(--color-heading)]">
-                Health Report PDF
+                Health Report (A4 Print / PDF)
               </p>
               <p className="truncate text-xs text-[var(--color-muted)]">
-                Vitals, medicines &amp; lifestyle summary
+                1-page clinical summary for doctors
               </p>
             </div>
           </div>
@@ -65,8 +65,8 @@ export default function DashboardExports({ pdfLoading, onExportPDF }) {
             disabled={pdfLoading}
             className="btn-primary !h-9 w-full shrink-0 !px-3.5 !text-xs backdrop-blur-md backdrop-saturate-150 disabled:cursor-not-allowed disabled:opacity-50 sm:w-auto"
           >
-            <Download size={14} />
-            <span>{pdfLoading ? "Generating..." : "Download"}</span>
+            <Printer size={14} />
+            <span>Open A4 Report</span>
           </button>
         </div>
 

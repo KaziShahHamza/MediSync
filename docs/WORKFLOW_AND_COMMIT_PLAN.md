@@ -65,8 +65,8 @@ Companion execution guide to [plan.md](../plan.md). Lists every planned commit w
   - [x] 3. `feat(ui): refresh Login, Signup, and Forgot Password pages with cohesive gradients and motion` — **(Neon + Low)**
   - [x] 4. `feat(ui): align Dashboard summary, vitals, and actions with final Phase 9 gradient/motion language` — **(Neon + Low)**
 - **PR #14d** (`feat/pdf-card-and-readme`):
-  - [ ] 1. `feat(export): redesign server pdfkit Health Report with new palette and NotoSansBengali` — **(Neon + Medium)**
-  - [ ] 2. `feat(export): redesign client Emergency Card PDF with Warm Coral triage accents and NotoSansBengali` — **(Neon + Medium)**
+  - [x] 1. `feat(export): replace server pdfkit with JSON endpoint and 1-page client A4 Health Report print view` — **(Neon + Medium)**
+  - [ ] 2. `feat(export): replace Emergency Card with new client A4 printable card view (Warm Coral accents)` — **(Neon + Medium)**
   - [ ] 3. `docs(readme): update README showcase with new screenshots, demo guide, and mark Phase 9 complete` — **(Hydrogen + Low)**
 
 ### Phase 10 — `feat/pwa-and-test-suite` → **PR #15**

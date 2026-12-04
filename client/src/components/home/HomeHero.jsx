@@ -135,7 +135,7 @@ export default function HomeHero({ user }) {
 
             <p className="mt-3.5 max-w-xl text-sm leading-relaxed text-slate-600 dark:text-slate-300 sm:mt-5 sm:text-lg">
               Organize medicines, track vitals, store prescriptions and lab
-              reports, and get bilingual AI insights—all in one secure workspace.
+              reports, and get bilingual AI insights all in one secure workspace.
             </p>
 
             {/* Primary auth-aware calls to action */}

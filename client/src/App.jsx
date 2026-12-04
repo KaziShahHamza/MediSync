@@ -49,6 +49,7 @@ const LifestyleScore = lazy(() => import("./pages/LifestyleScore"));
 const Assistant = lazy(() => import("./pages/Assistant"));
 const BloodSearch = lazy(() => import("./pages/BloodSearch"));
 const BloodRequest = lazy(() => import("./pages/BloodRequest"));
+const HealthReportPrint = lazy(() => import("./pages/HealthReportPrint"));
 
 // Displays a lightweight fallback while a lazy-loaded route chunk is fetched.
 function RouteFallback() {
@@ -63,11 +64,27 @@ function RouteFallback() {
   );
 }
 
-// Renders the global footer on every page except the assistant workspace.
+// Renders navigation chrome on all pages except dedicated A4 print workspaces.
+function AppHeaderChrome() {
+  const { pathname } = useLocation();
+
+  if (pathname.startsWith("/export/")) {
+    return null;
+  }
+
+  return (
+    <>
+      <Navbar />
+      <DemoModeBanner />
+    </>
+  );
+}
+
+// Renders the global footer on every page except the assistant and print workspaces.
 function AppFooter() {
   const { pathname } = useLocation();
 
-  if (pathname === "/assistant") {
+  if (pathname === "/assistant" || pathname.startsWith("/export/")) {
     return null;
   }
 
@@ -103,8 +120,7 @@ export default function App() {
                           <AnalyticsTracker />
                           <ScrollToTop />
 
-                          <Navbar />
-                          <DemoModeBanner />
+                          <AppHeaderChrome />
 
                           <main>
                             <Suspense fallback={<RouteFallback />}>
@@ -170,6 +186,10 @@ export default function App() {
                                   <Route
                                     path="/settings"
                                     element={<Settings />}
+                                  />
+                                  <Route
+                                    path="/export/health-report"
+                                    element={<HealthReportPrint />}
                                   />
                                 </Route>
                               </Routes>

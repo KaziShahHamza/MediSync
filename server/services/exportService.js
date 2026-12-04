@@ -1,112 +1,80 @@
 // server/services/exportService.js
 
-// Collects the user's health data required for PDF export.
-// Prepares the complete report data structure for PDF generation.
+// Collects the authenticated user's core clinical health data for 1-page A4 printing.
+// Excludes images, AI summaries, and non-clinical contacts so payloads stay minimal.
 
 import User from "../models/User.js";
 import Profile from "../models/Profile.js";
 import Medicine from "../models/Medicine.js";
 import HealthLog from "../models/HealthLog.js";
-import Doctor from "../models/Doctor.js";
-import AIReport from "../models/AIReport.js";
-import Prescription from "../models/Prescription.js";
 
 import { calculateBMI, getBMICategory } from "../utils/healthCalculations.js";
 
-// Fetches and prepares all data required for the health report.
+// Fetches doctor-ready clinical data scoped strictly to the authenticated user.
 export async function getHealthReportData(userId) {
-  // Fetch the authenticated user's basic information.
-  const user = await User.findById(userId).select("name email");
+  const [
+    user,
+    profile,
+    latestBP,
+    latestFasting,
+    latestPostMeal,
+    latestRandom,
+    latestWeight,
+    medicines,
+  ] = await Promise.all([
+    User.findById(userId).select("name"),
+    Profile.findOne({ user: userId }),
+    HealthLog.findOne({ user: userId, type: "bp" }).sort({ createdAt: -1 }),
+    HealthLog.findOne({
+      user: userId,
+      type: "diabetes",
+      glucoseTiming: "fasting",
+    }).sort({ createdAt: -1 }),
+    HealthLog.findOne({
+      user: userId,
+      type: "diabetes",
+      glucoseTiming: "postMeal",
+    }).sort({ createdAt: -1 }),
+    HealthLog.findOne({
+      user: userId,
+      type: "diabetes",
+      glucoseTiming: "random",
+    }).sort({ createdAt: -1 }),
+    HealthLog.findOne({ user: userId, type: "weight" }).sort({ createdAt: -1 }),
+    Medicine.find({ user: userId, isActive: true })
+      .select("name type dosage startDate endDate")
+      .sort({ startDate: -1 }),
+  ]);
 
-  // Fetch the user's profile information.
-  const profile = await Profile.findOne({
-    user: userId,
-  });
-
-  // Fetch the latest blood pressure record.
-  const latestBP = await HealthLog.findOne({
-    user: userId,
-    type: "bp",
-  }).sort({
-    createdAt: -1,
-  });
-
-  // Fetch the latest glucose records by measurement type.
-  const latestFasting = await HealthLog.findOne({
-    user: userId,
-    type: "diabetes",
-    glucoseTiming: "fasting",
-  }).sort({
-    createdAt: -1,
-  });
-
-  const latestPostMeal = await HealthLog.findOne({
-    user: userId,
-    type: "diabetes",
-    glucoseTiming: "postMeal",
-  }).sort({
-    createdAt: -1,
-  });
-
-  const latestRandom = await HealthLog.findOne({
-    user: userId,
-    type: "diabetes",
-    glucoseTiming: "random",
-  }).sort({
-    createdAt: -1,
-  });
-
-  // Fetch the latest weight record for BMI calculation.
-  const latestWeight = await HealthLog.findOne({
-    user: userId,
-    type: "weight",
-  }).sort({
-    createdAt: -1,
-  });
-
-  // Fetch active medicines.
-  const medicines = await Medicine.find({
-    user: userId,
-    isActive: true,
-  }).sort({
-    startDate: -1,
-  });
-
-  // Fetch doctors and prescriptions for the report.
-  const doctors = await Doctor.find({
-    user: userId,
-  }).sort({
-    createdAt: -1,
-  });
-
-  const prescriptions = await Prescription.find({
-    user: userId,
-  }).sort({
-    createdAt: -1,
-  });
-
-  // Fetch the latest cached AI health report.
-  const aiReport = await AIReport.findOne({
-    user: userId,
-  });
-
-  // Calculate BMI from the latest weight and profile height.
+  // Calculate BMI using the shared server calculation helper.
   const bmiValue = calculateBMI(latestWeight?.weight, profile?.height);
 
   const bmi = bmiValue
     ? {
         value: bmiValue,
         category: getBMICategory(bmiValue),
-        date: latestWeight?.createdAt,
+        date: latestWeight?.createdAt || null,
       }
     : null;
 
-  // Prepare the final structure consumed by the PDF service.
+  // Return strictly clinical patient info, vitals, history, and active medications.
   return {
-    user,
-    profile,
+    generatedAt: new Date().toISOString(),
 
-    health: {
+    patient: {
+      name: user?.name || "",
+      dob: profile?.dob || null,
+      sex: profile?.gender || "",
+      bloodGroup: profile?.bloodGroup || "",
+      height: profile?.height || null,
+      allergies: profile?.allergies || "",
+      chronicIllnesses: Array.isArray(profile?.chronicIllnesses)
+        ? profile.chronicIllnesses
+        : [],
+      surgeries: profile?.surgeries || "",
+    },
+
+    vitals: {
       bloodPressure: latestBP
         ? {
             high: latestBP.High,
@@ -148,9 +116,13 @@ export async function getHealthReportData(userId) {
       bmi,
     },
 
-    medicines,
-    doctors,
-    prescriptions,
-    aiReport,
+    medicines: medicines.map((med) => ({
+      id: med._id,
+      name: med.name,
+      type: med.type,
+      dosage: Array.isArray(med.dosage) ? med.dosage : [],
+      startDate: med.startDate,
+      endDate: med.endDate || null,
+    })),
   };
 }

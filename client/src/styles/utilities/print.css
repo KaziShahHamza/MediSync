@@ -1,0 +1,85 @@
+/* client/src/styles/utilities/print.css */
+
+/* Defines A4 white-paper preview styling and strict 1-page print rules. */
+/* Ensures crisp clinical color fidelity and hides app chrome during printing. */
+
+.a4-workspace {
+  min-height: 100vh;
+  background: #e2e8f0;
+  color: #0f172a;
+}
+
+[data-theme="dark"] .a4-workspace {
+  background: #0b1220;
+}
+
+.a4-sheet {
+  width: 210mm;
+  height: 297mm;
+  max-height: 297mm;
+  background: #ffffff;
+  color: #0f172a;
+  box-sizing: border-box;
+  overflow: hidden;
+  box-shadow: 0 20px 50px -12px rgba(15, 23, 42, 0.28);
+  border: 1px solid #cbd5e1;
+  font-family: "Inter", "Noto Sans Bengali", system-ui, -apple-system, sans-serif;
+}
+
+[data-theme="dark"] .a4-sheet {
+  border-color: #334155;
+  box-shadow: 0 24px 60px -12px rgba(0, 0, 0, 0.6);
+}
+
+@page {
+  size: A4 portrait;
+  margin: 0;
+}
+
+@media print {
+  html,
+  body {
+    width: 210mm !important;
+    height: 297mm !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    background: #ffffff !important;
+    color: #0f172a !important;
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+    overflow: hidden !important;
+  }
+
+  .no-print {
+    display: none !important;
+  }
+
+  .a4-workspace {
+    min-height: auto !important;
+    background: #ffffff !important;
+    padding: 0 !important;
+    margin: 0 !important;
+  }
+
+  .a4-scroll-frame {
+    padding: 0 !important;
+    margin: 0 !important;
+    overflow: visible !important;
+    display: block !important;
+  }
+
+  .a4-sheet {
+    width: 210mm !important;
+    height: 297mm !important;
+    max-height: 297mm !important;
+    margin: 0 !important;
+    border: none !important;
+    box-shadow: none !important;
+    border-radius: 0 !important;
+    overflow: hidden !important;
+    page-break-inside: avoid !important;
+    break-inside: avoid !important;
+    page-break-after: avoid !important;
+    break-after: avoid !important;
+  }
+}
