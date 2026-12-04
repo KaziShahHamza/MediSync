@@ -60,9 +60,16 @@ const features = [
 
 const ACCENT_STYLES = {
   primary:
-    "bg-blue-50 text-blue-600 dark:bg-blue-500/15 dark:text-blue-400",
-  sky: "bg-sky-50 text-sky-600 dark:bg-sky-500/15 dark:text-sky-400",
-  urgent: "bg-rose-50 text-rose-500 dark:bg-rose-500/15 dark:text-rose-400",
+    "bg-gradient-to-br from-blue-50 to-sky-100/80 text-blue-600 ring-1 ring-blue-200/60 dark:from-blue-500/20 dark:to-sky-500/15 dark:text-blue-400 dark:ring-blue-500/25",
+  sky: "bg-gradient-to-br from-sky-50 to-cyan-100/80 text-sky-600 ring-1 ring-sky-200/60 dark:from-sky-500/20 dark:to-cyan-500/15 dark:text-sky-400 dark:ring-sky-500/25",
+  urgent:
+    "bg-gradient-to-br from-rose-50 to-rose-100/80 text-rose-500 ring-1 ring-rose-200/60 dark:from-rose-500/20 dark:to-rose-500/10 dark:text-rose-400 dark:ring-rose-500/25",
+};
+
+const CARD_HOVER_STYLES = {
+  primary: "hover:border-sky-300/80 dark:hover:border-sky-500/40",
+  sky: "hover:border-sky-300/80 dark:hover:border-sky-500/40",
+  urgent: "hover:border-rose-300/80 dark:hover:border-rose-500/40",
 };
 
 export default function HomeFeatures() {
@@ -87,7 +94,9 @@ export default function HomeFeatures() {
 
           return (
             <StaggerItem key={feature.title}>
-              <InteractiveCard className="card h-full p-6">
+              <InteractiveCard
+                className={`card h-full p-6 ${CARD_HOVER_STYLES[feature.accent]}`}
+              >
                 <div
                   className={`mb-4 flex h-11 w-11 items-center justify-center rounded-xl ${ACCENT_STYLES[feature.accent]}`}
                 >

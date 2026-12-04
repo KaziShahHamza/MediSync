@@ -25,7 +25,17 @@ export default function HomeHero({ user }) {
       className="relative overflow-hidden border-b border-sky-100 py-14 dark:border-slate-800 sm:py-20 lg:py-24"
       style={{ backgroundColor: "var(--color-ice)" }}
     >
-      <div className="container">
+      {/* Subtle ambient Royal Blue / Sky Blue radial wash */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute -top-24 right-0 h-96 w-96 rounded-full bg-sky-300/20 blur-3xl dark:bg-blue-500/10"
+      />
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute -bottom-24 left-0 h-80 w-80 rounded-full bg-blue-400/15 blur-3xl dark:bg-sky-500/10"
+      />
+
+      <div className="container relative">
         <PageTransition className="grid items-center gap-12 lg:grid-cols-12">
           {/* Left hero copy and primary actions */}
           <div className="lg:col-span-7">
@@ -36,7 +46,7 @@ export default function HomeHero({ user }) {
 
             <h1 className="mt-5 text-4xl font-bold leading-[1.12] tracking-tight text-slate-900 dark:text-slate-50 sm:text-5xl lg:text-6xl">
               Manage your health{" "}
-              <span className="text-blue-600 dark:text-blue-400">
+              <span className="bg-gradient-to-r from-blue-600 via-sky-500 to-cyan-500 bg-clip-text text-transparent dark:from-blue-400 dark:via-sky-400 dark:to-cyan-300">
                 with confidence
               </span>
             </h1>
@@ -101,7 +111,12 @@ export default function HomeHero({ user }) {
 
           {/* Right diagnostic preview panel */}
           <div className="lg:col-span-5">
-            <InteractiveCard className="rounded-3xl border border-sky-200/80 bg-white p-5 shadow-lg shadow-sky-900/5 dark:border-slate-700 dark:bg-slate-800/95 sm:p-6">
+            <InteractiveCard className="relative overflow-hidden rounded-3xl border border-sky-200/80 bg-white/95 p-5 shadow-xl shadow-sky-900/8 backdrop-blur-sm dark:border-slate-700 dark:bg-slate-800/90 sm:p-6">
+              <div
+                aria-hidden="true"
+                className="absolute inset-x-0 top-0 h-1"
+                style={{ backgroundImage: "var(--gradient-brand)" }}
+              />
               <div className="flex items-center justify-between border-b border-slate-100 pb-4 dark:border-slate-700">
                 <div className="flex items-center gap-2.5">
                   <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-blue-600/10 text-blue-600 dark:bg-blue-500/20 dark:text-blue-400">
