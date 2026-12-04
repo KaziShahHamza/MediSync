@@ -32,7 +32,7 @@ export default function AppearanceSection() {
   const { theme, setTheme } = useTheme();
 
   return (
-    <section className="rounded-2xl border border-[var(--color-border)] bg-[var(--color-surface)] p-5 shadow-[var(--shadow-card)] sm:p-6">
+    <section className="glass-surface rounded-2xl p-5 sm:p-6">
       <div className="mb-5 flex items-start gap-3">
         <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[var(--color-primary-soft)] text-[var(--color-primary)]">
           <Palette size={19} />

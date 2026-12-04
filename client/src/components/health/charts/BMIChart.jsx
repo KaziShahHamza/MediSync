@@ -18,6 +18,7 @@ import { TrendingUp, Activity } from "lucide-react";
 import { useTheme } from "../../../context/ThemeContext";
 import {
   buildBaseChartOptions,
+  formatShortChartDate,
   getChartPalette,
 } from "../../../utils/health/chartTheme";
 
@@ -61,7 +62,7 @@ export default function BMIChart({ logs, height }) {
 
   // Prepare chart labels and BMI values for the rendered line chart.
   const chartData = {
-    labels: bmiData.map((log) => new Date(log.createdAt).toLocaleDateString()),
+    labels: bmiData.map((log) => formatShortChartDate(log.createdAt)),
     datasets: [
       {
         label: "BMI (kg/m²)",
@@ -80,7 +81,7 @@ export default function BMIChart({ logs, height }) {
   });
 
   return (
-    <div className="card flex flex-col justify-between">
+    <div className="glass-surface flex flex-col justify-between rounded-2xl p-4 transition-all duration-150">
       <div className="mb-5 flex items-center gap-3">
         <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-[var(--color-primary-soft)] text-[var(--color-primary)]">
           <TrendingUp size={20} />

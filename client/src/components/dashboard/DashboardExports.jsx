@@ -44,7 +44,7 @@ export default function DashboardExports({ pdfLoading, onExportPDF }) {
             className="btn-primary !h-9 w-full shrink-0 !px-3.5 !text-xs backdrop-blur-md backdrop-saturate-150 disabled:cursor-not-allowed disabled:opacity-50 sm:w-auto"
           >
             <Printer size={14} />
-            <span>Open A4 Report</span>
+            <span>Open Report</span>
           </button>
         </div>
 
@@ -72,7 +72,7 @@ export default function DashboardExports({ pdfLoading, onExportPDF }) {
             className="btn-primary !h-9 w-full shrink-0 !px-3.5 !text-xs backdrop-blur-md backdrop-saturate-150 sm:w-auto"
           >
             <Printer size={14} />
-            <span>Open A4 Card</span>
+            <span>Open Card</span>
           </button>
         </div>
       </div>

@@ -10,7 +10,7 @@ import EmergencyCardExport from "./EmergencyCardExport";
 function InfoItem({ label, value, full = false }) {
   return (
     <div
-      className={`rounded-xl border border-[var(--color-border)] bg-[var(--color-surface-muted)] px-3.5 py-2.5 ${
+      className={`glass-surface rounded-xl px-3.5 py-2.5 ${
         full ? "sm:col-span-2" : ""
       }`}
     >
@@ -78,6 +78,14 @@ function formatDate(value) {
   return date.toLocaleDateString();
 }
 
+function parseAllergyList(value) {
+  if (!value || typeof value !== "string") return [];
+  return value
+    .split(/[\n,]+/)
+    .map((item) => item.trim())
+    .filter(Boolean);
+}
+
 export default function ProfileSummary({
   userInfo,
   profile,
@@ -98,7 +106,7 @@ export default function ProfileSummary({
   return (
     <div className="space-y-4">
       {/* Merged Identity + Profile Photo Controls + Emergency Card hero */}
-      <section className="space-y-4 rounded-2xl border border-[var(--color-border)] bg-[var(--color-surface)] p-4 shadow-[var(--shadow-card)] sm:p-5">
+      <section className="glass-surface space-y-4 rounded-2xl p-4 sm:p-5">
         <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
           <div className="flex items-center gap-4">
             <div className="relative shrink-0">
@@ -186,7 +194,7 @@ export default function ProfileSummary({
       </section>
 
       {/* Personal information */}
-      <section className="rounded-2xl border border-[var(--color-border)] bg-[var(--color-surface)] p-4 shadow-[var(--shadow-card)] sm:p-5">
+      <section className="glass-surface rounded-2xl p-4 sm:p-5">
         <h3 className="mb-3 text-xs font-semibold uppercase tracking-wider text-[var(--color-muted)]">
           Personal Information
         </h3>
@@ -205,13 +213,13 @@ export default function ProfileSummary({
       </section>
 
       {/* Medical information */}
-      <section className="rounded-2xl border border-[var(--color-border)] bg-[var(--color-surface)] p-4 shadow-[var(--shadow-card)] sm:p-5">
+      <section className="glass-surface rounded-2xl p-4 sm:p-5">
         <h3 className="mb-3 text-xs font-semibold uppercase tracking-wider text-[var(--color-muted)]">
           Medical Information
         </h3>
 
         <div className="grid gap-2.5 sm:grid-cols-2">
-          <div className="rounded-xl border border-[var(--color-border)] bg-[var(--color-surface-muted)] px-3.5 py-2.5 sm:col-span-2">
+          <div className="glass-surface rounded-xl px-3.5 py-2.5 sm:col-span-2">
             <p className="text-[11px] font-semibold uppercase tracking-wider text-[var(--color-muted)]">
               Chronic Illnesses
             </p>
@@ -232,21 +240,52 @@ export default function ProfileSummary({
             )}
           </div>
 
-          <InfoItem
-            label="Allergies"
-            value={profile?.allergies || "None"}
-            full
-          />
-          <InfoItem
-            label="Previous Surgeries"
-            value={profile?.surgeries || "None"}
-            full
-          />
+          <div className="glass-surface rounded-xl px-3.5 py-2.5 sm:col-span-2">
+            <p className="text-[11px] font-semibold uppercase tracking-wider text-[var(--color-muted)]">
+              Allergies
+            </p>
+
+            {parseAllergyList(profile?.allergies).length ? (
+              <div className="mt-2 flex flex-wrap gap-1.5">
+                {parseAllergyList(profile.allergies).map((item) => (
+                  <span
+                    key={item}
+                    className="rounded-full bg-[var(--color-danger-soft)] px-2.5 py-0.5 text-xs font-medium text-[var(--color-danger)]"
+                  >
+                    {item}
+                  </span>
+                ))}
+              </div>
+            ) : (
+              <p className="mt-1 text-sm text-[var(--color-muted)]">None</p>
+            )}
+          </div>
+
+          <div className="glass-surface rounded-xl px-3.5 py-2.5 sm:col-span-2">
+            <p className="text-[11px] font-semibold uppercase tracking-wider text-[var(--color-muted)]">
+              Previous Surgeries
+            </p>
+
+            {parseAllergyList(profile?.surgeries).length ? (
+              <div className="mt-2 flex flex-wrap gap-1.5">
+                {parseAllergyList(profile.surgeries).map((item, index) => (
+                  <span
+                    key={`${item}-${index}`}
+                    className="rounded-full border border-[var(--color-border)] bg-[var(--color-surface)] px-2.5 py-0.5 text-xs font-medium text-[var(--color-heading)]"
+                  >
+                    {item}
+                  </span>
+                ))}
+              </div>
+            ) : (
+              <p className="mt-1 text-sm text-[var(--color-muted)]">None</p>
+            )}
+          </div>
         </div>
       </section>
 
       {/* Emergency contacts */}
-      <section className="rounded-2xl border border-[var(--color-border)] bg-[var(--color-surface)] p-4 shadow-[var(--shadow-card)] sm:p-5">
+      <section className="glass-surface rounded-2xl p-4 sm:p-5">
         <h3 className="mb-3 text-xs font-semibold uppercase tracking-wider text-[var(--color-muted)]">
           Emergency Contacts
         </h3>
@@ -256,7 +295,7 @@ export default function ProfileSummary({
             {emergencyContacts.map((contact, index) => (
               <div
                 key={`${contact.phone || contact.email || "contact"}-${index}`}
-                className="rounded-xl border border-[var(--color-border)] bg-[var(--color-surface-muted)] p-3.5"
+                className="glass-surface rounded-xl p-3.5"
               >
                 <p className="text-[11px] font-semibold uppercase tracking-wider text-[var(--color-primary)]">
                   {contact.relation || `Contact ${index + 1}`}
@@ -283,7 +322,7 @@ export default function ProfileSummary({
             ))}
           </div>
         ) : (
-          <div className="rounded-xl border border-[var(--color-border)] bg-[var(--color-surface-muted)] p-3.5">
+          <div className="glass-surface rounded-xl p-3.5">
             <p className="text-sm text-[var(--color-muted)]">
               No emergency contacts added yet.
             </p>
@@ -292,7 +331,7 @@ export default function ProfileSummary({
       </section>
 
       {/* Blood donation */}
-      <section className="rounded-2xl border border-[var(--color-border)] bg-[var(--color-surface)] p-4 shadow-[var(--shadow-card)] sm:p-5">
+      <section className="glass-surface rounded-2xl p-4 sm:p-5">
         <h3 className="mb-3 text-xs font-semibold uppercase tracking-wider text-[var(--color-muted)]">
           Blood Donation
         </h3>

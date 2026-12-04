@@ -28,15 +28,15 @@ export default function AssistantChat({
   onSendMessage,
 }) {
   return (
-    <section className="flex min-h-0 min-w-0 flex-1 flex-col overflow-hidden bg-[var(--color-bg)]">
+    <section className="flex min-h-0 min-w-0 flex-1 flex-col overflow-hidden bg-transparent">
       {/* Mobile-only compact chat header with drawer trigger. */}
-      <div className="flex h-12 shrink-0 items-center justify-between gap-3 border-b border-[var(--color-border)] bg-[var(--color-surface)] px-3.5 lg:hidden">
+      <div className="glass-surface flex h-12 shrink-0 items-center justify-between gap-3 !border-x-0 !border-t-0 px-3.5 lg:hidden">
         <div className="flex min-w-0 items-center gap-2.5">
           {onOpenSidebar && (
             <button
               type="button"
               onClick={onOpenSidebar}
-              className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg border border-[var(--color-border)] bg-[var(--color-surface-muted)] text-[var(--color-secondary)] transition hover:border-[var(--color-primary)] hover:text-[var(--color-primary)]"
+              className="glass-surface flex h-8 w-8 shrink-0 items-center justify-center rounded-lg text-[var(--color-secondary)] transition hover:!border-[var(--color-primary)] hover:text-[var(--color-primary)]"
               aria-label="Open chat history"
             >
               <PanelLeft size={17} />
@@ -69,7 +69,7 @@ export default function AssistantChat({
       {/* Displays the active conversation or empty state. */}
       <div
         ref={messagesContainerRef}
-        className="min-h-0 flex-1 overflow-y-auto overscroll-contain bg-[var(--color-bg)]"
+        className="min-h-0 flex-1 overflow-y-auto overscroll-contain bg-transparent"
       >
         {loadingChat || loadingChats ? (
           <div className="flex h-full items-center justify-center px-6">
@@ -106,10 +106,10 @@ export default function AssistantChat({
       </div>
 
       {/* Minimal floating message composer at the bottom of the workspace. */}
-      <div className="shrink-0 bg-[var(--color-bg)]">
+      <div className="shrink-0 bg-transparent">
         <div className="mx-auto w-full max-w-[720px] px-3.5 pt-1 pb-2.5 sm:px-6 sm:pb-3">
           {conversationLimitReached && (
-            <div className="mb-2 rounded-xl border border-[var(--color-border-accent)] bg-[var(--color-panel)] px-3 py-1.5 text-center">
+            <div className="glass-surface mb-2 rounded-xl !border-[var(--color-border-accent)] px-3 py-1.5 text-center">
               <p className="text-xs font-semibold text-[var(--color-heading)]">
                 This chat has reached its {DEFAULT_MESSAGE_LIMIT}-message limit.
                 Create a new chat to continue.

@@ -3,8 +3,10 @@
 // Provides the redesigned Settings workspace with GitHub-style sidebar navigation.
 // Connects Appearance, Personal, Medical, Emergency, Blood Donation, and Security sections.
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import {
+  AlertCircle,
+  CheckCircle2,
   Droplets,
   HeartPulse,
   Palette,
@@ -39,22 +41,88 @@ export default function Settings() {
   const [activeSection, setActiveSection] = useState("settings-appearance");
 
   const {
-    profile,
     userInfo,
     loading,
     form,
     saving,
+    saveStatus,
     availableUpazilas,
     handleChange,
     handleHeightChange,
     handleLocationChange,
     toggleIllness,
+    toggleOtherIllness,
+    toggleAllergy,
+    toggleOtherAllergy,
+    handleSurgeryChange,
+    addSurgery,
+    removeSurgery,
     addEmergencyContact,
     removeEmergencyContact,
     handleEmergencyContactChange,
     handleDonationDateChange,
     handleSubmit,
   } = useSettingsForm();
+
+  const sectionSaveFooter = (
+    <>
+      {saveStatus.type === "success" && (
+        <span className="inline-flex items-center gap-1.5 rounded-full bg-emerald-500/15 px-3 py-1 text-xs font-semibold text-emerald-600 dark:text-emerald-400">
+          <CheckCircle2 size={14} />
+          {saveStatus.message}
+        </span>
+      )}
+
+      {saveStatus.type === "error" && (
+        <span className="inline-flex items-center gap-1.5 rounded-xl bg-[var(--color-danger-soft)] px-3 py-1.5 text-xs font-medium text-[var(--color-danger)]">
+          <AlertCircle size={14} className="shrink-0" />
+          {saveStatus.message}
+        </span>
+      )}
+
+      <button
+        type="submit"
+        disabled={saving}
+        className="inline-flex items-center justify-center gap-1.5 rounded-xl border border-white/25 bg-gradient-to-r from-[#2563EB]/85 to-[#0EA5E9]/85 px-5 py-2 text-sm font-semibold text-white shadow-[0_6px_18px_rgba(37,99,235,0.22),inset_0_1px_0_rgba(255,255,255,0.35)] backdrop-blur-md backdrop-saturate-150 [text-shadow:0_1px_2px_rgba(15,23,42,0.45)] transition-all duration-150 hover:-translate-y-0.5 hover:border-white/45 hover:from-[#1D4ED8]/95 hover:to-[#0284C7]/95 hover:shadow-[0_10px_24px_rgba(37,99,235,0.38),inset_0_1px_0_rgba(255,255,255,0.5)] active:translate-y-0 disabled:cursor-not-allowed disabled:opacity-50"
+      >
+        <Save size={15} />
+        {saving ? "Saving..." : "Save"}
+      </button>
+    </>
+  );
+
+  // Keeps the left sidebar active item synchronized while scrolling through sections.
+  useEffect(() => {
+    if (loading) return undefined;
+
+    const elements = NAV_ITEMS.map((item) =>
+      document.getElementById(item.id),
+    ).filter(Boolean);
+
+    if (!elements.length) return undefined;
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        const visible = entries
+          .filter((entry) => entry.isIntersecting)
+          .sort(
+            (first, second) =>
+              first.boundingClientRect.top - second.boundingClientRect.top,
+          );
+
+        if (visible.length > 0) {
+          setActiveSection(visible[0].target.id);
+        }
+      },
+      {
+        rootMargin: "-15% 0px -65% 0px",
+        threshold: 0,
+      },
+    );
+
+    elements.forEach((element) => observer.observe(element));
+    return () => observer.disconnect();
+  }, [loading]);
 
   // Smoothly scrolls to the chosen settings section and highlights it.
   function scrollToSection(sectionId) {
@@ -99,7 +167,7 @@ export default function Settings() {
 
           <Link
             to="/profile"
-            className="inline-flex items-center justify-center gap-2 rounded-xl border border-[var(--color-border)] bg-[var(--color-surface)] px-4 py-2 text-sm font-semibold text-[var(--color-heading)] shadow-2xs transition hover:bg-[var(--color-surface-muted)]"
+            className="glass-surface inline-flex items-center justify-center gap-2 rounded-xl px-4 py-2 text-sm font-semibold text-[var(--color-heading)] transition hover:!border-[var(--color-border-accent)]"
           >
             <User size={15} className="text-[var(--color-primary)]" />
             View Profile
@@ -122,8 +190,8 @@ export default function Settings() {
                 onClick={() => scrollToSection(item.id)}
                 className={`inline-flex shrink-0 items-center gap-1.5 rounded-xl px-3 py-1.5 text-xs font-semibold transition ${
                   isActive
-                    ? "bg-[var(--color-primary-soft)] text-[var(--color-primary)]"
-                    : "border border-[var(--color-border)] bg-[var(--color-surface)] text-[var(--color-secondary)]"
+                    ? "glass-surface !border-[var(--color-primary)]/40 text-[var(--color-primary)]"
+                    : "glass-surface text-[var(--color-secondary)]"
                 }`}
               >
                 <Icon size={14} />
@@ -135,7 +203,7 @@ export default function Settings() {
 
         {/* GitHub / Browser-style sidebar + compact settings content */}
         <div className="grid items-start gap-6 lg:grid-cols-[220px_1fr]">
-          <aside className="sticky top-24 hidden rounded-2xl border border-[var(--color-border)] bg-[var(--color-surface)] p-2 shadow-[var(--shadow-card)] lg:block">
+          <aside className="glass-surface sticky top-24 hidden rounded-2xl p-2 lg:block">
             <nav aria-label="Settings navigation" className="space-y-1">
               {NAV_ITEMS.map((item) => {
                 const Icon = item.icon;
@@ -160,16 +228,17 @@ export default function Settings() {
             </nav>
           </aside>
 
-          <div className="space-y-5">
+          <div className="space-y-4">
             <div id="settings-appearance" className="scroll-mt-24">
               <AppearanceSection />
             </div>
 
-            <form onSubmit={handleSubmit} className="space-y-5">
+            <form onSubmit={handleSubmit} className="space-y-4">
               <div id="settings-personal" className="scroll-mt-24">
                 <PersonalInfoSection
                   userInfo={userInfo}
                   form={form}
+                  footer={sectionSaveFooter}
                   availableUpazilas={availableUpazilas}
                   onChange={handleChange}
                   onHeightChange={handleHeightChange}
@@ -180,14 +249,22 @@ export default function Settings() {
               <div id="settings-medical" className="scroll-mt-24">
                 <MedicalInfoSection
                   form={form}
+                  footer={sectionSaveFooter}
                   onChange={handleChange}
                   onToggleIllness={toggleIllness}
+                  onToggleOtherIllness={toggleOtherIllness}
+                  onToggleAllergy={toggleAllergy}
+                  onToggleOtherAllergy={toggleOtherAllergy}
+                  onSurgeryChange={handleSurgeryChange}
+                  onAddSurgery={addSurgery}
+                  onRemoveSurgery={removeSurgery}
                 />
               </div>
 
               <div id="settings-emergency" className="scroll-mt-24">
                 <EmergencyContactsSection
                   form={form}
+                  footer={sectionSaveFooter}
                   onAdd={addEmergencyContact}
                   onRemove={removeEmergencyContact}
                   onChange={handleEmergencyContactChange}
@@ -197,24 +274,10 @@ export default function Settings() {
               <div id="settings-blood" className="scroll-mt-24">
                 <BloodDonationSection
                   form={form}
+                  footer={sectionSaveFooter}
                   onChange={handleChange}
                   onDonationDateChange={handleDonationDateChange}
                 />
-              </div>
-
-              <div className="flex justify-end">
-                <button
-                  type="submit"
-                  disabled={saving}
-                  className="inline-flex items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-[#2563EB] to-[#0EA5E9] px-6 py-2.5 text-sm font-semibold text-white shadow-sm transition hover:brightness-105 disabled:cursor-not-allowed disabled:opacity-50"
-                >
-                  <Save size={16} />
-                  {saving
-                    ? "Saving..."
-                    : profile
-                      ? "Update Profile"
-                      : "Create Profile"}
-                </button>
               </div>
             </form>
 

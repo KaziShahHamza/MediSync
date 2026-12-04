@@ -29,7 +29,7 @@ export default function MedicalRecordCard({ record, onOpen, onDelete }) {
             handleOpen();
           }
         }}
-        className="group flex h-full cursor-pointer flex-col overflow-hidden rounded-2xl border border-[var(--color-border)] bg-[var(--color-surface)] shadow-[var(--shadow-card)] transition hover:border-[var(--color-border-accent)] hover:shadow-[var(--shadow-card-hover)]"
+        className="glass-surface group flex h-full cursor-pointer flex-col overflow-hidden rounded-2xl transition hover:!border-[var(--color-border-accent)]"
       >
         <div className="relative h-48 overflow-hidden bg-[var(--color-surface-muted)]">
           <img
@@ -47,26 +47,27 @@ export default function MedicalRecordCard({ record, onOpen, onDelete }) {
         </div>
 
         <div className="flex flex-1 flex-col p-4">
-          <h3 className="truncate text-base font-semibold text-[var(--color-heading)]">
-            {record.title}
-          </h3>
+          <div className="flex items-start justify-between gap-2">
+            <h3 className="min-w-0 truncate text-base font-semibold text-[var(--color-heading)]">
+              {record.title}
+            </h3>
+
+            <button
+              type="button"
+              onClick={handleDelete}
+              className="shrink-0 rounded-lg p-1.5 text-[var(--color-muted)] opacity-100 transition hover:bg-[var(--color-danger-soft)] hover:text-[var(--color-danger)] sm:opacity-0 sm:group-hover:opacity-100 sm:focus-visible:opacity-100"
+              aria-label={`Delete ${record.title}`}
+              title="Delete"
+            >
+              <Trash2 size={15} />
+            </button>
+          </div>
 
           <div className="mt-1.5 flex items-center gap-1.5 text-xs text-[var(--color-muted)]">
             <CalendarDays size={13} />
             <span>
               Uploaded {new Date(record.createdAt).toLocaleDateString()}
             </span>
-          </div>
-
-          <div className="mt-auto pt-4">
-            <button
-              type="button"
-              onClick={handleDelete}
-              className="inline-flex w-full items-center justify-center gap-2 rounded-xl border border-[var(--color-danger-border)] bg-[var(--color-danger-soft)]/50 py-2 text-xs font-semibold text-[var(--color-danger)] transition hover:bg-[var(--color-danger-soft)]"
-            >
-              <Trash2 size={14} />
-              Delete
-            </button>
           </div>
         </div>
       </article>

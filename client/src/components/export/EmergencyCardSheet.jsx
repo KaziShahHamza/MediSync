@@ -33,7 +33,6 @@ export default function EmergencyCardSheet({ profile, userInfo }) {
     ? profile.emergencyContacts.filter((c) => c?.name || c?.phone).slice(0, 3)
     : [];
 
-  const allergies = profile?.allergies?.trim() || "";
   const illnesses = Array.isArray(profile?.chronicIllnesses)
     ? profile.chronicIllnesses
     : [];
@@ -238,16 +237,7 @@ export default function EmergencyCardSheet({ profile, userInfo }) {
                   )}
                 </div>
 
-                <div className="border-t border-slate-100 pt-1">
-                  <span className="text-[7.5px] font-extrabold uppercase tracking-wider text-[#E11D48]">
-                    Allergies:{" "}
-                  </span>
-                  <span className="line-clamp-2 text-[9px] text-slate-800">
-                    {allergies || "None reported"}
-                  </span>
-                </div>
-
-                <div className="border-t border-slate-100 pt-1">
+                <div className="border-t border-slate-100 pt-1.5">
                   <span className="text-[7.5px] font-extrabold uppercase tracking-wider text-slate-600">
                     Location:{" "}
                   </span>

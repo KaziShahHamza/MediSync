@@ -64,21 +64,21 @@ export default function BloodRequestList({
           Active Requests
         </h2>
 
-        <span className="rounded-full border border-[var(--color-border)] bg-[var(--color-surface)] px-2.5 py-0.5 text-xs font-medium text-[var(--color-muted)]">
+        <span className="glass-surface rounded-full px-2.5 py-0.5 text-xs font-medium text-[var(--color-muted)]">
           {requests.length} active
         </span>
       </div>
 
       {loading ? (
-        <div className="rounded-2xl border border-[var(--color-border)] bg-[var(--color-surface)] p-8 text-center">
+        <div className="glass-surface rounded-2xl p-8 text-center">
           <p className="text-sm text-[var(--color-muted)]">
             Loading blood requests...
           </p>
         </div>
       ) : requests.length > 0 ? (
         <>
-          <div className="overflow-hidden rounded-2xl border border-[var(--color-border)] bg-[var(--color-surface)] shadow-[var(--shadow-card)]">
-            <div className="hidden border-b border-[var(--color-border)] bg-[var(--color-surface-muted)] px-4 py-2.5 lg:grid lg:grid-cols-[0.95fr_1.15fr_1.3fr_1.7fr_1fr_auto] lg:items-center lg:gap-4">
+          <div className="glass-surface overflow-hidden rounded-2xl">
+            <div className="hidden border-b border-[var(--color-border)] bg-[var(--color-surface-muted)]/60 px-4 py-2.5 lg:grid lg:grid-cols-[0.95fr_1.15fr_1.3fr_1.7fr_1fr_auto] lg:items-center lg:gap-4">
               <p className="text-xs font-semibold uppercase tracking-wider text-[var(--color-muted)]">
                 Blood
               </p>
@@ -121,7 +121,7 @@ export default function BloodRequestList({
                 type="button"
                 onClick={() => onPageChange(currentPage - 1)}
                 disabled={currentPage === 1}
-                className="inline-flex items-center gap-1 rounded-xl border border-[var(--color-border)] bg-[var(--color-surface)] px-3 py-1.5 text-xs font-medium text-[var(--color-text)] transition hover:bg-[var(--color-surface-muted)] disabled:opacity-40"
+                className="glass-surface inline-flex items-center gap-1 rounded-xl px-3 py-1.5 text-xs font-medium text-[var(--color-text)] transition hover:!border-[var(--color-border-accent)] disabled:opacity-40"
                 aria-label="Go to previous page"
               >
                 <ChevronLeft size={15} />
@@ -151,7 +151,7 @@ export default function BloodRequestList({
                     className={`min-w-8 rounded-xl px-2.5 py-1.5 text-xs font-semibold transition ${
                       currentPage === item
                         ? "bg-[var(--color-danger)] text-white shadow-xs"
-                        : "border border-[var(--color-border)] bg-[var(--color-surface)] text-[var(--color-text)] hover:bg-[var(--color-surface-muted)]"
+                        : "glass-surface text-[var(--color-text)] hover:!border-[var(--color-border-accent)]"
                     }`}
                   >
                     {item}
@@ -163,7 +163,7 @@ export default function BloodRequestList({
                 type="button"
                 onClick={() => onPageChange(currentPage + 1)}
                 disabled={currentPage === totalPages}
-                className="inline-flex items-center gap-1 rounded-xl border border-[var(--color-border)] bg-[var(--color-surface)] px-3 py-1.5 text-xs font-medium text-[var(--color-text)] transition hover:bg-[var(--color-surface-muted)] disabled:opacity-40"
+                className="glass-surface inline-flex items-center gap-1 rounded-xl px-3 py-1.5 text-xs font-medium text-[var(--color-text)] transition hover:!border-[var(--color-border-accent)] disabled:opacity-40"
                 aria-label="Go to next page"
               >
                 <span className="hidden sm:inline">Next</span>
@@ -173,7 +173,7 @@ export default function BloodRequestList({
           )}
         </>
       ) : (
-        <div className="rounded-2xl border border-dashed border-[var(--color-border-strong)] bg-[var(--color-surface)] p-10 text-center">
+        <div className="glass-surface rounded-2xl !border-dashed p-10 text-center">
           <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-2xl bg-[var(--color-danger-soft)] text-[var(--color-danger)]">
             <Droplets size={22} />
           </div>
@@ -191,7 +191,7 @@ export default function BloodRequestList({
             <button
               type="button"
               onClick={onCreate}
-              className="mt-4 inline-flex items-center gap-2 rounded-xl bg-gradient-to-r from-[#F43F5E] to-[#E11D48] px-4 py-2 text-sm font-semibold text-white shadow-sm transition hover:brightness-105"
+              className="mt-4 inline-flex items-center gap-2 rounded-xl border border-white/25 bg-gradient-to-r from-[#F43F5E]/85 to-[#E11D48]/85 px-4 py-2 text-sm font-semibold text-white shadow-[0_6px_18px_rgba(244,63,94,0.24),inset_0_1px_0_rgba(255,255,255,0.35)] backdrop-blur-md backdrop-saturate-150 [text-shadow:0_1px_2px_rgba(15,23,42,0.45)] transition-all duration-150 hover:-translate-y-0.5 hover:border-white/45 hover:from-[#E11D48]/95 hover:to-[#BE123C]/95 hover:shadow-[0_10px_24px_rgba(225,29,72,0.38),inset_0_1px_0_rgba(255,255,255,0.5)] active:translate-y-0"
             >
               <Plus size={16} />
               Post Blood Request

@@ -14,6 +14,7 @@ import { BLOOD_GROUPS } from "../../utils/blood/bloodRequestHelpers";
 export default function PersonalInfoSection({
   userInfo,
   form,
+  footer,
   availableUpazilas,
   onChange,
   onHeightChange,
@@ -26,9 +27,10 @@ export default function PersonalInfoSection({
     <ProfileSection
       title="Personal Information"
       description="Basic details used for your health profile."
+      footer={footer}
     >
       {/* Main personal information fields */}
-      <div className="grid md:grid-cols-2 xl:grid-cols-3 gap-5">
+      <div className="grid gap-3.5 md:grid-cols-2 xl:grid-cols-3">
         <ProfileInput
           label="Username"
           value={userInfo?.username || ""}
@@ -76,7 +78,7 @@ export default function PersonalInfoSection({
               min="0"
               value={form.height.feet}
               onChange={onHeightChange}
-              className="input w-full"
+              className="input w-full !bg-white/55 backdrop-blur-md backdrop-saturate-150 shadow-[inset_0_1px_0_rgba(255,255,255,0.6)] dark:!bg-slate-900/50 dark:shadow-[inset_0_1px_0_rgba(255,255,255,0.08)]"
             />
 
             <input
@@ -87,7 +89,7 @@ export default function PersonalInfoSection({
               max="11"
               value={form.height.inches}
               onChange={onHeightChange}
-              className="input w-full"
+              className="input w-full !bg-white/55 backdrop-blur-md backdrop-saturate-150 shadow-[inset_0_1px_0_rgba(255,255,255,0.6)] dark:!bg-slate-900/50 dark:shadow-[inset_0_1px_0_rgba(255,255,255,0.08)]"
             />
           </div>
         </div>

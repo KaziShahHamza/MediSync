@@ -23,6 +23,20 @@ export function getChartPalette(isDark) {
   };
 }
 
+// Formats a date value into a short, readable chart axis label (e.g., "Dec 4").
+export function formatShortChartDate(value) {
+  const date = new Date(value);
+
+  if (Number.isNaN(date.getTime())) {
+    return "";
+  }
+
+  return date.toLocaleDateString("en-US", {
+    month: "short",
+    day: "numeric",
+  });
+}
+
 // Builds reusable Chart.js options with theme-aware axes, legend, and tooltips.
 export function buildBaseChartOptions(isDark, overrides = {}) {
   const palette = getChartPalette(isDark);
@@ -41,10 +55,9 @@ export function buildBaseChartOptions(isDark, overrides = {}) {
           color: palette.text,
           usePointStyle: true,
           pointStyle: "circle",
-          pointStyleWidth: 18,
-          boxWidth: 7,
-          boxHeight: 7,
-          padding: 20,
+          boxWidth: 8,
+          boxHeight: 8,
+          padding: 18,
           font: {
             size: 12,
             weight: "600",

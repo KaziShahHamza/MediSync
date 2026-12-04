@@ -64,7 +64,10 @@ export default function BloodPressureForm({ onAdd }) {
     : "Save Blood Pressure";
 
   return (
-    <form onSubmit={handleSubmit} className="card space-y-5">
+    <form
+      onSubmit={handleSubmit}
+      className="glass-surface space-y-5 rounded-2xl p-4 transition-all duration-150"
+    >
       <div className="flex items-center gap-3">
         <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-[var(--color-danger-soft)] text-[var(--color-danger)]">
           <HeartPulse size={20} />
@@ -87,7 +90,7 @@ export default function BloodPressureForm({ onAdd }) {
 
         <input
           type="number"
-          className="input"
+          className="input !bg-white/55 backdrop-blur-md backdrop-saturate-150 shadow-[inset_0_1px_0_rgba(255,255,255,0.6)] dark:!bg-slate-900/50 dark:shadow-[inset_0_1px_0_rgba(255,255,255,0.08)]"
           placeholder="Example: 120"
           value={high}
           onChange={(e) => {
@@ -110,7 +113,7 @@ export default function BloodPressureForm({ onAdd }) {
 
         <input
           type="number"
-          className="input"
+          className="input !bg-white/55 backdrop-blur-md backdrop-saturate-150 shadow-[inset_0_1px_0_rgba(255,255,255,0.6)] dark:!bg-slate-900/50 dark:shadow-[inset_0_1px_0_rgba(255,255,255,0.08)]"
           placeholder="Example: 80"
           value={low}
           onChange={(e) => {
@@ -134,7 +137,7 @@ export default function BloodPressureForm({ onAdd }) {
 
       <button
         type="submit"
-        className="inline-flex w-full items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-[#2563EB] to-[#0EA5E9] px-4 py-2.5 text-sm font-semibold text-white shadow-sm transition hover:from-[#1D4ED8] hover:to-[#0284C7] disabled:cursor-not-allowed disabled:opacity-60"
+        className="inline-flex w-full items-center justify-center gap-2 rounded-xl border border-white/25 bg-gradient-to-r from-[#2563EB]/85 to-[#0EA5E9]/85 px-4 py-2.5 text-sm font-semibold text-white shadow-[0_6px_18px_rgba(37,99,235,0.22),inset_0_1px_0_rgba(255,255,255,0.35)] backdrop-blur-md backdrop-saturate-150 [text-shadow:0_1px_2px_rgba(15,23,42,0.45)] transition-all duration-150 hover:-translate-y-0.5 hover:border-white/45 hover:from-[#1D4ED8]/95 hover:to-[#0284C7]/95 hover:shadow-[0_10px_24px_rgba(37,99,235,0.38),inset_0_1px_0_rgba(255,255,255,0.5)] active:translate-y-0 disabled:cursor-not-allowed disabled:opacity-60"
         disabled={isSaving}
       >
         {isSaving ? (

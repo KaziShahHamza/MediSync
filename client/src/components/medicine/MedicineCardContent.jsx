@@ -38,7 +38,7 @@ export default function MedicineCardContent({
     <InteractiveCard className="h-full">
       <article
         onClick={onCardClick}
-        className="group flex h-full cursor-pointer flex-col overflow-hidden rounded-2xl border border-[var(--color-border)] bg-[var(--color-surface)] p-5 shadow-[var(--shadow-card)] transition hover:border-[var(--color-border-accent)] hover:shadow-[var(--shadow-card-hover)]"
+        className="glass-surface group flex h-full cursor-pointer flex-col overflow-hidden rounded-2xl p-5 transition hover:!border-[var(--color-border-accent)]"
         role="button"
         tabIndex={0}
         onKeyDown={(event) => {

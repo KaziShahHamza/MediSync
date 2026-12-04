@@ -25,25 +25,32 @@ export function ProfileProvider({ children }) {
   const { user } = useAuth();
 
   // Fetches profile and associated user information.
-  const fetchProfile = useCallback(async () => {
-    if (!user) {
-      setProfile(null);
-      setUserInfo(null);
-      setLoading(false);
-      return;
-    }
+  const fetchProfile = useCallback(
+    async ({ silent = false } = {}) => {
+      if (!user) {
+        setProfile(null);
+        setUserInfo(null);
+        setLoading(false);
+        return;
+      }
 
-    setLoading(true);
+      if (!silent) {
+        setLoading(true);
+      }
 
-    try {
-      const data = await apiClient("/api/profile");
+      try {
+        const data = await apiClient("/api/profile");
 
-      setUserInfo(data?.user || null);
-      setProfile(data?.profile || null);
-    } finally {
-      setLoading(false);
-    }
-  }, [user]);
+        setUserInfo(data?.user || null);
+        setProfile(data?.profile || null);
+      } finally {
+        if (!silent) {
+          setLoading(false);
+        }
+      }
+    },
+    [user],
+  );
 
   // Synchronizes profile state with authentication state.
   useEffect(() => {

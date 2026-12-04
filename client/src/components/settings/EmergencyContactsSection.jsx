@@ -14,6 +14,7 @@ import { relationOptions } from "../../data/settingsData";
 
 export default function EmergencyContactsSection({
   form,
+  footer,
   onAdd,
   onRemove,
   onChange,
@@ -25,14 +26,15 @@ export default function EmergencyContactsSection({
     <ProfileSection
       title="Emergency Contacts"
       description="People who can be contacted when you need urgent support."
+      footer={footer}
     >
-      <div className="space-y-4">
+      <div className="space-y-3">
         {emergencyContacts.map((contact, index) => (
           <div
             key={contact._id || `emergency-contact-${index}`}
-            className="rounded-xl border border-[var(--color-border)] bg-[var(--color-surface-muted)]/50 p-4"
+            className="rounded-xl border border-[var(--color-border)] bg-[var(--color-surface-muted)]/50 p-3.5"
           >
-            <div className="mb-3.5 flex items-center justify-between border-b border-[var(--color-border)] pb-3">
+            <div className="mb-3 flex items-center justify-between border-b border-[var(--color-border)] pb-2.5">
               <h3 className="text-sm font-semibold text-[var(--color-heading)]">
                 Emergency Contact {index + 1}
               </h3>

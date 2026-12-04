@@ -14,7 +14,7 @@ function LatestAssessment({ assessment }) {
   }
 
   return (
-    <div className="card">
+    <div className="glass-surface rounded-2xl p-4 transition-all duration-150">
       <div className="flex flex-wrap items-center justify-between gap-4">
         <div>
           <p className="text-xs font-semibold text-[var(--color-muted)]">
@@ -55,7 +55,7 @@ function HistoryList({ assessments }) {
   }
 
   return (
-    <div className="card">
+    <div className="glass-surface rounded-2xl p-4 transition-all duration-150">
       <div className="mb-4 flex items-center justify-between gap-3">
         <div>
           <h2 className="text-base font-bold text-[var(--color-heading)]">
@@ -105,7 +105,7 @@ export default function AssessmentHistory({ latestAssessment, assessments }) {
   // Render a clean empty state when no saved assessments exist yet.
   if (!latestAssessment && !assessments?.length) {
     return (
-      <div className="card flex flex-col items-center justify-center py-12 text-center">
+      <div className="glass-surface flex flex-col items-center justify-center rounded-2xl p-4 py-12 text-center transition-all duration-150">
         <History size={32} className="text-[var(--color-muted)] opacity-60" />
         <p className="mt-3 text-sm font-semibold text-[var(--color-heading)]">
           No saved assessments yet

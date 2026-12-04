@@ -70,7 +70,7 @@ export default function Health() {
   return (
     <PageTransition className="container py-5 sm:py-6 space-y-6">
       {/* Compact page header with segmented tracker tabs. */}
-      <section className="rounded-2xl border border-[var(--color-border)] bg-[var(--color-surface)] p-4 shadow-[var(--shadow-card)] sm:px-6 sm:py-5">
+      <section className="glass-surface rounded-2xl p-4 sm:px-6 sm:py-5">
         <div className="flex flex-col justify-between gap-4 lg:flex-row lg:items-center">
           <div className="flex items-center gap-3.5">
             <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-[var(--color-primary-soft)] text-[var(--color-primary)]">
@@ -90,7 +90,7 @@ export default function Health() {
           <div
             role="tablist"
             aria-label="Health tracking categories"
-            className="flex flex-wrap items-center gap-1.5 rounded-xl border border-[var(--color-border)] bg-[var(--color-surface-muted)] p-1"
+            className="glass-surface flex flex-wrap items-center gap-1.5 rounded-xl p-1.5 sm:p-1"
           >
             {TABS.map(({ id, label, icon: Icon }) => {
               const active = activeTab === id;
@@ -101,13 +101,13 @@ export default function Health() {
                   role="tab"
                   aria-selected={active}
                   onClick={() => setActiveTab(id)}
-                  className={`inline-flex items-center gap-1.5 rounded-lg px-3 py-1.5 text-xs font-semibold transition ${
+                  className={`inline-flex items-center gap-1.5 rounded-lg px-2.5 py-1.5 text-xs font-semibold transition sm:px-3 ${
                     active
-                      ? "bg-[var(--color-surface)] text-[var(--color-primary)] shadow-xs"
+                      ? "glass-surface !border-[var(--color-primary)]/35 text-[var(--color-primary)]"
                       : "text-[var(--color-muted)] hover:text-[var(--color-heading)]"
                   }`}
                 >
-                  <Icon size={14} />
+                  <Icon size={14} className="shrink-0" />
                   <span>{label}</span>
                 </button>
               );
@@ -246,10 +246,10 @@ function SummaryStatTile({
     <button
       type="button"
       onClick={onClick}
-      className={`flex items-center gap-3 rounded-2xl border p-3.5 text-left transition sm:p-4 ${
+      className={`glass-surface flex items-center gap-3 rounded-2xl p-3.5 text-left transition sm:p-4 ${
         active
-          ? "border-[var(--color-primary)] bg-[var(--color-panel)] shadow-xs"
-          : "border-[var(--color-border)] bg-[var(--color-surface)] hover:border-[var(--color-border-accent)]"
+          ? "!border-[var(--color-primary)] ring-1 ring-[var(--color-primary)]/25"
+          : "hover:!border-[var(--color-border-accent)]"
       }`}
     >
       <div

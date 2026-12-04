@@ -8,6 +8,7 @@ import { useLifestyle } from "../context/LifestyleContext";
 
 import useDashboard from "../hooks/useDashboard";
 
+import HealthPulseLoader from "../components/common/HealthPulseLoader";
 import { FadeInSection, PageTransition } from "../components/motion/MotionPrimitives";
 import DashboardHeader from "../components/dashboard/DashboardHeader";
 import DashboardSummary from "../components/dashboard/DashboardSummary";
@@ -37,22 +38,9 @@ export default function Dashboard() {
     handleExportPDF,
   } = useDashboard();
 
-  // Displays a structured skeleton matching the dashboard layout while loading.
+  // Displays a text-free animated ECG heartbeat wave during the initial dashboard fetch.
   if (!data) {
-    return (
-      <div className="container py-5 sm:py-6 space-y-6">
-        <div className="skeleton-card h-24 rounded-2xl" />
-        <div className="grid gap-5 xl:grid-cols-[6fr_4fr]">
-          <div className="skeleton-card h-56 rounded-2xl" />
-          <div className="skeleton-card h-56 rounded-2xl" />
-        </div>
-        <div className="grid gap-5 md:grid-cols-3">
-          <div className="skeleton-card h-36 rounded-2xl" />
-          <div className="skeleton-card h-36 rounded-2xl" />
-          <div className="skeleton-card h-36 rounded-2xl" />
-        </div>
-      </div>
-    );
+    return <HealthPulseLoader />;
   }
 
   return (

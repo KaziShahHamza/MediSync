@@ -54,18 +54,18 @@ export function FadeInSection({ children, className = "", delay = 0 }) {
   );
 }
 
-// Coordinates gentle scroll-triggered staggered slide-in timing for card grids or lists.
+// Coordinates gentle staggered slide-in timing for card grids or lists.
+// Uses animate="visible" (not once-only whileInView) so dynamically added items always animate in.
 export function StaggerList({ children, className = "" }) {
   return (
     <Motion.div
       initial="hidden"
-      whileInView="visible"
-      viewport={{ once: true, amount: 0.12 }}
+      animate="visible"
       variants={{
         hidden: {},
         visible: {
           transition: {
-            staggerChildren: 0.05,
+            staggerChildren: 0.04,
           },
         },
       }}

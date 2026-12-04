@@ -2,7 +2,7 @@
 
 // Handles health log database operations and related processing.
 // Runs emergency checks, synchronizes health data with AI data,
-// and keeps only the latest 7 health logs per user.
+// and keeps only the latest 7 health logs per metric category per user.
 
 import HealthLog from "../models/HealthLog.js";
 
@@ -18,10 +18,17 @@ export async function createHealthLog(userId, data) {
     user: userId,
   });
 
-  // Keep only the latest 7 health logs for the user.
-  const oldLogs = await HealthLog.find({
+  // Keep only the latest 7 logs per metric type (and per diabetes timing) so
+  // logging one vital never deletes another vital's history.
+  const retentionFilter = {
     user: userId,
-  })
+    type: log.type,
+    ...(log.type === "diabetes" && log.glucoseTiming
+      ? { glucoseTiming: log.glucoseTiming }
+      : {}),
+  };
+
+  const oldLogs = await HealthLog.find(retentionFilter)
     .sort({ createdAt: -1 })
     .skip(MAX_HEALTH_LOGS)
     .select("_id");

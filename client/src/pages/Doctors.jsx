@@ -3,8 +3,8 @@
 // Renders the redesigned doctor directory with search, dark mode, and motion.
 // Handles doctor listing, creation, editing, deletion, and detail inspection.
 
-import { useMemo, useState } from "react";
-import { Plus, Search, Stethoscope } from "lucide-react";
+import { useState } from "react";
+import { Plus, Stethoscope } from "lucide-react";
 
 import { useDoctors } from "../context/DoctorContext";
 import { useDoctorForm } from "../hooks/useDoctorForm";
@@ -21,7 +21,6 @@ import {
 
 export default function Doctors() {
   const [isFormModalOpen, setIsFormModalOpen] = useState(false);
-  const [searchQuery, setSearchQuery] = useState("");
   const [deleteTargetId, setDeleteTargetId] = useState(null);
   const [deleting, setDeleting] = useState(false);
 
@@ -41,29 +40,6 @@ export default function Doctors() {
     saveDoctor,
     deleteDoctor,
   } = useDoctorForm(fetchDoctors, () => setIsFormModalOpen(false));
-
-  // Filters doctors by name, specialty, designation, or primary hospital.
-  const filteredDoctors = useMemo(() => {
-    const query = searchQuery.trim().toLowerCase();
-    if (!query) {
-      return doctors;
-    }
-
-    return doctors.filter((doctor) => {
-      const haystack = [
-        doctor.name,
-        doctor.designation,
-        doctor.primaryHospital,
-        ...(doctor.specialities || []),
-        ...(doctor.degrees || []),
-      ]
-        .filter(Boolean)
-        .join(" ")
-        .toLowerCase();
-
-      return haystack.includes(query);
-    });
-  }, [doctors, searchQuery]);
 
   function handleAddDoctor() {
     if (doctorLimitReached) {
@@ -115,7 +91,7 @@ export default function Doctors() {
                   Doctors
                 </h1>
 
-                <span className="rounded-full border border-[var(--color-border)] bg-[var(--color-surface)] px-2.5 py-0.5 text-xs font-medium text-[var(--color-muted)]">
+                <span className="glass-surface rounded-full px-2.5 py-0.5 text-xs font-medium text-[var(--color-muted)]">
                   {doctors.length}/{maxDoctors} saved
                 </span>
               </div>
@@ -131,7 +107,7 @@ export default function Doctors() {
             type="button"
             onClick={handleAddDoctor}
             disabled={doctorLimitReached}
-            className="inline-flex items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-[#2563EB] to-[#0EA5E9] px-4 py-2.5 text-sm font-semibold text-white shadow-sm transition hover:brightness-105 disabled:cursor-not-allowed disabled:opacity-50 sm:w-auto"
+            className="inline-flex items-center justify-center gap-2 rounded-xl border border-white/25 bg-gradient-to-r from-[#2563EB]/85 to-[#0EA5E9]/85 px-4 py-2.5 text-sm font-semibold text-white shadow-[0_6px_18px_rgba(37,99,235,0.22),inset_0_1px_0_rgba(255,255,255,0.35)] backdrop-blur-md backdrop-saturate-150 [text-shadow:0_1px_2px_rgba(15,23,42,0.45)] transition-all duration-150 hover:-translate-y-0.5 hover:border-white/45 hover:from-[#1D4ED8]/95 hover:to-[#0284C7]/95 hover:shadow-[0_10px_24px_rgba(37,99,235,0.38),inset_0_1px_0_rgba(255,255,255,0.5)] active:translate-y-0 disabled:cursor-not-allowed disabled:opacity-50 sm:w-auto"
           >
             <Plus size={18} />
             {doctorLimitReached ? "Doctor Limit Reached" : "Add Doctor"}
@@ -140,7 +116,7 @@ export default function Doctors() {
 
         <section>
           {doctors.length === 0 ? (
-            <div className="rounded-2xl border border-dashed border-[var(--color-border-strong)] bg-[var(--color-surface)] p-10 text-center">
+            <div className="glass-surface rounded-2xl !border-dashed p-10 text-center">
               <div className="mx-auto flex h-14 w-14 items-center justify-center rounded-2xl bg-[var(--color-primary-soft)] text-[var(--color-primary)]">
                 <Stethoscope size={26} />
               </div>
@@ -158,66 +134,25 @@ export default function Doctors() {
                 type="button"
                 onClick={handleAddDoctor}
                 disabled={doctorLimitReached}
-                className="mx-auto mt-5 inline-flex items-center gap-2 rounded-xl bg-gradient-to-r from-[#2563EB] to-[#0EA5E9] px-4 py-2.5 text-sm font-semibold text-white shadow-sm transition hover:brightness-105 disabled:cursor-not-allowed disabled:opacity-50"
+                className="mx-auto mt-5 inline-flex items-center gap-2 rounded-xl border border-white/25 bg-gradient-to-r from-[#2563EB]/85 to-[#0EA5E9]/85 px-4 py-2.5 text-sm font-semibold text-white shadow-[0_6px_18px_rgba(37,99,235,0.22),inset_0_1px_0_rgba(255,255,255,0.35)] backdrop-blur-md backdrop-saturate-150 [text-shadow:0_1px_2px_rgba(15,23,42,0.45)] transition-all duration-150 hover:-translate-y-0.5 hover:border-white/45 hover:from-[#1D4ED8]/95 hover:to-[#0284C7]/95 hover:shadow-[0_10px_24px_rgba(37,99,235,0.38),inset_0_1px_0_rgba(255,255,255,0.5)] active:translate-y-0 disabled:cursor-not-allowed disabled:opacity-50"
               >
                 <Plus size={17} />
                 Add Your First Doctor
               </button>
             </div>
           ) : (
-            <div className="space-y-5">
-              {/* Search bar and visible count. */}
-              <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
-                <p className="text-sm text-[var(--color-muted)]">
-                  Showing{" "}
-                  <strong className="font-semibold text-[var(--color-heading)]">
-                    {filteredDoctors.length}
-                  </strong>{" "}
-                  of {doctors.length}{" "}
-                  {doctors.length === 1 ? "doctor" : "doctors"}
-                </p>
-
-                <div className="relative w-full sm:w-72">
-                  <Search
-                    size={15}
-                    className="pointer-events-none absolute top-1/2 left-3 -translate-y-1/2 text-[var(--color-muted)]"
+            <StaggerList className="grid gap-4 md:grid-cols-2 lg:grid-cols-3">
+              {doctors.map((doctor) => (
+                <StaggerItem key={doctor._id}>
+                  <DoctorCard
+                    doctor={doctor}
+                    onEdit={handleEditDoctor}
+                    onDelete={(id) => setDeleteTargetId(id)}
+                    onOpen={setSelectedDoctor}
                   />
-
-                  <input
-                    type="search"
-                    value={searchQuery}
-                    onChange={(event) => setSearchQuery(event.target.value)}
-                    placeholder="Search by name, specialty, hospital..."
-                    aria-label="Search doctors"
-                    className="w-full rounded-xl border border-[var(--color-border)] bg-[var(--color-surface)] py-2 pr-3 pl-9 text-sm text-[var(--color-text)] placeholder:text-[var(--color-muted)] focus:border-[var(--color-primary)] focus:outline-none"
-                  />
-                </div>
-              </div>
-
-              {filteredDoctors.length === 0 ? (
-                <div className="rounded-2xl border border-[var(--color-border)] bg-[var(--color-surface)] p-8 text-center">
-                  <p className="text-sm font-medium text-[var(--color-heading)]">
-                    No matching doctors found
-                  </p>
-                  <p className="mt-1 text-xs text-[var(--color-muted)]">
-                    Try a different name, specialty, or hospital keyword.
-                  </p>
-                </div>
-              ) : (
-                <StaggerList className="grid gap-4 md:grid-cols-2 lg:grid-cols-3">
-                  {filteredDoctors.map((doctor) => (
-                    <StaggerItem key={doctor._id}>
-                      <DoctorCard
-                        doctor={doctor}
-                        onEdit={handleEditDoctor}
-                        onDelete={(id) => setDeleteTargetId(id)}
-                        onOpen={setSelectedDoctor}
-                      />
-                    </StaggerItem>
-                  ))}
-                </StaggerList>
-              )}
-            </div>
+                </StaggerItem>
+              ))}
+            </StaggerList>
           )}
         </section>
 

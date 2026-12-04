@@ -43,11 +43,11 @@ export default function Assistant() {
   } = useAssistant();
 
   return (
-    <main className="h-[calc(100dvh-64px-64px)] overflow-hidden bg-[var(--color-bg)] lg:h-[calc(100dvh-67px)]">
+    <main className="h-[calc(100dvh-64px-64px)] overflow-hidden bg-transparent lg:h-[calc(100dvh-67px)]">
       <div className="h-full w-full overflow-hidden">
-        <div className="flex h-full min-h-0 overflow-hidden bg-[var(--color-surface)]">
+        <div className="flex h-full min-h-0 overflow-hidden bg-transparent">
           {/* Desktop assistant sidebar. */}
-          <aside className="hidden w-72 shrink-0 overflow-hidden border-r border-[var(--color-border)] bg-[var(--color-surface-muted)] lg:flex lg:flex-col">
+          <aside className="glass-surface hidden w-72 shrink-0 overflow-hidden !border-y-0 !border-l-0 lg:flex lg:flex-col">
             <AssistantSidebar
               chats={chats}
               currentChat={currentChat}

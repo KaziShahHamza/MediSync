@@ -134,7 +134,7 @@ export function QuestionItem({
               className={`flex cursor-pointer items-center justify-between gap-3 rounded-xl border px-3.5 py-3 transition ${
                 isSelected
                   ? "border-[var(--color-primary)] bg-[var(--color-primary-soft)] ring-1 ring-[var(--color-primary)]"
-                  : "border-[var(--color-border)] bg-[var(--color-surface-muted)] hover:border-[var(--color-border-accent)]"
+                  : "glass-surface hover:!border-[var(--color-border-accent)]"
               } ${
                 isMulti && !isSelected && selectionLimitReached
                   ? "cursor-not-allowed opacity-50"

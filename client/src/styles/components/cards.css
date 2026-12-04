@@ -121,15 +121,33 @@
 }
 
 .btn-primary {
-  background-color: var(--color-primary);
-  background-image: var(--gradient-brand);
+  background-color: transparent;
+  background-image: linear-gradient(
+    90deg,
+    rgba(37, 99, 235, 0.85) 0%,
+    rgba(14, 165, 233, 0.85) 100%
+  );
+  border: 1px solid rgba(255, 255, 255, 0.25);
   color: #ffffff;
-  box-shadow: var(--shadow-primary-glow);
+  text-shadow: 0 1px 2px rgba(15, 23, 42, 0.45);
+  box-shadow:
+    0 6px 18px rgba(37, 99, 235, 0.22),
+    inset 0 1px 0 rgba(255, 255, 255, 0.35);
+  -webkit-backdrop-filter: blur(12px) saturate(150%);
+  backdrop-filter: blur(12px) saturate(150%);
 }
 
 .btn-primary:hover {
-  background-color: var(--color-primary-hover);
-  background-image: var(--gradient-brand-hover);
+  background-color: transparent;
+  background-image: linear-gradient(
+    90deg,
+    rgba(29, 78, 216, 0.96) 0%,
+    rgba(2, 132, 199, 0.96) 100%
+  );
+  border-color: rgba(255, 255, 255, 0.45);
+  box-shadow:
+    0 10px 24px rgba(37, 99, 235, 0.38),
+    inset 0 1px 0 rgba(255, 255, 255, 0.5);
   transform: translateY(-1px);
 }
 
