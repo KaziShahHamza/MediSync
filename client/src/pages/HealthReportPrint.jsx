@@ -4,13 +4,14 @@
 // Fetches lightweight clinical JSON and prints via the browser's native vector PDF engine.
 
 import { useEffect, useState } from "react";
-import { Link } from "react-router-dom";
+import { useNavigate } from "react-router-dom";
 import { ArrowLeft, Printer, RefreshCw } from "lucide-react";
 
 import apiClient from "../utils/apiClient";
 import HealthReportSheet from "../components/export/HealthReportSheet";
 
 export default function HealthReportPrint() {
+  const navigate = useNavigate();
   const [report, setReport] = useState(null);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
@@ -53,13 +54,14 @@ export default function HealthReportPrint() {
       <div className="no-print sticky top-0 z-20 border-b border-slate-300/80 bg-white/95 backdrop-blur-md dark:border-slate-800 dark:bg-slate-900/95">
         <div className="mx-auto flex max-w-5xl flex-wrap items-center justify-between gap-3 px-4 py-3">
           <div className="flex items-center gap-3">
-            <Link
-              to="/dashboard"
+            <button
+              type="button"
+              onClick={() => navigate(-1)}
               className="inline-flex items-center gap-1.5 rounded-xl border border-slate-200 bg-white px-3 py-1.5 text-xs font-semibold text-slate-700 transition hover:bg-slate-50 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200 dark:hover:bg-slate-700"
             >
               <ArrowLeft size={14} />
-              <span>Dashboard</span>
-            </Link>
+              <span>Back</span>
+            </button>
 
             <div>
               <h1 className="text-sm font-bold text-slate-900 dark:text-white">

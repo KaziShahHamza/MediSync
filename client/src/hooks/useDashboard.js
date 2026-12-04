@@ -7,18 +7,56 @@ import { useCallback, useEffect, useState } from "react";
 import { useNavigate } from "react-router-dom";
 
 import apiClient from "../utils/apiClient";
+import { useAuth } from "../context/AuthContext";
+
+// Lightweight per-user in-memory cache so revisiting /dashboard renders instantly
+// while fresh data revalidates silently in the background.
+const dashboardCache = {
+  userId: null,
+  data: null,
+  aiSummary: null,
+  aiGeneratedAt: null,
+  aiMessage: "",
+  hasAiCache: false,
+};
 
 export default function useDashboard() {
   const navigate = useNavigate();
+  const { user } = useAuth();
+  const userId = user?.id || user?._id || null;
 
-  // Store dashboard and AI summary state.
-  const [data, setData] = useState(null);
+  const isSameUserCache = Boolean(userId && dashboardCache.userId === userId);
 
-  const [aiSummary, setAiSummary] = useState(null);
-  const [aiGeneratedAt, setAiGeneratedAt] = useState(null);
-  const [aiLoading, setAiLoading] = useState(true);
+  // Initialize from per-user cache when available to eliminate repeat skeleton flashes.
+  const [data, setData] = useState(() =>
+    isSameUserCache ? dashboardCache.data : null,
+  );
+
+  const [aiSummary, setAiSummary] = useState(() =>
+    isSameUserCache ? dashboardCache.aiSummary : null,
+  );
+  const [aiGeneratedAt, setAiGeneratedAt] = useState(() =>
+    isSameUserCache ? dashboardCache.aiGeneratedAt : null,
+  );
+  const [aiLoading, setAiLoading] = useState(
+    () => !(isSameUserCache && dashboardCache.hasAiCache),
+  );
   const [aiGenerating, setAiGenerating] = useState(false);
-  const [aiMessage, setAiMessage] = useState("");
+  const [aiMessage, setAiMessage] = useState(() =>
+    isSameUserCache ? dashboardCache.aiMessage : "",
+  );
+
+  // Reset in-memory cache when switching users or logging out.
+  useEffect(() => {
+    if (dashboardCache.userId !== userId) {
+      dashboardCache.userId = userId;
+      dashboardCache.data = null;
+      dashboardCache.aiSummary = null;
+      dashboardCache.aiGeneratedAt = null;
+      dashboardCache.aiMessage = "";
+      dashboardCache.hasAiCache = false;
+    }
+  }, [userId]);
 
   // Track current local time for greeting updates.
   const [time, setTime] = useState(new Date());
@@ -38,6 +76,8 @@ export default function useDashboard() {
           typeof result?.summary?.reports !== "number";
 
         if (!needsFallback) {
+          dashboardCache.userId = userId;
+          dashboardCache.data = result;
           setData(result);
           return;
         }
@@ -68,7 +108,7 @@ export default function useDashboard() {
             ? reportsRes.value
             : [];
 
-        setData({
+        const mergedData = {
           ...result,
           summary: {
             ...result?.summary,
@@ -85,20 +125,30 @@ export default function useDashboard() {
             ? result.prescriptions
             : prescriptionsList,
           reports: Array.isArray(result?.reports) ? result.reports : reportsList,
-        });
+        };
+
+        dashboardCache.userId = userId;
+        dashboardCache.data = mergedData;
+        setData(mergedData);
       } catch (err) {
         console.error("Dashboard loading failed:", err);
       }
     }
 
     fetchDashboard();
-  }, []);
+  }, [userId]);
 
   // Load the cached AI summary when the dashboard mounts.
   useEffect(() => {
     async function fetchAiSummary() {
       try {
         const result = await apiClient("/api/ai/summary");
+
+        dashboardCache.userId = userId;
+        dashboardCache.aiSummary = result.summary;
+        dashboardCache.aiGeneratedAt = result.generatedAt;
+        dashboardCache.aiMessage = result.message || "";
+        dashboardCache.hasAiCache = true;
 
         setAiSummary(result.summary);
         setAiGeneratedAt(result.generatedAt);
@@ -113,7 +163,7 @@ export default function useDashboard() {
     }
 
     fetchAiSummary();
-  }, []);
+  }, [userId]);
 
   // Keep the displayed time synchronized with the current second.
   useEffect(() => {
