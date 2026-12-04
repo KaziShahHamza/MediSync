@@ -1,37 +1,19 @@
 // server/controllers/exportController.js
 
-// Handles health report export requests and PDF responses.
-// Delegates report data preparation and PDF generation to services.
+// Handles authenticated health report data export requests.
+// Returns lightweight clinical JSON so the client renders and prints the A4 report.
 
 import { getHealthReportData } from "../services/exportService.js";
-import { generateHealthReport as generateHealthReportPdf } from "../services/pdfService.js";
 
-// Generates the authenticated user's health report PDF.
+// Returns the authenticated user's clinical health report payload as JSON.
 export async function generateHealthReport(req, res) {
   try {
-    const userId = req.userId;
-
-    const reportData = await getHealthReportData(userId);
-
-    // Set PDF response headers before generation starts.
-    const fileName = `MediSync-Health-Report-${Date.now()}.pdf`;
-
-    res.setHeader("Content-Type", "application/pdf");
-
-    res.setHeader(
-      "Content-Disposition",
-      `attachment; filename="${fileName}"`,
-    );
-
-    await generateHealthReportPdf(res, reportData);
+    const reportData = await getHealthReportData(req.userId);
+    res.status(200).json(reportData);
   } catch (error) {
-    console.error("Failed to generate health report:", error);
-
-    // Avoid sending another response after PDF output started.
-    if (!res.headersSent && !res.writableEnded) {
-      res.status(500).json({
-        message: "Failed to generate health report.",
-      });
-    }
+    console.error("Failed to fetch health report data:", error);
+    res.status(500).json({
+      message: "Failed to load health report data.",
+    });
   }
 }

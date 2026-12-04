@@ -4,10 +4,13 @@
 // Provides AI generation, PDF export, live time, and greeting state via apiClient.
 
 import { useCallback, useEffect, useState } from "react";
+import { useNavigate } from "react-router-dom";
 
 import apiClient from "../utils/apiClient";
 
 export default function useDashboard() {
+  const navigate = useNavigate();
+
   // Store dashboard and AI summary state.
   const [data, setData] = useState(null);
 
@@ -17,8 +20,7 @@ export default function useDashboard() {
   const [aiGenerating, setAiGenerating] = useState(false);
   const [aiMessage, setAiMessage] = useState("");
 
-  // Track PDF export state and current local time.
-  const [pdfLoading, setPdfLoading] = useState(false);
+  // Track current local time for greeting updates.
   const [time, setTime] = useState(new Date());
 
   // Load the dashboard data once when the hook mounts.
@@ -145,36 +147,10 @@ export default function useDashboard() {
     }
   }, []);
 
-  // Requests and downloads the generated health report PDF.
-  const handleExportPDF = useCallback(async () => {
-    setPdfLoading(true);
-
-    try {
-      const blob = await apiClient("/api/export/health-report", {
-        responseType: "blob",
-      });
-
-      const url = window.URL.createObjectURL(blob);
-      const link = document.createElement("a");
-
-      link.href = url;
-      link.download = `MediSync-Health-Report-${
-        new Date().toISOString().split("T")[0]
-      }.pdf`;
-
-      document.body.appendChild(link);
-      link.click();
-      link.remove();
-
-      window.URL.revokeObjectURL(url);
-    } catch (err) {
-      console.error("PDF export failed:", err);
-
-      alert(err.message || "Failed to export health report. Please try again.");
-    } finally {
-      setPdfLoading(false);
-    }
-  }, []);
+  // Navigates to the dedicated 1-page A4 clinical health report print preview.
+  const handleExportPDF = useCallback(() => {
+    navigate("/export/health-report");
+  }, [navigate]);
 
   // Derive the 4-part greeting (Morning 5-11, Afternoon 12-16, Evening 17-21, Night 22-4).
   const hour = time.getHours();
@@ -196,7 +172,7 @@ export default function useDashboard() {
     aiGenerating,
     aiMessage,
 
-    pdfLoading,
+    pdfLoading: false,
 
     time,
     greeting,

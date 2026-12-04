@@ -65,15 +65,17 @@ Companion execution guide to [plan.md](../plan.md). Lists every planned commit w
   - [x] 3. `feat(ui): refresh Login, Signup, and Forgot Password pages with cohesive gradients and motion` — **(Neon + Low)**
   - [x] 4. `feat(ui): align Dashboard summary, vitals, and actions with final Phase 9 gradient/motion language` — **(Neon + Low)**
 - **PR #14d** (`feat/pdf-card-and-readme`):
-  - [ ] 1. `feat(export): redesign server pdfkit Health Report with new palette and NotoSansBengali` — **(Neon + Medium)**
-  - [ ] 2. `feat(export): redesign client Emergency Card PDF with Warm Coral triage accents and NotoSansBengali` — **(Neon + Medium)**
-  - [ ] 3. `docs(readme): update README showcase with new screenshots, demo guide, and mark Phase 9 complete` — **(Hydrogen + Low)**
+  - [x] 1. `feat(export): replace server pdfkit with JSON endpoint and 1-page client A4 Health Report print view` — **(Neon + Medium)**
+  - [x] 2. `feat(export): replace Emergency Card with new client A4 printable card view (Warm Coral accents)` — **(Neon + Medium)** → *Open PR #14d, then New Chat*
 
-### Phase 10 — `feat/pwa-and-test-suite` → **PR #15**
-- [ ] 1. `feat(pwa): configure vite-plugin-pwa with installable manifest and NetworkOnly rule for /api/*` — **(Neon + Low)**
-- [ ] 2. `test(server): add Vitest unit tests for scoring, BMI, Zod schemas, and AES-256-GCM encryption` — **(Hydrogen + Low)**
-- [ ] 3. `test(api): add Supertest auth, req.userId isolation, and demo read-only tests and wire into CI` — **(Neon + Medium)**
-- [ ] 4. `docs(plan): mark Phase 10 complete for PR #15` — **(Hydrogen + Low)** → *Open PR #15, then New Chat*
+### Phase 10 — `feat/fixes-validation-tests-pwa` → **PR #15**
+- [ ] 1. `fix(deploy): resolve Vercel production login and missing Demo personas on deployed environment` — **(Neon + Medium)**
+- [ ] 2. `feat(validation): add complete client and server input validation across all app forms` — **(Neon + Medium)**
+- [ ] 3. `feat(pwa): configure vite-plugin-pwa with installable manifest and NetworkOnly rule for /api/*` — **(Neon + Low)**
+- [ ] 4. `test(unit): add Vitest unit tests for scoring, BMI, Zod schemas, and AES-256-GCM encryption` — **(Hydrogen + Low)**
+- [ ] 5. `test(integration): add Supertest auth, req.userId isolation, and demo read-only API tests in CI` — **(Neon + Medium)**
+- [ ] 6. `test(e2e): add Playwright end-to-end tests for auth, core health flows, and A4 print exports` — **(Neon + Medium)**
+- [ ] 7. `docs(readme): update README showcase with new screenshots, demo guide, and mark Phase 10 complete` — **(Hydrogen + Low)** → *Open PR #15, then New Chat*
 
 ### Phase 11 — `feat/ts-foundation` (~35 Core Contract Files, `allowJs: true`) → **PR #16**
 - [ ] 1. `chore(ts): configure server/client tsconfig.json (allowJs, strict), tsx runner, and CI typecheck` — **(Neon + Low)**
