@@ -69,13 +69,12 @@ Companion execution guide to [plan.md](../plan.md). Lists every planned commit w
   - [x] 2. `feat(export): replace Emergency Card with new client A4 printable card view (Warm Coral accents)` — **(Neon + Medium)** → *Open PR #14d, then New Chat*
 
 ### Phase 10 — `feat/fixes-validation-tests-pwa` → **PR #15**
-- [ ] 1. `fix(deploy): resolve Vercel production login and missing Demo personas on deployed environment` — **(Neon + Medium)**
-- [ ] 2. `feat(validation): add complete client and server input validation across all app forms` — **(Neon + Medium)**
-- [ ] 3. `feat(pwa): configure vite-plugin-pwa with installable manifest and NetworkOnly rule for /api/*` — **(Neon + Low)**
-- [ ] 4. `test(unit): add Vitest unit tests for scoring, BMI, Zod schemas, and AES-256-GCM encryption` — **(Hydrogen + Low)**
-- [ ] 5. `test(integration): add Supertest auth, req.userId isolation, and demo read-only API tests in CI` — **(Neon + Medium)**
-- [ ] 6. `test(e2e): add Playwright end-to-end tests for auth, core health flows, and A4 print exports` — **(Neon + Medium)**
-- [ ] 7. `docs(readme): update README showcase with new screenshots, demo guide, and mark Phase 10 complete` — **(Hydrogen + Low)** → *Open PR #15, then New Chat*
+- [ ] 1. `feat(validation): add complete client and server input validation across all app forms` — **(Neon + Medium)**
+- [ ] 2. `fix(deploy): resolve Vercel production login and missing Demo personas on deployed environment` — **(Neon + Medium)**
+- [ ] 3. `test(unit): add Vitest unit tests for scoring, BMI, Zod schemas, and AES-256-GCM encryption` — **(Hydrogen + Low)**
+- [ ] 4. `test(integration): add Supertest auth, req.userId isolation, and demo read-only API tests in CI` — **(Neon + Medium)**
+- [ ] 5. `test(e2e): add Playwright end-to-end tests for auth, core health flows, and A4 print exports` — **(Neon + Medium)**
+- [ ] 6. `docs(readme): update README showcase with new screenshots, demo guide, and mark Phase 10 complete` — **(Hydrogen + Low)** → *Open PR #15, then New Chat*
 
 ### Phase 11 — `feat/ts-foundation` (~35 Core Contract Files, `allowJs: true`) → **PR #16**
 - [ ] 1. `chore(ts): configure server/client tsconfig.json (allowJs, strict), tsx runner, and CI typecheck` — **(Neon + Low)**
@@ -91,6 +90,7 @@ Companion execution guide to [plan.md](../plan.md). Lists every planned commit w
 - [ ] **PR #15b (Optional — TanStack Query)**: `refactor(client): adopt TanStack Query per feature hook` — **(Hydrogen + Low)**
 - [ ] **PR #15c (Optional — Full 257-File TypeScript Migration)**: `refactor(ts): migrate remaining server services/controllers and client JSX slices to TypeScript` — **(Neon + Low)** *(batch ~8 files per commit)*
 - [ ] **PR #15d (Optional — Full Bangla UI `i18n`)**: `feat(i18n): extract client strings with react-i18next (en/bn)` — **(Hydrogen + Low)** *(batch by page)*
+- [ ] **PR #15e (Optional — PWA)**: `feat(pwa): configure vite-plugin-pwa with installable manifest and NetworkOnly rule for /api/*` — **(Neon + Low)**
 
 ---
 
@@ -105,7 +105,7 @@ Keep **1–2 active branches** (`main` + 1 active phase branch) and cut annotate
 | `v0.7.0` | Phase 7 — Bundle Lazy-Loading, Image Compression, AI Bangla Toggle & Analytics (PR #12) | Tagged (`634530c`) |
 | `v0.8.0` | Phase 8 — Resend/Brevo Email, OTP Reset, Google Login & Demo/Guest Modes (PR #13) | Tagged (`fd74e9c`) |
 | `v0.9.0` | Phase 9 Complete — Full UI/UX, Dark Mode, Motion, Mobile Nav & PDF Redesign (after PR #14d merges) | Planned |
-| `v0.10.0` | Phase 10 Complete — PWA & Vitest + Supertest CI Suite | Planned |
+| `v0.10.0` | Phase 10 Complete — Validation & Vitest + Supertest CI Suite | Planned |
 | `v1.0.0` | Phase 11 Complete — Incremental TypeScript Foundation (Production v1.0) | Planned |
 
 ---
