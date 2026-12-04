@@ -5,11 +5,24 @@
 /* Uses semantic Light and Dark theme variables for consistent contrast. */
 
 .navbar-mobile-toggle {
-  @apply flex items-center justify-center w-10 h-10 rounded-xl border transition-colors duration-150 cursor-pointer;
+  @apply flex items-center justify-center w-10 h-10 rounded-xl border transition-all duration-150 cursor-pointer;
 
-  background-color: var(--color-surface);
-  border-color: var(--color-border);
+  background-color: rgba(255, 255, 255, 0.54);
+  border-color: rgba(255, 255, 255, 0.65);
   color: var(--color-secondary);
+  box-shadow:
+    0 4px 12px rgba(15, 23, 42, 0.05),
+    inset 0 1px 0 rgba(255, 255, 255, 0.65);
+  -webkit-backdrop-filter: blur(12px) saturate(180%);
+  backdrop-filter: blur(12px) saturate(180%);
+}
+
+[data-theme="dark"] .navbar-mobile-toggle {
+  background-color: rgba(15, 23, 42, 0.54);
+  border-color: rgba(148, 163, 184, 0.22);
+  box-shadow:
+    0 4px 12px rgba(2, 6, 23, 0.28),
+    inset 0 1px 0 rgba(255, 255, 255, 0.08);
 }
 
 .navbar-mobile-toggle:hover {
@@ -116,9 +129,10 @@
 }
 
 .mobile-bottom-tab-indicator {
-  @apply absolute top-0 h-0.5 w-8 rounded-full opacity-0 transition-opacity duration-150;
+  @apply absolute top-0 h-[3px] w-9 rounded-full opacity-0 transition-opacity duration-150;
 
   background-color: var(--color-primary);
+  background-image: var(--gradient-brand);
 }
 
 .mobile-bottom-tab-active {

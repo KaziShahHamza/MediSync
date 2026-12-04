@@ -122,12 +122,19 @@
 
 .btn-primary {
   background-color: var(--color-primary);
+  background-image: var(--gradient-brand);
   color: #ffffff;
-  box-shadow: 0 1px 2px rgba(37, 99, 235, 0.25);
+  box-shadow: var(--shadow-primary-glow);
 }
 
 .btn-primary:hover {
   background-color: var(--color-primary-hover);
+  background-image: var(--gradient-brand-hover);
+  transform: translateY(-1px);
+}
+
+.btn-primary:active {
+  transform: translateY(0) scale(0.985);
 }
 
 .btn-secondary {
@@ -142,11 +149,13 @@
 
 .btn-danger {
   background-color: var(--color-danger);
+  background-image: var(--gradient-urgent);
   color: #ffffff;
 }
 
 .btn-danger:hover {
   background-color: var(--color-danger-hover);
+  filter: brightness(1.04);
 }
 
 .btn-icon {
@@ -160,4 +169,58 @@
 .btn-icon:hover {
   background-color: var(--color-surface-muted);
   color: var(--color-heading);
+}
+
+/* Shared frosted glass surface matching Navbar, Modals, and DashboardHeader */
+.glass-surface {
+  background-color: rgba(255, 255, 255, 0.56);
+  border-color: rgba(255, 255, 255, 0.65);
+  box-shadow:
+    0 6px 20px rgba(15, 23, 42, 0.06),
+    inset 0 1px 0 rgba(255, 255, 255, 0.65);
+  -webkit-backdrop-filter: blur(12px) saturate(180%);
+  backdrop-filter: blur(12px) saturate(180%);
+}
+
+[data-theme="dark"] .glass-surface {
+  background-color: rgba(15, 23, 42, 0.54);
+  border-color: rgba(148, 163, 184, 0.2);
+  box-shadow:
+    0 6px 20px rgba(2, 6, 23, 0.32),
+    inset 0 1px 0 rgba(255, 255, 255, 0.08);
+}
+
+.glass-btn {
+  @apply inline-flex items-center justify-center gap-2 h-11 px-5 rounded-xl border text-sm font-semibold transition-all duration-150 whitespace-nowrap cursor-pointer;
+
+  background-color: rgba(255, 255, 255, 0.52);
+  border-color: rgba(255, 255, 255, 0.68);
+  color: var(--color-heading);
+  box-shadow:
+    0 4px 14px rgba(15, 23, 42, 0.06),
+    inset 0 1px 0 rgba(255, 255, 255, 0.65);
+  -webkit-backdrop-filter: blur(12px) saturate(180%);
+  backdrop-filter: blur(12px) saturate(180%);
+}
+
+.glass-btn:hover {
+  background-color: rgba(255, 255, 255, 0.72);
+  border-color: var(--color-border-accent);
+  color: var(--color-primary);
+  transform: translateY(-1px);
+}
+
+[data-theme="dark"] .glass-btn {
+  background-color: rgba(15, 23, 42, 0.52);
+  border-color: rgba(148, 163, 184, 0.22);
+  color: var(--color-heading);
+  box-shadow:
+    0 4px 14px rgba(2, 6, 23, 0.3),
+    inset 0 1px 0 rgba(255, 255, 255, 0.08);
+}
+
+[data-theme="dark"] .glass-btn:hover {
+  background-color: rgba(30, 41, 59, 0.68);
+  border-color: rgba(56, 189, 248, 0.45);
+  color: var(--color-accent);
 }

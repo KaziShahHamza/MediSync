@@ -3,7 +3,7 @@
 // Renders stepped category pills and categorized questionnaire cards.
 // Allows users to focus on one lifestyle category at a time or view all categories.
 
-import { useState } from "react";
+import { useRef, useState } from "react";
 import { ArrowLeft, ArrowRight, CheckCircle2 } from "lucide-react";
 
 import { QuestionItem } from "./QuestionItem";
@@ -18,9 +18,15 @@ export function Questionnaire({
   onAnswerChange,
   onViewBreakdown,
 }) {
+  const sectionTopRef = useRef(null);
   const [selectedCategory, setSelectedCategory] = useState(
     () => categories[0] || "all",
   );
+
+  const selectCategoryAndScroll = (nextCategory) => {
+    setSelectedCategory(nextCategory);
+    sectionTopRef.current?.scrollIntoView({ behavior: "smooth", block: "start" });
+  };
 
   const activeCategory =
     selectedCategory === "all" || categories.includes(selectedCategory)
@@ -35,7 +41,7 @@ export function Questionnaire({
   const hasNext = currentIndex >= 0 && currentIndex < categories.length - 1;
 
   return (
-    <div className="space-y-5">
+    <div ref={sectionTopRef} className="scroll-mt-20 space-y-5">
       {/* Category step pills for focused navigation. */}
       <div className="flex flex-wrap items-center gap-2 rounded-2xl border border-[var(--color-border)] bg-[var(--color-surface)] p-3 shadow-[var(--shadow-card)]">
         {categories.map((category) => {
@@ -137,7 +143,8 @@ export function Questionnaire({
                   type="button"
                   disabled={!hasPrev}
                   onClick={() =>
-                    hasPrev && setSelectedCategory(categories[currentIndex - 1])
+                    hasPrev &&
+                    selectCategoryAndScroll(categories[currentIndex - 1])
                   }
                   className="inline-flex items-center gap-1.5 rounded-xl border border-[var(--color-border)] bg-[var(--color-surface-muted)] px-3.5 py-2 text-xs font-semibold text-[var(--color-heading)] transition hover:border-[var(--color-primary)] disabled:cursor-not-allowed disabled:opacity-40"
                 >
@@ -149,7 +156,7 @@ export function Questionnaire({
                   <button
                     type="button"
                     onClick={() =>
-                      setSelectedCategory(categories[currentIndex + 1])
+                      selectCategoryAndScroll(categories[currentIndex + 1])
                     }
                     className="inline-flex items-center gap-1.5 rounded-xl bg-gradient-to-r from-[#2563EB] to-[#0EA5E9] px-4 py-2 text-xs font-semibold text-white shadow-sm transition hover:from-[#1D4ED8] hover:to-[#0284C7]"
                   >

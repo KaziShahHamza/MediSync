@@ -70,7 +70,7 @@ function NearbyServiceCard({ title, description, query, icon: Icon, urgent }) {
       className="block h-full w-full text-left"
     >
       <InteractiveCard
-        className={`card group flex h-full items-center gap-4 !p-4 transition ${
+        className={`glass-surface group flex h-full items-center gap-4 rounded-2xl border !p-4 transition ${
           urgent
             ? "hover:border-[var(--color-danger-border)]"
             : "hover:border-[var(--color-border-accent)]"

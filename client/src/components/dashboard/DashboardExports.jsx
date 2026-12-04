@@ -32,7 +32,7 @@ export default function DashboardExports({ pdfLoading, onExportPDF }) {
   }
 
   return (
-    <section className="card">
+    <section className="glass-surface rounded-2xl border p-4">
       <div className="mb-4">
         <h2 className="section-title">Downloads &amp; Exports</h2>
         <p className="mt-1 text-xs text-[var(--color-muted)] sm:text-sm">
@@ -43,7 +43,7 @@ export default function DashboardExports({ pdfLoading, onExportPDF }) {
 
       <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
         {/* Full Health Report PDF export */}
-        <div className="flex min-w-0 flex-col gap-3 rounded-2xl border border-[var(--color-border)] bg-[var(--color-surface-muted)] p-4 transition hover:border-[var(--color-border-accent)] sm:flex-row sm:items-center sm:justify-between">
+        <div className="glass-surface flex min-w-0 flex-col gap-3 rounded-2xl border p-4 transition hover:border-[var(--color-border-accent)] sm:flex-row sm:items-center sm:justify-between">
           <div className="flex min-w-0 items-center gap-3">
             <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[var(--color-primary-soft)] text-[var(--color-primary)]">
               <FileText size={19} />
@@ -63,7 +63,7 @@ export default function DashboardExports({ pdfLoading, onExportPDF }) {
             type="button"
             onClick={onExportPDF}
             disabled={pdfLoading}
-            className="inline-flex w-full shrink-0 items-center justify-center gap-1.5 rounded-xl bg-gradient-to-r from-[#2563EB] to-[#0EA5E9] px-3.5 py-2 text-xs font-semibold whitespace-nowrap text-white shadow-sm transition hover:brightness-105 disabled:cursor-not-allowed disabled:opacity-50 sm:w-auto"
+            className="btn-primary !h-9 w-full shrink-0 !px-3.5 !text-xs backdrop-blur-md backdrop-saturate-150 disabled:cursor-not-allowed disabled:opacity-50 sm:w-auto"
           >
             <Download size={14} />
             <span>{pdfLoading ? "Generating..." : "Download"}</span>
@@ -71,7 +71,7 @@ export default function DashboardExports({ pdfLoading, onExportPDF }) {
         </div>
 
         {/* Wallet-ready Emergency Card PDF export */}
-        <div className="flex min-w-0 flex-col gap-3 rounded-2xl border border-[var(--color-border)] bg-[var(--color-surface-muted)] p-4 transition hover:border-[var(--color-border-accent)] sm:flex-row sm:items-center sm:justify-between">
+        <div className="glass-surface flex min-w-0 flex-col gap-3 rounded-2xl border p-4 transition hover:border-[var(--color-border-accent)] sm:flex-row sm:items-center sm:justify-between">
           <div className="flex min-w-0 items-center gap-3">
             <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[var(--color-primary-soft)] text-[var(--color-primary)]">
               <IdCard size={19} />
@@ -91,7 +91,7 @@ export default function DashboardExports({ pdfLoading, onExportPDF }) {
             type="button"
             onClick={handleDownloadEmergencyCard}
             disabled={cardLoading}
-            className="inline-flex w-full shrink-0 items-center justify-center gap-1.5 rounded-xl bg-gradient-to-r from-[#2563EB] to-[#0EA5E9] px-3.5 py-2 text-xs font-semibold whitespace-nowrap text-white shadow-sm transition hover:brightness-105 disabled:cursor-not-allowed disabled:opacity-50 sm:w-auto"
+            className="btn-primary !h-9 w-full shrink-0 !px-3.5 !text-xs backdrop-blur-md backdrop-saturate-150 disabled:cursor-not-allowed disabled:opacity-50 sm:w-auto"
           >
             <Download size={14} />
             <span>{cardLoading ? "Generating..." : "Download"}</span>

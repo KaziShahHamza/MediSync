@@ -3,9 +3,11 @@
 // Renders the homepage health tracking showcase with a clean trend visual.
 // Highlights BMI, Blood Pressure, and Blood Sugar tracking in Light and Dark modes.
 
+import { m as Motion } from "motion/react";
 import { Activity, Droplets, Scale, TrendingUp } from "lucide-react";
 
 import { FadeInSection, InteractiveCard } from "../motion/MotionPrimitives";
+import { EASE_STANDARD, MOTION_DURATION } from "../motion/motionTokens";
 
 const METRIC_CARDS = [
   {
@@ -50,8 +52,13 @@ export default function HomeHealthSection() {
 
           <div className="mt-7 grid gap-3.5 sm:grid-cols-3">
             {METRIC_CARDS.map(({ label, value, note, icon: Icon }) => (
-              <InteractiveCard key={label} className="surface p-4">
-                <Icon size={20} className="text-blue-600 dark:text-sky-400" />
+              <InteractiveCard
+                key={label}
+                className="glass-surface rounded-2xl border p-4 transition-colors hover:border-sky-300/80 dark:hover:border-sky-500/40"
+              >
+                <span className="inline-flex h-9 w-9 items-center justify-center rounded-xl bg-gradient-to-br from-blue-50 to-sky-100/80 text-blue-600 dark:from-blue-500/20 dark:to-sky-500/15 dark:text-sky-400">
+                  <Icon size={18} />
+                </span>
                 <p className="mt-3 text-lg font-bold text-slate-900 dark:text-slate-50">
                   {value}
                 </p>
@@ -68,7 +75,7 @@ export default function HomeHealthSection() {
 
         {/* Right visual trend card */}
         <div className="lg:col-span-6">
-          <div className="card p-6 sm:p-7">
+          <div className="glass-surface rounded-2xl border p-6 sm:p-7">
             <div className="flex items-center justify-between">
               <div>
                 <p className="text-sm font-semibold text-slate-900 dark:text-slate-50">
@@ -85,28 +92,50 @@ export default function HomeHealthSection() {
               </span>
             </div>
 
-            {/* Clean CSS bar trend visualization */}
+            {/* Animated bar trend visualization */}
             <div className="mt-8 flex h-44 items-end justify-between gap-2.5 rounded-2xl border border-slate-100 bg-slate-50/70 px-4 pb-4 pt-6 dark:border-slate-700/80 dark:bg-slate-900/50">
-              {TREND_BARS.map((height, index) => (
-                <div
-                  key={index}
-                  className="flex flex-1 flex-col items-center gap-2"
-                >
-                  <div className="flex h-32 w-full items-end">
-                    <div
-                      className={`w-full rounded-t-lg transition-all duration-300 ${
-                        index === TREND_BARS.length - 1
-                          ? "bg-blue-600 dark:bg-blue-500"
-                          : "bg-sky-300/80 dark:bg-sky-500/45"
+              {TREND_BARS.map((height, index) => {
+                const isLatest = index === TREND_BARS.length - 1;
+
+                return (
+                  <div
+                    key={index}
+                    className="flex flex-1 flex-col items-center gap-2"
+                  >
+                    <div className="flex h-32 w-full items-end">
+                      <Motion.div
+                        initial={{ height: 0 }}
+                        whileInView={{ height: `${height}%` }}
+                        viewport={{ once: true, amount: 0.3 }}
+                        transition={{
+                          duration: MOTION_DURATION.slow,
+                          delay: index * 0.04,
+                          ease: EASE_STANDARD,
+                        }}
+                        className={`w-full rounded-t-lg ${
+                          isLatest
+                            ? "shadow-sm shadow-blue-500/25"
+                            : "bg-sky-300/80 dark:bg-sky-500/45"
+                        }`}
+                        style={
+                          isLatest
+                            ? { backgroundImage: "var(--gradient-brand)" }
+                            : undefined
+                        }
+                      />
+                    </div>
+                    <span
+                      className={`text-[10px] font-medium ${
+                        isLatest
+                          ? "font-semibold text-blue-600 dark:text-sky-400"
+                          : "text-slate-400 dark:text-slate-500"
                       }`}
-                      style={{ height: `${height}%` }}
-                    />
+                    >
+                      W{index + 1}
+                    </span>
                   </div>
-                  <span className="text-[10px] font-medium text-slate-400 dark:text-slate-500">
-                    W{index + 1}
-                  </span>
-                </div>
-              ))}
+                );
+              })}
             </div>
           </div>
         </div>

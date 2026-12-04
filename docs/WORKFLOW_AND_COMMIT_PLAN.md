@@ -60,10 +60,10 @@ Companion execution guide to [plan.md](../plan.md). Lists every planned commit w
   - [x] 3. `feat(ui): redesign Blood Search and Blood Request pages (Warm Coral urgent accents)` — **(Neon + Low)**
   - [x] 4. `feat(ui): redesign Profile and Settings pages (including Appearance theme controls)` — **(Neon + Low)**
 - **PR #14c.5 — Pre-Screenshot Polish Pass** (`feat/ui-polish-home-auth-dashboard`):
-  - [ ] 1. `feat(ui): polish Navbar, Footer, mobile nav, and theme/motion tokens for full gradient consistency` — **(Neon + Low)**
-  - [ ] 2. `feat(ui): refresh Home landing page with cohesive gradients, motion, and independent layout upgrades` — **(Neon + Low)**
-  - [ ] 3. `feat(ui): refresh Login, Signup, and Forgot Password pages with cohesive gradients and motion` — **(Neon + Low)**
-  - [ ] 4. `feat(ui): align Dashboard summary, vitals, and actions with final Phase 9 gradient/motion language` — **(Neon + Low)**
+  - [x] 1. `feat(ui): polish Navbar, Footer, mobile nav, and theme/motion tokens for full gradient consistency` — **(Neon + Low)**
+  - [x] 2. `feat(ui): refresh Home landing page with cohesive gradients, motion, and independent layout upgrades` — **(Neon + Low)**
+  - [x] 3. `feat(ui): refresh Login, Signup, and Forgot Password pages with cohesive gradients and motion` — **(Neon + Low)**
+  - [x] 4. `feat(ui): align Dashboard summary, vitals, and actions with final Phase 9 gradient/motion language` — **(Neon + Low)**
 - **PR #14d** (`feat/pdf-card-and-readme`):
   - [ ] 1. `feat(export): redesign server pdfkit Health Report with new palette and NotoSansBengali` — **(Neon + Medium)**
   - [ ] 2. `feat(export): redesign client Emergency Card PDF with Warm Coral triage accents and NotoSansBengali` — **(Neon + Medium)**

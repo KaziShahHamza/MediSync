@@ -130,7 +130,7 @@ function HealthMetricCard({
   const styles = TONE_STYLES[tone] || TONE_STYLES.primary;
 
   return (
-    <InteractiveCard className="card flex h-full flex-col justify-between p-5">
+    <InteractiveCard className="glass-surface flex h-full flex-col justify-between rounded-2xl border p-5 transition-colors hover:border-[var(--color-border-accent)]">
       <div className="flex flex-1 flex-col justify-between">
         <div className="flex items-center justify-between gap-3">
           <div className="flex items-center gap-2.5">
@@ -151,7 +151,7 @@ function HealthMetricCard({
           </span>
         </div>
 
-        <div className="my-4 flex min-h-[76px] items-center justify-center rounded-xl border border-[var(--color-border)] bg-[var(--color-surface-muted)] px-4 py-3 text-center">
+        <div className="glass-surface my-4 flex min-h-[76px] items-center justify-center rounded-xl border px-4 py-3 text-center">
           {value ? (
             typeof value === "string" || typeof value === "number" ? (
               <div className="flex items-baseline justify-center gap-1.5">

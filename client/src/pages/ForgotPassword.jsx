@@ -5,9 +5,11 @@
 
 import { useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
+import { AnimatePresence, m as Motion } from "motion/react";
 import { CheckCircle2 } from "lucide-react";
 
 import AuthLayout from "../components/AuthLayout";
+import { EASE_STANDARD, MOTION_DURATION } from "../components/motion/motionTokens";
 import apiClient from "../utils/apiClient";
 import {
   validateForgotPasswordForm,
@@ -137,13 +139,16 @@ export default function ForgotPassword() {
           return (
             <div
               key={item.key}
-              className={`rounded-xl border px-2.5 py-2 text-center text-xs font-semibold transition-colors ${
+              className={`rounded-xl border px-2.5 py-2 text-center text-xs font-semibold transition-all duration-150 ${
                 active
-                  ? "border-blue-600 bg-blue-50 text-blue-700 dark:border-blue-500 dark:bg-blue-500/15 dark:text-blue-300"
+                  ? "border-transparent text-white shadow-sm shadow-blue-600/20"
                   : completed
                     ? "border-sky-200 bg-sky-50 text-sky-700 dark:border-sky-500/30 dark:bg-sky-500/10 dark:text-sky-300"
                     : "border-slate-200 bg-slate-50 text-slate-400 dark:border-slate-700 dark:bg-slate-900/50 dark:text-slate-500"
               }`}
+              style={
+                active ? { backgroundImage: "var(--gradient-brand)" } : undefined
+              }
             >
               {item.label}
             </div>
@@ -159,7 +164,15 @@ export default function ForgotPassword() {
         </div>
       )}
 
-      {step === "request" && (
+      <AnimatePresence mode="wait" initial={false}>
+        <Motion.div
+          key={step}
+          initial={{ opacity: 0, y: 6 }}
+          animate={{ opacity: 1, y: 0 }}
+          exit={{ opacity: 0, y: -6 }}
+          transition={{ duration: MOTION_DURATION.fast, ease: EASE_STANDARD }}
+        >
+          {step === "request" && (
         <form onSubmit={handleRequestOtp} className="space-y-4">
           <div>
             <label htmlFor="forgot-email" className="mb-1.5 block">
@@ -321,6 +334,8 @@ export default function ForgotPassword() {
           </button>
         </div>
       )}
+        </Motion.div>
+      </AnimatePresence>
     </AuthLayout>
   );
 }

@@ -96,7 +96,8 @@ export default function DemoPersonaPicker({ disabled = false, onError }) {
           type="button"
           disabled={isBusy}
           onClick={handleStartGuest}
-          className="w-full cursor-pointer rounded-xl border border-sky-200 bg-sky-50 px-4 py-2.5 text-sm font-semibold text-blue-700 transition hover:border-sky-300 hover:bg-sky-100 disabled:opacity-60 dark:border-sky-500/30 dark:bg-sky-500/10 dark:text-sky-300 dark:hover:bg-sky-500/20"
+          className="w-full cursor-pointer rounded-xl border border-sky-200/90 px-4 py-2.5 text-sm font-semibold text-blue-700 transition-all duration-150 hover:-translate-y-0.5 hover:border-sky-300 disabled:opacity-60 dark:border-sky-500/35 dark:text-sky-300 dark:hover:border-sky-400/50"
+          style={{ backgroundImage: "var(--gradient-brand-soft)" }}
         >
           {activeKey === "guest"
             ? "Starting guest session..."

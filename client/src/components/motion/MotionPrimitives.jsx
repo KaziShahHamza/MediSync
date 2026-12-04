@@ -12,8 +12,7 @@ import {
   m as Motion,
 } from "motion/react";
 
-// Shared clinical-grade easing curve for crisp, restrained UI motion.
-const EASE_STANDARD = [0.22, 1, 0.36, 1];
+import { EASE_STANDARD, MOTION_DURATION } from "./motionTokens";
 
 // Wraps the application with LazyMotion and OS reduced-motion enforcement.
 export function MotionRoot({ children }) {
@@ -32,7 +31,7 @@ export function PageTransition({ children, className = "" }) {
     <Motion.div
       initial={{ opacity: 0, y: 8 }}
       animate={{ opacity: 1, y: 0 }}
-      transition={{ duration: 0.22, ease: EASE_STANDARD }}
+      transition={{ duration: MOTION_DURATION.base, ease: EASE_STANDARD }}
       className={className}
     >
       {children}
@@ -40,14 +39,14 @@ export function PageTransition({ children, className = "" }) {
   );
 }
 
-// Reveals a content section once when it enters the viewport.
+// Reveals a content section once with a subtle upward slide when scrolled into view.
 export function FadeInSection({ children, className = "", delay = 0 }) {
   return (
     <Motion.section
-      initial={{ opacity: 0, y: 12 }}
+      initial={{ opacity: 0, y: 20 }}
       whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true, amount: 0.15 }}
-      transition={{ duration: 0.28, delay, ease: EASE_STANDARD }}
+      viewport={{ once: true, amount: 0.12 }}
+      transition={{ duration: 0.34, delay, ease: EASE_STANDARD }}
       className={className}
     >
       {children}
@@ -55,17 +54,18 @@ export function FadeInSection({ children, className = "", delay = 0 }) {
   );
 }
 
-// Coordinates gentle staggered entrance timing for card grids or lists.
+// Coordinates gentle scroll-triggered staggered slide-in timing for card grids or lists.
 export function StaggerList({ children, className = "" }) {
   return (
     <Motion.div
       initial="hidden"
-      animate="visible"
+      whileInView="visible"
+      viewport={{ once: true, amount: 0.12 }}
       variants={{
         hidden: {},
         visible: {
           transition: {
-            staggerChildren: 0.04,
+            staggerChildren: 0.05,
           },
         },
       }}
@@ -81,11 +81,11 @@ export function StaggerItem({ children, className = "" }) {
   return (
     <Motion.div
       variants={{
-        hidden: { opacity: 0, y: 8 },
+        hidden: { opacity: 0, y: 18 },
         visible: {
           opacity: 1,
           y: 0,
-          transition: { duration: 0.22, ease: EASE_STANDARD },
+          transition: { duration: 0.3, ease: EASE_STANDARD },
         },
       }}
       className={className}
@@ -101,7 +101,7 @@ export function InteractiveCard({ children, className = "", ...props }) {
     <Motion.div
       whileHover={{ y: -2 }}
       whileTap={{ scale: 0.99 }}
-      transition={{ duration: 0.16, ease: EASE_STANDARD }}
+      transition={{ duration: MOTION_DURATION.fast, ease: EASE_STANDARD }}
       className={className}
       {...props}
     >

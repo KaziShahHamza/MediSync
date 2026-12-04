@@ -37,7 +37,7 @@ export default function DashboardCareOverview({
 
       <div className="grid gap-5 lg:grid-cols-2">
         {/* Interactive read-only Active Medicines card */}
-        <section className="card flex flex-col justify-between overflow-hidden !p-0">
+        <section className="glass-surface flex flex-col justify-between overflow-hidden rounded-2xl border !p-0">
           <div>
             <div className="flex items-center justify-between gap-2 border-b border-[var(--color-border)] px-4 py-4 sm:px-5">
               <div className="flex min-w-0 items-center gap-3">
@@ -62,7 +62,7 @@ export default function DashboardCareOverview({
 
               <Link
                 to="/medicines"
-                className="inline-flex shrink-0 items-center gap-1 rounded-xl border border-[var(--color-border)] bg-[var(--color-surface-muted)] px-2.5 py-1.5 text-xs font-semibold whitespace-nowrap text-[var(--color-primary)] transition hover:border-[var(--color-border-accent)] hover:bg-[var(--color-primary-soft)] sm:px-3"
+                className="glass-btn !h-auto shrink-0 !gap-1 !px-2.5 !py-1.5 !text-xs text-[var(--color-primary)] sm:!px-3"
               >
                 <span>Manage Medicines</span>
                 <ArrowRight size={13} />
@@ -140,7 +140,7 @@ export default function DashboardCareOverview({
         </section>
 
         {/* Interactive read-only My Doctors card */}
-        <section className="card flex flex-col justify-between overflow-hidden !p-0">
+        <section className="glass-surface flex flex-col justify-between overflow-hidden rounded-2xl border !p-0">
           <div>
             <div className="flex items-center justify-between gap-2 border-b border-[var(--color-border)] px-4 py-4 sm:px-5">
               <div className="flex min-w-0 items-center gap-3">
@@ -165,7 +165,7 @@ export default function DashboardCareOverview({
 
               <Link
                 to="/doctors"
-                className="inline-flex shrink-0 items-center gap-1 rounded-xl border border-[var(--color-border)] bg-[var(--color-surface-muted)] px-2.5 py-1.5 text-xs font-semibold whitespace-nowrap text-[var(--color-primary)] transition hover:border-[var(--color-border-accent)] hover:bg-[var(--color-primary-soft)] sm:px-3"
+                className="glass-btn !h-auto shrink-0 !gap-1 !px-2.5 !py-1.5 !text-xs text-[var(--color-primary)] sm:!px-3"
               >
                 <span>Manage Doctors</span>
                 <ArrowRight size={13} />
