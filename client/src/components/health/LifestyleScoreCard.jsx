@@ -56,10 +56,25 @@ function getScoreStatus(score) {
 export default function LifestyleScoreCard({ assessment }) {
   const navigate = useNavigate();
 
+  const openLifestyle = () => navigate("/lifestyle");
+
+  const handleCardKeyDown = (event) => {
+    if (event.key === "Enter" || event.key === " ") {
+      event.preventDefault();
+      openLifestyle();
+    }
+  };
+
   // Provide an empty-state card when no assessment has been completed.
   if (!assessment) {
     return (
-      <div className="glass-surface flex h-full flex-col justify-between overflow-hidden rounded-2xl border !p-0">
+      <div
+        role="button"
+        tabIndex={0}
+        onClick={openLifestyle}
+        onKeyDown={handleCardKeyDown}
+        className="glass-surface group flex h-full cursor-pointer flex-col justify-between overflow-hidden rounded-2xl border !p-0 transition hover:border-[var(--color-border-accent)]"
+      >
         <div className="p-5">
           <div className="flex items-center gap-3">
             <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-[var(--color-primary-soft)] text-[var(--color-primary)]">
@@ -94,8 +109,11 @@ export default function LifestyleScoreCard({ assessment }) {
 
         <button
           type="button"
-          onClick={() => navigate("/lifestyle")}
-          className="flex w-full items-center justify-center gap-1.5 border-t border-[var(--color-border)] bg-[var(--color-surface-muted)] px-4 py-3.5 text-sm font-semibold text-[var(--color-primary)] transition hover:bg-[var(--color-primary-soft)]"
+          onClick={(event) => {
+            event.stopPropagation();
+            openLifestyle();
+          }}
+          className="glass-surface flex w-full items-center justify-center gap-1.5 border-t px-4 py-3.5 text-sm font-semibold text-[var(--color-primary)] transition hover:bg-[var(--color-primary-soft)]"
         >
           <span>Take Assessment</span>
           <ArrowRight size={15} />
@@ -110,7 +128,13 @@ export default function LifestyleScoreCard({ assessment }) {
 
   // Render the latest lifestyle assessment with score panel, habit pillars, and footer CTA.
   return (
-    <div className="glass-surface flex h-full flex-col justify-between overflow-hidden rounded-2xl border !p-0">
+    <div
+      role="button"
+      tabIndex={0}
+      onClick={openLifestyle}
+      onKeyDown={handleCardKeyDown}
+      className="glass-surface group flex h-full cursor-pointer flex-col justify-between overflow-hidden rounded-2xl border !p-0 transition hover:border-[var(--color-border-accent)]"
+    >
       <div className="flex flex-1 flex-col justify-between p-5">
         <div className="flex items-center justify-between gap-3">
           <div className="flex items-center gap-3">
@@ -133,7 +157,7 @@ export default function LifestyleScoreCard({ assessment }) {
           </span>
         </div>
 
-        <div className="my-4 flex flex-col items-center rounded-xl border border-[var(--color-border)] bg-[var(--color-surface-muted)] px-4 py-4 text-center">
+        <div className="glass-surface my-4 flex flex-col items-center rounded-xl border px-4 py-4 text-center">
           <div className="flex items-baseline justify-center gap-1.5">
             <span className="bg-gradient-to-r from-[#2563EB] to-[#38BDF8] bg-clip-text text-5xl font-bold tracking-tight tabular-nums text-transparent">
               {score}
@@ -175,19 +199,19 @@ export default function LifestyleScoreCard({ assessment }) {
 
         {/* Monochrome habit pillar chips to ground the card visually. */}
         <div className="grid grid-cols-3 gap-2 text-center">
-          <div className="flex flex-col items-center gap-1 rounded-lg border border-[var(--color-border)] bg-[var(--color-surface)] px-2 py-2">
+          <div className="glass-surface flex flex-col items-center gap-1 rounded-lg border px-2 py-2">
             <Moon size={14} className="text-[var(--color-secondary)]" />
             <span className="text-[11px] font-medium text-[var(--color-muted)]">
               Sleep
             </span>
           </div>
-          <div className="flex flex-col items-center gap-1 rounded-lg border border-[var(--color-border)] bg-[var(--color-surface)] px-2 py-2">
+          <div className="glass-surface flex flex-col items-center gap-1 rounded-lg border px-2 py-2">
             <Utensils size={14} className="text-[var(--color-secondary)]" />
             <span className="text-[11px] font-medium text-[var(--color-muted)]">
               Nutrition
             </span>
           </div>
-          <div className="flex flex-col items-center gap-1 rounded-lg border border-[var(--color-border)] bg-[var(--color-surface)] px-2 py-2">
+          <div className="glass-surface flex flex-col items-center gap-1 rounded-lg border px-2 py-2">
             <Sparkles size={14} className="text-[var(--color-secondary)]" />
             <span className="text-[11px] font-medium text-[var(--color-muted)]">
               Habits
@@ -205,8 +229,11 @@ export default function LifestyleScoreCard({ assessment }) {
 
       <button
         type="button"
-        onClick={() => navigate("/lifestyle")}
-        className="flex w-full items-center justify-center gap-1.5 border-t border-[var(--color-border)] bg-[var(--color-surface-muted)] px-4 py-3 text-sm font-semibold text-[var(--color-primary)] transition hover:bg-[var(--color-primary-soft)]"
+        onClick={(event) => {
+          event.stopPropagation();
+          openLifestyle();
+        }}
+        className="glass-surface flex w-full items-center justify-center gap-1.5 border-t px-4 py-3 text-sm font-semibold text-[var(--color-primary)] transition hover:bg-[var(--color-primary-soft)]"
       >
         <CheckCircle2 size={15} />
         <span>View Lifestyle Score</span>

@@ -43,7 +43,7 @@ export default function DashboardExports({ pdfLoading, onExportPDF }) {
 
       <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
         {/* Full Health Report PDF export */}
-        <div className="flex min-w-0 flex-col gap-3 rounded-2xl border border-[var(--color-border)] bg-[var(--color-surface-muted)] p-4 transition hover:border-[var(--color-border-accent)] sm:flex-row sm:items-center sm:justify-between">
+        <div className="glass-surface flex min-w-0 flex-col gap-3 rounded-2xl border p-4 transition hover:border-[var(--color-border-accent)] sm:flex-row sm:items-center sm:justify-between">
           <div className="flex min-w-0 items-center gap-3">
             <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[var(--color-primary-soft)] text-[var(--color-primary)]">
               <FileText size={19} />
@@ -71,7 +71,7 @@ export default function DashboardExports({ pdfLoading, onExportPDF }) {
         </div>
 
         {/* Wallet-ready Emergency Card PDF export */}
-        <div className="flex min-w-0 flex-col gap-3 rounded-2xl border border-[var(--color-border)] bg-[var(--color-surface-muted)] p-4 transition hover:border-[var(--color-border-accent)] sm:flex-row sm:items-center sm:justify-between">
+        <div className="glass-surface flex min-w-0 flex-col gap-3 rounded-2xl border p-4 transition hover:border-[var(--color-border-accent)] sm:flex-row sm:items-center sm:justify-between">
           <div className="flex min-w-0 items-center gap-3">
             <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[var(--color-primary-soft)] text-[var(--color-primary)]">
               <IdCard size={19} />

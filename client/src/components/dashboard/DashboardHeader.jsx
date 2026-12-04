@@ -25,6 +25,8 @@ const PERIOD_THEMES = {
     orb: "bg-amber-400/22 dark:bg-amber-400/15",
     iconBadge: "from-amber-500 to-orange-400 text-white shadow-amber-500/20",
     pill: "border-amber-500/25 bg-amber-500/10 text-amber-700 dark:text-amber-300",
+    nameGradient:
+      "from-amber-600/95 via-orange-500/85 to-rose-500/80 dark:from-amber-200/95 dark:via-orange-300/85 dark:to-rose-300/75 dark:drop-shadow-[0_2px_12px_rgba(251,191,36,0.28)]",
   },
   Afternoon: {
     icon: Sun,
@@ -34,6 +36,8 @@ const PERIOD_THEMES = {
     orb: "bg-sky-400/22 dark:bg-sky-400/15",
     iconBadge: "from-[#2563EB] to-[#38BDF8] text-white shadow-blue-500/25",
     pill: "border-sky-500/25 bg-sky-500/10 text-sky-700 dark:text-sky-300",
+    nameGradient:
+      "from-blue-600/95 via-sky-500/85 to-teal-400/80 dark:from-sky-200/95 dark:via-cyan-300/85 dark:to-teal-300/75 dark:drop-shadow-[0_2px_12px_rgba(56,189,248,0.3)]",
   },
   Evening: {
     icon: Sunset,
@@ -43,6 +47,8 @@ const PERIOD_THEMES = {
     orb: "bg-rose-400/20 dark:bg-rose-500/15",
     iconBadge: "from-[#F43F5E] to-[#FB7185] text-white shadow-rose-500/20",
     pill: "border-rose-500/25 bg-rose-500/10 text-rose-700 dark:text-rose-300",
+    nameGradient:
+      "from-rose-600/95 via-pink-500/85 to-indigo-500/80 dark:from-rose-200/95 dark:via-pink-300/85 dark:to-indigo-300/75 dark:drop-shadow-[0_2px_12px_rgba(251,113,133,0.3)]",
   },
   Night: {
     icon: MoonStar,
@@ -52,6 +58,8 @@ const PERIOD_THEMES = {
     orb: "bg-indigo-500/20 dark:bg-indigo-400/18",
     iconBadge: "from-indigo-600 to-[#2563EB] text-white shadow-indigo-500/25",
     pill: "border-indigo-500/25 bg-indigo-500/10 text-indigo-700 dark:text-indigo-300",
+    nameGradient:
+      "from-indigo-600/95 via-violet-500/85 to-sky-500/80 dark:from-indigo-200/95 dark:via-violet-300/85 dark:to-sky-300/75 dark:drop-shadow-[0_2px_12px_rgba(129,140,248,0.3)]",
   },
 };
 
@@ -106,7 +114,16 @@ export default function DashboardHeader({ user, greeting, time }) {
 
               <h1 className="mt-1 break-words text-xl font-bold leading-snug tracking-tight text-[var(--color-heading)] sm:text-2xl">
                 Good {greeting}
-                {user?.name ? `, ${user.name}` : ""}
+                {user?.name && (
+                  <>
+                    ,{" "}
+                    <span
+                      className={`bg-gradient-to-r bg-clip-text text-2xl font-extrabold tracking-tight text-transparent drop-shadow-[0_1px_1px_rgba(255,255,255,0.45)] sm:text-3xl ${theme.nameGradient}`}
+                    >
+                      {user.name}
+                    </span>
+                  </>
+                )}
               </h1>
             </div>
           </div>
@@ -115,7 +132,7 @@ export default function DashboardHeader({ user, greeting, time }) {
           <div className="inline-flex max-w-xl items-center gap-2 rounded-xl border border-white/60 bg-white/45 px-3 py-1.5 shadow-[inset_0_1px_0_rgba(255,255,255,0.6),0_4px_14px_rgba(15,23,42,0.06)] backdrop-blur-md backdrop-saturate-150 transition-colors duration-150 hover:border-[var(--color-border-accent)] dark:border-white/12 dark:bg-slate-900/45 dark:shadow-[inset_0_1px_0_rgba(255,255,255,0.08),0_4px_14px_rgba(2,6,23,0.28)]">
             <span
               aria-hidden="true"
-              className="flex h-5 w-5 shrink-0 items-center justify-center rounded-md bg-white/65 text-xs text-[var(--color-heading)] dark:bg-white/10"
+              className="flex h-7 w-7 shrink-0 items-center justify-center rounded-lg bg-white/65 text-base text-[var(--color-heading)] dark:bg-white/10"
             >
               {dailyTip.symbol}
             </span>

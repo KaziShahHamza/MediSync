@@ -151,7 +151,7 @@ function HealthMetricCard({
           </span>
         </div>
 
-        <div className="my-4 flex min-h-[76px] items-center justify-center rounded-xl border border-[var(--color-border)] bg-[var(--color-surface-muted)] px-4 py-3 text-center">
+        <div className="glass-surface my-4 flex min-h-[76px] items-center justify-center rounded-xl border px-4 py-3 text-center">
           {value ? (
             typeof value === "string" || typeof value === "number" ? (
               <div className="flex items-baseline justify-center gap-1.5">

@@ -73,7 +73,7 @@ export default function NavbarMobile({
           <Link
             to="/profile"
             onClick={handleNavigation}
-            className="inline-flex h-10 max-w-[140px] items-center gap-2 rounded-xl border border-[var(--color-border)] bg-[var(--color-surface-muted)] px-2.5 text-xs font-semibold text-[var(--color-heading)] transition hover:border-[var(--color-primary)]"
+            className="glass-surface inline-flex h-10 max-w-[140px] items-center gap-2 rounded-xl border px-2.5 text-xs font-semibold text-[var(--color-heading)] transition hover:border-[var(--color-primary)]"
           >
             {profilePhotoUrl ? (
               <img
