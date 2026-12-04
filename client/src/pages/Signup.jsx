@@ -5,6 +5,7 @@
 
 import { useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
+import { ArrowRight } from "lucide-react";
 
 import { useAuth } from "../context/AuthContext";
 import AuthLayout from "../components/AuthLayout";
@@ -161,7 +162,8 @@ export default function Signup() {
           disabled={loading}
           className="btn-primary mt-2 w-full disabled:opacity-60"
         >
-          {loading ? "Creating account..." : "Create Account"}
+          <span>{loading ? "Creating account..." : "Create Account"}</span>
+          {!loading && <ArrowRight size={16} />}
         </button>
 
         <GoogleAuthButton

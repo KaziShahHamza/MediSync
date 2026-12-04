@@ -62,7 +62,7 @@ Companion execution guide to [plan.md](../plan.md). Lists every planned commit w
 - **PR #14c.5 — Pre-Screenshot Polish Pass** (`feat/ui-polish-home-auth-dashboard`):
   - [x] 1. `feat(ui): polish Navbar, Footer, mobile nav, and theme/motion tokens for full gradient consistency` — **(Neon + Low)**
   - [x] 2. `feat(ui): refresh Home landing page with cohesive gradients, motion, and independent layout upgrades` — **(Neon + Low)**
-  - [ ] 3. `feat(ui): refresh Login, Signup, and Forgot Password pages with cohesive gradients and motion` — **(Neon + Low)**
+  - [x] 3. `feat(ui): refresh Login, Signup, and Forgot Password pages with cohesive gradients and motion` — **(Neon + Low)**
   - [ ] 4. `feat(ui): align Dashboard summary, vitals, and actions with final Phase 9 gradient/motion language` — **(Neon + Low)**
 - **PR #14d** (`feat/pdf-card-and-readme`):
   - [ ] 1. `feat(export): redesign server pdfkit Health Report with new palette and NotoSansBengali` — **(Neon + Medium)**
