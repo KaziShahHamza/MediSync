@@ -87,7 +87,7 @@ function AISummaryCard({
   };
 
   return (
-    <div className="card flex flex-col justify-between">
+    <div className="glass-surface flex flex-col justify-between rounded-2xl border p-4">
       <div>
         <div className="mb-5 flex items-center gap-3">
           <div

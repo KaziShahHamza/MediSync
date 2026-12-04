@@ -59,7 +59,7 @@ export default function LifestyleScoreCard({ assessment }) {
   // Provide an empty-state card when no assessment has been completed.
   if (!assessment) {
     return (
-      <div className="card flex h-full flex-col justify-between overflow-hidden !p-0">
+      <div className="glass-surface flex h-full flex-col justify-between overflow-hidden rounded-2xl border !p-0">
         <div className="p-5">
           <div className="flex items-center gap-3">
             <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-[var(--color-primary-soft)] text-[var(--color-primary)]">
@@ -110,7 +110,7 @@ export default function LifestyleScoreCard({ assessment }) {
 
   // Render the latest lifestyle assessment with score panel, habit pillars, and footer CTA.
   return (
-    <div className="card flex h-full flex-col justify-between overflow-hidden !p-0">
+    <div className="glass-surface flex h-full flex-col justify-between overflow-hidden rounded-2xl border !p-0">
       <div className="flex flex-1 flex-col justify-between p-5">
         <div className="flex items-center justify-between gap-3">
           <div className="flex items-center gap-3">

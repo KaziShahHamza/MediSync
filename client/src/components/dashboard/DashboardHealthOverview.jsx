@@ -130,7 +130,7 @@ function HealthMetricCard({
   const styles = TONE_STYLES[tone] || TONE_STYLES.primary;
 
   return (
-    <InteractiveCard className="card flex h-full flex-col justify-between p-5 hover:border-[var(--color-border-accent)]">
+    <InteractiveCard className="glass-surface flex h-full flex-col justify-between rounded-2xl border p-5 transition-colors hover:border-[var(--color-border-accent)]">
       <div className="flex flex-1 flex-col justify-between">
         <div className="flex items-center justify-between gap-3">
           <div className="flex items-center gap-2.5">

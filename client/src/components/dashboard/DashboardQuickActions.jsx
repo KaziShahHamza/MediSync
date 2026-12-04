@@ -84,7 +84,7 @@ function QuickActionCard({ title, description, path, icon: Icon }) {
   // Keep each shortcut card fully clickable through the route link.
   return (
     <Link to={path} className="block h-full">
-      <InteractiveCard className="card group flex h-full items-center gap-4 !p-4 transition hover:border-[var(--color-border-accent)]">
+      <InteractiveCard className="glass-surface group flex h-full items-center gap-4 rounded-2xl border !p-4 transition hover:border-[var(--color-border-accent)]">
         <div
           className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl text-[var(--color-primary)] ring-1 ring-sky-200/70 transition-transform duration-150 group-hover:scale-105 dark:ring-sky-500/25"
           style={{ backgroundImage: "var(--gradient-brand-soft)" }}
