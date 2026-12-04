@@ -52,22 +52,62 @@ export function ProfileSelect({ label, id, children, ...props }) {
   );
 }
 
-export function ProfileSection({ title, description, children }) {
+export function ProfileTextarea({
+  label,
+  id,
+  rows = 3,
+  className = "",
+  disabled = false,
+  ...props
+}) {
+  const textareaId = id || props.name;
+
   return (
-    <section className="rounded-2xl border border-[var(--color-border)] bg-[var(--color-surface)] p-4 shadow-[var(--shadow-card)] sm:p-5">
-      <div className="mb-4">
+    <div>
+      {label && (
+        <label
+          htmlFor={textareaId}
+          className="mb-1.5 block text-sm font-medium text-[var(--color-heading)]"
+        >
+          {label}
+        </label>
+      )}
+
+      <textarea
+        {...props}
+        id={textareaId}
+        rows={rows}
+        disabled={disabled}
+        className={`input min-h-[88px] w-full resize-y leading-relaxed ${
+          disabled ? "cursor-not-allowed opacity-60" : ""
+        } ${className}`}
+      />
+    </div>
+  );
+}
+
+export function ProfileSection({ title, description, footer, children }) {
+  return (
+    <section className="rounded-2xl border border-[var(--color-border)] bg-[var(--color-surface)] p-4 shadow-[var(--shadow-card)]">
+      <div className="mb-3">
         <h2 className="text-base font-semibold text-[var(--color-heading)]">
           {title}
         </h2>
 
         {description && (
-          <p className="mt-0.5 text-xs text-[var(--color-muted)] sm:text-sm">
+          <p className="mt-0.5 text-xs text-[var(--color-muted)]">
             {description}
           </p>
         )}
       </div>
 
       {children}
+
+      {footer && (
+        <div className="mt-4 flex flex-wrap items-center justify-end gap-2.5 border-t border-[var(--color-border)] pt-3">
+          {footer}
+        </div>
+      )}
     </section>
   );
 }

@@ -16,6 +16,20 @@ export const illnessOptions = [
   "Arthritis / Joint Pain (বাতব্যথা)",
 ];
 
+// Common allergy choices matching the illness selection format
+export const allergyOptions = [
+  "Dust / Pollen (ধুলো / পরাগ)",
+  "Cold / Weather Change (ঠান্ডা / আবহাওয়া)",
+  "Prawns / Shellfish (চিংড়ি / শেলফিশ)",
+  "Hilsa / Beef / Fish (ইলিশ / গরুর মাংস / মাছ)",
+  "Egg / Dairy (ডিম / দুগ্ধজাত)",
+  "Peanuts / Tree Nuts (বাদাম)",
+  "Penicillin / Antibiotics (পেনিসিলিন / অ্যান্টিবায়োটিক)",
+  "NSAIDs / Painkillers (ব্যথানাশক ওষুধ)",
+  "Pet Dander / Insect Bites (পোষা প্রাণী / পোকামাকড়)",
+  "Perfume / Smoke (সুগন্ধি / ধোঁয়া)",
+];
+
 // Standard relationship types for emergency contacts
 export const relationOptions = [
   "Son",

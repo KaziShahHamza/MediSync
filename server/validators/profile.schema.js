@@ -192,8 +192,8 @@ export const profileSchema = z
             message: "Chronic illness cannot exceed 100 characters.",
           }),
       )
-      .max(10, {
-        message: "You can select a maximum of 10 chronic illnesses.",
+      .max(20, {
+        message: "You can select a maximum of 20 chronic illnesses.",
       }),
 
     surgeries: optionalText(

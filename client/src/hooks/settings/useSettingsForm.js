@@ -26,8 +26,18 @@ export default function useSettingsForm() {
   const [form, setForm] = useState(initialForm);
   const [saving, setSaving] = useState(false);
   const [photoLoading, setPhotoLoading] = useState(false);
+  const [saveStatus, setSaveStatus] = useState({ type: "idle", message: "" });
 
   const fileInputRef = useRef(null);
+  const statusTimerRef = useRef(null);
+
+  useEffect(() => {
+    return () => {
+      if (statusTimerRef.current) {
+        clearTimeout(statusTimerRef.current);
+      }
+    };
+  }, []);
 
   useEffect(() => {
     if (!profile && !userInfo) return;
@@ -108,6 +118,69 @@ export default function useSettingsForm() {
     });
   }
 
+  function toggleOtherIllness() {
+    setForm((previous) => ({
+      ...previous,
+      hasOtherIllness: !previous.hasOtherIllness,
+      otherIllnesses: previous.hasOtherIllness ? "" : previous.otherIllnesses,
+    }));
+  }
+
+  function toggleAllergy(name) {
+    setForm((previous) => {
+      const exists = previous.selectedAllergies.includes(name);
+
+      return {
+        ...previous,
+        selectedAllergies: exists
+          ? previous.selectedAllergies.filter((item) => item !== name)
+          : [...previous.selectedAllergies, name],
+      };
+    });
+  }
+
+  function toggleOtherAllergy() {
+    setForm((previous) => ({
+      ...previous,
+      hasOtherAllergy: !previous.hasOtherAllergy,
+      otherAllergies: previous.hasOtherAllergy ? "" : previous.otherAllergies,
+    }));
+  }
+
+  function handleSurgeryChange(index, value) {
+    setForm((previous) => ({
+      ...previous,
+      surgeryList: previous.surgeryList.map((item, itemIndex) =>
+        itemIndex === index ? value : item,
+      ),
+    }));
+  }
+
+  function addSurgery() {
+    setForm((previous) => {
+      if (previous.surgeryList.length >= 10) return previous;
+      return {
+        ...previous,
+        surgeryList: [...previous.surgeryList, ""],
+      };
+    });
+  }
+
+  function removeSurgery(index) {
+    setForm((previous) => {
+      if (previous.surgeryList.length <= 1) {
+        return { ...previous, surgeryList: [""] };
+      }
+
+      return {
+        ...previous,
+        surgeryList: previous.surgeryList.filter(
+          (_, itemIndex) => itemIndex !== index,
+        ),
+      };
+    });
+  }
+
   function addEmergencyContact() {
     if (form.emergencyContacts.length >= 3) return;
 
@@ -153,11 +226,16 @@ export default function useSettingsForm() {
     const validationError = validateSettingsForm(form);
 
     if (validationError) {
-      alert(validationError);
+      setSaveStatus({ type: "error", message: validationError });
       return;
     }
 
+    if (statusTimerRef.current) {
+      clearTimeout(statusTimerRef.current);
+    }
+
     setSaving(true);
+    setSaveStatus({ type: "idle", message: "" });
 
     const method = profile ? "PUT" : "POST";
     const payload = buildProfilePayload(form);
@@ -174,13 +252,20 @@ export default function useSettingsForm() {
         setUserInfo(data.user);
       }
 
-      await fetchProfile();
+      await fetchProfile({ silent: true });
 
-      alert("Profile saved successfully.");
+      setSaveStatus({ type: "success", message: "Saved" });
+      statusTimerRef.current = setTimeout(() => {
+        setSaveStatus({ type: "idle", message: "" });
+      }, 4000);
     } catch (err) {
       console.error("Profile save failed:", err);
 
-      alert(err.message || "Something went wrong while saving your profile.");
+      setSaveStatus({
+        type: "error",
+        message:
+          err.message || "Something went wrong while saving your profile.",
+      });
     } finally {
       setSaving(false);
     }
@@ -192,6 +277,7 @@ export default function useSettingsForm() {
     loading,
     form,
     saving,
+    saveStatus,
     photoLoading,
     fileInputRef,
     availableUpazilas,
@@ -199,6 +285,12 @@ export default function useSettingsForm() {
     handleHeightChange,
     handleLocationChange,
     toggleIllness,
+    toggleOtherIllness,
+    toggleAllergy,
+    toggleOtherAllergy,
+    handleSurgeryChange,
+    addSurgery,
+    removeSurgery,
     addEmergencyContact,
     removeEmergencyContact,
     handleEmergencyContactChange,

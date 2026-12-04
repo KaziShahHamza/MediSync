@@ -14,6 +14,7 @@ import { BLOOD_GROUPS } from "../../utils/blood/bloodRequestHelpers";
 export default function PersonalInfoSection({
   userInfo,
   form,
+  footer,
   availableUpazilas,
   onChange,
   onHeightChange,
@@ -26,9 +27,10 @@ export default function PersonalInfoSection({
     <ProfileSection
       title="Personal Information"
       description="Basic details used for your health profile."
+      footer={footer}
     >
       {/* Main personal information fields */}
-      <div className="grid md:grid-cols-2 xl:grid-cols-3 gap-5">
+      <div className="grid gap-3.5 md:grid-cols-2 xl:grid-cols-3">
         <ProfileInput
           label="Username"
           value={userInfo?.username || ""}

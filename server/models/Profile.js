@@ -164,7 +164,7 @@ const profileSchema = new mongoose.Schema(
       validate: {
         validator: function (items) {
           return (
-            items.length <= 10 &&
+            items.length <= 20 &&
             items.every(
               (item) =>
                 typeof item === "string" &&

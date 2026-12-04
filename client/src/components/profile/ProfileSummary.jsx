@@ -78,6 +78,14 @@ function formatDate(value) {
   return date.toLocaleDateString();
 }
 
+function parseAllergyList(value) {
+  if (!value || typeof value !== "string") return [];
+  return value
+    .split(/[\n,]+/)
+    .map((item) => item.trim())
+    .filter(Boolean);
+}
+
 export default function ProfileSummary({
   userInfo,
   profile,
@@ -232,16 +240,47 @@ export default function ProfileSummary({
             )}
           </div>
 
-          <InfoItem
-            label="Allergies"
-            value={profile?.allergies || "None"}
-            full
-          />
-          <InfoItem
-            label="Previous Surgeries"
-            value={profile?.surgeries || "None"}
-            full
-          />
+          <div className="rounded-xl border border-[var(--color-border)] bg-[var(--color-surface-muted)] px-3.5 py-2.5 sm:col-span-2">
+            <p className="text-[11px] font-semibold uppercase tracking-wider text-[var(--color-muted)]">
+              Allergies
+            </p>
+
+            {parseAllergyList(profile?.allergies).length ? (
+              <div className="mt-2 flex flex-wrap gap-1.5">
+                {parseAllergyList(profile.allergies).map((item) => (
+                  <span
+                    key={item}
+                    className="rounded-full bg-[var(--color-danger-soft)] px-2.5 py-0.5 text-xs font-medium text-[var(--color-danger)]"
+                  >
+                    {item}
+                  </span>
+                ))}
+              </div>
+            ) : (
+              <p className="mt-1 text-sm text-[var(--color-muted)]">None</p>
+            )}
+          </div>
+
+          <div className="rounded-xl border border-[var(--color-border)] bg-[var(--color-surface-muted)] px-3.5 py-2.5 sm:col-span-2">
+            <p className="text-[11px] font-semibold uppercase tracking-wider text-[var(--color-muted)]">
+              Previous Surgeries
+            </p>
+
+            {parseAllergyList(profile?.surgeries).length ? (
+              <div className="mt-2 flex flex-wrap gap-1.5">
+                {parseAllergyList(profile.surgeries).map((item, index) => (
+                  <span
+                    key={`${item}-${index}`}
+                    className="rounded-full border border-[var(--color-border)] bg-[var(--color-surface)] px-2.5 py-0.5 text-xs font-medium text-[var(--color-heading)]"
+                  >
+                    {item}
+                  </span>
+                ))}
+              </div>
+            ) : (
+              <p className="mt-1 text-sm text-[var(--color-muted)]">None</p>
+            )}
+          </div>
         </div>
       </section>
 
