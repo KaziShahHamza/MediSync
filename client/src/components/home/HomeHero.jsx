@@ -39,7 +39,7 @@ export default function HomeHero({ user }) {
         <PageTransition className="grid items-center gap-12 lg:grid-cols-12">
           {/* Left hero copy and primary actions */}
           <div className="lg:col-span-7">
-            <div className="inline-flex items-center gap-2 rounded-full border border-sky-200 bg-white/90 px-3.5 py-1.5 text-xs font-semibold text-blue-600 shadow-xs dark:border-sky-800/60 dark:bg-slate-900/80 dark:text-sky-400">
+            <div className="glass-surface inline-flex items-center gap-2 rounded-full border px-3.5 py-1.5 text-xs font-semibold text-blue-600 dark:text-sky-400">
               <HeartPulse size={15} />
               <span>Personal Healthcare & AI Companion</span>
             </div>
@@ -60,23 +60,29 @@ export default function HomeHero({ user }) {
             <div className="mt-8 flex flex-wrap items-center gap-3">
               {!user ? (
                 <>
-                  <Link to="/signup" className="btn-primary">
+                  <Link
+                    to="/signup"
+                    className="btn-primary backdrop-blur-md backdrop-saturate-150"
+                  >
                     <span>Create Free Account</span>
                     <ArrowRight size={16} />
                   </Link>
 
-                  <Link to="/login" className="btn-secondary">
+                  <Link to="/login" className="glass-btn">
                     Login / Demo
                   </Link>
                 </>
               ) : (
                 <>
-                  <Link to="/dashboard" className="btn-primary">
+                  <Link
+                    to="/dashboard"
+                    className="btn-primary backdrop-blur-md backdrop-saturate-150"
+                  >
                     <span>Go to Dashboard</span>
                     <ArrowRight size={16} />
                   </Link>
 
-                  <Link to="/assistant" className="btn-secondary">
+                  <Link to="/assistant" className="glass-btn">
                     <Sparkles size={16} className="text-blue-600 dark:text-sky-400" />
                     <span>Open AI Assistant</span>
                   </Link>
@@ -85,7 +91,7 @@ export default function HomeHero({ user }) {
 
               <Link
                 to="/blood-search"
-                className="inline-flex h-11 items-center gap-2 rounded-xl border border-rose-200 bg-rose-50 px-4 text-sm font-medium text-rose-600 transition-colors duration-150 hover:bg-rose-100 dark:border-rose-500/30 dark:bg-rose-500/10 dark:text-rose-400 dark:hover:bg-rose-500/20"
+                className="inline-flex h-11 items-center gap-2 rounded-xl border border-rose-300/70 bg-rose-500/12 px-4 text-sm font-semibold text-rose-600 shadow-[inset_0_1px_0_rgba(255,255,255,0.45)] backdrop-blur-md backdrop-saturate-150 transition-all duration-150 hover:-translate-y-0.5 hover:bg-rose-500/20 dark:border-rose-400/30 dark:bg-rose-500/15 dark:text-rose-300 dark:hover:bg-rose-500/25"
               >
                 <Droplets size={16} />
                 <span>Need Blood?</span>
@@ -111,12 +117,7 @@ export default function HomeHero({ user }) {
 
           {/* Right diagnostic preview panel */}
           <div className="lg:col-span-5">
-            <InteractiveCard className="relative overflow-hidden rounded-3xl border border-sky-200/80 bg-white/95 p-5 shadow-xl shadow-sky-900/8 backdrop-blur-sm dark:border-slate-700 dark:bg-slate-800/90 sm:p-6">
-              <div
-                aria-hidden="true"
-                className="absolute inset-x-0 top-0 h-1"
-                style={{ backgroundImage: "var(--gradient-brand)" }}
-              />
+            <InteractiveCard className="glass-surface rounded-3xl border p-5 sm:p-6">
               <div className="flex items-center justify-between border-b border-slate-100 pb-4 dark:border-slate-700">
                 <div className="flex items-center gap-2.5">
                   <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-blue-600/10 text-blue-600 dark:bg-blue-500/20 dark:text-blue-400">

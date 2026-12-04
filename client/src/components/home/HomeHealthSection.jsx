@@ -54,7 +54,7 @@ export default function HomeHealthSection() {
             {METRIC_CARDS.map(({ label, value, note, icon: Icon }) => (
               <InteractiveCard
                 key={label}
-                className="surface p-4 transition-colors hover:border-sky-300/80 dark:hover:border-sky-500/40"
+                className="glass-surface rounded-2xl border p-4 transition-colors hover:border-sky-300/80 dark:hover:border-sky-500/40"
               >
                 <span className="inline-flex h-9 w-9 items-center justify-center rounded-xl bg-gradient-to-br from-blue-50 to-sky-100/80 text-blue-600 dark:from-blue-500/20 dark:to-sky-500/15 dark:text-sky-400">
                   <Icon size={18} />
@@ -75,7 +75,7 @@ export default function HomeHealthSection() {
 
         {/* Right visual trend card */}
         <div className="lg:col-span-6">
-          <div className="card p-6 sm:p-7">
+          <div className="glass-surface rounded-2xl border p-6 sm:p-7">
             <div className="flex items-center justify-between">
               <div>
                 <p className="text-sm font-semibold text-slate-900 dark:text-slate-50">

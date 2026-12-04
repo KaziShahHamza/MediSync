@@ -77,7 +77,7 @@ export default function Home() {
 
               return (
                 <StaggerItem key={step.title}>
-                  <InteractiveCard className="card h-full p-6 hover:border-sky-300/80 dark:hover:border-sky-500/40">
+                  <InteractiveCard className="glass-surface h-full rounded-2xl border p-6 transition-all duration-150 hover:border-sky-300/80 dark:hover:border-sky-500/40">
                     <div className="flex items-center justify-between">
                       <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-gradient-to-br from-blue-50 to-sky-100/80 text-blue-600 ring-1 ring-blue-200/60 dark:from-blue-500/20 dark:to-sky-500/15 dark:text-blue-400 dark:ring-blue-500/25">
                         <Icon size={21} />
@@ -133,13 +133,13 @@ export default function Home() {
             </p>
 
             <div className="mt-6 flex flex-wrap justify-center gap-2.5 text-xs font-semibold text-slate-700 dark:text-slate-200">
-              <span className="rounded-full border border-sky-200/80 bg-white/90 px-3.5 py-1.5 dark:border-slate-700 dark:bg-slate-800/80">
+              <span className="glass-surface rounded-full border px-3.5 py-1.5">
                 AES-256-GCM Field Encryption
               </span>
-              <span className="rounded-full border border-sky-200/80 bg-white/90 px-3.5 py-1.5 dark:border-slate-700 dark:bg-slate-800/80">
+              <span className="glass-surface rounded-full border px-3.5 py-1.5">
                 httpOnly JWT Cookies
               </span>
-              <span className="rounded-full border border-sky-200/80 bg-white/90 px-3.5 py-1.5 dark:border-slate-700 dark:bg-slate-800/80">
+              <span className="glass-surface rounded-full border px-3.5 py-1.5">
                 Account-Scoped Isolation
               </span>
             </div>
@@ -171,7 +171,7 @@ export default function Home() {
               <div className="mt-8 flex flex-wrap justify-center gap-3">
                 <Link
                   to="/signup"
-                  className="inline-flex h-11 items-center gap-2 rounded-xl bg-white px-6 text-sm font-semibold text-blue-700 shadow-sm transition-all duration-150 hover:-translate-y-0.5 hover:bg-sky-50"
+                  className="inline-flex h-11 items-center gap-2 rounded-xl border border-white/60 bg-white/85 px-6 text-sm font-semibold text-blue-700 shadow-sm backdrop-blur-md backdrop-saturate-150 transition-all duration-150 hover:-translate-y-0.5 hover:bg-white"
                 >
                   <span>Create Account</span>
                   <ArrowRight size={16} />
@@ -179,7 +179,7 @@ export default function Home() {
 
                 <Link
                   to="/lifestyle"
-                  className="inline-flex h-11 items-center gap-2 rounded-xl border border-white/35 bg-white/10 px-6 text-sm font-semibold text-white backdrop-blur-xs transition-all duration-150 hover:bg-white/20"
+                  className="inline-flex h-11 items-center gap-2 rounded-xl border border-white/35 bg-white/15 px-6 text-sm font-semibold text-white backdrop-blur-md backdrop-saturate-150 transition-all duration-150 hover:-translate-y-0.5 hover:bg-white/25"
                 >
                   Try Lifestyle Score
                 </Link>

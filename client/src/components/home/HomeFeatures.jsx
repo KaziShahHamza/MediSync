@@ -95,7 +95,7 @@ export default function HomeFeatures() {
           return (
             <StaggerItem key={feature.title}>
               <InteractiveCard
-                className={`card h-full p-6 ${CARD_HOVER_STYLES[feature.accent]}`}
+                className={`glass-surface h-full rounded-2xl border p-6 transition-all duration-150 ${CARD_HOVER_STYLES[feature.accent]}`}
               >
                 <div
                   className={`mb-4 flex h-11 w-11 items-center justify-center rounded-xl ${ACCENT_STYLES[feature.accent]}`}

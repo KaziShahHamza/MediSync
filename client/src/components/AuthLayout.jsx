@@ -17,13 +17,7 @@ const FEATURES = [
 export default function AuthLayout({ title, subtitle, children }) {
   return (
     <div className="flex min-h-[calc(100vh-64px)] items-center justify-center px-4 py-10 sm:py-14">
-      <PageTransition className="relative grid w-full max-w-5xl overflow-hidden rounded-3xl border border-slate-200 bg-white shadow-xl shadow-slate-900/5 dark:border-slate-700/80 dark:bg-slate-800/95 lg:grid-cols-12">
-        <div
-          aria-hidden="true"
-          className="absolute inset-x-0 top-0 z-10 h-1"
-          style={{ backgroundImage: "var(--gradient-brand)" }}
-        />
-
+      <PageTransition className="grid w-full max-w-5xl overflow-hidden rounded-3xl border border-slate-200 bg-white shadow-xl shadow-slate-900/5 dark:border-slate-700/80 dark:bg-slate-800/95 lg:grid-cols-12">
         {/* Product introduction panel */}
         <div
           className="relative hidden flex-col justify-between overflow-hidden border-r border-sky-100 p-10 dark:border-slate-700/80 lg:col-span-5 lg:flex"

@@ -87,13 +87,7 @@ function AISummaryCard({
   };
 
   return (
-    <div className="card relative flex flex-col justify-between overflow-hidden">
-      <div
-        aria-hidden="true"
-        className="absolute inset-x-0 top-0 h-1"
-        style={{ backgroundImage: "var(--gradient-brand)" }}
-      />
-
+    <div className="card flex flex-col justify-between">
       <div>
         <div className="mb-5 flex items-center gap-3">
           <div

@@ -101,22 +101,19 @@ export default function DashboardHealthOverview({ health }) {
   );
 }
 
-// Map semantic tones to theme-aware icon, badge, and top-accent styles.
+// Map semantic tones to theme-aware icon and badge styles.
 const TONE_STYLES = {
   primary: {
     icon: "bg-[var(--color-primary-soft)] text-[var(--color-primary)]",
     badge: "bg-[var(--color-primary-soft)] text-[var(--color-primary)]",
-    bar: "var(--gradient-brand)",
   },
   accent: {
     icon: "bg-[var(--color-accent-soft)] text-[var(--color-accent)]",
     badge: "bg-[var(--color-accent-soft)] text-[var(--color-accent)]",
-    bar: "linear-gradient(135deg, #0ea5e9 0%, #38bdf8 100%)",
   },
   danger: {
     icon: "bg-[var(--color-danger-soft)] text-[var(--color-danger)]",
     badge: "bg-[var(--color-danger-soft)] text-[var(--color-danger)]",
-    bar: "var(--gradient-urgent)",
   },
 };
 
@@ -133,12 +130,7 @@ function HealthMetricCard({
   const styles = TONE_STYLES[tone] || TONE_STYLES.primary;
 
   return (
-    <InteractiveCard className="card relative flex h-full flex-col justify-between overflow-hidden p-5 hover:border-[var(--color-border-accent)]">
-      <div
-        aria-hidden="true"
-        className="absolute inset-x-0 top-0 h-1"
-        style={{ backgroundImage: styles.bar }}
-      />
+    <InteractiveCard className="card flex h-full flex-col justify-between p-5 hover:border-[var(--color-border-accent)]">
       <div className="flex flex-1 flex-col justify-between">
         <div className="flex items-center justify-between gap-3">
           <div className="flex items-center gap-2.5">

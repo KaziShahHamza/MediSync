@@ -12,15 +12,6 @@
   border-color: var(--color-border);
 }
 
-.site-footer::before {
-  content: "";
-  position: absolute;
-  inset: 0 0 auto 0;
-  height: 2px;
-  background-image: var(--gradient-brand);
-  opacity: 0.65;
-}
-
 [data-theme="dark"] .site-footer {
   background-color: #0b1220;
   background-image: var(--gradient-footer);
