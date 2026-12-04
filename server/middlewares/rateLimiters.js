@@ -43,9 +43,10 @@ export const authSessionLimiter = rateLimit({
 });
 
 // Provides an overall ceiling across /api/ai read and write endpoints per IP.
+// Actual Gemini API calls are separately capped at 20/15m by aiGenerationLimiter.
 export const aiRouteLimiter = rateLimit({
   windowMs: FIFTEEN_MINUTES_MS,
-  limit: 60,
+  limit: 300,
   standardHeaders: true,
   legacyHeaders: false,
   message: {
