@@ -172,7 +172,7 @@ export default function MedicalInfoSection({
                   SURGERY_PLACEHOLDERS[index % SURGERY_PLACEHOLDERS.length]
                 }
                 aria-label={`Surgery ${index + 1}`}
-                className="input w-full"
+                className="input w-full !bg-white/55 backdrop-blur-md backdrop-saturate-150 shadow-[inset_0_1px_0_rgba(255,255,255,0.6)] dark:!bg-slate-900/50 dark:shadow-[inset_0_1px_0_rgba(255,255,255,0.08)]"
               />
 
               {surgeryList.length > 1 && (

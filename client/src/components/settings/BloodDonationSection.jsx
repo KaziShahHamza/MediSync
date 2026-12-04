@@ -68,7 +68,7 @@ export default function BloodDonationSection({
             <select
               value={form.lastBloodDonation.month}
               onChange={(e) => onDonationDateChange("month", e.target.value)}
-              className="input w-full"
+              className="input w-full !bg-white/55 backdrop-blur-md backdrop-saturate-150 shadow-[inset_0_1px_0_rgba(255,255,255,0.6)] dark:!bg-slate-900/50 dark:shadow-[inset_0_1px_0_rgba(255,255,255,0.08)]"
             >
               <option value="">Month</option>
 
@@ -82,7 +82,7 @@ export default function BloodDonationSection({
             <select
               value={form.lastBloodDonation.year}
               onChange={(e) => onDonationDateChange("year", e.target.value)}
-              className="input w-full"
+              className="input w-full !bg-white/55 backdrop-blur-md backdrop-saturate-150 shadow-[inset_0_1px_0_rgba(255,255,255,0.6)] dark:!bg-slate-900/50 dark:shadow-[inset_0_1px_0_rgba(255,255,255,0.08)]"
             >
               <option value="">Year</option>
 

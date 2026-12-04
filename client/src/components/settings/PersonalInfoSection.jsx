@@ -78,7 +78,7 @@ export default function PersonalInfoSection({
               min="0"
               value={form.height.feet}
               onChange={onHeightChange}
-              className="input w-full"
+              className="input w-full !bg-white/55 backdrop-blur-md backdrop-saturate-150 shadow-[inset_0_1px_0_rgba(255,255,255,0.6)] dark:!bg-slate-900/50 dark:shadow-[inset_0_1px_0_rgba(255,255,255,0.08)]"
             />
 
             <input
@@ -89,7 +89,7 @@ export default function PersonalInfoSection({
               max="11"
               value={form.height.inches}
               onChange={onHeightChange}
-              className="input w-full"
+              className="input w-full !bg-white/55 backdrop-blur-md backdrop-saturate-150 shadow-[inset_0_1px_0_rgba(255,255,255,0.6)] dark:!bg-slate-900/50 dark:shadow-[inset_0_1px_0_rgba(255,255,255,0.08)]"
             />
           </div>
         </div>

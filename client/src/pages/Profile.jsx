@@ -74,7 +74,7 @@ export default function Profile() {
 
           <Link
             to="/settings"
-            className="inline-flex items-center justify-center gap-2 rounded-xl border border-[var(--color-border)] bg-[var(--color-surface)] px-4 py-2 text-sm font-semibold text-[var(--color-heading)] shadow-2xs transition hover:bg-[var(--color-surface-muted)]"
+            className="glass-surface inline-flex items-center justify-center gap-2 rounded-xl px-4 py-2 text-sm font-semibold text-[var(--color-heading)] transition hover:!border-[var(--color-border-accent)]"
           >
             <Settings size={15} className="text-[var(--color-primary)]" />
             Edit in Settings

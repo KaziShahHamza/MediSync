@@ -12,7 +12,7 @@ export default function EmergencyCardExport() {
   return (
     <div className="grid grid-cols-1 gap-3 md:grid-cols-2">
       {/* Health Report PDF export */}
-      <div className="flex flex-col gap-2.5 rounded-xl border border-[var(--color-border)] bg-[var(--color-surface-muted)] p-3.5 sm:flex-row sm:items-center sm:justify-between sm:gap-3">
+      <div className="glass-surface flex flex-col gap-2.5 rounded-xl p-3.5 sm:flex-row sm:items-center sm:justify-between sm:gap-3">
         <div className="flex min-w-0 items-center gap-3">
           <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-[var(--color-primary-soft)] text-[var(--color-primary)]">
             <FileText size={18} />
@@ -40,7 +40,7 @@ export default function EmergencyCardExport() {
       </div>
 
       {/* Emergency Card PDF export */}
-      <div className="flex flex-col gap-2.5 rounded-xl border border-[var(--color-border)] bg-[var(--color-surface-muted)] p-3.5 sm:flex-row sm:items-center sm:justify-between sm:gap-3">
+      <div className="glass-surface flex flex-col gap-2.5 rounded-xl p-3.5 sm:flex-row sm:items-center sm:justify-between sm:gap-3">
         <div className="flex min-w-0 items-center gap-3">
           <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-[var(--color-danger-soft)] text-[var(--color-danger)]">
             <ShieldAlert size={18} />

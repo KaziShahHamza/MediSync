@@ -167,7 +167,7 @@ export default function Settings() {
 
           <Link
             to="/profile"
-            className="inline-flex items-center justify-center gap-2 rounded-xl border border-[var(--color-border)] bg-[var(--color-surface)] px-4 py-2 text-sm font-semibold text-[var(--color-heading)] shadow-2xs transition hover:bg-[var(--color-surface-muted)]"
+            className="glass-surface inline-flex items-center justify-center gap-2 rounded-xl px-4 py-2 text-sm font-semibold text-[var(--color-heading)] transition hover:!border-[var(--color-border-accent)]"
           >
             <User size={15} className="text-[var(--color-primary)]" />
             View Profile
@@ -190,8 +190,8 @@ export default function Settings() {
                 onClick={() => scrollToSection(item.id)}
                 className={`inline-flex shrink-0 items-center gap-1.5 rounded-xl px-3 py-1.5 text-xs font-semibold transition ${
                   isActive
-                    ? "bg-[var(--color-primary-soft)] text-[var(--color-primary)]"
-                    : "border border-[var(--color-border)] bg-[var(--color-surface)] text-[var(--color-secondary)]"
+                    ? "glass-surface !border-[var(--color-primary)]/40 text-[var(--color-primary)]"
+                    : "glass-surface text-[var(--color-secondary)]"
                 }`}
               >
                 <Icon size={14} />
@@ -203,7 +203,7 @@ export default function Settings() {
 
         {/* GitHub / Browser-style sidebar + compact settings content */}
         <div className="grid items-start gap-6 lg:grid-cols-[220px_1fr]">
-          <aside className="sticky top-24 hidden rounded-2xl border border-[var(--color-border)] bg-[var(--color-surface)] p-2 shadow-[var(--shadow-card)] lg:block">
+          <aside className="glass-surface sticky top-24 hidden rounded-2xl p-2 lg:block">
             <nav aria-label="Settings navigation" className="space-y-1">
               {NAV_ITEMS.map((item) => {
                 const Icon = item.icon;

@@ -25,7 +25,7 @@ export function ProfileInput({
         {...props}
         id={inputId}
         disabled={disabled}
-        className={`input w-full ${
+        className={`input w-full !bg-white/55 backdrop-blur-md backdrop-saturate-150 shadow-[inset_0_1px_0_rgba(255,255,255,0.6)] dark:!bg-slate-900/50 dark:shadow-[inset_0_1px_0_rgba(255,255,255,0.08)] ${
           disabled ? "cursor-not-allowed opacity-60" : ""
         } ${className}`}
       />
@@ -45,7 +45,11 @@ export function ProfileSelect({ label, id, children, ...props }) {
         {label}
       </label>
 
-      <select {...props} id={selectId} className="input w-full">
+      <select
+        {...props}
+        id={selectId}
+        className="input w-full !bg-white/55 backdrop-blur-md backdrop-saturate-150 shadow-[inset_0_1px_0_rgba(255,255,255,0.6)] dark:!bg-slate-900/50 dark:shadow-[inset_0_1px_0_rgba(255,255,255,0.08)]"
+      >
         {children}
       </select>
     </div>
@@ -78,7 +82,7 @@ export function ProfileTextarea({
         id={textareaId}
         rows={rows}
         disabled={disabled}
-        className={`input min-h-[88px] w-full resize-y leading-relaxed ${
+        className={`input min-h-[88px] w-full resize-y leading-relaxed !bg-white/55 backdrop-blur-md backdrop-saturate-150 shadow-[inset_0_1px_0_rgba(255,255,255,0.6)] dark:!bg-slate-900/50 dark:shadow-[inset_0_1px_0_rgba(255,255,255,0.08)] ${
           disabled ? "cursor-not-allowed opacity-60" : ""
         } ${className}`}
       />
@@ -88,7 +92,7 @@ export function ProfileTextarea({
 
 export function ProfileSection({ title, description, footer, children }) {
   return (
-    <section className="rounded-2xl border border-[var(--color-border)] bg-[var(--color-surface)] p-4 shadow-[var(--shadow-card)]">
+    <section className="glass-surface rounded-2xl p-4">
       <div className="mb-3">
         <h2 className="text-base font-semibold text-[var(--color-heading)]">
           {title}

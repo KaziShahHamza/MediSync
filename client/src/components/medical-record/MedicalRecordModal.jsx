@@ -10,6 +10,7 @@ import {
   Expand,
   FileText,
   Sparkles,
+  Trash2,
   X,
 } from "lucide-react";
 
@@ -108,7 +109,12 @@ function FormattedAiSummary({ text }) {
   );
 }
 
-export default function MedicalRecordModal({ record, onClose, config }) {
+export default function MedicalRecordModal({
+  record,
+  onClose,
+  onDelete,
+  config,
+}) {
   const [lightboxOpen, setLightboxOpen] = useState(false);
 
   // Closes the lightbox first or the detail modal on Escape key.
@@ -162,14 +168,28 @@ export default function MedicalRecordModal({ record, onClose, config }) {
                 </div>
               </div>
 
-              <button
-                type="button"
-                onClick={onClose}
-                className="shrink-0 rounded-lg p-2 text-[var(--color-muted)] transition hover:bg-[var(--color-surface-muted)] hover:text-[var(--color-heading)]"
-                aria-label="Close document details"
-              >
-                <X size={20} />
-              </button>
+              <div className="flex shrink-0 items-center gap-2">
+                {onDelete && (
+                  <button
+                    type="button"
+                    onClick={() => onDelete(record._id)}
+                    className="inline-flex items-center gap-1.5 rounded-xl border border-[var(--color-danger-border)] bg-[var(--color-danger-soft)]/70 px-3 py-1.5 text-xs font-semibold text-[var(--color-danger)] transition hover:bg-[var(--color-danger-soft)]"
+                    aria-label={`Delete ${record.title}`}
+                  >
+                    <Trash2 size={14} />
+                    <span>Delete</span>
+                  </button>
+                )}
+
+                <button
+                  type="button"
+                  onClick={onClose}
+                  className="shrink-0 rounded-lg p-2 text-[var(--color-muted)] transition hover:bg-[var(--color-surface-muted)] hover:text-[var(--color-heading)]"
+                  aria-label="Close document details"
+                >
+                  <X size={20} />
+                </button>
+              </div>
             </div>
 
             {/* Two-column body: click-to-enlarge image + AI Summary sidebar. */}

@@ -64,21 +64,21 @@ export default function BloodRequestList({
           Active Requests
         </h2>
 
-        <span className="rounded-full border border-[var(--color-border)] bg-[var(--color-surface)] px-2.5 py-0.5 text-xs font-medium text-[var(--color-muted)]">
+        <span className="glass-surface rounded-full px-2.5 py-0.5 text-xs font-medium text-[var(--color-muted)]">
           {requests.length} active
         </span>
       </div>
 
       {loading ? (
-        <div className="rounded-2xl border border-[var(--color-border)] bg-[var(--color-surface)] p-8 text-center">
+        <div className="glass-surface rounded-2xl p-8 text-center">
           <p className="text-sm text-[var(--color-muted)]">
             Loading blood requests...
           </p>
         </div>
       ) : requests.length > 0 ? (
         <>
-          <div className="overflow-hidden rounded-2xl border border-[var(--color-border)] bg-[var(--color-surface)] shadow-[var(--shadow-card)]">
-            <div className="hidden border-b border-[var(--color-border)] bg-[var(--color-surface-muted)] px-4 py-2.5 lg:grid lg:grid-cols-[0.95fr_1.15fr_1.3fr_1.7fr_1fr_auto] lg:items-center lg:gap-4">
+          <div className="glass-surface overflow-hidden rounded-2xl">
+            <div className="hidden border-b border-[var(--color-border)] bg-[var(--color-surface-muted)]/60 px-4 py-2.5 lg:grid lg:grid-cols-[0.95fr_1.15fr_1.3fr_1.7fr_1fr_auto] lg:items-center lg:gap-4">
               <p className="text-xs font-semibold uppercase tracking-wider text-[var(--color-muted)]">
                 Blood
               </p>
@@ -121,7 +121,7 @@ export default function BloodRequestList({
                 type="button"
                 onClick={() => onPageChange(currentPage - 1)}
                 disabled={currentPage === 1}
-                className="inline-flex items-center gap-1 rounded-xl border border-[var(--color-border)] bg-[var(--color-surface)] px-3 py-1.5 text-xs font-medium text-[var(--color-text)] transition hover:bg-[var(--color-surface-muted)] disabled:opacity-40"
+                className="glass-surface inline-flex items-center gap-1 rounded-xl px-3 py-1.5 text-xs font-medium text-[var(--color-text)] transition hover:!border-[var(--color-border-accent)] disabled:opacity-40"
                 aria-label="Go to previous page"
               >
                 <ChevronLeft size={15} />
@@ -151,7 +151,7 @@ export default function BloodRequestList({
                     className={`min-w-8 rounded-xl px-2.5 py-1.5 text-xs font-semibold transition ${
                       currentPage === item
                         ? "bg-[var(--color-danger)] text-white shadow-xs"
-                        : "border border-[var(--color-border)] bg-[var(--color-surface)] text-[var(--color-text)] hover:bg-[var(--color-surface-muted)]"
+                        : "glass-surface text-[var(--color-text)] hover:!border-[var(--color-border-accent)]"
                     }`}
                   >
                     {item}
@@ -163,7 +163,7 @@ export default function BloodRequestList({
                 type="button"
                 onClick={() => onPageChange(currentPage + 1)}
                 disabled={currentPage === totalPages}
-                className="inline-flex items-center gap-1 rounded-xl border border-[var(--color-border)] bg-[var(--color-surface)] px-3 py-1.5 text-xs font-medium text-[var(--color-text)] transition hover:bg-[var(--color-surface-muted)] disabled:opacity-40"
+                className="glass-surface inline-flex items-center gap-1 rounded-xl px-3 py-1.5 text-xs font-medium text-[var(--color-text)] transition hover:!border-[var(--color-border-accent)] disabled:opacity-40"
                 aria-label="Go to next page"
               >
                 <span className="hidden sm:inline">Next</span>
@@ -173,7 +173,7 @@ export default function BloodRequestList({
           )}
         </>
       ) : (
-        <div className="rounded-2xl border border-dashed border-[var(--color-border-strong)] bg-[var(--color-surface)] p-10 text-center">
+        <div className="glass-surface rounded-2xl !border-dashed p-10 text-center">
           <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-2xl bg-[var(--color-danger-soft)] text-[var(--color-danger)]">
             <Droplets size={22} />
           </div>

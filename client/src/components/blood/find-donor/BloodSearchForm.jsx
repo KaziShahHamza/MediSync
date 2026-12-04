@@ -23,7 +23,7 @@ export default function BloodSearchForm({
   onReset,
 }) {
   return (
-    <section className="rounded-2xl border border-[var(--color-border)] bg-[var(--color-surface)] p-3 shadow-[var(--shadow-card)] sm:p-3.5">
+    <section className="glass-surface rounded-2xl p-3 sm:p-3.5">
       <form
         onSubmit={onSearch}
         className="flex flex-col gap-2.5 lg:flex-row lg:items-end"
@@ -41,7 +41,7 @@ export default function BloodSearchForm({
               id="blood-group"
               value={bloodGroup}
               onChange={(event) => setBloodGroup(event.target.value)}
-              className="w-full rounded-xl border border-[var(--color-border-strong)] bg-[var(--color-surface)] !px-3 !py-2 text-xs text-[var(--color-text)]"
+              className="w-full rounded-xl border border-[var(--color-border-strong)] !bg-white/55 !px-3 !py-2 text-xs text-[var(--color-text)] backdrop-blur-md backdrop-saturate-150 dark:!bg-slate-900/50"
             >
               <option value="">All blood groups</option>
 
@@ -65,7 +65,7 @@ export default function BloodSearchForm({
               id="district"
               value={district}
               onChange={(event) => setDistrict(event.target.value)}
-              className="w-full rounded-xl border border-[var(--color-border-strong)] bg-[var(--color-surface)] !px-3 !py-2 text-xs text-[var(--color-text)]"
+              className="w-full rounded-xl border border-[var(--color-border-strong)] !bg-white/55 !px-3 !py-2 text-xs text-[var(--color-text)] backdrop-blur-md backdrop-saturate-150 dark:!bg-slate-900/50"
             >
               <option value="">All districts</option>
 
@@ -90,7 +90,7 @@ export default function BloodSearchForm({
               value={upazila}
               onChange={(event) => setUpazila(event.target.value)}
               disabled={!district}
-              className="w-full rounded-xl border border-[var(--color-border-strong)] bg-[var(--color-surface)] !px-3 !py-2 text-xs text-[var(--color-text)] disabled:cursor-not-allowed disabled:opacity-50"
+              className="w-full rounded-xl border border-[var(--color-border-strong)] !bg-white/55 !px-3 !py-2 text-xs text-[var(--color-text)] backdrop-blur-md backdrop-saturate-150 disabled:cursor-not-allowed disabled:opacity-50 dark:!bg-slate-900/50"
             >
               <option value="">
                 {district ? "All upazilas" : "Select district first"}
@@ -116,7 +116,7 @@ export default function BloodSearchForm({
               id="compensation"
               value={compensation}
               onChange={(event) => setCompensation(event.target.value)}
-              className="w-full rounded-xl border border-[var(--color-border-strong)] bg-[var(--color-surface)] !px-3 !py-2 text-xs text-[var(--color-text)]"
+              className="w-full rounded-xl border border-[var(--color-border-strong)] !bg-white/55 !px-3 !py-2 text-xs text-[var(--color-text)] backdrop-blur-md backdrop-saturate-150 dark:!bg-slate-900/50"
             >
               <option value="">Any</option>
               <option value="yes">Yes</option>
@@ -139,7 +139,7 @@ export default function BloodSearchForm({
             type="button"
             onClick={onReset}
             disabled={loading}
-            className="inline-flex h-9 items-center justify-center gap-1.5 rounded-xl border border-[var(--color-border)] bg-[var(--color-surface)] px-3 text-xs font-medium whitespace-nowrap text-[var(--color-text)] transition hover:bg-[var(--color-surface-muted)] disabled:opacity-50"
+            className="glass-surface inline-flex h-9 items-center justify-center gap-1.5 rounded-xl px-3 text-xs font-medium whitespace-nowrap text-[var(--color-text)] transition hover:!border-[var(--color-border-accent)] disabled:opacity-50"
           >
             <RotateCcw size={14} />
             Reset

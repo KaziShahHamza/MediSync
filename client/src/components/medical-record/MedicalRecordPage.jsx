@@ -48,6 +48,9 @@ export default function MedicalRecordPage({
     setDeleting(true);
     try {
       await onDelete(deleteTargetId);
+      if (selected?._id === deleteTargetId) {
+        onClose();
+      }
       setDeleteTargetId(null);
     } finally {
       setDeleting(false);
@@ -70,7 +73,7 @@ export default function MedicalRecordPage({
                   {config.pageTitle}
                 </h1>
 
-                <span className="rounded-full border border-[var(--color-border)] bg-[var(--color-surface)] px-2.5 py-0.5 text-xs font-medium text-[var(--color-muted)]">
+                <span className="glass-surface rounded-full px-2.5 py-0.5 text-xs font-medium text-[var(--color-muted)]">
                   {records.length}
                   {maxRecords ? `/${maxRecords}` : ""} saved
                 </span>
@@ -98,7 +101,7 @@ export default function MedicalRecordPage({
                 ))}
               </StaggerList>
             ) : (
-              <div className="flex flex-col items-center justify-center rounded-2xl border border-dashed border-[var(--color-border-strong)] bg-[var(--color-surface)] px-6 py-16 text-center">
+              <div className="glass-surface flex flex-col items-center justify-center rounded-2xl !border-dashed px-6 py-16 text-center">
                 <div className="flex h-14 w-14 items-center justify-center rounded-2xl bg-[var(--color-primary-soft)] text-[var(--color-primary)]">
                   <FileImage size={26} />
                 </div>
@@ -132,6 +135,7 @@ export default function MedicalRecordPage({
           record={selected}
           config={config}
           onClose={onClose}
+          onDelete={(id) => setDeleteTargetId(id)}
         />
 
         <ConfirmDeleteModal
