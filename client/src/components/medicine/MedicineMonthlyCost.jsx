@@ -22,8 +22,8 @@ export default function MedicineMonthlyCost({ medicines = [] }) {
 
   return (
     <section className="grid gap-4 md:grid-cols-3">
-      {/* Primary monthly cost highlight with restrained brand gradient. */}
-      <div className="relative overflow-hidden rounded-2xl bg-gradient-to-r from-[#2563EB] to-[#0EA5E9] p-5 text-white shadow-sm md:col-span-2">
+      {/* Primary monthly cost highlight with restrained frosted brand gradient. */}
+      <div className="relative overflow-hidden rounded-2xl border border-white/25 bg-gradient-to-r from-[#2563EB]/85 to-[#0EA5E9]/85 p-5 text-white shadow-[0_8px_24px_rgba(37,99,235,0.24),inset_0_1px_0_rgba(255,255,255,0.35)] backdrop-blur-md backdrop-saturate-150 [text-shadow:0_1px_2px_rgba(15,23,42,0.35)] md:col-span-2">
         <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
           <div className="flex items-start gap-3.5">
             <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-white/15 backdrop-blur-xs">
@@ -56,7 +56,7 @@ export default function MedicineMonthlyCost({ medicines = [] }) {
       </div>
 
       {/* Compact treatment status breakdown card. */}
-      <div className="flex flex-col justify-center gap-3 rounded-2xl border border-[var(--color-border)] bg-[var(--color-surface)] p-5 shadow-[var(--shadow-card)]">
+      <div className="glass-surface flex flex-col justify-center gap-3 rounded-2xl p-5">
         <div className="flex items-center justify-between">
           <span className="inline-flex items-center gap-2 text-sm text-[var(--color-secondary)]">
             <Pill size={16} className="text-[var(--color-primary)]" />

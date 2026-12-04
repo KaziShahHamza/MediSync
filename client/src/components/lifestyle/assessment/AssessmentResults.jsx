@@ -16,7 +16,7 @@ export function AssessmentResult({
   const categoryEntries = Object.entries(categoryResults || {});
 
   return (
-    <section className="card space-y-6">
+    <section className="glass-surface space-y-6 rounded-2xl p-4 transition-all duration-150">
       <div className="flex flex-col justify-between gap-5 border-b border-[var(--color-border)] pb-5 sm:flex-row sm:items-center">
         <div className="flex items-start gap-3.5">
           <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-[var(--color-primary-soft)] text-[var(--color-primary)]">
@@ -34,7 +34,7 @@ export function AssessmentResult({
           </div>
         </div>
 
-        <div className="flex items-center gap-4 rounded-xl border border-[var(--color-border)] bg-[var(--color-surface-muted)] px-4 py-3 sm:shrink-0">
+        <div className="glass-surface flex items-center gap-4 rounded-xl px-4 py-3 sm:shrink-0">
           <div>
             <p className="text-[11px] font-semibold text-[var(--color-muted)]">
               Total Score
@@ -66,7 +66,7 @@ export function AssessmentResult({
           return (
             <div
               key={category}
-              className="rounded-xl border border-[var(--color-border)] bg-[var(--color-surface-muted)] p-4"
+              className="glass-surface rounded-xl p-4"
             >
               <div className="flex items-start justify-between gap-3">
                 <p className="text-sm font-semibold text-[var(--color-heading)]">
@@ -106,7 +106,7 @@ export function AssessmentResult({
       </div>
 
       {/* Displays personalized feedback below the category results. */}
-      <div className="rounded-xl border border-[var(--color-border)] bg-[var(--color-panel)] p-4">
+      <div className="glass-surface rounded-xl p-4">
         <p className="text-xs font-semibold text-[var(--color-primary)]">
           Personalized Feedback
         </p>
@@ -130,7 +130,7 @@ export function GradeReference() {
   ];
 
   return (
-    <section className="card">
+    <section className="glass-surface rounded-2xl p-4 transition-all duration-150">
       <div className="mb-4">
         <h2 className="text-base font-bold text-[var(--color-heading)] sm:text-lg">
           Score Classification
@@ -144,7 +144,7 @@ export function GradeReference() {
         {grades.map(([letter, range, description]) => (
           <div
             key={letter}
-            className="rounded-xl border border-[var(--color-border)] bg-[var(--color-surface-muted)] p-3.5 text-center"
+            className="glass-surface rounded-xl p-3.5 text-center"
           >
             <strong className="block bg-gradient-to-r from-[#2563EB] to-[#38BDF8] bg-clip-text text-2xl font-bold text-transparent">
               {letter}

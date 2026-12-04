@@ -18,7 +18,7 @@ export function StickyScoreBar({
     totalQuestions > 0 ? Math.round((answeredCount / totalQuestions) * 100) : 0;
 
   return (
-    <section className="card">
+    <section className="glass-surface rounded-2xl p-4 transition-all duration-150">
       <div className="flex items-center justify-between gap-4">
         <div>
           <p className="text-xs font-semibold text-[var(--color-muted)]">

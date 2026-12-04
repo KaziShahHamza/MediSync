@@ -59,7 +59,7 @@ export default function DoctorCard({ doctor, onEdit, onDelete, onOpen }) {
             onOpen(doctor);
           }
         }}
-        className="group flex h-full cursor-pointer flex-col rounded-2xl border border-[var(--color-border)] bg-[var(--color-surface)] p-5 shadow-[var(--shadow-card)] transition hover:border-[var(--color-border-accent)] hover:shadow-[var(--shadow-card-hover)]"
+        className="glass-surface group flex h-full cursor-pointer flex-col rounded-2xl p-5 transition hover:!border-[var(--color-border-accent)]"
       >
         <div className="flex items-start justify-between gap-3">
           <div className="flex min-w-0 items-start gap-3">

@@ -4,7 +4,7 @@
 // Owns the selected medicine state and controls the detail modal.
 
 import { useMemo, useState } from "react";
-import { Pill, PlusCircle, Search } from "lucide-react";
+import { Pill, PlusCircle } from "lucide-react";
 
 import MedicineCard from "./MedicineCard";
 import MedicineImageModal from "./modal/MedicineImageModal";
@@ -20,7 +20,6 @@ export default function MedicineList({
   // Stores the medicine currently selected for detailed inspection.
   const [selectedMedicine, setSelectedMedicine] = useState(null);
   const [activeTab, setActiveTab] = useState("all");
-  const [searchQuery, setSearchQuery] = useState("");
 
   // Separates active and completed medicines for tab counts and filtering.
   const activeMedicines = useMemo(
@@ -33,26 +32,14 @@ export default function MedicineList({
     [medicines],
   );
 
-  // Applies tab selection and case-insensitive search filtering.
+  // Applies tab selection filtering.
   const filteredMedicines = useMemo(() => {
-    const baseList =
-      activeTab === "active"
-        ? activeMedicines
-        : activeTab === "past"
-          ? pastMedicines
-          : medicines;
-
-    const query = searchQuery.trim().toLowerCase();
-    if (!query) {
-      return baseList;
-    }
-
-    return baseList.filter((medicine) => {
-      const name = String(medicine?.name || "").toLowerCase();
-      const type = String(medicine?.type || "").toLowerCase();
-      return name.includes(query) || type.includes(query);
-    });
-  }, [activeTab, activeMedicines, pastMedicines, medicines, searchQuery]);
+    return activeTab === "active"
+      ? activeMedicines
+      : activeTab === "past"
+        ? pastMedicines
+        : medicines;
+  }, [activeTab, activeMedicines, pastMedicines, medicines]);
 
   // Opens the detail modal for the selected medicine.
   function handleView(medicine) {
@@ -67,7 +54,7 @@ export default function MedicineList({
   // Shows a loading state while the initial medicine list is unavailable.
   if (loading && medicines.length === 0) {
     return (
-      <section className="rounded-2xl border border-[var(--color-border)] bg-[var(--color-surface)] p-10 text-center">
+      <section className="glass-surface rounded-2xl p-10 text-center">
         <p className="text-sm text-[var(--color-muted)]">
           Loading medicines...
         </p>
@@ -78,7 +65,7 @@ export default function MedicineList({
   // Shows an empty state when no medicines have been added.
   if (medicines.length === 0) {
     return (
-      <section className="rounded-2xl border border-dashed border-[var(--color-border-strong)] bg-[var(--color-surface)] p-10 text-center">
+      <section className="glass-surface rounded-2xl !border-dashed p-10 text-center">
         <div className="mx-auto flex h-14 w-14 items-center justify-center rounded-2xl bg-[var(--color-primary-soft)] text-[var(--color-primary)]">
           <Pill size={26} />
         </div>
@@ -96,7 +83,7 @@ export default function MedicineList({
           <button
             type="button"
             onClick={onAdd}
-            className="mt-5 inline-flex items-center gap-2 rounded-xl bg-gradient-to-r from-[#2563EB] to-[#0EA5E9] px-4 py-2.5 text-sm font-semibold text-white shadow-sm transition hover:brightness-105"
+            className="mt-5 inline-flex items-center gap-2 rounded-xl border border-white/25 bg-gradient-to-r from-[#2563EB]/85 to-[#0EA5E9]/85 px-4 py-2.5 text-sm font-semibold text-white shadow-[0_6px_18px_rgba(37,99,235,0.22),inset_0_1px_0_rgba(255,255,255,0.35)] backdrop-blur-md backdrop-saturate-150 [text-shadow:0_1px_2px_rgba(15,23,42,0.45)] transition-all duration-150 hover:-translate-y-0.5 hover:border-white/45 hover:from-[#1D4ED8]/95 hover:to-[#0284C7]/95 hover:shadow-[0_10px_24px_rgba(37,99,235,0.38),inset_0_1px_0_rgba(255,255,255,0.5)] active:translate-y-0"
           >
             <PlusCircle size={17} />
             Add Your First Medicine
@@ -115,12 +102,12 @@ export default function MedicineList({
   return (
     <>
       <div className="space-y-5">
-        {/* Segmented filter tabs and search bar. */}
-        <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+        {/* Segmented filter tabs. */}
+        <div className="flex items-center">
           <div
             role="tablist"
             aria-label="Filter medicines by status"
-            className="inline-flex w-fit rounded-xl border border-[var(--color-border)] bg-[var(--color-surface-muted)] p-1"
+            className="glass-surface inline-flex w-fit rounded-xl p-1"
           >
             {tabs.map((tab) => {
               const isSelected = activeTab === tab.id;
@@ -133,7 +120,7 @@ export default function MedicineList({
                   onClick={() => setActiveTab(tab.id)}
                   className={`inline-flex items-center gap-1.5 rounded-lg px-3 py-1.5 text-xs font-semibold transition ${
                     isSelected
-                      ? "bg-[var(--color-surface)] text-[var(--color-primary)] shadow-xs"
+                      ? "glass-surface !border-[var(--color-primary)]/35 text-[var(--color-primary)]"
                       : "text-[var(--color-muted)] hover:text-[var(--color-text)]"
                   }`}
                 >
@@ -151,32 +138,16 @@ export default function MedicineList({
               );
             })}
           </div>
-
-          <div className="relative w-full sm:w-64">
-            <Search
-              size={15}
-              className="pointer-events-none absolute top-1/2 left-3 -translate-y-1/2 text-[var(--color-muted)]"
-            />
-
-            <input
-              type="search"
-              value={searchQuery}
-              onChange={(event) => setSearchQuery(event.target.value)}
-              placeholder="Search medicines..."
-              aria-label="Search medicines"
-              className="w-full rounded-xl border border-[var(--color-border)] bg-[var(--color-surface)] py-2 pr-3 pl-9 text-sm text-[var(--color-text)] placeholder:text-[var(--color-muted)] focus:border-[var(--color-primary)] focus:outline-none"
-            />
-          </div>
         </div>
 
-        {/* Filtered medicine grid or no-matches state. */}
+        {/* Filtered medicine grid or empty-tab state. */}
         {filteredMedicines.length === 0 ? (
-          <div className="rounded-2xl border border-[var(--color-border)] bg-[var(--color-surface)] p-8 text-center">
+          <div className="glass-surface rounded-2xl p-8 text-center">
             <p className="text-sm font-medium text-[var(--color-heading)]">
-              No matching medicines found
+              No medicines in this category
             </p>
             <p className="mt-1 text-xs text-[var(--color-muted)]">
-              Try switching tabs or clearing your search query.
+              Try switching tabs to view your other medicines.
             </p>
           </div>
         ) : (

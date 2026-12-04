@@ -18,6 +18,7 @@ import { Activity } from "lucide-react";
 import { useTheme } from "../../../context/ThemeContext";
 import {
   buildBaseChartOptions,
+  formatShortChartDate,
   getChartPalette,
 } from "../../../utils/health/chartTheme";
 
@@ -44,7 +45,7 @@ export default function LifestyleScoreChart({ assessments }) {
   // Prepare chart labels and score values from the selected assessments.
   const chartData = {
     labels: lifestyleAssessments.map((assessment) =>
-      new Date(assessment.assessedAt).toLocaleDateString(),
+      formatShortChartDate(assessment.assessedAt),
     ),
     datasets: [
       {
@@ -87,7 +88,7 @@ export default function LifestyleScoreChart({ assessments }) {
   });
 
   return (
-    <div className="card flex flex-col justify-between">
+    <div className="glass-surface flex flex-col justify-between rounded-2xl p-4 transition-all duration-150">
       <div className="mb-5 flex items-center gap-3">
         <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-[var(--color-primary-soft)] text-[var(--color-primary)]">
           <Activity size={20} />

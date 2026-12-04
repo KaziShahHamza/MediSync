@@ -115,7 +115,7 @@ export default function BloodRequestItem({ request, user, onEdit, onDelete }) {
 
           <a
             href={`tel:${request.contactPhone}`}
-            className="inline-flex items-center gap-1.5 rounded-xl bg-gradient-to-r from-[#F43F5E] to-[#E11D48] px-3.5 py-1.5 text-xs font-semibold text-white shadow-xs transition hover:brightness-105"
+            className="inline-flex items-center gap-1.5 rounded-xl border border-white/25 bg-gradient-to-r from-[#F43F5E]/85 to-[#E11D48]/85 px-3.5 py-1.5 text-xs font-semibold text-white shadow-[0_6px_18px_rgba(244,63,94,0.24),inset_0_1px_0_rgba(255,255,255,0.35)] backdrop-blur-md backdrop-saturate-150 [text-shadow:0_1px_2px_rgba(15,23,42,0.45)] transition-all duration-150 hover:-translate-y-0.5 hover:border-white/45 hover:from-[#E11D48]/95 hover:to-[#BE123C]/95 hover:shadow-[0_10px_24px_rgba(225,29,72,0.38),inset_0_1px_0_rgba(255,255,255,0.5)] active:translate-y-0"
           >
             <Phone size={13} />
             Call
@@ -193,7 +193,7 @@ export default function BloodRequestItem({ request, user, onEdit, onDelete }) {
 
         <a
           href={`tel:${request.contactPhone}`}
-          className="inline-flex w-full items-center justify-center gap-1.5 rounded-xl bg-gradient-to-r from-[#F43F5E] to-[#E11D48] py-2 text-xs font-semibold text-white shadow-xs"
+          className="inline-flex w-full items-center justify-center gap-1.5 rounded-xl border border-white/25 bg-gradient-to-r from-[#F43F5E]/85 to-[#E11D48]/85 py-2 text-xs font-semibold text-white shadow-[0_6px_18px_rgba(244,63,94,0.24),inset_0_1px_0_rgba(255,255,255,0.35)] backdrop-blur-md backdrop-saturate-150 [text-shadow:0_1px_2px_rgba(15,23,42,0.45)] transition-all duration-150 hover:-translate-y-0.5 hover:border-white/45 hover:from-[#E11D48]/95 hover:to-[#BE123C]/95 hover:shadow-[0_10px_24px_rgba(225,29,72,0.38),inset_0_1px_0_rgba(255,255,255,0.5)] active:translate-y-0"
         >
           <Phone size={14} />
           Call

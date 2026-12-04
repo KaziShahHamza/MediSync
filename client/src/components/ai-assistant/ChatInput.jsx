@@ -180,10 +180,10 @@ export default function ChatInput({
   return (
     <div>
       <div
-        className={`mx-auto w-full max-w-[720px] rounded-2xl border bg-[var(--color-surface-muted)] shadow-xs transition-colors ${
+        className={`glass-surface mx-auto w-full max-w-[720px] rounded-2xl transition-colors ${
           visibleError
-            ? "border-[var(--color-danger)] focus-within:border-[var(--color-danger)]"
-            : "border-[var(--color-border-strong)] focus-within:border-[var(--color-primary)]"
+            ? "!border-[var(--color-danger)] focus-within:!border-[var(--color-danger)]"
+            : "focus-within:!border-[var(--color-primary)]"
         }`}
       >
         {/* Provides the compact text-only message composition field. */}
@@ -207,7 +207,7 @@ export default function ChatInput({
             type="button"
             onClick={handleSubmit}
             disabled={isSubmitDisabled}
-            className="my-1 flex h-8 w-8 shrink-0 items-center justify-center rounded-xl bg-gradient-to-r from-[#2563EB] to-[#0EA5E9] text-white shadow-xs transition hover:from-[#1D4ED8] hover:to-[#0284C7] disabled:cursor-not-allowed disabled:opacity-45"
+            className="my-1 flex h-8 w-8 shrink-0 items-center justify-center rounded-xl border border-white/25 bg-gradient-to-r from-[#2563EB]/85 to-[#0EA5E9]/85 text-white shadow-[0_6px_18px_rgba(37,99,235,0.22),inset_0_1px_0_rgba(255,255,255,0.35)] backdrop-blur-md backdrop-saturate-150 [text-shadow:0_1px_2px_rgba(15,23,42,0.45)] transition-all duration-150 hover:-translate-y-0.5 hover:border-white/45 hover:from-[#1D4ED8]/95 hover:to-[#0284C7]/95 hover:shadow-[0_10px_24px_rgba(37,99,235,0.38),inset_0_1px_0_rgba(255,255,255,0.5)] active:translate-y-0 disabled:cursor-not-allowed disabled:opacity-45"
             aria-label="Send message"
           >
             {loading ? (

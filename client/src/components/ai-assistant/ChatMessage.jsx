@@ -182,7 +182,7 @@ export default function ChatMessage({ message, loading = false }) {
           <Bot size={18} />
         </div>
 
-        <div className="rounded-2xl rounded-tl-md border border-[var(--color-border)] bg-[var(--color-surface)] px-4 py-3.5 shadow-2xs">
+        <div className="glass-surface rounded-2xl rounded-tl-md px-4 py-3.5">
           <div className="flex items-center gap-1.5">
             <span className="h-2 w-2 animate-bounce rounded-full bg-[var(--color-primary)] [animation-delay:-0.3s]" />
             <span className="h-2 w-2 animate-bounce rounded-full bg-[var(--color-primary)] [animation-delay:-0.15s]" />
@@ -218,8 +218,8 @@ export default function ChatMessage({ message, loading = false }) {
         <div
           className={`rounded-2xl px-4 py-3 text-sm leading-relaxed sm:text-[15px] ${
             isUser
-              ? "rounded-tr-md bg-[#2563EB] text-white shadow-xs"
-              : "rounded-tl-md border border-[var(--color-border)] bg-[var(--color-surface)] text-[var(--color-text)] shadow-2xs"
+              ? "rounded-tr-md border border-white/25 bg-[#2563EB]/85 text-white shadow-[0_6px_18px_rgba(37,99,235,0.22),inset_0_1px_0_rgba(255,255,255,0.3)] backdrop-blur-md backdrop-saturate-150 [text-shadow:0_1px_2px_rgba(15,23,42,0.35)]"
+              : "glass-surface rounded-tl-md text-[var(--color-text)]"
           }`}
         >
           {isUser ? (

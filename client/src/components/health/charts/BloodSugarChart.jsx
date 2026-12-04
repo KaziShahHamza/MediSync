@@ -169,7 +169,7 @@ export default function BloodSugarChart({ logs }) {
   });
 
   return (
-    <div className="card flex flex-col justify-between">
+    <div className="glass-surface flex flex-col justify-between rounded-2xl p-4 transition-all duration-150">
       <div className="mb-5 flex items-center gap-3">
         <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-[var(--color-accent-soft)] text-[var(--color-accent)]">
           <Droplets size={20} />

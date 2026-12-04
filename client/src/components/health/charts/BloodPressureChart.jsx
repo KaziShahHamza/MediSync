@@ -18,6 +18,7 @@ import { HeartPulse, Activity } from "lucide-react";
 import { useTheme } from "../../../context/ThemeContext";
 import {
   buildBaseChartOptions,
+  formatShortChartDate,
   getChartPalette,
 } from "../../../utils/health/chartTheme";
 
@@ -40,7 +41,7 @@ export default function BloodPressureChart({ logs }) {
 
   // Build chart labels and datasets from the filtered blood pressure records.
   const chartData = {
-    labels: bpLogs.map((log) => new Date(log.createdAt).toLocaleDateString()),
+    labels: bpLogs.map((log) => formatShortChartDate(log.createdAt)),
     datasets: [
       {
         label: "Systolic (mmHg)",
@@ -68,7 +69,7 @@ export default function BloodPressureChart({ logs }) {
   });
 
   return (
-    <div className="card flex flex-col justify-between">
+    <div className="glass-surface flex flex-col justify-between rounded-2xl p-4 transition-all duration-150">
       <div className="mb-5 flex items-center gap-3">
         <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-[var(--color-danger-soft)] text-[var(--color-danger)]">
           <HeartPulse size={20} />

@@ -55,7 +55,7 @@ export default function ChatEmptyState({ onSuggestion }) {
                 onClick={() => onSuggestion?.(suggestion.text)}
                 className="block h-full text-left"
               >
-                <InteractiveCard className="h-full rounded-2xl border border-[var(--color-border)] bg-[var(--color-surface)] p-4 shadow-2xs transition hover:border-[var(--color-border-accent)] hover:bg-[var(--color-panel)]">
+                <InteractiveCard className="glass-surface h-full rounded-2xl p-4 transition hover:!border-[var(--color-border-accent)]">
                   <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-[var(--color-primary-soft)] text-[var(--color-primary)]">
                     <Icon size={18} />
                   </div>
