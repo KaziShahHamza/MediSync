@@ -50,6 +50,7 @@ const Assistant = lazy(() => import("./pages/Assistant"));
 const BloodSearch = lazy(() => import("./pages/BloodSearch"));
 const BloodRequest = lazy(() => import("./pages/BloodRequest"));
 const HealthReportPrint = lazy(() => import("./pages/HealthReportPrint"));
+const EmergencyCardPrint = lazy(() => import("./pages/EmergencyCardPrint"));
 
 // Displays a lightweight fallback while a lazy-loaded route chunk is fetched.
 function RouteFallback() {
@@ -190,6 +191,10 @@ export default function App() {
                                   <Route
                                     path="/export/health-report"
                                     element={<HealthReportPrint />}
+                                  />
+                                  <Route
+                                    path="/export/emergency-card"
+                                    element={<EmergencyCardPrint />}
                                   />
                                 </Route>
                               </Routes>

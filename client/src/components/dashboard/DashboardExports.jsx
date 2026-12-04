@@ -1,48 +1,26 @@
 // client/src/components/dashboard/DashboardExports.jsx
 
-// Renders a dedicated Dashboard card for downloading the Health Report PDF and Emergency Card PDF.
-// Reuses ProfileContext and generateEmergencyCardPdf alongside the server health report export.
+// Renders a dedicated Dashboard card for opening the A4 Health Report and Emergency Card print views.
+// Uses client-side A4 white-paper print/PDF workspaces with zero server PDF load.
 
-import { useState } from "react";
-import { Download, FileText, IdCard, Printer } from "lucide-react";
-
-import { useProfile } from "../../context/ProfileContext";
-import { generateEmergencyCardPdf } from "../../utils/emergencyCard/emergencyCardPdf";
+import { useNavigate } from "react-router-dom";
+import { FileText, IdCard, Printer } from "lucide-react";
 
 export default function DashboardExports({ pdfLoading, onExportPDF }) {
-  const { profile, userInfo } = useProfile();
-  const [cardLoading, setCardLoading] = useState(false);
-  const [cardError, setCardError] = useState("");
-
-  async function handleDownloadEmergencyCard() {
-    if (cardLoading) {
-      return;
-    }
-
-    try {
-      setCardError("");
-      setCardLoading(true);
-      await generateEmergencyCardPdf(profile, userInfo);
-    } catch (err) {
-      console.error("Failed to generate emergency card PDF:", err);
-      setCardError("Unable to generate Emergency Card PDF. Please try again.");
-    } finally {
-      setCardLoading(false);
-    }
-  }
+  const navigate = useNavigate();
 
   return (
     <section className="glass-surface rounded-2xl border p-4">
       <div className="mb-4">
         <h2 className="section-title">Downloads &amp; Exports</h2>
         <p className="mt-1 text-xs text-[var(--color-muted)] sm:text-sm">
-          Export your latest health report or a wallet-ready emergency card as
-          PDF.
+          Open clean A4 white-paper views to print or save as PDF directly from
+          your browser.
         </p>
       </div>
 
       <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
-        {/* Full Health Report PDF export */}
+        {/* 1-Page Clinical Health Report A4 print view */}
         <div className="glass-surface flex min-w-0 flex-col gap-3 rounded-2xl border p-4 transition hover:border-[var(--color-border-accent)] sm:flex-row sm:items-center sm:justify-between">
           <div className="flex min-w-0 items-center gap-3">
             <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[var(--color-primary-soft)] text-[var(--color-primary)]">
@@ -70,40 +48,34 @@ export default function DashboardExports({ pdfLoading, onExportPDF }) {
           </button>
         </div>
 
-        {/* Wallet-ready Emergency Card PDF export */}
+        {/* Wallet-ready Emergency Card A4 print view */}
         <div className="glass-surface flex min-w-0 flex-col gap-3 rounded-2xl border p-4 transition hover:border-[var(--color-border-accent)] sm:flex-row sm:items-center sm:justify-between">
           <div className="flex min-w-0 items-center gap-3">
-            <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[var(--color-primary-soft)] text-[var(--color-primary)]">
+            <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[var(--color-danger-soft)] text-[var(--color-danger)]">
               <IdCard size={19} />
             </div>
 
             <div className="min-w-0 flex-1">
               <p className="truncate text-sm font-semibold text-[var(--color-heading)]">
-                Emergency Card PDF
+                Emergency Card (A4 Print / PDF)
               </p>
               <p className="truncate text-xs text-[var(--color-muted)]">
-                Blood group, allergies &amp; ICE contacts
+                Front &amp; back wallet ID with blood group &amp; emergency
+                contacts
               </p>
             </div>
           </div>
 
           <button
             type="button"
-            onClick={handleDownloadEmergencyCard}
-            disabled={cardLoading}
-            className="btn-primary !h-9 w-full shrink-0 !px-3.5 !text-xs backdrop-blur-md backdrop-saturate-150 disabled:cursor-not-allowed disabled:opacity-50 sm:w-auto"
+            onClick={() => navigate("/export/emergency-card")}
+            className="btn-primary !h-9 w-full shrink-0 !px-3.5 !text-xs backdrop-blur-md backdrop-saturate-150 sm:w-auto"
           >
-            <Download size={14} />
-            <span>{cardLoading ? "Generating..." : "Download"}</span>
+            <Printer size={14} />
+            <span>Open A4 Card</span>
           </button>
         </div>
       </div>
-
-      {cardError && (
-        <p className="mt-3 text-xs font-medium text-[var(--color-danger)]">
-          {cardError}
-        </p>
-      )}
     </section>
   );
 }
