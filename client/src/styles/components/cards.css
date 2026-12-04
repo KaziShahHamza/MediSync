@@ -174,7 +174,7 @@
 /* Shared frosted glass surface matching Navbar, Modals, and DashboardHeader */
 .glass-surface {
   background-color: rgba(255, 255, 255, 0.56);
-  border-color: rgba(255, 255, 255, 0.65);
+  border: 1px solid var(--color-border);
   box-shadow:
     0 6px 20px rgba(15, 23, 42, 0.06),
     inset 0 1px 0 rgba(255, 255, 255, 0.65);
@@ -184,17 +184,17 @@
 
 [data-theme="dark"] .glass-surface {
   background-color: rgba(15, 23, 42, 0.54);
-  border-color: rgba(148, 163, 184, 0.2);
+  border-color: rgba(148, 163, 184, 0.22);
   box-shadow:
     0 6px 20px rgba(2, 6, 23, 0.32),
     inset 0 1px 0 rgba(255, 255, 255, 0.08);
 }
 
 .glass-btn {
-  @apply inline-flex items-center justify-center gap-2 h-11 px-5 rounded-xl border text-sm font-semibold transition-all duration-150 whitespace-nowrap cursor-pointer;
+  @apply inline-flex items-center justify-center gap-2 h-11 px-5 rounded-xl text-sm font-semibold transition-all duration-150 whitespace-nowrap cursor-pointer;
 
   background-color: rgba(255, 255, 255, 0.52);
-  border-color: rgba(255, 255, 255, 0.68);
+  border: 1px solid var(--color-border);
   color: var(--color-heading);
   box-shadow:
     0 4px 14px rgba(15, 23, 42, 0.06),
@@ -212,7 +212,7 @@
 
 [data-theme="dark"] .glass-btn {
   background-color: rgba(15, 23, 42, 0.52);
-  border-color: rgba(148, 163, 184, 0.22);
+  border-color: rgba(148, 163, 184, 0.24);
   color: var(--color-heading);
   box-shadow:
     0 4px 14px rgba(2, 6, 23, 0.3),
