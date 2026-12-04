@@ -63,7 +63,7 @@ export default function HomeHero({ user }) {
         className="pointer-events-none absolute inset-0 transition-opacity duration-300"
         style={{
           opacity: spotlight.active ? 1 : 0,
-          background: `radial-gradient(520px circle at ${spotlight.x}% ${spotlight.y}%, rgba(37, 99, 235, 0.14), rgba(56, 189, 248, 0.09) 45%, transparent 72%)`,
+          background: `radial-gradient(360px circle at ${spotlight.x}% ${spotlight.y}%, rgba(37, 99, 235, 0.14), rgba(56, 189, 248, 0.09) 45%, transparent 72%)`,
         }}
       />
 

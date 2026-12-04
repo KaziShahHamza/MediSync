@@ -154,8 +154,8 @@ export function formatMedicinePrice(value) {
   const price = Number(value);
 
   if (!Number.isFinite(price)) {
-    return "৳0.00";
+    return "৳ 0.00";
   }
 
-  return `৳${price.toFixed(2)}`;
+  return `৳ ${price.toFixed(2)}`;
 }

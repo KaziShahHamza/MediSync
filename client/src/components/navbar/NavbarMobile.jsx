@@ -71,7 +71,7 @@ export default function NavbarMobile({
       <div className="flex items-center gap-2 lg:hidden">
         {user ? (
           <Link
-            to="/profile"
+            to="/dashboard"
             onClick={handleNavigation}
             className="glass-surface inline-flex h-10 max-w-[140px] items-center gap-2 rounded-xl border px-2.5 text-xs font-semibold text-[var(--color-heading)] transition hover:border-[var(--color-primary)]"
           >

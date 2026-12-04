@@ -39,14 +39,14 @@ export function PageTransition({ children, className = "" }) {
   );
 }
 
-// Reveals a content section once when it enters the viewport.
+// Reveals a content section once with a subtle upward slide when scrolled into view.
 export function FadeInSection({ children, className = "", delay = 0 }) {
   return (
     <Motion.section
-      initial={{ opacity: 0, y: 12 }}
+      initial={{ opacity: 0, y: 20 }}
       whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true, amount: 0.15 }}
-      transition={{ duration: MOTION_DURATION.slow, delay, ease: EASE_STANDARD }}
+      viewport={{ once: true, amount: 0.12 }}
+      transition={{ duration: 0.34, delay, ease: EASE_STANDARD }}
       className={className}
     >
       {children}
@@ -54,17 +54,18 @@ export function FadeInSection({ children, className = "", delay = 0 }) {
   );
 }
 
-// Coordinates gentle staggered entrance timing for card grids or lists.
+// Coordinates gentle scroll-triggered staggered slide-in timing for card grids or lists.
 export function StaggerList({ children, className = "" }) {
   return (
     <Motion.div
       initial="hidden"
-      animate="visible"
+      whileInView="visible"
+      viewport={{ once: true, amount: 0.12 }}
       variants={{
         hidden: {},
         visible: {
           transition: {
-            staggerChildren: 0.04,
+            staggerChildren: 0.05,
           },
         },
       }}
@@ -80,11 +81,11 @@ export function StaggerItem({ children, className = "" }) {
   return (
     <Motion.div
       variants={{
-        hidden: { opacity: 0, y: 8 },
+        hidden: { opacity: 0, y: 18 },
         visible: {
           opacity: 1,
           y: 0,
-          transition: { duration: 0.22, ease: EASE_STANDARD },
+          transition: { duration: 0.3, ease: EASE_STANDARD },
         },
       }}
       className={className}
