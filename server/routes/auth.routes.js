@@ -7,6 +7,8 @@ import express from "express";
 
 import {
   signup,
+  verifyEmail,
+  resendVerificationOtp,
   login,
   googleLogin,
   getDemoPersonas,
@@ -29,6 +31,8 @@ import validate from "../middlewares/validate.js";
 import {
   loginSchema,
   signupSchema,
+  verifyEmailOtpSchema,
+  resendVerificationOtpSchema,
   googleAuthSchema,
   demoLoginSchema,
   changePasswordSchema,
@@ -38,8 +42,24 @@ import {
 
 const router = express.Router();
 
-// Register a new user account and issue an httpOnly session cookie.
+// Register a new user account and send a 6-digit email verification OTP.
 router.post("/signup", authRateLimiter, validate(signupSchema), signup);
+
+// Verify the 6-digit signup OTP and issue an httpOnly session cookie.
+router.post(
+  "/verify-email",
+  authRateLimiter,
+  validate(verifyEmailOtpSchema),
+  verifyEmail,
+);
+
+// Resend a fresh 6-digit signup verification OTP.
+router.post(
+  "/resend-verification-otp",
+  authRateLimiter,
+  validate(resendVerificationOtpSchema),
+  resendVerificationOtp,
+);
 
 // Authenticate an existing user account and issue an httpOnly session cookie.
 router.post("/login", authRateLimiter, validate(loginSchema), login);

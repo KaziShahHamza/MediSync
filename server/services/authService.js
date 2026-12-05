@@ -8,6 +8,7 @@ import jwt from "jsonwebtoken";
 
 import User from "../models/User.js";
 import { JWT_EXPIRES_IN } from "../utils/authCookie.js";
+import { sendSignupVerificationOtp } from "./signupOtpService.js";
 
 // Build the user object safe for API responses.
 export function createSafeUserData(user) {
@@ -50,26 +51,27 @@ export async function getAuthenticatedUser(userId) {
   return createSafeUserData(user);
 }
 
-// Create a new user account.
+// Create a new user account and send a 6-digit email verification OTP.
 export async function signupUser({ name, username, email, password }) {
-  // Check whether the username is already registered.
-  const existingUsername = await User.findOne({
-    username,
-  });
+  const normalizedEmail = email.toLowerCase();
 
-  if (existingUsername) {
-    const error = new Error("Username already exists");
+  // Check whether the email is already registered.
+  const existingEmail = await User.findOne({ email: normalizedEmail });
+
+  if (existingEmail && existingEmail.isEmailVerified !== false) {
+    const error = new Error("Email already exists");
     error.status = 400;
     throw error;
   }
 
-  // Check whether the email is already registered.
-  const existingEmail = await User.findOne({
-    email: email.toLowerCase(),
-  });
+  // Check whether the username is already taken by another account.
+  const existingUsername = await User.findOne({ username });
 
-  if (existingEmail) {
-    const error = new Error("Email already exists");
+  if (
+    existingUsername &&
+    (!existingEmail || !existingUsername._id.equals(existingEmail._id))
+  ) {
+    const error = new Error("Username already exists");
     error.status = 400;
     throw error;
   }
@@ -77,19 +79,30 @@ export async function signupUser({ name, username, email, password }) {
   // Hash the password before storing the account.
   const hashedPassword = await bcrypt.hash(password, 10);
 
-  const user = await User.create({
-    name,
-    username,
-    email,
-    password: hashedPassword,
-  });
+  let user;
 
-  // Generate the 7-day authentication token.
-  const token = signAuthToken(user._id);
+  if (existingEmail) {
+    // Refresh an unverified pending signup so the user can retry verification.
+    existingEmail.name = name;
+    existingEmail.username = username;
+    existingEmail.password = hashedPassword;
+    user = existingEmail;
+  } else {
+    user = await User.create({
+      name,
+      username,
+      email: normalizedEmail,
+      password: hashedPassword,
+      isEmailVerified: false,
+    });
+  }
+
+  await sendSignupVerificationOtp(user);
 
   return {
-    token,
-    user: createSafeUserData(user),
+    requiresVerification: true,
+    email: user.email,
+    message: "A 6-digit verification code has been sent to your email.",
   };
 }
 
@@ -134,6 +147,16 @@ export async function loginUser({ identifier, password }) {
     return {
       error: "Wrong password",
       status: 401,
+    };
+  }
+
+  // Block login until email/password signups complete 6-digit OTP verification.
+  if (user.isEmailVerified === false) {
+    return {
+      error: "Please verify your email address before logging in.",
+      status: 403,
+      requiresVerification: true,
+      email: user.email,
     };
   }
 

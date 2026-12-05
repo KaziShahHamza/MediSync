@@ -68,6 +68,15 @@ export const resetPasswordSchema = z.strictObject({
   newPassword: passwordSchema,
 });
 
+export const verifyEmailOtpSchema = z.strictObject({
+  email: normalizedEmailSchema,
+  otp: otpSchema,
+});
+
+export const resendVerificationOtpSchema = z.strictObject({
+  email: normalizedEmailSchema,
+});
+
 export const googleAuthSchema = z.strictObject({
   credential: z
     .string()

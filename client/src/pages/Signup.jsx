@@ -18,8 +18,12 @@ export default function Signup() {
   const navigate = useNavigate();
 
   const [loading, setLoading] = useState(false);
+  const [resending, setResending] = useState(false);
   const [error, setError] = useState("");
+  const [notice, setNotice] = useState("");
   const [fieldErrors, setFieldErrors] = useState({});
+  const [pendingEmail, setPendingEmail] = useState("");
+  const [otp, setOtp] = useState("");
 
   async function submit(event) {
     event.preventDefault();
@@ -41,6 +45,7 @@ export default function Signup() {
 
     setLoading(true);
     setError("");
+    setNotice("");
     setFieldErrors({});
 
     try {
@@ -49,6 +54,15 @@ export default function Signup() {
         body: validation.values,
         skipUnauthorizedEvent: true,
       });
+
+      if (data?.requiresVerification) {
+        setPendingEmail(data.email || validation.values.email);
+        setNotice(
+          data.message ||
+            "A 6-digit verification code has been sent to your email.",
+        );
+        return;
+      }
 
       login(data);
       navigate("/dashboard");
@@ -65,6 +79,123 @@ export default function Signup() {
     } finally {
       setLoading(false);
     }
+  }
+
+  async function verifyOtp(event) {
+    event.preventDefault();
+
+    if (!/^\d{6}$/.test(otp.trim())) {
+      setError("Please enter the 6-digit verification code.");
+      return;
+    }
+
+    setLoading(true);
+    setError("");
+    setNotice("");
+
+    try {
+      const data = await apiClient("/api/auth/verify-email", {
+        method: "POST",
+        body: { email: pendingEmail, otp: otp.trim() },
+        skipUnauthorizedEvent: true,
+      });
+
+      login(data);
+      navigate("/dashboard");
+    } catch (err) {
+      setError(err?.message || "Invalid or expired verification code.");
+    } finally {
+      setLoading(false);
+    }
+  }
+
+  async function resendOtp() {
+    setResending(true);
+    setError("");
+    setNotice("");
+
+    try {
+      const data = await apiClient("/api/auth/resend-verification-otp", {
+        method: "POST",
+        body: { email: pendingEmail },
+        skipUnauthorizedEvent: true,
+      });
+
+      setNotice(
+        data?.message || "A new 6-digit verification code has been sent.",
+      );
+    } catch (err) {
+      setError(err?.message || "Failed to resend verification code.");
+    } finally {
+      setResending(false);
+    }
+  }
+
+  if (pendingEmail) {
+    return (
+      <AuthLayout
+        title="Verify Your Email"
+        subtitle={`Enter the 6-digit code sent to ${pendingEmail}.`}
+      >
+        <form onSubmit={verifyOtp} className="space-y-4">
+          {error && <div className="alert alert-danger">{error}</div>}
+          {notice && <div className="alert alert-success">{notice}</div>}
+
+          <div>
+            <label htmlFor="signup-otp" className="mb-1.5 block">
+              6-Digit Verification Code
+            </label>
+            <input
+              id="signup-otp"
+              name="otp"
+              inputMode="numeric"
+              autoComplete="one-time-code"
+              maxLength={6}
+              value={otp}
+              onChange={(event) =>
+                setOtp(event.target.value.replace(/\D/g, "").slice(0, 6))
+              }
+              placeholder="123456"
+              className="input text-center text-lg tracking-[0.4em]"
+              required
+            />
+          </div>
+
+          <button
+            type="submit"
+            disabled={loading}
+            className="btn-primary w-full py-3 text-base"
+          >
+            {loading ? "Verifying..." : "Verify & Continue"}
+            {!loading && <ArrowRight size={17} />}
+          </button>
+
+          <div className="flex items-center justify-between pt-2 text-sm">
+            <button
+              type="button"
+              onClick={resendOtp}
+              disabled={resending}
+              className="font-semibold text-blue-600 hover:underline disabled:opacity-50 dark:text-sky-400"
+            >
+              {resending ? "Sending..." : "Resend code"}
+            </button>
+
+            <button
+              type="button"
+              onClick={() => {
+                setPendingEmail("");
+                setOtp("");
+                setError("");
+                setNotice("");
+              }}
+              className="text-slate-500 hover:text-slate-700 dark:text-slate-400 dark:hover:text-slate-200"
+            >
+              Back to signup
+            </button>
+          </div>
+        </form>
+      </AuthLayout>
+    );
   }
 
   return (

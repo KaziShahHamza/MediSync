@@ -17,7 +17,7 @@ const FEATURES = [
 export default function AuthLayout({ title, subtitle, children }) {
   return (
     <div className="flex min-h-[calc(100vh-64px)] items-center justify-center px-4 py-10 sm:py-14">
-      <PageTransition className="grid w-full max-w-5xl overflow-hidden rounded-3xl border border-slate-200 bg-white shadow-xl shadow-slate-900/5 dark:border-slate-700/80 dark:bg-slate-800/95 lg:grid-cols-12">
+      <PageTransition className="grid w-full max-w-5xl overflow-hidden rounded-3xl border border-white/60 bg-white/75 shadow-2xl shadow-slate-900/10 backdrop-blur-xl dark:border-slate-700/70 dark:bg-slate-900/70 lg:grid-cols-12">
         {/* Product introduction panel */}
         <div
           className="relative hidden flex-col justify-between overflow-hidden border-r border-sky-100 p-10 dark:border-slate-700/80 lg:col-span-5 lg:flex"
