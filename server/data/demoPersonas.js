@@ -29,12 +29,12 @@ export const DEMO_PERSONAS = [
       bloodGroup: "B+",
       allergies: "Penicillin",
       chronicIllnesses: ["Type 2 Diabetes", "Hypertension"],
-      location: { division: "Dhaka", district: "Dhaka", upazila: "Dhanmondi" },
+      location: { division: "Dhaka", district: "Dhaka", upazila: "Dhaka Metropolitan Area" },
       bloodDonorStatus: "no",
       emergencyContacts: [
         {
           name: "Tariq Rahman",
-          relation: "Spouse",
+          relation: "Husband",
           phone: "01711000101",
           email: "tariq.demo@medisync.demo",
         },
@@ -122,7 +122,7 @@ export const DEMO_PERSONAS = [
       bloodGroup: "O+",
       allergies: "None",
       chronicIllnesses: [],
-      location: { division: "Dhaka", district: "Dhaka", upazila: "Uttara" },
+      location: { division: "Dhaka", district: "Dhaka", upazila: "Dhaka Metropolitan Area" },
       bloodDonorStatus: "yes",
       bloodDonationContactNumber: "01711000102",
       emergencyContacts: [
@@ -200,7 +200,7 @@ export const DEMO_PERSONAS = [
       location: {
         division: "Chattogram",
         district: "Chattogram",
-        upazila: "Panchlaish",
+        upazila: "Chattogram Metropolitan Area",
       },
       bloodDonorStatus: "willingly",
       bloodDonationContactNumber: "01811000104",

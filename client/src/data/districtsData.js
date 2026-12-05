@@ -122,6 +122,7 @@ export const districtsData = [
   {
     name: "Chattogram",
     upazilas: [
+      "Chattogram Metropolitan Area",
       "Anwara",
       "Banshkhali",
       "Boalkhali",

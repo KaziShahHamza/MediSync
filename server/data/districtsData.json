@@ -1,0 +1,815 @@
+[
+  {
+    "name": "Bagerhat",
+    "upazilas": [
+      "Bagerhat Sadar",
+      "Chitalmari",
+      "Fakirhat",
+      "Kachua",
+      "Mollahat",
+      "Mongla",
+      "Rampal",
+      "Ronsa",
+      "Sarankhola"
+    ]
+  },
+  {
+    "name": "Bandarban",
+    "upazilas": [
+      "Ali Kadam",
+      "Bandarban Sadar",
+      "Lama",
+      "Naikhongchhari",
+      "Rowangchhari",
+      "Ruma",
+      "Thanchi"
+    ]
+  },
+  {
+    "name": "Barguna",
+    "upazilas": [
+      "Amtali",
+      "Bamna",
+      "Barguna Sadar",
+      "Betagi",
+      "Patharghata",
+      "Taltali"
+    ]
+  },
+  {
+    "name": "Barishal",
+    "upazilas": [
+      "Agailjhara",
+      "Babuganj",
+      "Bakerganj",
+      "Banaripara",
+      "Barishal Sadar",
+      "Gaurnadi",
+      "Hizla",
+      "Mehendiganj",
+      "Muladi",
+      "Wazirpur"
+    ]
+  },
+  {
+    "name": "Bhola",
+    "upazilas": [
+      "Bhola Sadar",
+      "Burhanuddin",
+      "Char Fasson",
+      "Daulatkhan",
+      "Lalmohan",
+      "Manpura",
+      "Tazumuddin"
+    ]
+  },
+  {
+    "name": "Bogra",
+    "upazilas": [
+      "Adamdighi",
+      "Bogra Sadar",
+      "Dhunat",
+      "Dupchanchia",
+      "Gabtali",
+      "Kahaloo",
+      "Nandigram",
+      "Sariakandi",
+      "Shajahanpur",
+      "Sherpur",
+      "Shibganj",
+      "Sonatola"
+    ]
+  },
+  {
+    "name": "Brahmanbaria",
+    "upazilas": [
+      "Akhaura",
+      "Ashuganj",
+      "Banchharampur",
+      "Bijoynagar",
+      "Brahmanbaria Sadar",
+      "Kasba",
+      "Nabinagar",
+      "Nasirnagar",
+      "Sarail"
+    ]
+  },
+  {
+    "name": "Chandpur",
+    "upazilas": [
+      "Chandpur Sadar",
+      "Faridganj",
+      "Haimchar",
+      "Hajiganj",
+      "Kachua",
+      "Matlab North",
+      "Matlab South",
+      "Shahrasti"
+    ]
+  },
+  {
+    "name": "Chapai Nawabganj",
+    "upazilas": [
+      "Bholahat",
+      "Chapai Nawabganj Sadar",
+      "Gomastapur",
+      "Nachole",
+      "Shibganj"
+    ]
+  },
+  {
+    "name": "Chattogram",
+    "upazilas": [
+      "Chattogram Metropolitan Area",
+      "Anwara",
+      "Banshkhali",
+      "Boalkhali",
+      "Chandanaish",
+      "Fatikchhari",
+      "Hathazari",
+      "Karnaphuli",
+      "Lohagara",
+      "Mirsarai",
+      "Patiya",
+      "Rangunia",
+      "Raozan",
+      "Sandwip",
+      "Satkania",
+      "Sitakunda"
+    ]
+  },
+  {
+    "name": "Chuadanga",
+    "upazilas": [
+      "Alamdanga",
+      "Chuadanga Sadar",
+      "Damurhuda",
+      "Jibannagar"
+    ]
+  },
+  {
+    "name": "Cox's Bazar",
+    "upazilas": [
+      "Chakaria",
+      "Cox's Bazar Sadar",
+      "Eidgaon",
+      "Kutubdia",
+      "Maheshkhali",
+      "Pekua",
+      "Ramu",
+      "Teknaf",
+      "Ukhia"
+    ]
+  },
+  {
+    "name": "Cumilla",
+    "upazilas": [
+      "Barura",
+      "Brahmanpara",
+      "Burichang",
+      "Chandina",
+      "Chauddagram",
+      "Cumilla Adarsha Sadar",
+      "Cumilla Sadar Dakshin",
+      "Daudkandi",
+      "Debidwar",
+      "Homna",
+      "Laksam",
+      "Meghna",
+      "Monohargonj",
+      "Muradnagar",
+      "Nangalkot",
+      "Titas"
+    ]
+  },
+  {
+    "name": "Dhaka",
+    "upazilas": [
+      "Dhaka Metropolitan Area",
+      "Dhamrai",
+      "Dohar",
+      "Keraniganj",
+      "Nawabganj",
+      "Savar"
+    ]
+  },
+  {
+    "name": "Dinajpur",
+    "upazilas": [
+      "Biral",
+      "Birampur",
+      "Birganj",
+      "Bochaganj",
+      "Chirirbandar",
+      "Dinajpur Sadar",
+      "Ghoraghat",
+      "Hakimpur",
+      "Kaharole",
+      "Khanshama",
+      "Nawabganj",
+      "Parbatipur",
+      "Phulbari"
+    ]
+  },
+  {
+    "name": "Faridpur",
+    "upazilas": [
+      "Alfadanga",
+      "Bhanga",
+      "Boalmari",
+      "Charbhadrasan",
+      "Faridpur Sadar",
+      "Madukhali",
+      "Nagarkanda",
+      "Sadarpur",
+      "Saltha"
+    ]
+  },
+  {
+    "name": "Feni",
+    "upazilas": [
+      "Chhagalnaiya",
+      "Daganbhuiyan",
+      "Feni Sadar",
+      "Fulgazi",
+      "Parshuram",
+      "Sonavazi"
+    ]
+  },
+  {
+    "name": "Gaibandha",
+    "upazilas": [
+      "Gaibandha Sadar",
+      "Gobindaganj",
+      "Palashbari",
+      "Phulchhari",
+      "Sadullapur",
+      "Saghata",
+      "Sundarganj"
+    ]
+  },
+  {
+    "name": "Gazipur",
+    "upazilas": [
+      "Gazipur Sadar",
+      "Kaliakair",
+      "Kaliganj",
+      "Kapasia",
+      "Sreepur"
+    ]
+  },
+  {
+    "name": "Gopalganj",
+    "upazilas": [
+      "Gopalganj Sadar",
+      "Kashiani",
+      "Kotalipara",
+      "Muksudpur",
+      "Tungipara"
+    ]
+  },
+  {
+    "name": "Habiganj",
+    "upazilas": [
+      "Ajmiriganj",
+      "Bahubal",
+      "Baniyachong",
+      "Chunarughat",
+      "Habiganj Sadar",
+      "Lakhai",
+      "Madhabpur",
+      "Nabiganj",
+      "Shayestaganj"
+    ]
+  },
+  {
+    "name": "Jamalpur",
+    "upazilas": [
+      "Baksiganj",
+      "Dewanganj",
+      "Isampur",
+      "Jamalpur Sadar",
+      "Madarganj",
+      "Melandaha",
+      "Sarishabari"
+    ]
+  },
+  {
+    "name": "Jessore",
+    "upazilas": [
+      "Abhaynagar",
+      "Bagherpara",
+      "Chaugachha",
+      "Jessore Sadar",
+      "Jhikargachha",
+      "Keshabpur",
+      "Manirampur",
+      "Sharsha"
+    ]
+  },
+  {
+    "name": "Jhalokati",
+    "upazilas": [
+      "Jhalokati Sadar",
+      "Kathalia",
+      "Nalchhiti",
+      "Rajapur"
+    ]
+  },
+  {
+    "name": "Jhenaidah",
+    "upazilas": [
+      "Harakunda",
+      "Jhenaidah Sadar",
+      "Kaliganj",
+      "Kotchandpur",
+      "Maheshpur",
+      "Shailkupa"
+    ]
+  },
+  {
+    "name": "Joypurhat",
+    "upazilas": [
+      "Akkelpur",
+      "Joypurhat Sadar",
+      "Kalai",
+      "Khetlal",
+      "Panchbibi"
+    ]
+  },
+  {
+    "name": "Khagrachhari",
+    "upazilas": [
+      "Dighinala",
+      "Guimara",
+      "Khagrachhari Sadar",
+      "Laxmichhari",
+      "Mahalchhari",
+      "Manikchhari",
+      "Panchhari",
+      "Ramgarh"
+    ]
+  },
+  {
+    "name": "Khulna",
+    "upazilas": [
+      "Batiaghata",
+      "Dacope",
+      "Dighalia",
+      "Dumuria",
+      "Koyra",
+      "Paikgachha",
+      "Phultala",
+      "Rupsha",
+      "Terokhada"
+    ]
+  },
+  {
+    "name": "Kishoreganj",
+    "upazilas": [
+      "Astagram",
+      "Bajitpur",
+      "Bhairab",
+      "Hossainpur",
+      "Itna",
+      "Karimganj",
+      "Katiadi",
+      "Kishoreganj Sadar",
+      "Mithamain",
+      "Nikli",
+      "Pakundia",
+      "Tarail"
+    ]
+  },
+  {
+    "name": "Kurigram",
+    "upazilas": [
+      "Bhurungamari",
+      "Char Rajibpur",
+      "Chilmari",
+      "Kurigram Sadar",
+      "Nageshwari",
+      "Phulbari",
+      "Rajarhat",
+      "Rowmari",
+      "Ulipur"
+    ]
+  },
+  {
+    "name": "Kushtia",
+    "upazilas": [
+      "Bheramara",
+      "Daulatpur",
+      "Khoksa",
+      "Kumarkhali",
+      "Kushtia Sadar",
+      "Mirpur"
+    ]
+  },
+  {
+    "name": "Lakshmipur",
+    "upazilas": [
+      "Kamalnagar",
+      "Lakshmipur Sadar",
+      "Raipur",
+      "Ramganj",
+      "Ramgati"
+    ]
+  },
+  {
+    "name": "Lalmonirhat",
+    "upazilas": [
+      "Aditmari",
+      "Hatibandha",
+      "Kaliganj",
+      "Lalmonirhat Sadar",
+      "Patgram"
+    ]
+  },
+  {
+    "name": "Madaripur",
+    "upazilas": [
+      "Dasar",
+      "Kalkini",
+      "Madaripur Sadar",
+      "Rajoir",
+      "Shibchar"
+    ]
+  },
+  {
+    "name": "Magura",
+    "upazilas": [
+      "Magura Sadar",
+      "Mohammadpur",
+      "Shalikha",
+      "Sreepur"
+    ]
+  },
+  {
+    "name": "Manikganj",
+    "upazilas": [
+      "Daulatpur",
+      "Ghior",
+      "Harirampur",
+      "Manikganj Sadar",
+      "Saturia",
+      "Shibalaya",
+      "Singair"
+    ]
+  },
+  {
+    "name": "Meherpur",
+    "upazilas": [
+      "Gangni",
+      "Meherpur Sadar",
+      "Mujibnagar"
+    ]
+  },
+  {
+    "name": "Moulvibazar",
+    "upazilas": [
+      "Barlekha",
+      "Juri",
+      "Kamalganj",
+      "Kulaura",
+      "Moulvibazar Sadar",
+      "Rajnagar",
+      "Sreemangal"
+    ]
+  },
+  {
+    "name": "Munshiganj",
+    "upazilas": [
+      "Gazaria",
+      "Lohajang",
+      "Munshiganj Sadar",
+      "Sirajdikhan",
+      "Sreenagar",
+      "Tongibari"
+    ]
+  },
+  {
+    "name": "Mymensingh",
+    "upazilas": [
+      "Bhaluka",
+      "Dhobaura",
+      "Fulbaria",
+      "Gafargaon",
+      "Gauripur",
+      "Haluaghat",
+      "Ishwarganj",
+      "Muktagachha",
+      "Mymensingh Sadar",
+      "Nandail",
+      "Phulpur",
+      "Tara Khanda",
+      "Trishal"
+    ]
+  },
+  {
+    "name": "Naogaon",
+    "upazilas": [
+      "Atrai",
+      "Badalgachhi",
+      "Dhamoirhat",
+      "Mahadevpur",
+      "Manda",
+      "Naogaon Sadar",
+      "Niamatpur",
+      "Patnitala",
+      "Porsha",
+      "Raninagar",
+      "Sapahar"
+    ]
+  },
+  {
+    "name": "Narail",
+    "upazilas": [
+      "Kalia",
+      "Lohagara",
+      "Narail Sadar"
+    ]
+  },
+  {
+    "name": "Narayanganj",
+    "upazilas": [
+      "Araihazar",
+      "Bandar",
+      "Narayanganj Sadar",
+      "Rupganj",
+      "Sonargaon"
+    ]
+  },
+  {
+    "name": "Narsingdi",
+    "upazilas": [
+      "Belabo",
+      "Monohardi",
+      "Narsingdi Sadar",
+      "Palash",
+      "Raipura",
+      "Shibpur"
+    ]
+  },
+  {
+    "name": "Natore",
+    "upazilas": [
+      "Bagatipara",
+      "Baraigram",
+      "Gurudaspur",
+      "Lalpur",
+      "Naldanga",
+      "Natore Sadar",
+      "Singra"
+    ]
+  },
+  {
+    "name": "Netrokona",
+    "upazilas": [
+      "Atpara",
+      "Barhatta",
+      "Durgapur",
+      "Kalmakanda",
+      "Kendra",
+      "Khaliajuri",
+      "Madan",
+      "Mohanganj",
+      "Netrokona Sadar",
+      "Purbadhala"
+    ]
+  },
+  {
+    "name": "Nilphamari",
+    "upazilas": [
+      "Dimla",
+      "Domar",
+      "Jaldhaka",
+      "Kishoreganj",
+      "Nilphamari Sadar",
+      "Saidpur"
+    ]
+  },
+  {
+    "name": "Noakhali",
+    "upazilas": [
+      "Begumganj",
+      "Chatkhil",
+      "Companiganj",
+      "Hatiya",
+      "Kabirhat",
+      "Noakhali Sadar",
+      "Senbagh",
+      "Sonaimuri",
+      "Subarnachar"
+    ]
+  },
+  {
+    "name": "Pabna",
+    "upazilas": [
+      "Atgharia",
+      "Bera",
+      "Bhangura",
+      "Chatmohar",
+      "Faridpur",
+      "Ishwardi",
+      "Pabna Sadar",
+      "Santhia",
+      "Sujanagar"
+    ]
+  },
+  {
+    "name": "Panchagarh",
+    "upazilas": [
+      "Atwari",
+      "Boda",
+      "Debiganj",
+      "Panchagarh Sadar",
+      "Tetulia"
+    ]
+  },
+  {
+    "name": "Patuakhali",
+    "upazilas": [
+      "Bawalfal",
+      "Dashmina",
+      "Dumki",
+      "Galachipa",
+      "Kalapara",
+      "Mirzaganj",
+      "Patuakhali Sadar",
+      "Rangabali"
+    ]
+  },
+  {
+    "name": "Pirojpur",
+    "upazilas": [
+      "Bhandaria",
+      "Indurkani",
+      "Kawkhali",
+      "Mathbaria",
+      "Nazirpur",
+      "Nesarabad (Swarupkati)",
+      "Pirojpur Sadar"
+    ]
+  },
+  {
+    "name": "Rajbari",
+    "upazilas": [
+      "Baliakandi",
+      "Goalandaghat",
+      "Kalukhali",
+      "Pangsha",
+      "Rajbari Sadar"
+    ]
+  },
+  {
+    "name": "Rajshahi",
+    "upazilas": [
+      "Bagha",
+      "Bagmara",
+      "Charghat",
+      "Durgapur",
+      "Godagari",
+      "Mohanpur",
+      "Paba",
+      "Puthia",
+      "Tanore"
+    ]
+  },
+  {
+    "name": "Rangamati",
+    "upazilas": [
+      "Belaichhari",
+      "Barkihel",
+      "Juraichhari",
+      "Kaptai",
+      "Kawkhali",
+      "Langadu",
+      "Naniarchar",
+      "Rajasthali",
+      "Rangamati Sadar"
+    ]
+  },
+  {
+    "name": "Rangpur",
+    "upazilas": [
+      "Badarganj",
+      "Gangachhara",
+      "Kaunia",
+      "Mithapukur",
+      "Pirgachha",
+      "Pirganj",
+      "Rangpur Sadar",
+      "Taraganj"
+    ]
+  },
+  {
+    "name": "Satkhira",
+    "upazilas": [
+      "Assasuni",
+      "Debhata",
+      "Kalaroa",
+      "Kaliganj",
+      "Satkhira Sadar",
+      "Shyamnagar",
+      "Tala"
+    ]
+  },
+  {
+    "name": "Shariatpur",
+    "upazilas": [
+      "Bhedarganj",
+      "Damudya",
+      "Gosairhat",
+      "Naria",
+      "Shariatpur Sadar",
+      "Zajira"
+    ]
+  },
+  {
+    "name": "Sherpur",
+    "upazilas": [
+      "Jhenaigati",
+      "Nakla",
+      "Nalitabari",
+      "Sherpur Sadar",
+      "Sreebardi"
+    ]
+  },
+  {
+    "name": "Sirajganj",
+    "upazilas": [
+      "Belkuchi",
+      "Chauhali",
+      "Kamarkhanda",
+      "Kazipur",
+      "Rayganj",
+      "Shahjadpur",
+      "Sirajganj Sadar",
+      "Tarash",
+      "Ullahpara"
+    ]
+  },
+  {
+    "name": "Sunamganj",
+    "upazilas": [
+      "Bishwamambharpur",
+      "Chhatak",
+      "Derai",
+      "Dharamapasha",
+      "Dowarabazar",
+      "Jagannathpur",
+      "Jamalganj",
+      "Madhyanagar",
+      "Shantiganj",
+      "Sullah",
+      "Sunamganj Sadar",
+      "Tahirpur"
+    ]
+  },
+  {
+    "name": "Sylhet",
+    "upazilas": [
+      "Balaganj",
+      "Beanibazar",
+      "Bishwanath",
+      "Companiganj",
+      "Fenchuganj",
+      "Golapganj",
+      "Gowainghat",
+      "Jaintiapur",
+      "Kanaighat",
+      "Osmani Nagar",
+      "South Surma",
+      "Sylhet Sadar",
+      "Zakiganj"
+    ]
+  },
+  {
+    "name": "Tangail",
+    "upazilas": [
+      "Basail",
+      "Bhuapur",
+      "Delduar",
+      "Dhanbari",
+      "Ghatail",
+      "Gopalpur",
+      "Kalihati",
+      "Madhupur",
+      "Mirzapur",
+      "Nagarpur",
+      "Sakhipur",
+      "Tangail Sadar"
+    ]
+  },
+  {
+    "name": "Thakurgaon",
+    "upazilas": [
+      "Baliadangi",
+      "Haripur",
+      "Pirganj",
+      "Ranisankail",
+      "Thakurgaon Sadar"
+    ]
+  }
+]
