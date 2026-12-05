@@ -8,6 +8,8 @@ import { Scale, Save, Ruler, Weight } from "lucide-react";
 import { useNavigate } from "react-router-dom";
 import BMIResult from "../BMIResult";
 import { useProfile } from "../../../context/ProfileContext";
+import NumberInput from "../../common/NumberInput";
+import { LIMITS } from "../../../constants/validationLimits";
 import { validateBMIForm } from "../../../utils/health/healthValidation";
 
 export default function BMIForm({ onAdd }) {
@@ -161,15 +163,14 @@ export default function BMIForm({ onAdd }) {
             className="absolute left-3 top-1/2 -translate-y-1/2 text-[var(--color-muted)]"
           />
 
-          <input
-            type="number"
-            min="1"
-            step="0.1"
+          <NumberInput
+            max={LIMITS.health.weight.max}
+            decimals={LIMITS.health.weight.decimals}
             className="input !pl-10 !bg-white/55 backdrop-blur-md backdrop-saturate-150 shadow-[inset_0_1px_0_rgba(255,255,255,0.6)] dark:!bg-slate-900/50 dark:shadow-[inset_0_1px_0_rgba(255,255,255,0.08)]"
             placeholder="Weight in kg"
             value={weight}
-            onChange={(e) => {
-              setWeight(e.target.value);
+            onChange={(value) => {
+              setWeight(value);
               setErrors((prev) => ({ ...prev, weight: "" }));
               setSubmitError("");
             }}

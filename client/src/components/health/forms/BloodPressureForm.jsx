@@ -6,6 +6,8 @@
 import { useState } from "react";
 import { HeartPulse, Loader2, Save } from "lucide-react";
 
+import NumberInput from "../../common/NumberInput";
+import { LIMITS } from "../../../constants/validationLimits";
 import { validateBloodPressureForm } from "../../../utils/health/healthValidation";
 
 const CRITICAL_SYSTOLIC = 180;
@@ -88,13 +90,14 @@ export default function BloodPressureForm({ onAdd }) {
           Systolic Pressure (High)
         </label>
 
-        <input
-          type="number"
+        <NumberInput
+          max={LIMITS.health.systolic.max}
+          decimals={LIMITS.health.systolic.decimals}
           className="input !bg-white/55 backdrop-blur-md backdrop-saturate-150 shadow-[inset_0_1px_0_rgba(255,255,255,0.6)] dark:!bg-slate-900/50 dark:shadow-[inset_0_1px_0_rgba(255,255,255,0.08)]"
           placeholder="Example: 120"
           value={high}
-          onChange={(e) => {
-            setHigh(e.target.value);
+          onChange={(value) => {
+            setHigh(value);
             setErrors((prev) => ({ ...prev, high: "" }));
             setSubmitError("");
           }}
@@ -111,13 +114,14 @@ export default function BloodPressureForm({ onAdd }) {
           Diastolic Pressure (Low)
         </label>
 
-        <input
-          type="number"
+        <NumberInput
+          max={LIMITS.health.diastolic.max}
+          decimals={LIMITS.health.diastolic.decimals}
           className="input !bg-white/55 backdrop-blur-md backdrop-saturate-150 shadow-[inset_0_1px_0_rgba(255,255,255,0.6)] dark:!bg-slate-900/50 dark:shadow-[inset_0_1px_0_rgba(255,255,255,0.08)]"
           placeholder="Example: 80"
           value={low}
-          onChange={(e) => {
-            setLow(e.target.value);
+          onChange={(value) => {
+            setLow(value);
             setErrors((prev) => ({ ...prev, low: "" }));
             setSubmitError("");
           }}

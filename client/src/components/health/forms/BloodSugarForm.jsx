@@ -6,6 +6,8 @@
 import { useMemo, useState } from "react";
 import { Droplets, Loader2, Save } from "lucide-react";
 
+import NumberInput from "../../common/NumberInput";
+import { LIMITS } from "../../../constants/validationLimits";
 import { validateBloodSugarForm } from "../../../utils/health/healthValidation";
 
 const CRITICAL_LOW_GLUCOSE = 3.0;
@@ -163,14 +165,14 @@ export default function BloodSugarForm({ onAdd }) {
           Blood Glucose
         </label>
 
-        <input
-          type="number"
-          step="0.1"
+        <NumberInput
+          max={LIMITS.health.glucose.max}
+          decimals={LIMITS.health.glucose.decimals}
           className="input !bg-white/55 backdrop-blur-md backdrop-saturate-150 shadow-[inset_0_1px_0_rgba(255,255,255,0.6)] dark:!bg-slate-900/50 dark:shadow-[inset_0_1px_0_rgba(255,255,255,0.08)]"
           placeholder="Example: 7.4"
           value={glucose}
-          onChange={(e) => {
-            setGlucose(e.target.value);
+          onChange={(value) => {
+            setGlucose(value);
             setErrors((prev) => ({ ...prev, glucose: "" }));
             setSubmitError("");
           }}

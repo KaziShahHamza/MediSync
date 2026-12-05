@@ -3,6 +3,8 @@
 // Renders personal profile settings and physical information.
 // Manages identity fields, height, blood group, and dependent location selections.
 
+import NumberInput from "../common/NumberInput";
+import { LIMITS } from "../../constants/validationLimits";
 import {
   ProfileInput,
   ProfileSelect,
@@ -71,24 +73,27 @@ export default function PersonalInfoSection({
           <label className="block text-sm font-medium mb-2">Height</label>
 
           <div className="flex gap-3">
-            <input
-              type="number"
+            <NumberInput
               name="feet"
               placeholder="Feet"
-              min="0"
+              max={LIMITS.profile.heightFeet.max}
+              decimals={LIMITS.profile.heightFeet.decimals}
               value={form.height.feet}
-              onChange={onHeightChange}
+              onChange={(value) =>
+                onHeightChange({ target: { name: "feet", value } })
+              }
               className="input w-full !bg-white/55 backdrop-blur-md backdrop-saturate-150 shadow-[inset_0_1px_0_rgba(255,255,255,0.6)] dark:!bg-slate-900/50 dark:shadow-[inset_0_1px_0_rgba(255,255,255,0.08)]"
             />
 
-            <input
-              type="number"
+            <NumberInput
               name="inches"
               placeholder="Inches"
-              min="0"
-              max="11"
+              max={LIMITS.profile.heightInches.max}
+              decimals={LIMITS.profile.heightInches.decimals}
               value={form.height.inches}
-              onChange={onHeightChange}
+              onChange={(value) =>
+                onHeightChange({ target: { name: "inches", value } })
+              }
               className="input w-full !bg-white/55 backdrop-blur-md backdrop-saturate-150 shadow-[inset_0_1px_0_rgba(255,255,255,0.6)] dark:!bg-slate-900/50 dark:shadow-[inset_0_1px_0_rgba(255,255,255,0.08)]"
             />
           </div>

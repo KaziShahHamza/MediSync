@@ -5,6 +5,9 @@
 
 import { Droplets, Phone, ShieldCheck } from "lucide-react";
 
+import NumberInput from "../../common/NumberInput";
+import PhoneInput from "../../common/PhoneInput";
+import { LIMITS } from "../../../constants/validationLimits";
 import { BLOOD_GROUPS } from "../../../utils/blood/bloodRequestHelpers";
 
 export default function BloodRequestDetails({
@@ -82,15 +85,15 @@ export default function BloodRequestDetails({
               Bags Needed *
             </label>
 
-            <input
+            <NumberInput
               id="bags-needed"
               name="bagsNeeded"
-              type="number"
-              min="1"
-              max="20"
-              step="1"
+              max={LIMITS.blood.bagsNeeded.max}
+              decimals={LIMITS.blood.bagsNeeded.decimals}
               value={requestForm.bagsNeeded}
-              onChange={onRequestChange}
+              onChange={(value) =>
+                onRequestChange({ target: { name: "bagsNeeded", value } })
+              }
               className="input py-2 text-sm"
               required
             />
@@ -175,16 +178,14 @@ export default function BloodRequestDetails({
               Contact Phone *
             </label>
 
-            <input
+            <PhoneInput
               id="contact-phone"
               name="contactPhone"
-              type="tel"
               value={requestForm.contactPhone}
-              onChange={onRequestChange}
+              onChange={(value) =>
+                onRequestChange({ target: { name: "contactPhone", value } })
+              }
               className="input py-2 text-sm"
-              placeholder="01XXXXXXXXX"
-              maxLength="20"
-              inputMode="numeric"
               required
             />
           </div>
