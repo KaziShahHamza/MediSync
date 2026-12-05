@@ -1,4 +1,4 @@
-// server/validators/medicine.schema.js
+// server/validators/medicine.schema.ts
 
 // Validates medicine request shape before controller and service logic.
 // Bounds prices, strip sizes, and dosage quantities using shared LIMITS.
@@ -53,7 +53,9 @@ const dateValue = z
   .transform((value) => new Date(value));
 
 const dosageItemSchema = z.strictObject({
-  time: z.enum(DOSAGE_TIMES, { message: "Invalid dosage time." }),
+  time: z.enum(DOSAGE_TIMES as [string, ...string[]], {
+    message: "Invalid dosage time.",
+  }),
   quantity: boundedNumber({
     label: "Dosage quantity",
     int: true,
@@ -70,7 +72,11 @@ const medicineSchema = z
       .max(M.nameMax, {
         message: `Medicine name cannot exceed ${M.nameMax} characters.`,
       }),
-    type: z.enum(MEDICINE_TYPES, { message: "Invalid medicine type." }).default("tablet"),
+    type: z
+      .enum(MEDICINE_TYPES as [string, ...string[]], {
+        message: "Invalid medicine type.",
+      })
+      .default("tablet"),
     pricingType: z
       .enum(["strip", "unit"], {
         message: "Invalid pricing type.",
@@ -111,7 +117,7 @@ const medicineSchema = z
     pricingType: data.pricingType || getPricingTypeForMedicine(data.type),
   }))
   .superRefine((data, context) => {
-    const dosageTimes = new Set();
+    const dosageTimes = new Set<string>();
 
     for (const [index, item] of data.dosage.entries()) {
       if (dosageTimes.has(item.time)) {
@@ -184,3 +190,6 @@ const medicineSchema = z
 
 export const createMedicineSchema = medicineSchema;
 export const updateMedicineSchema = medicineSchema;
+
+export type DosageItemInput = z.infer<typeof dosageItemSchema>;
+export type MedicineInput = z.infer<typeof medicineSchema>;

@@ -1,4 +1,4 @@
-// server/validators/profilePhoto.schema.js
+// server/validators/profilePhoto.schema.ts
 
 // Validates profile photo metadata before it is stored on the user account.
 
@@ -41,3 +41,5 @@ export const profilePhotoSchema = z
       }),
   })
   .strict();
+
+export type ProfilePhotoInput = z.infer<typeof profilePhotoSchema>;

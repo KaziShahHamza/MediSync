@@ -1,4 +1,4 @@
-// server/validators/medicalRecord.schema.js
+// server/validators/medicalRecord.schema.ts
 
 // Validates prescription and medical report creation payloads.
 // Enforces title bounds and strict HTTPS Cloudinary image upload URLs.
@@ -23,3 +23,5 @@ export const medicalRecordSchema = z.strictObject({
       message: "Medical document images must be hosted on HTTPS Cloudinary.",
     }),
 });
+
+export type MedicalRecordInput = z.infer<typeof medicalRecordSchema>;

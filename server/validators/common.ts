@@ -1,4 +1,4 @@
-// server/validators/common.js
+// server/validators/common.ts
 
 // Provides reusable Zod validation rules shared across API schemas.
 // Includes bounded number builders and Bangladeshi phone normalization/validation.
@@ -7,11 +7,20 @@ import { z } from "zod";
 
 import { BD_PHONE_REGEX } from "../constants/validationLimits.js";
 
-export const optionalText = (max, message = `Maximum ${max} characters.`) =>
+export interface BoundedNumberOptions {
+  label: string;
+  min: number;
+  max: number;
+  int?: boolean;
+  decimals?: number;
+  unit?: string;
+}
+
+export const optionalText = (max: number, message = `Maximum ${max} characters.`) =>
   z.string().trim().max(max, { message });
 
 export const requiredText = (
-  max,
+  max: number,
   requiredMessage = "This field is required.",
   maxMessage = `Maximum ${max} characters.`,
 ) =>
@@ -30,7 +39,7 @@ export const emailSchema = z
   });
 
 // Normalizes spaces, dashes, and +880/880 prefixes so "+880 1711-000101" becomes "01711000101".
-export function normalizeBdPhone(value) {
+export function normalizeBdPhone(value: unknown): unknown {
   if (typeof value !== "string") {
     return value;
   }
@@ -60,7 +69,7 @@ export const requiredPhoneSchema = (requiredMessage = "Phone number is required.
   );
 
 // Converts numeric form strings to numbers; blank strings become undefined (treated as missing).
-function toNumber(value) {
+function toNumber(value: unknown): unknown {
   if (typeof value === "string") {
     const trimmed = value.trim();
     return trimmed === "" ? undefined : Number(trimmed);
@@ -71,11 +80,20 @@ function toNumber(value) {
 
 // Builds a finite, bounded number schema with consistent messages for every form.
 // Rejects NaN, Infinity, values outside [min, max], and excess decimal places.
-export function boundedNumber({ label, min, max, int = false, decimals = 2, unit = "" }) {
+export function boundedNumber({
+  label,
+  min,
+  max,
+  int = false,
+  decimals = 2,
+  unit = "",
+}: BoundedNumberOptions) {
   const suffix = unit ? ` ${unit}` : "";
-  let schema = z.number({ message: `${label} must be a valid number.` }).finite({
-    message: `${label} must be a valid number.`,
-  });
+  let schema: z.ZodNumber = z
+    .number({ message: `${label} must be a valid number.` })
+    .finite({
+      message: `${label} must be a valid number.`,
+    });
 
   if (int) {
     schema = schema.int({ message: `${label} must be a whole number.` });
@@ -85,29 +103,29 @@ export function boundedNumber({ label, min, max, int = false, decimals = 2, unit
     .min(min, { message: `${label} must be at least ${min}${suffix}.` })
     .max(max, { message: `${label} cannot exceed ${max}${suffix}.` });
 
-  if (!int) {
-    // Round-trip check avoids float noise (e.g. 0.1 * 100) while capping decimals.
-    schema = schema.refine((n) => Number(n.toFixed(decimals)) === n, {
-      message: `${label} can have at most ${decimals} decimal places.`,
-    });
-  }
+  const finalSchema = int
+    ? schema
+    : // Round-trip check avoids float noise (e.g. 0.1 * 100) while capping decimals.
+      schema.refine((n) => Number(n.toFixed(decimals)) === n, {
+        message: `${label} can have at most ${decimals} decimal places.`,
+      });
 
-  return z.preprocess(toNumber, schema);
+  return z.preprocess(toNumber, finalSchema);
 }
 
 // Same as boundedNumber but accepts null/blank as "not provided".
-export function nullableBoundedNumber(options) {
+export function nullableBoundedNumber(options: BoundedNumberOptions) {
   return z.preprocess(
     (value) => (value === "" || value === undefined ? null : value),
     boundedNumber(options).nullable(),
   );
 }
 
-export function isValidDate(value) {
+export function isValidDate(value: string | number | Date): boolean {
   const date = new Date(value);
   return !Number.isNaN(date.getTime());
 }
 
-export function isFutureDate(value) {
+export function isFutureDate(value: string | number | Date): boolean {
   return new Date(value).getTime() > Date.now();
 }

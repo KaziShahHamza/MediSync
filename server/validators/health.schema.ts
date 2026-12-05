@@ -1,4 +1,4 @@
-// server/validators/health.schema.js
+// server/validators/health.schema.ts
 
 // Validates blood pressure, blood sugar, and weight health log payloads.
 // Enforces realistic clinical bounds and calendar-valid measurement dates.
@@ -8,18 +8,15 @@ import { z } from "zod";
 import { optionalText } from "./common.js";
 
 // Coerces numeric form strings into finite numbers while rejecting blank values.
-const requiredNumber = (label, schema) =>
-  z.preprocess(
-    (value) => {
-      if (typeof value === "string") {
-        const trimmed = value.trim();
-        return trimmed === "" ? undefined : Number(trimmed);
-      }
+const requiredNumber = <T extends z.ZodTypeAny>(_label: string, schema: T) =>
+  z.preprocess((value) => {
+    if (typeof value === "string") {
+      const trimmed = value.trim();
+      return trimmed === "" ? undefined : Number(trimmed);
+    }
 
-      return value;
-    },
-    schema,
-  );
+    return value;
+  }, schema);
 
 // Validates YYYY-MM-DD calendar dates without permitting future dates.
 const recordedDateSchema = z
@@ -115,3 +112,8 @@ export const healthLogSchema = z
       });
     }
   });
+
+export type BpLogInput = z.infer<typeof bpLogSchema>;
+export type DiabetesLogInput = z.infer<typeof diabetesLogSchema>;
+export type WeightLogInput = z.infer<typeof weightLogSchema>;
+export type HealthLogInput = z.infer<typeof healthLogSchema>;

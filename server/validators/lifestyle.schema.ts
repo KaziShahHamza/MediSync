@@ -1,4 +1,4 @@
-// server/validators/lifestyle.schema.js
+// server/validators/lifestyle.schema.ts
 
 // Validates lifestyle assessment submissions against configured scoring rules.
 // Ensures all required questions are answered with valid, non-duplicate options.
@@ -8,13 +8,13 @@ import { z } from "zod";
 import { SCORING_RULES } from "../utils/lifestyleScoringRules.js";
 
 // Builds per-question Zod schemas directly from SCORING_RULES.
-function buildAnswersShape() {
-  const shape = {};
+function buildAnswersShape(): Record<string, z.ZodTypeAny> {
+  const shape: Record<string, z.ZodTypeAny> = {};
 
   for (const [questionId, rule] of Object.entries(SCORING_RULES)) {
-    const allowedOptions = Object.keys(rule.options);
+    const allowedOptions = Object.keys(rule.options) as [string, ...string[]];
 
-    if (rule.type === "multi") {
+    if (rule.type === "multi" && "maxSelections" in rule) {
       shape[questionId] = z
         .array(
           z.enum(allowedOptions, {
@@ -44,3 +44,5 @@ export const lifestyleAssessmentSchema = z.strictObject({
     message: "Lifestyle answers must be a valid object.",
   }),
 });
+
+export type LifestyleAssessmentInput = z.infer<typeof lifestyleAssessmentSchema>;

@@ -1,4 +1,4 @@
-// server/validators/auth.schema.js
+// server/validators/auth.schema.ts
 
 // Defines Zod request validation schemas for authentication and password endpoints.
 // Enforces email normalization, password strength, and 6-digit OTP format rules.
@@ -91,3 +91,13 @@ export const demoLoginSchema = z.strictObject({
     .min(1, { message: "Demo persona key is required." })
     .max(40, { message: "Invalid demo persona key." }),
 });
+
+export type SignupInput = z.infer<typeof signupSchema>;
+export type LoginInput = z.infer<typeof loginSchema>;
+export type ChangePasswordInput = z.infer<typeof changePasswordSchema>;
+export type ForgotPasswordInput = z.infer<typeof forgotPasswordSchema>;
+export type ResetPasswordInput = z.infer<typeof resetPasswordSchema>;
+export type VerifyEmailOtpInput = z.infer<typeof verifyEmailOtpSchema>;
+export type ResendVerificationOtpInput = z.infer<typeof resendVerificationOtpSchema>;
+export type GoogleAuthInput = z.infer<typeof googleAuthSchema>;
+export type DemoLoginInput = z.infer<typeof demoLoginSchema>;

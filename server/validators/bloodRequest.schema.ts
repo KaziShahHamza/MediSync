@@ -1,4 +1,4 @@
-// server/validators/bloodRequest.schema.js
+// server/validators/bloodRequest.schema.ts
 
 // Defines request schemas for blood request creation and updates.
 // District and upazila must come from the server copy of the Bangladesh location list.
@@ -9,7 +9,7 @@ import { BLOOD_GROUPS } from "../utils/blood/bloodRequestHelpers.js";
 import { isValidDistrict, isValidUpazila } from "../constants/locations.js";
 import { requiredPhoneSchema, requiredText } from "./common.js";
 
-const integerField = (min, max, message) =>
+const integerField = (min: number, max: number, message: string) =>
   z.preprocess(
     (value) =>
       typeof value === "string" && value.trim() !== "" ? Number(value) : value,
@@ -20,13 +20,17 @@ const integerField = (min, max, message) =>
       .max(max, { message }),
   );
 
-const optionalText = (max, message) =>
+const optionalText = (max: number, message: string) =>
   z.preprocess(
     (value) => (value === null || value === undefined ? "" : value),
     z.string().trim().max(max, { message }),
   );
 
-const requiredRequestText = (max, requiredMessage, maxMessage) =>
+const requiredRequestText = (
+  max: number,
+  requiredMessage: string,
+  maxMessage: string,
+) =>
   z.preprocess(
     (value) => (value === null || value === undefined ? "" : value),
     requiredText(max, requiredMessage, maxMessage),
@@ -109,3 +113,5 @@ export const bloodRequestSchema = z
       });
     }
   });
+
+export type BloodRequestInput = z.infer<typeof bloodRequestSchema>;

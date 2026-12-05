@@ -1,4 +1,4 @@
-// server/validators/doctor.schema.js
+// server/validators/doctor.schema.ts
 
 // Validates doctor create and update payloads before controller and service logic.
 // Enforces field lengths, numeric bounds, visiting hours, and chamber structure.
@@ -11,7 +11,7 @@ import { emailSchema, optionalText, phoneSchema, requiredText } from "./common.j
 
 const CURRENT_YEAR = new Date().getFullYear();
 
-const optionalNumber = (schema) =>
+const optionalNumber = <T extends z.ZodTypeAny>(schema: T) =>
   z.preprocess(
     (value) => {
       if (value === "" || value === undefined || value === null) {
@@ -58,7 +58,11 @@ const chamberSchema = z.strictObject({
       }),
   ).default(null),
   visitingDays: z
-    .array(z.enum(WEEK_DAYS, { message: "Please select a valid visiting day." }))
+    .array(
+      z.enum(WEEK_DAYS as [string, ...string[]], {
+        message: "Please select a valid visiting day.",
+      }),
+    )
     .max(7, { message: "A maximum of 7 visiting days is allowed." })
     .refine((days) => new Set(days).size === days.length, {
       message: "Each visiting day can only be selected once.",
@@ -106,3 +110,7 @@ export const doctorSchema = z.strictObject({
     .optional(),
   notes: optionalText(1000, "Notes cannot exceed 1000 characters.").default(""),
 });
+
+export type VisitingTimeInput = z.infer<typeof visitingTimeSchema>;
+export type ChamberInput = z.infer<typeof chamberSchema>;
+export type DoctorInput = z.infer<typeof doctorSchema>;

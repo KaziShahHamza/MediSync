@@ -80,7 +80,7 @@ Companion execution guide to [plan.md](../plan.md). Lists every planned commit w
 
 ### Phase 11 — `feat/ts-foundation` (~44 Core Contract Files, `allowJs: true`) → **PR #16**
 - [x] 1. `chore(ts): configure server/client tsconfig.json (allowJs, strict), tsx runner, and CI typecheck` — **(Neon + Low)**
-- [ ] 2. `refactor(server): convert Zod validators to TypeScript with exported z.infer types` — **(Neon + Low)**
+- [x] 2. `refactor(server): convert Zod validators to TypeScript with exported z.infer types` — **(Neon + Low)**
 - [ ] 3. `refactor(server): convert middlewares (incl. demoReadOnly, guestQuotaGuard, bloodRequestAuth, aiChatValidation) and security/cookie/email utilities to TypeScript` — **(Neon + Low)**
 - [ ] 4. `refactor(server): convert user, profile, medicine, doctor, and health Mongoose models to TypeScript` — **(Neon + Low)**
 - [ ] 5. `refactor(server): convert AI (incl. AIChatDailyUsage), blood (incl. BloodRequestRateLimit), lifestyle, prescription, report, and emergency models to TypeScript` — **(Neon + Low)**
