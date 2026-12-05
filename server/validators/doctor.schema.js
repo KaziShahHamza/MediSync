@@ -2,10 +2,12 @@
 
 // Validates doctor create and update payloads before controller and service logic.
 // Enforces field lengths, numeric bounds, visiting hours, and chamber structure.
+// Visiting days must be real weekdays and phones must be valid BD mobile numbers.
 
 import { z } from "zod";
 
-import { emailSchema, optionalText, requiredText } from "./common.js";
+import { LIMITS, WEEK_DAYS } from "../constants/validationLimits.js";
+import { emailSchema, optionalText, phoneSchema, requiredText } from "./common.js";
 
 const CURRENT_YEAR = new Date().getFullYear();
 
@@ -44,18 +46,23 @@ const chamberSchema = z.strictObject({
   name: optionalText(150, "Chamber name cannot exceed 150 characters.").default(""),
   district: optionalText(100, "District cannot exceed 100 characters.").default(""),
   address: optionalText(300, "Chamber address cannot exceed 300 characters.").default(""),
-  phone: optionalText(30, "Chamber phone cannot exceed 30 characters.").default(""),
+  phone: phoneSchema.default(""),
   serialNumber: optionalText(30, "Serial number cannot exceed 30 characters.").default(""),
   visitFee: optionalNumber(
     z
       .number({ message: "Visit fee must be a valid number." })
       .finite()
-      .min(0, { message: "Visit fee cannot be negative." })
-      .max(100000, { message: "Visit fee is unrealistically high." }),
+      .min(LIMITS.doctor.visitFee.min, { message: "Visit fee cannot be negative." })
+      .max(LIMITS.doctor.visitFee.max, {
+        message: `Visit fee cannot exceed ${LIMITS.doctor.visitFee.max} taka.`,
+      }),
   ).default(null),
   visitingDays: z
-    .array(z.string().trim().min(1).max(30))
+    .array(z.enum(WEEK_DAYS, { message: "Please select a valid visiting day." }))
     .max(7, { message: "A maximum of 7 visiting days is allowed." })
+    .refine((days) => new Set(days).size === days.length, {
+      message: "Each visiting day can only be selected once.",
+    })
     .default([]),
   visitingTime: visitingTimeSchema.optional(),
 });
@@ -90,7 +97,7 @@ export const doctorSchema = z.strictObject({
     .default([]),
   contactInfo: z
     .strictObject({
-      phones: z.array(optionalText(30)).max(5).default([]),
+      phones: z.array(phoneSchema).max(5).default([]),
       emails: z.array(emailSchema).max(5).default([]),
       website: optionalText(254).optional(),
       facebook: optionalText(254).optional(),

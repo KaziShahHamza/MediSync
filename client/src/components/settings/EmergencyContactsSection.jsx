@@ -5,6 +5,7 @@
 
 import { Plus, Trash2 } from "lucide-react";
 
+import PhoneInput from "../common/PhoneInput";
 import {
   ProfileInput,
   ProfileSelect,
@@ -70,17 +71,17 @@ export default function EmergencyContactsSection({
                 onChange={(e) => onChange(index, "name", e.target.value)}
               />
 
-              <ProfileInput
-                label="Phone Number"
-                type="tel"
-                inputMode="numeric"
-                pattern="[0-9]*"
-                maxLength={15}
-                value={contact.phone}
-                onChange={(e) =>
-                  onChange(index, "phone", e.target.value.replace(/\D/g, ""))
-                }
-              />
+              <div>
+                <label className="mb-1.5 block text-sm font-medium text-[var(--color-heading)]">
+                  Phone Number
+                </label>
+
+                <PhoneInput
+                  value={contact.phone}
+                  onChange={(value) => onChange(index, "phone", value)}
+                  className="input w-full !bg-white/55 backdrop-blur-md backdrop-saturate-150 shadow-[inset_0_1px_0_rgba(255,255,255,0.6)] dark:!bg-slate-900/50 dark:shadow-[inset_0_1px_0_rgba(255,255,255,0.08)]"
+                />
+              </div>
 
               <ProfileInput
                 label="Email"

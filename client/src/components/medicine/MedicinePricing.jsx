@@ -5,6 +5,8 @@
 
 import { CircleDollarSign } from "lucide-react";
 
+import NumberInput from "../common/NumberInput";
+import { LIMITS } from "../../constants/validationLimits";
 import {
   getDailyMedicinePieces,
   getMonthlyMedicinePieces,
@@ -63,13 +65,12 @@ export default function MedicinePricing({
               Price per strip (৳)
             </label>
 
-            <input
+            <NumberInput
               id="pricePerStrip"
-              type="number"
-              min="0"
-              step="0.01"
+              max={LIMITS.medicine.price.max}
+              decimals={LIMITS.medicine.price.decimals}
               value={pricePerStrip}
-              onChange={(event) => setPricePerStrip(event.target.value)}
+              onChange={setPricePerStrip}
               placeholder="e.g. 50"
               className="input w-full"
             />
@@ -83,13 +84,12 @@ export default function MedicinePricing({
               Pieces per strip
             </label>
 
-            <input
+            <NumberInput
               id="piecesPerStrip"
-              type="number"
-              min="1"
-              step="1"
+              max={LIMITS.medicine.piecesPerStrip.max}
+              decimals={LIMITS.medicine.piecesPerStrip.decimals}
               value={piecesPerStrip}
-              onChange={(event) => setPiecesPerStrip(event.target.value)}
+              onChange={setPiecesPerStrip}
               placeholder="e.g. 10"
               className="input w-full"
             />
@@ -173,13 +173,12 @@ export default function MedicinePricing({
             Price per unit (৳)
           </label>
 
-          <input
+          <NumberInput
             id="pricePerUnit"
-            type="number"
-            min="0"
-            step="0.01"
+            max={LIMITS.medicine.price.max}
+            decimals={LIMITS.medicine.price.decimals}
             value={pricePerUnit}
-            onChange={(event) => setPricePerUnit(event.target.value)}
+            onChange={setPricePerUnit}
             placeholder="e.g. 120"
             className="input w-full"
           />
@@ -193,13 +192,12 @@ export default function MedicinePricing({
             Units per month
           </label>
 
-          <input
+          <NumberInput
             id="unitsPerMonth"
-            type="number"
-            min="1"
-            step="1"
+            max={LIMITS.medicine.unitsPerMonth.max}
+            decimals={LIMITS.medicine.unitsPerMonth.decimals}
             value={unitsPerMonth}
-            onChange={(event) => setUnitsPerMonth(event.target.value)}
+            onChange={setUnitsPerMonth}
             placeholder="e.g. 2"
             className="input w-full"
           />

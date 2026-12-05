@@ -114,7 +114,7 @@ const medicineSchema = new mongoose.Schema(
 
     startDate: {
       type: Date,
-      required: true,
+      default: null,
     },
 
     endDate: {

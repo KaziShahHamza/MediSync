@@ -16,10 +16,13 @@ import {
   updateBloodRequest,
   deleteBloodRequest,
 } from "../controllers/blood/bloodRequestManagementController.js";
-import validate from "../middlewares/validate.js";
+import validate, { validateObjectIdParam } from "../middlewares/validate.js";
 import { bloodRequestSchema } from "../validators/bloodRequest.schema.js";
 
 const router = express.Router();
+
+// Reject malformed :id params with 400 before controllers run.
+router.param("id", validateObjectIdParam);
 
 // Route to search and fetch available blood donors
 router.get("/donors", getDonors);

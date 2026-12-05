@@ -2,6 +2,15 @@
 
 // Provides reusable settings form helpers and immediate client-side validation.
 
+import { BD_PHONE_REGEX, LIMITS } from "../../constants/validationLimits";
+
+function normalizeBdPhone(value) {
+  return String(value || "")
+    .trim()
+    .replace(/[\s-]/g, "")
+    .replace(/^\+?880(?=1)/, "0");
+}
+
 export function getDonationMonthYear(value) {
   if (!value) return { month: "", year: "" };
 
@@ -73,17 +82,22 @@ export function validateSettingsForm(form) {
   if (hasFeet && hasInches) {
     const feetNumber = Number(feet);
     const inchesNumber = Number(inches);
+    const { heightFeet, heightInches } = LIMITS.profile;
 
-    if (!Number.isInteger(feetNumber) || feetNumber < 1 || feetNumber > 9) {
-      return "Height in feet must be between 1 and 9.";
+    if (
+      !Number.isInteger(feetNumber) ||
+      feetNumber < heightFeet.min ||
+      feetNumber > heightFeet.max
+    ) {
+      return `Height in feet must be between ${heightFeet.min} and ${heightFeet.max}.`;
     }
 
     if (
       !Number.isInteger(inchesNumber) ||
-      inchesNumber < 0 ||
-      inchesNumber > 11
+      inchesNumber < heightInches.min ||
+      inchesNumber > heightInches.max
     ) {
-      return "Height in inches must be between 0 and 11.";
+      return `Height in inches must be between ${heightInches.min} and ${heightInches.max}.`;
     }
   }
 
@@ -117,8 +131,12 @@ export function validateSettingsForm(form) {
       return "Each emergency contact must have a phone number or email address.";
     }
 
-    if (phone && phone.length > 30) {
-      return "Emergency contact phone number is too long.";
+    if (phone) {
+      const normalizedPhone = normalizeBdPhone(phone);
+
+      if (!BD_PHONE_REGEX.test(normalizedPhone)) {
+        return `Please enter a valid 11-digit mobile number (01XXXXXXXXX) for ${name}.`;
+      }
     }
 
     if (email && email.length > 254) {
@@ -150,12 +168,18 @@ export function validateSettingsForm(form) {
     }
   }
 
+  const donorPhone = normalizeBdPhone(form?.bloodDonationContactNumber);
+
+  if (donorPhone && !BD_PHONE_REGEX.test(donorPhone)) {
+    return "Enter a valid 11-digit blood donation contact number (01XXXXXXXXX).";
+  }
+
   // Donor-specific validation.
   const isDonor =
     form?.bloodDonorStatus === "yes" || form?.bloodDonorStatus === "willingly";
 
   if (isDonor) {
-    if (!form?.bloodDonationContactNumber?.trim()) {
+    if (!donorPhone) {
       return "A contact number is required when you are available to donate blood.";
     }
 

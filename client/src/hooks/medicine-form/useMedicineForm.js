@@ -220,16 +220,21 @@ export default function useMedicineForm({ onSave, editing }) {
 
     const endDate = isActive ? null : createDateFromParts(endMonth, endYear);
 
+    const toOptionalNumber = (value) =>
+      value === "" || value === null || value === undefined
+        ? null
+        : Number(value);
+
     // Build the payload according to the selected pricing model.
     const medicineData = {
       name: name.trim(),
       type,
       pricingType,
       dosage: stripMedicine ? normalizeDosage(dosage) : [],
-      pricePerStrip: stripMedicine ? Number(pricePerStrip) : null,
-      piecesPerStrip: stripMedicine ? Number(piecesPerStrip) : null,
-      pricePerUnit: stripMedicine ? null : Number(pricePerUnit),
-      unitsPerMonth: stripMedicine ? null : Number(unitsPerMonth),
+      pricePerStrip: stripMedicine ? toOptionalNumber(pricePerStrip) : null,
+      piecesPerStrip: stripMedicine ? toOptionalNumber(piecesPerStrip) : null,
+      pricePerUnit: stripMedicine ? null : toOptionalNumber(pricePerUnit),
+      unitsPerMonth: stripMedicine ? null : toOptionalNumber(unitsPerMonth),
       imageUrl,
       imageFile,
       startDate,

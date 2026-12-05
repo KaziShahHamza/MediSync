@@ -5,6 +5,9 @@
 
 import { Trash2 } from "lucide-react";
 
+import NumberInput from "../../common/NumberInput";
+import PhoneInput from "../../common/PhoneInput";
+import { LIMITS } from "../../../constants/validationLimits";
 import {
   chamberHospitals,
   getChamberHospitalValue,
@@ -97,31 +100,27 @@ export default function ChamberItem({
               Phone
             </label>
 
-            <input
-              type="tel"
-              inputMode="tel"
-              maxLength={20}
+            <PhoneInput
               value={chamber.phone ?? ""}
-              onChange={(event) => {
-                // Allow only phone characters (digits, +, spaces, hyphens).
-                const sanitized = event.target.value.replace(
-                  /[^0-9+\-\s]/g,
-                  "",
-                );
-                onChange(index, "phone", sanitized);
-              }}
-              placeholder="01XXXXXXXXX"
+              onChange={(value) => onChange(index, "phone", value)}
               className="input"
             />
           </div>
 
-          <Field
-            label="Visit Fee"
-            value={chamber.visitFee}
-            onChange={(value) => onChange(index, "visitFee", value)}
-            placeholder="e.g. 1000"
-            type="number"
-          />
+          <div>
+            <label className="mb-1.5 block text-xs font-medium text-[var(--color-secondary)]">
+              Visit Fee
+            </label>
+
+            <NumberInput
+              max={LIMITS.doctor.visitFee.max}
+              decimals={LIMITS.doctor.visitFee.decimals}
+              value={chamber.visitFee}
+              onChange={(value) => onChange(index, "visitFee", value)}
+              placeholder="e.g. 1000"
+              className="input"
+            />
+          </div>
         </div>
       </div>
 

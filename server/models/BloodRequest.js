@@ -29,14 +29,14 @@ const bloodRequestSchema = new mongoose.Schema(
 
     neededWithinDays: {
       type: Number,
-      required: true,
+      default: 7,
       min: 1,
       max: 7,
     },
 
     compensationOffered: {
       type: Boolean,
-      required: true,
+      default: false,
     },
 
     location: {
@@ -56,14 +56,14 @@ const bloodRequestSchema = new mongoose.Schema(
     hospital: {
       name: {
         type: String,
-        required: true,
+        default: "",
         trim: true,
         maxlength: 200,
       },
 
       address: {
         type: String,
-        required: true,
+        default: "",
         trim: true,
         maxlength: 500,
       },

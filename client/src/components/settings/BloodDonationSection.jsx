@@ -3,8 +3,8 @@
 // Renders blood donation settings within the profile form.
 // Manages donor availability, contact information, donation date, and compensation preferences.
 
+import PhoneInput from "../common/PhoneInput";
 import {
-  ProfileInput,
   ProfileSelect,
   ProfileSection,
 } from "../profile/ProfileFields";
@@ -42,16 +42,20 @@ export default function BloodDonationSection({
         </ProfileSelect>
 
         <div>
-          <ProfileInput
-            label="Contact Number"
-            type="tel"
-            inputMode="numeric"
-            pattern="[0-9]*"
-            maxLength={15}
+          <label className="mb-1.5 block text-sm font-medium text-[var(--color-heading)]">
+            Contact Number
+          </label>
+
+          <PhoneInput
             name="bloodDonationContactNumber"
             value={form.bloodDonationContactNumber}
-            onChange={onChange}
+            onChange={(value) =>
+              onChange({
+                target: { name: "bloodDonationContactNumber", value },
+              })
+            }
             placeholder="e.g. 017XXXXXXXX"
+            className="input w-full !bg-white/55 backdrop-blur-md backdrop-saturate-150 shadow-[inset_0_1px_0_rgba(255,255,255,0.6)] dark:!bg-slate-900/50 dark:shadow-[inset_0_1px_0_rgba(255,255,255,0.08)]"
           />
 
           <p className="mt-1 text-xs text-[var(--color-muted)]">

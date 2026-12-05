@@ -5,6 +5,8 @@
 
 import { ImagePlus, X } from "lucide-react";
 
+import NumberInput from "../common/NumberInput";
+import { LIMITS } from "../../constants/validationLimits";
 import {
   isStripMedicineType,
   DOSAGE_OPTIONS,
@@ -35,7 +37,10 @@ export default function MedicineBasicInfo({
             htmlFor="medicineName"
             className="mb-1.5 block text-sm font-medium text-[var(--color-heading)]"
           >
-            Medicine name
+            Medicine name{" "}
+            <span className="text-xs font-normal text-[var(--color-muted)]">
+              (required)
+            </span>
           </label>
 
           <input
@@ -45,6 +50,7 @@ export default function MedicineBasicInfo({
             onChange={(event) => setName(event.target.value)}
             placeholder="e.g. Napa"
             className="input w-full"
+            required
           />
         </div>
 
@@ -120,16 +126,12 @@ export default function MedicineBasicInfo({
 
                   {selected && (
                     <div className="flex items-center gap-1.5">
-                      <input
-                        type="number"
-                        min="1"
-                        step="1"
+                      <NumberInput
+                        max={LIMITS.medicine.dosageQuantity.max}
+                        decimals={LIMITS.medicine.dosageQuantity.decimals}
                         value={selected.quantity}
-                        onChange={(event) =>
-                          onUpdateDosageQuantity(
-                            option.value,
-                            event.target.value,
-                          )
+                        onChange={(value) =>
+                          onUpdateDosageQuantity(option.value, value)
                         }
                         className="h-8 w-12 rounded-lg border border-[var(--color-border-strong)] bg-[var(--color-surface)] px-1.5 text-center text-sm font-medium text-[var(--color-text)]"
                         aria-label={`${option.label} dosage quantity`}

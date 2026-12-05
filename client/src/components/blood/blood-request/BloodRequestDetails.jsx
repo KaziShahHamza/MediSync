@@ -5,6 +5,9 @@
 
 import { Droplets, Phone, ShieldCheck } from "lucide-react";
 
+import NumberInput from "../../common/NumberInput";
+import PhoneInput from "../../common/PhoneInput";
+import { LIMITS } from "../../../constants/validationLimits";
 import { BLOOD_GROUPS } from "../../../utils/blood/bloodRequestHelpers";
 
 export default function BloodRequestDetails({
@@ -53,7 +56,10 @@ export default function BloodRequestDetails({
               htmlFor="request-blood-group"
               className="mb-1 block text-xs font-medium text-[var(--color-secondary)]"
             >
-              Blood Group *
+              Blood Group{" "}
+              <span className="font-normal text-[var(--color-muted)]">
+                (required)
+              </span>
             </label>
 
             <select
@@ -79,18 +85,21 @@ export default function BloodRequestDetails({
               htmlFor="bags-needed"
               className="mb-1 block text-xs font-medium text-[var(--color-secondary)]"
             >
-              Bags Needed *
+              Bags Needed{" "}
+              <span className="font-normal text-[var(--color-muted)]">
+                (required)
+              </span>
             </label>
 
-            <input
+            <NumberInput
               id="bags-needed"
               name="bagsNeeded"
-              type="number"
-              min="1"
-              max="20"
-              step="1"
+              max={LIMITS.blood.bagsNeeded.max}
+              decimals={LIMITS.blood.bagsNeeded.decimals}
               value={requestForm.bagsNeeded}
-              onChange={onRequestChange}
+              onChange={(value) =>
+                onRequestChange({ target: { name: "bagsNeeded", value } })
+              }
               className="input py-2 text-sm"
               required
             />
@@ -101,7 +110,7 @@ export default function BloodRequestDetails({
               htmlFor="needed-within-days"
               className="mb-1 block text-xs font-medium text-[var(--color-secondary)]"
             >
-              Needed Within *
+              Needed Within
             </label>
 
             <select
@@ -110,7 +119,6 @@ export default function BloodRequestDetails({
               value={requestForm.neededWithinDays}
               onChange={onRequestChange}
               className="input py-2 text-sm"
-              required
             >
               <option value="">Timeframe</option>
 
@@ -131,7 +139,7 @@ export default function BloodRequestDetails({
               htmlFor="compensation-offered"
               className="mb-1 block text-xs font-medium text-[var(--color-secondary)]"
             >
-              Travel Cost? *
+              Travel Cost?
             </label>
 
             <select
@@ -140,7 +148,6 @@ export default function BloodRequestDetails({
               value={requestForm.compensationOffered}
               onChange={onRequestChange}
               className="input py-2 text-sm"
-              required
             >
               <option value="">Select</option>
               <option value="yes">Yes</option>
@@ -172,19 +179,20 @@ export default function BloodRequestDetails({
               htmlFor="contact-phone"
               className="mb-1 block text-xs font-medium text-[var(--color-secondary)]"
             >
-              Contact Phone *
+              Contact Phone{" "}
+              <span className="font-normal text-[var(--color-muted)]">
+                (required)
+              </span>
             </label>
 
-            <input
+            <PhoneInput
               id="contact-phone"
               name="contactPhone"
-              type="tel"
               value={requestForm.contactPhone}
-              onChange={onRequestChange}
+              onChange={(value) =>
+                onRequestChange({ target: { name: "contactPhone", value } })
+              }
               className="input py-2 text-sm"
-              placeholder="01XXXXXXXXX"
-              maxLength="20"
-              inputMode="numeric"
               required
             />
           </div>
@@ -204,7 +212,7 @@ export default function BloodRequestDetails({
               value={requestForm.requesterName}
               onChange={onRequestChange}
               className="input py-2 text-sm"
-              placeholder="Optional"
+              placeholder="e.g. Rahim Uddin"
               maxLength="50"
             />
           </div>

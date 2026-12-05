@@ -6,7 +6,7 @@
 import express from "express";
 
 import auth from "../middlewares/auth.js";
-import validate from "../middlewares/validate.js";
+import validate, { validateObjectIdParam } from "../middlewares/validate.js";
 import { createGuestUploadQuotaGuard } from "../middlewares/guestQuotaGuard.js";
 import {
   createMedicineSchema,
@@ -24,6 +24,9 @@ import {
 } from "../controllers/medicine/medicineManagementController.js";
 
 const router = express.Router();
+
+// Reject malformed :id params with 400 before controllers run.
+router.param("id", validateObjectIdParam);
 const medicineImageQuotaGuard = createGuestUploadQuotaGuard({
   onlyWhenBodyField: "imageUrl",
 });

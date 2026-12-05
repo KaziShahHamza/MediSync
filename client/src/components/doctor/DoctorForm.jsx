@@ -99,7 +99,10 @@ export default function DoctorForm({
             <div className="space-y-4">
               <div>
                 <label className="mb-1.5 block text-sm font-medium text-[var(--color-heading)]">
-                  Doctor Name
+                  Doctor Name{" "}
+                  <span className="text-xs font-normal text-[var(--color-muted)]">
+                    (required)
+                  </span>
                 </label>
 
                 <input

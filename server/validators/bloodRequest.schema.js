@@ -1,11 +1,13 @@
 // server/validators/bloodRequest.schema.js
 
 // Defines request schemas for blood request creation and updates.
+// District and upazila must come from the server copy of the Bangladesh location list.
 
 import { z } from "zod";
 
 import { BLOOD_GROUPS } from "../utils/blood/bloodRequestHelpers.js";
-import { requiredText } from "./common.js";
+import { isValidDistrict, isValidUpazila } from "../constants/locations.js";
+import { requiredPhoneSchema, requiredText } from "./common.js";
 
 const integerField = (min, max, message) =>
   z.preprocess(
@@ -30,17 +32,7 @@ const requiredRequestText = (max, requiredMessage, maxMessage) =>
     requiredText(max, requiredMessage, maxMessage),
   );
 
-const phoneSchema = z.preprocess(
-  (value) => (value === null || value === undefined ? "" : value),
-  z
-    .string()
-    .trim()
-    .min(1, { message: "Contact phone is required." })
-    .max(30, { message: "Contact phone is too long." })
-    .refine((value) => !value || /^\d{7,20}$/.test(value), {
-      message: "Please provide a valid contact phone number.",
-    }),
-);
+const phoneSchema = requiredPhoneSchema("Contact phone is required.");
 
 const transportFields = {
   deviceId: z
@@ -66,14 +58,16 @@ const bloodRequestFields = {
     message: "Please select a valid blood group.",
   }),
   bagsNeeded: integerField(1, 20, "Number of bags must be between 1 and 20."),
-  neededWithinDays: integerField(
-    1,
-    7,
-    "Please select a valid timeframe between 1 and 7 days.",
+  neededWithinDays: z.preprocess(
+    (value) => (value === "" || value === null || value === undefined ? 7 : value),
+    integerField(1, 7, "Please select a valid timeframe between 1 and 7 days."),
   ),
-  compensationOffered: z.boolean({
-    error: "Please specify whether you will provide travel cost or honorarium.",
-  }),
+  compensationOffered: z.preprocess(
+    (value) => (value === "" || value === null || value === undefined ? false : value),
+    z.boolean({
+      error: "Please specify whether you will provide travel cost or honorarium.",
+    }),
+  ),
   district: requiredRequestText(
     100,
     "District is required.",
@@ -84,22 +78,34 @@ const bloodRequestFields = {
     "Upazila is required.",
     "Upazila is too long.",
   ),
-  hospitalName: requiredRequestText(
-    200,
-    "Hospital name is required.",
-    "Hospital name is too long.",
-  ),
-  hospitalAddress: requiredRequestText(
-    500,
-    "Hospital address is required.",
-    "Hospital address is too long.",
-  ),
+  hospitalName: optionalText(200, "Hospital name is too long."),
+  hospitalAddress: optionalText(500, "Hospital address is too long."),
   contactPhone: phoneSchema,
   requesterName: optionalText(100, "Requester name is too long."),
   notes: optionalText(1000, "Notes are too long."),
 };
 
-export const bloodRequestSchema = z.strictObject({
-  ...bloodRequestFields,
-  ...transportFields,
-});
+// Rejects locations that are not in the dropdown list (e.g. crafted API requests).
+export const bloodRequestSchema = z
+  .strictObject({
+    ...bloodRequestFields,
+    ...transportFields,
+  })
+  .superRefine((data, context) => {
+    if (!isValidDistrict(data.district)) {
+      context.addIssue({
+        code: "custom",
+        path: ["district"],
+        message: "Please select a valid district.",
+      });
+      return;
+    }
+
+    if (!isValidUpazila(data.district, data.upazila)) {
+      context.addIssue({
+        code: "custom",
+        path: ["upazila"],
+        message: "Please select a valid upazila for the chosen district.",
+      });
+    }
+  });

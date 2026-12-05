@@ -1,23 +1,19 @@
 // server/validators/medicine.schema.js
 
 // Validates medicine request shape before controller and service logic.
+// Bounds prices, strip sizes, and dosage quantities using shared LIMITS.
 
 import { z } from "zod";
 
+import { LIMITS } from "../constants/validationLimits.js";
 import {
   DOSAGE_TIMES,
   MEDICINE_TYPES,
   getPricingTypeForMedicine,
 } from "../utils/medicine/medicineHelpers.js";
+import { boundedNumber, nullableBoundedNumber } from "./common.js";
 
-const numberValue = (schema) =>
-  z.preprocess(
-    (value) =>
-      typeof value === "string" && value.trim() !== ""
-        ? Number(value)
-        : value,
-    schema,
-  );
+const { medicine: M } = LIMITS;
 
 const dateValue = z
   .union([
@@ -58,13 +54,11 @@ const dateValue = z
 
 const dosageItemSchema = z.strictObject({
   time: z.enum(DOSAGE_TIMES, { message: "Invalid dosage time." }),
-  quantity: numberValue(
-    z
-      .number({ message: "Dosage quantity must be a number." })
-      .finite()
-      .int({ message: "Dosage quantity must be an integer." })
-      .min(1, { message: "Dosage quantity must be a positive integer." }),
-  ),
+  quantity: boundedNumber({
+    label: "Dosage quantity",
+    int: true,
+    ...M.dosageQuantity,
+  }),
 });
 
 const medicineSchema = z
@@ -72,56 +66,50 @@ const medicineSchema = z
     name: z
       .string({ message: "Medicine name is required." })
       .trim()
-      .min(1, { message: "Medicine name is required." }),
-    type: z.enum(MEDICINE_TYPES, { message: "Invalid medicine type." }),
-    pricingType: z.enum(["strip", "unit"], {
-      message: "Invalid pricing type.",
-    }),
+      .min(1, { message: "Medicine name is required." })
+      .max(M.nameMax, {
+        message: `Medicine name cannot exceed ${M.nameMax} characters.`,
+      }),
+    type: z.enum(MEDICINE_TYPES, { message: "Invalid medicine type." }).default("tablet"),
+    pricingType: z
+      .enum(["strip", "unit"], {
+        message: "Invalid pricing type.",
+      })
+      .optional(),
     dosage: z.array(dosageItemSchema).default([]),
-    pricePerStrip: numberValue(
-      z
-        .number({ message: "Please enter a valid price per strip." })
-        .finite()
-        .positive({ message: "Please enter a valid price per strip." })
-        .nullable(),
-    ),
-    piecesPerStrip: numberValue(
-      z
-        .number({ message: "Pieces per strip must be a positive integer." })
-        .finite()
-        .int({ message: "Pieces per strip must be a positive integer." })
-        .min(1, { message: "Pieces per strip must be a positive integer." })
-        .nullable(),
-    ),
-    pricePerUnit: numberValue(
-      z
-        .number({ message: "Please enter a valid price per unit." })
-        .finite()
-        .positive({ message: "Please enter a valid price per unit." })
-        .nullable(),
-    ),
-    unitsPerMonth: numberValue(
-      z
-        .number({
-          message: "Units needed per month must be a positive integer.",
-        })
-        .finite()
-        .int({
-          message: "Units needed per month must be a positive integer.",
-        })
-        .min(1, {
-          message: "Units needed per month must be a positive integer.",
-        })
-        .nullable(),
-    ),
+    pricePerStrip: nullableBoundedNumber({
+      label: "Price per strip",
+      unit: "taka",
+      ...M.price,
+    }).default(null),
+    piecesPerStrip: nullableBoundedNumber({
+      label: "Pieces per strip",
+      int: true,
+      ...M.piecesPerStrip,
+    }).default(null),
+    pricePerUnit: nullableBoundedNumber({
+      label: "Price per unit",
+      unit: "taka",
+      ...M.price,
+    }).default(null),
+    unitsPerMonth: nullableBoundedNumber({
+      label: "Units needed per month",
+      int: true,
+      ...M.unitsPerMonth,
+    }).default(null),
     imageUrl: z
       .string({ message: "Image URL must be a string." })
       .trim()
+      .max(M.imageUrlMax, { message: "Image URL is too long." })
       .default(""),
-    startDate: dateValue,
+    startDate: dateValue.nullable().optional().default(null),
     endDate: dateValue.nullable().optional().default(null),
     isActive: z.boolean().default(true),
   })
+  .transform((data) => ({
+    ...data,
+    pricingType: data.pricingType || getPricingTypeForMedicine(data.type),
+  }))
   .superRefine((data, context) => {
     const dosageTimes = new Set();
 
@@ -148,22 +136,6 @@ const medicineSchema = z
     }
 
     if (data.pricingType === "strip") {
-      if (data.dosage.length === 0) {
-        context.addIssue({
-          code: "custom",
-          path: ["dosage"],
-          message: "Please select at least one dosage time.",
-        });
-      }
-
-      if (data.pricePerStrip === null || data.piecesPerStrip === null) {
-        context.addIssue({
-          code: "custom",
-          path: ["pricePerStrip"],
-          message: "Strip pricing fields are required.",
-        });
-      }
-
       if (data.pricePerUnit !== null || data.unitsPerMonth !== null) {
         context.addIssue({
           code: "custom",
@@ -177,14 +149,6 @@ const medicineSchema = z
           code: "custom",
           path: ["dosage"],
           message: "Unit medicines cannot have a dosage schedule for pricing.",
-        });
-      }
-
-      if (data.pricePerUnit === null || data.unitsPerMonth === null) {
-        context.addIssue({
-          code: "custom",
-          path: ["pricePerUnit"],
-          message: "Unit pricing fields are required.",
         });
       }
 
@@ -202,14 +166,6 @@ const medicineSchema = z
         code: "custom",
         path: ["endDate"],
         message: "Active medicines cannot have an end date.",
-      });
-    }
-
-    if (!data.isActive && data.endDate === null) {
-      context.addIssue({
-        code: "custom",
-        path: ["endDate"],
-        message: "A valid end date is required for a past medicine.",
       });
     }
 

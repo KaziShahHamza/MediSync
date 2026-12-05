@@ -6,6 +6,9 @@
 import { useMemo, useState } from "react";
 import { Droplets, Loader2, Save } from "lucide-react";
 
+import NumberInput from "../../common/NumberInput";
+import { LIMITS } from "../../../constants/validationLimits";
+import { getApiFieldErrors } from "../../../utils/apiFieldErrors";
 import { validateBloodSugarForm } from "../../../utils/health/healthValidation";
 
 const CRITICAL_LOW_GLUCOSE = 3.0;
@@ -91,7 +94,12 @@ export default function BloodSugarForm({ onAdd }) {
       setGlucose("");
     } catch (error) {
       console.error("Failed to save blood sugar:", error);
-      setSubmitError(error?.message || "Failed to save blood sugar.");
+      const fieldErrors = getApiFieldErrors(error);
+      if (Object.keys(fieldErrors).length > 0) {
+        setErrors((prev) => ({ ...prev, ...fieldErrors }));
+      } else {
+        setSubmitError(error?.message || "Failed to save blood sugar.");
+      }
     } finally {
       setIsSaving(false);
     }
@@ -163,14 +171,14 @@ export default function BloodSugarForm({ onAdd }) {
           Blood Glucose
         </label>
 
-        <input
-          type="number"
-          step="0.1"
+        <NumberInput
+          max={LIMITS.health.glucose.max}
+          decimals={LIMITS.health.glucose.decimals}
           className="input !bg-white/55 backdrop-blur-md backdrop-saturate-150 shadow-[inset_0_1px_0_rgba(255,255,255,0.6)] dark:!bg-slate-900/50 dark:shadow-[inset_0_1px_0_rgba(255,255,255,0.08)]"
           placeholder="Example: 7.4"
           value={glucose}
-          onChange={(e) => {
-            setGlucose(e.target.value);
+          onChange={(value) => {
+            setGlucose(value);
             setErrors((prev) => ({ ...prev, glucose: "" }));
             setSubmitError("");
           }}

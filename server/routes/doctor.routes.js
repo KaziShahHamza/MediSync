@@ -5,7 +5,7 @@
 import express from "express";
 
 import auth from "../middlewares/auth.js";
-import validate from "../middlewares/validate.js";
+import validate, { validateObjectIdParam } from "../middlewares/validate.js";
 import { doctorSchema } from "../validators/doctor.schema.js";
 
 import {
@@ -16,6 +16,9 @@ import {
 } from "../controllers/doctorController.js";
 
 const router = express.Router();
+
+// Reject malformed :id params with 400 before controllers run.
+router.param("id", validateObjectIdParam);
 
 // Retrieve all doctors for the authenticated user.
 router.get("/", auth, getDoctors);
