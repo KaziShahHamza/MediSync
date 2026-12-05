@@ -1,13 +1,34 @@
-// client/src/utils/apiClient.js
+// client/src/utils/apiClient.ts
 
 // Centralizes browser API requests with same-origin cookie credentials and error handling.
 // Replaces raw fetch() and localStorage token headers across MediSync contexts and hooks.
 
+import type { ApiErrorPayload, ApiFieldError } from "../types/api";
+
 export const UNAUTHORIZED_EVENT = "medisync:unauthorized";
+
+export interface ApiErrorOptions {
+  status?: number;
+  data?: ApiErrorPayload | null;
+}
+
+export interface ApiClientOptions extends Omit<RequestInit, "body" | "headers"> {
+  body?: BodyInit | Record<string, unknown> | unknown[] | null;
+  headers?: Record<string, string>;
+  responseType?: "json" | "blob" | "text";
+  skipUnauthorizedEvent?: boolean;
+}
 
 // Builds a structured Error carrying HTTP status and parsed response metadata.
 export class ApiError extends Error {
-  constructor(message, { status = 500, data = null } = {}) {
+  status: number;
+  data: ApiErrorPayload | null;
+  errors: ApiFieldError[];
+
+  constructor(
+    message: string,
+    { status = 500, data = null }: ApiErrorOptions = {},
+  ) {
     super(message);
     this.name = "ApiError";
     this.status = status;
@@ -17,7 +38,9 @@ export class ApiError extends Error {
 }
 
 // Determines whether a request body should be JSON-serialized automatically.
-function isPlainJsonBody(body) {
+function isPlainJsonBody(
+  body: ApiClientOptions["body"],
+): body is Record<string, unknown> | unknown[] {
   if (body === undefined || body === null) {
     return false;
   }
@@ -36,7 +59,7 @@ function isPlainJsonBody(body) {
 }
 
 // Resolves a relative API path without altering absolute URLs.
-function resolveUrl(path) {
+function resolveUrl(path: string): string {
   if (/^https?:\/\//i.test(path)) {
     return path;
   }
@@ -44,8 +67,11 @@ function resolveUrl(path) {
   return path.startsWith("/") ? path : `/${path}`;
 }
 
-// Executes a credentialed API request and returns parsed JSON or a Blob.
-export async function apiClient(path, options = {}) {
+// Executes a credentialed API request and returns parsed JSON, text, or a Blob.
+export async function apiClient<T = unknown>(
+  path: string,
+  options: ApiClientOptions = {},
+): Promise<T> {
   const {
     body,
     headers: customHeaders = {},
@@ -54,14 +80,16 @@ export async function apiClient(path, options = {}) {
     ...fetchOptions
   } = options;
 
-  const headers = { ...customHeaders };
-  let requestBody = body;
+  const headers: Record<string, string> = { ...customHeaders };
+  let requestBody: BodyInit | null | undefined;
 
   if (isPlainJsonBody(body)) {
     if (!headers["Content-Type"] && !headers["content-type"]) {
       headers["Content-Type"] = "application/json";
     }
     requestBody = JSON.stringify(body);
+  } else {
+    requestBody = body;
   }
 
   const response = await fetch(resolveUrl(path), {
@@ -72,7 +100,9 @@ export async function apiClient(path, options = {}) {
   });
 
   if (!response.ok) {
-    const errorData = await response.json().catch(() => null);
+    const errorData = (await response.json().catch(() => null)) as
+      | ApiErrorPayload
+      | null;
     const errorMessage =
       errorData?.errors?.[0]?.message ||
       errorData?.message ||
@@ -93,18 +123,18 @@ export async function apiClient(path, options = {}) {
   }
 
   if (responseType === "blob") {
-    return response.blob();
+    return (await response.blob()) as T;
   }
 
   if (responseType === "text") {
-    return response.text();
+    return (await response.text()) as T;
   }
 
   if (response.status === 204) {
-    return null;
+    return null as T;
   }
 
-  return response.json().catch(() => null);
+  return (await response.json().catch(() => null)) as T;
 }
 
 export default apiClient;
