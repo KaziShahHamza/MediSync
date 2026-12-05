@@ -1,9 +1,9 @@
-// server/models/Profile.js
+// server/models/Profile.ts
 
 // Defines the user health and blood-donor profile model.
 // Encrypts private medical text fields (allergies, surgeries) while keeping donor search fields queryable.
 
-import mongoose from "mongoose";
+import mongoose, { type InferSchemaType } from "mongoose";
 
 import {
   applyEncryptedFields,
@@ -13,7 +13,7 @@ import {
 const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 const phoneRegex = /^[0-9]+$/;
 
-const bloodGroups = ["A+", "A-", "B+", "B-", "AB+", "AB-", "O+", "O-"];
+const bloodGroups = ["A+", "A-", "B+", "B-", "AB+", "AB-", "O+", "O-"] as const;
 
 const relations = [
   "Son",
@@ -29,20 +29,7 @@ const relations = [
   "Doctor",
   "Personal Health Assistant",
   "Other",
-];
-
-const chronicIllnesses = [
-  "Diabetes (ডায়াবেটিস)",
-  "Hypertension / High BP (উচ্চ রক্তচাপ)",
-  "Heart Disease (হৃদরোগ)",
-  "Kidney Disease (কিডনি সমস্যা)",
-  "Asthma / Breathing Problem (হাঁপানি / অ্যাজমা)",
-  "Thyroid (থাইরয়েড)",
-  "Gastric / Acidity (গ্যাস্ট্রিক / আলসার)",
-  "Hepatitis / Liver Disease (হেপাটাইটিস / লিভার)",
-  "Tuberculosis / TB (যক্ষ্মা)",
-  "Arthritis / Joint Pain (বাতব্যথা)",
-];
+] as const;
 
 const emergencyContactSchema = new mongoose.Schema(
   {
@@ -66,7 +53,7 @@ const emergencyContactSchema = new mongoose.Schema(
       trim: true,
       maxlength: 30,
       validate: {
-        validator: function (value) {
+        validator: function (value: string): boolean {
           return !value || phoneRegex.test(value);
         },
         message: "Please provide a valid phone number.",
@@ -80,7 +67,7 @@ const emergencyContactSchema = new mongoose.Schema(
       lowercase: true,
       maxlength: 254,
       validate: {
-        validator: function (value) {
+        validator: function (value: string): boolean {
           if (!value) return true;
           return emailRegex.test(value);
         },
@@ -124,7 +111,7 @@ const profileSchema = new mongoose.Schema(
         min: 1,
         max: 9,
         validate: {
-          validator: (value) =>
+          validator: (value: number | null | undefined): boolean =>
             value === null || value === undefined || Number.isInteger(value),
           message: "Height in feet must be a whole number.",
         },
@@ -136,7 +123,7 @@ const profileSchema = new mongoose.Schema(
         min: 0,
         max: 11,
         validate: {
-          validator: (value) =>
+          validator: (value: number | null | undefined): boolean =>
             value === null || value === undefined || Number.isInteger(value),
           message: "Height in inches must be a whole number.",
         },
@@ -153,8 +140,8 @@ const profileSchema = new mongoose.Schema(
       type: String,
       default: "",
       validate: {
-        validator: function (value) {
-          return !value || decryptField(value).length <= 1000;
+        validator: function (value: string): boolean {
+          return !value || String(decryptField(value)).length <= 1000;
         },
         message: "Allergies cannot exceed 1000 characters.",
       },
@@ -164,7 +151,7 @@ const profileSchema = new mongoose.Schema(
       type: [String],
       default: [],
       validate: {
-        validator: function (items) {
+        validator: function (items: string[]): boolean {
           return (
             items.length <= 20 &&
             items.every(
@@ -183,8 +170,8 @@ const profileSchema = new mongoose.Schema(
       type: String,
       default: "",
       validate: {
-        validator: function (value) {
-          return !value || decryptField(value).length <= 2000;
+        validator: function (value: string): boolean {
+          return !value || String(decryptField(value)).length <= 2000;
         },
         message: "Surgeries cannot exceed 2000 characters.",
       },
@@ -194,7 +181,7 @@ const profileSchema = new mongoose.Schema(
       type: [emergencyContactSchema],
       default: [],
       validate: {
-        validator: function (contacts) {
+        validator: function (contacts: unknown[]): boolean {
           return contacts.length <= 3;
         },
         message: "You can add a maximum of 3 emergency contacts.",
@@ -217,7 +204,7 @@ const profileSchema = new mongoose.Schema(
       type: Date,
       default: null,
       validate: {
-        validator: function (value) {
+        validator: function (value: Date | null): boolean {
           if (!value) return true;
           return value <= new Date();
         },
@@ -231,7 +218,7 @@ const profileSchema = new mongoose.Schema(
       trim: true,
       maxlength: 30,
       validate: {
-        validator: function (value) {
+        validator: function (value: string): boolean {
           return !value || phoneRegex.test(value);
         },
         message: "Please provide a valid blood donation contact number.",
@@ -316,5 +303,7 @@ profileSchema.pre("validate", function () {
 });
 
 applyEncryptedFields(profileSchema, ["allergies", "surgeries"]);
+
+export type ProfileRecord = InferSchemaType<typeof profileSchema>;
 
 export default mongoose.model("Profile", profileSchema);

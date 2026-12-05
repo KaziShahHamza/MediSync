@@ -1,9 +1,9 @@
-// server/models/Doctor.js
+// server/models/Doctor.ts
 
 // Defines doctor profiles and their chamber information.
 // Stores professional, contact, and appointment-related details.
 
-import mongoose from "mongoose";
+import mongoose, { type InferSchemaType } from "mongoose";
 
 import { applyEncryptedFields } from "../utils/fieldEncryption.js";
 
@@ -159,5 +159,7 @@ const doctorSchema = new mongoose.Schema(
 );
 
 applyEncryptedFields(doctorSchema, [{ path: "notes", trim: true }]);
+
+export type DoctorRecord = InferSchemaType<typeof doctorSchema>;
 
 export default mongoose.model("Doctor", doctorSchema);

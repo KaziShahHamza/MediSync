@@ -1,9 +1,9 @@
-// server/models/Medicine.js
+// server/models/Medicine.ts
 
 // Defines medicines, dosage schedules, pricing, and treatment periods.
 // Supports both strip-priced and unit-priced medicine records.
 
-import mongoose from "mongoose";
+import mongoose, { type InferSchemaType } from "mongoose";
 
 // Defines dosage timing and quantity information.
 const dosageSchema = new mongoose.Schema(
@@ -76,7 +76,7 @@ const medicineSchema = new mongoose.Schema(
       default: null,
       min: 1,
       validate: {
-        validator: function (value) {
+        validator: function (value: number | null | undefined): boolean {
           return value == null || Number.isInteger(value);
         },
         message: "Pieces per strip must be an integer.",
@@ -94,7 +94,7 @@ const medicineSchema = new mongoose.Schema(
       default: null,
       min: 1,
       validate: {
-        validator: function (value) {
+        validator: function (value: number | null | undefined): boolean {
           return value == null || Number.isInteger(value);
         },
         message: "Units needed per month must be an integer.",
@@ -129,5 +129,7 @@ const medicineSchema = new mongoose.Schema(
   },
   { timestamps: true },
 );
+
+export type MedicineRecord = InferSchemaType<typeof medicineSchema>;
 
 export default mongoose.model("Medicine", medicineSchema);

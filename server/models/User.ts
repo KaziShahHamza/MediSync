@@ -1,9 +1,9 @@
-// server/models/User.js
+// server/models/User.ts
 
 // Defines the core authenticated user account.
 // Stores identity, login credentials, and profile photo metadata.
 
-import mongoose from "mongoose";
+import mongoose, { type InferSchemaType } from "mongoose";
 
 // Defines the user account document structure.
 const userSchema = new mongoose.Schema(
@@ -32,7 +32,9 @@ const userSchema = new mongoose.Schema(
 
     password: {
       type: String,
-      required: function requirePasswordUnlessGoogle() {
+      required: function requirePasswordUnlessGoogle(this: {
+        googleId?: string;
+      }): boolean {
         return !this.googleId;
       },
       default: "",
@@ -118,5 +120,7 @@ const userSchema = new mongoose.Schema(
   },
   { timestamps: true },
 );
+
+export type UserRecord = InferSchemaType<typeof userSchema>;
 
 export default mongoose.model("User", userSchema);

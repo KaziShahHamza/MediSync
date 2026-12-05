@@ -1,9 +1,9 @@
-// server/models/HealthLog.js
+// server/models/HealthLog.ts
 
 // Defines user health measurements and their recording metadata.
 // Supports blood pressure, blood sugar, and weight tracking.
 
-import mongoose from "mongoose";
+import mongoose, { type InferSchemaType } from "mongoose";
 
 // Defines the health measurement document structure.
 const healthLogSchema = new mongoose.Schema(
@@ -45,5 +45,7 @@ const healthLogSchema = new mongoose.Schema(
   },
   { timestamps: true },
 );
+
+export type HealthLogRecord = InferSchemaType<typeof healthLogSchema>;
 
 export default mongoose.model("HealthLog", healthLogSchema);
