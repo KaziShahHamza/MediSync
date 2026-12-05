@@ -3,7 +3,16 @@
 // Validates cleaned doctor form payloads before submitting to the server.
 // Mirrors server doctor.schema.js limits for immediate inline feedback.
 
+import { BD_PHONE_REGEX, LIMITS } from "../../constants/validationLimits";
+
 const CURRENT_YEAR = new Date().getFullYear();
+
+function normalizeBdPhone(value) {
+  return String(value || "")
+    .trim()
+    .replace(/[\s-]/g, "")
+    .replace(/^\+?880(?=1)/, "0");
+}
 
 export function validateDoctorForm(cleanedForm) {
   const name = String(cleanedForm?.name || "").trim();
@@ -37,22 +46,18 @@ export function validateDoctorForm(cleanedForm) {
   }
 
   for (const [index, chamber] of chambers.entries()) {
-    const phone = String(chamber?.phone || "").trim();
+    const phone = normalizeBdPhone(chamber?.phone);
 
-    if (phone) {
-      const digitsOnly = phone.replace(/\D/g, "");
-      const validFormat = /^[+]?[0-9\s-]{7,20}$/.test(phone);
-
-      if (!validFormat || digitsOnly.length < 7 || digitsOnly.length > 15) {
-        return `Chamber ${index + 1} phone number must be valid (e.g., 01XXXXXXXXX).`;
-      }
+    if (phone && !BD_PHONE_REGEX.test(phone)) {
+      return `Chamber ${index + 1}: enter a valid 11-digit mobile number (01XXXXXXXXX).`;
     }
 
     if (chamber.visitFee !== null && chamber.visitFee !== undefined) {
       const fee = Number(chamber.visitFee);
+      const { min, max } = LIMITS.doctor.visitFee;
 
-      if (!Number.isFinite(fee) || fee < 0 || fee > 100000) {
-        return `Chamber ${index + 1} visit fee must be between 0 and 100,000.`;
+      if (!Number.isFinite(fee) || fee < min || fee > max) {
+        return `Chamber ${index + 1} visit fee must be between ${min} and ${max} taka.`;
       }
     }
   }

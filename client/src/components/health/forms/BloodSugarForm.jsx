@@ -8,6 +8,7 @@ import { Droplets, Loader2, Save } from "lucide-react";
 
 import NumberInput from "../../common/NumberInput";
 import { LIMITS } from "../../../constants/validationLimits";
+import { getApiFieldErrors } from "../../../utils/apiFieldErrors";
 import { validateBloodSugarForm } from "../../../utils/health/healthValidation";
 
 const CRITICAL_LOW_GLUCOSE = 3.0;
@@ -93,7 +94,12 @@ export default function BloodSugarForm({ onAdd }) {
       setGlucose("");
     } catch (error) {
       console.error("Failed to save blood sugar:", error);
-      setSubmitError(error?.message || "Failed to save blood sugar.");
+      const fieldErrors = getApiFieldErrors(error);
+      if (Object.keys(fieldErrors).length > 0) {
+        setErrors((prev) => ({ ...prev, ...fieldErrors }));
+      } else {
+        setSubmitError(error?.message || "Failed to save blood sugar.");
+      }
     } finally {
       setIsSaving(false);
     }

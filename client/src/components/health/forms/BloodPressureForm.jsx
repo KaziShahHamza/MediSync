@@ -8,6 +8,7 @@ import { HeartPulse, Loader2, Save } from "lucide-react";
 
 import NumberInput from "../../common/NumberInput";
 import { LIMITS } from "../../../constants/validationLimits";
+import { getApiFieldErrors } from "../../../utils/apiFieldErrors";
 import { validateBloodPressureForm } from "../../../utils/health/healthValidation";
 
 const CRITICAL_SYSTOLIC = 180;
@@ -52,7 +53,12 @@ export default function BloodPressureForm({ onAdd }) {
       setLow("");
     } catch (error) {
       console.error("Failed to save blood pressure:", error);
-      setSubmitError(error?.message || "Failed to save blood pressure.");
+      const fieldErrors = getApiFieldErrors(error, { High: "high", Low: "low" });
+      if (Object.keys(fieldErrors).length > 0) {
+        setErrors((prev) => ({ ...prev, ...fieldErrors }));
+      } else {
+        setSubmitError(error?.message || "Failed to save blood pressure.");
+      }
     } finally {
       setIsSaving(false);
     }

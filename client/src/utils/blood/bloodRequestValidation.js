@@ -2,12 +2,19 @@
 
 // Provides blood request normalization and immediate client validation.
 
+import { BD_PHONE_REGEX, LIMITS } from "../../constants/validationLimits";
 import { BLOOD_GROUPS } from "./bloodRequestHelpers";
 
-const PHONE_PATTERN = /^\d{7,20}$/;
-
 export function normalizeBloodRequestPhone(value) {
-  return typeof value === "string" ? value.replace(/\D/g, "") : "";
+  if (typeof value !== "string") {
+    return "";
+  }
+
+  return value
+    .trim()
+    .replace(/[\s-]/g, "")
+    .replace(/^\+?880(?=1)/, "0")
+    .replace(/\D/g, "");
 }
 
 function addError(errors, field, message) {
@@ -56,10 +63,14 @@ export function validateBloodRequestForm(values) {
 
   if (
     !Number.isInteger(normalized.bagsNeeded) ||
-    normalized.bagsNeeded < 1 ||
-    normalized.bagsNeeded > 20
+    normalized.bagsNeeded < LIMITS.blood.bagsNeeded.min ||
+    normalized.bagsNeeded > LIMITS.blood.bagsNeeded.max
   ) {
-    addError(errors, "bagsNeeded", "Number of bags must be between 1 and 20.");
+    addError(
+      errors,
+      "bagsNeeded",
+      `Number of bags must be between ${LIMITS.blood.bagsNeeded.min} and ${LIMITS.blood.bagsNeeded.max}.`,
+    );
   }
 
   if (
@@ -107,14 +118,11 @@ export function validateBloodRequestForm(values) {
 
   if (!normalized.contactPhone) {
     addError(errors, "contactPhone", "Contact phone is required.");
-  } else if (
-    normalized.contactPhone.length > 30 ||
-    !PHONE_PATTERN.test(normalized.contactPhone)
-  ) {
+  } else if (!BD_PHONE_REGEX.test(normalized.contactPhone)) {
     addError(
       errors,
       "contactPhone",
-      "Please provide a valid contact phone number.",
+      "Enter a valid 11-digit mobile number (01XXXXXXXXX).",
     );
   }
 

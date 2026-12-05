@@ -3,7 +3,10 @@
 // Provides client-side normalization and validation for health metric forms.
 // Mirrors server health.schema.js bounds so users receive immediate feedback.
 
+import { LIMITS } from "../../constants/validationLimits";
+
 const ALLOWED_GLUCOSE_TIMINGS = new Set(["fasting", "postMeal", "random"]);
+const { health: HEALTH_LIMITS } = LIMITS;
 
 function parseBoundedNumber(rawValue, label, min, max, unit) {
   const trimmed = String(rawValue ?? "").trim();
@@ -33,8 +36,20 @@ function parseBoundedNumber(rawValue, label, min, max, unit) {
 export function validateBloodPressureForm({ high, low }) {
   const errors = {};
 
-  const highResult = parseBoundedNumber(high, "Systolic pressure", 20, 350, "mmHg");
-  const lowResult = parseBoundedNumber(low, "Diastolic pressure", 10, 250, "mmHg");
+  const highResult = parseBoundedNumber(
+    high,
+    "Systolic pressure",
+    HEALTH_LIMITS.systolic.min,
+    HEALTH_LIMITS.systolic.max,
+    "mmHg",
+  );
+  const lowResult = parseBoundedNumber(
+    low,
+    "Diastolic pressure",
+    HEALTH_LIMITS.diastolic.min,
+    HEALTH_LIMITS.diastolic.max,
+    "mmHg",
+  );
 
   if (highResult.error) errors.high = highResult.error;
   if (lowResult.error) errors.low = lowResult.error;
@@ -64,8 +79,8 @@ export function validateBloodSugarForm({ glucose, glucoseTiming, recordedAt }) {
   const glucoseResult = parseBoundedNumber(
     glucose,
     "Blood glucose",
-    0.5,
-    60,
+    HEALTH_LIMITS.glucose.min,
+    HEALTH_LIMITS.glucose.max,
     "mmol/L",
   );
 
@@ -104,7 +119,13 @@ export function validateBMIForm({ weight, heightCm }) {
     errors.height = "Please set your height in your profile first.";
   }
 
-  const weightResult = parseBoundedNumber(weight, "Weight", 1, 500, "kg");
+  const weightResult = parseBoundedNumber(
+    weight,
+    "Weight",
+    HEALTH_LIMITS.weight.min,
+    HEALTH_LIMITS.weight.max,
+    "kg",
+  );
 
   if (weightResult.error) {
     errors.weight = weightResult.error;

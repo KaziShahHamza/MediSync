@@ -10,6 +10,7 @@ import BMIResult from "../BMIResult";
 import { useProfile } from "../../../context/ProfileContext";
 import NumberInput from "../../common/NumberInput";
 import { LIMITS } from "../../../constants/validationLimits";
+import { getApiFieldErrors } from "../../../utils/apiFieldErrors";
 import { validateBMIForm } from "../../../utils/health/healthValidation";
 
 export default function BMIForm({ onAdd }) {
@@ -64,7 +65,12 @@ export default function BMIForm({ onAdd }) {
       await onAdd(values);
       setWeight("");
     } catch (error) {
-      setSubmitError(error?.message || "Failed to save BMI.");
+      const fieldErrors = getApiFieldErrors(error);
+      if (Object.keys(fieldErrors).length > 0) {
+        setErrors((prev) => ({ ...prev, ...fieldErrors }));
+      } else {
+        setSubmitError(error?.message || "Failed to save BMI.");
+      }
     }
   };
 
