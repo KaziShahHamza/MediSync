@@ -81,6 +81,26 @@ const userSchema = new mongoose.Schema(
       trim: true,
     },
 
+    isEmailVerified: {
+      type: Boolean,
+      default: true,
+    },
+
+    emailVerificationOtpHash: {
+      type: String,
+      default: "",
+    },
+
+    emailVerificationOtpExpiresAt: {
+      type: Date,
+      default: null,
+    },
+
+    emailVerificationOtpAttempts: {
+      type: Number,
+      default: 0,
+    },
+
     passwordResetOtpHash: {
       type: String,
       default: "",

@@ -9,6 +9,10 @@ import {
   getAuthenticatedUser,
 } from "../services/authService.js";
 import {
+  verifySignupOtp,
+  resendSignupOtp,
+} from "../services/signupOtpService.js";
+import {
   changeUserPassword,
   requestPasswordResetOtp,
   resetPasswordWithOtp,
@@ -32,14 +36,60 @@ export async function signup(req, res) {
       password,
     });
 
-    setAuthCookie(req, res, result.token);
+    if (result.token) {
+      setAuthCookie(req, res, result.token);
+    }
 
     return res.status(201).json(result);
   } catch (error) {
     console.error("Signup error:", error);
 
     return res.status(error.status || 500).json({
-      message: error.status === 400 ? error.message : "Signup failed",
+      message:
+        error.status === 400 || error.status === 503
+          ? error.message
+          : "Signup failed",
+    });
+  }
+}
+
+// Verify a 6-digit signup OTP and issue an httpOnly session cookie.
+export async function verifyEmail(req, res) {
+  try {
+    const { email, otp } = req.body;
+    const result = await verifySignupOtp({ email, otp });
+
+    if (result.error) {
+      return res.status(result.status).json({ message: result.error });
+    }
+
+    setAuthCookie(req, res, result.token);
+
+    return res.json(result);
+  } catch (error) {
+    console.error("Email verification error:", error);
+
+    return res.status(500).json({
+      message: "Email verification failed",
+    });
+  }
+}
+
+// Resend a fresh 6-digit signup verification OTP to an unverified email.
+export async function resendVerificationOtp(req, res) {
+  try {
+    const { email } = req.body;
+    const result = await resendSignupOtp(email);
+
+    return res.json(result);
+  } catch (error) {
+    console.error("Resend verification OTP error:", error);
+
+    return res.status(error.status || 500).json({
+      message:
+        error.status === 503
+          ? error.message
+          : "Failed to resend verification code",
     });
   }
 }
