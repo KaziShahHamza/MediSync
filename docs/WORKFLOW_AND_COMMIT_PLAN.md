@@ -69,7 +69,9 @@ Companion execution guide to [plan.md](../plan.md). Lists every planned commit w
   - [x] 2. `feat(export): replace Emergency Card with new client A4 printable card view (Warm Coral accents)` — **(Neon + Medium)** → *Open PR #14d, then New Chat*
 
 ### Phase 10 — `feat/fixes-validation-tests-pwa` → **PR #15**
-- [ ] 1. `feat(validation): add complete client and server input validation across all app forms` — **(Neon + Medium)**
+- [x] 1a. `feat(validation): add server bounds, BD phone format, weekday/location enums, ObjectId params, and AI body schemas` — **(Neon + Medium)**
+- [ ] 1b. `feat(validation): add NumberInput and PhoneInput guards with shared limits` — **(Neon + Medium)**
+- [ ] 1c. `feat(validation): align client validators with server limits and show field-level API errors` — **(Neon + Medium)**
 - [ ] 2. `fix(deploy): resolve Vercel production login and missing Demo personas on deployed environment` — **(Neon + Medium)**
 - [ ] 3. `test(unit): add Vitest unit tests for scoring, BMI, Zod schemas, and AES-256-GCM encryption` — **(Hydrogen + Low)**
 - [ ] 4. `test(integration): add Supertest auth, req.userId isolation, and demo read-only API tests in CI` — **(Neon + Medium)**
