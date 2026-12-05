@@ -1,9 +1,9 @@
-// server/models/BloodRequest.js
+// server/models/BloodRequest.ts
 
 // Defines blood request data, ownership, contact details, and expiration.
 // Stores private anti-spam and management information separately.
 
-import mongoose from "mongoose";
+import mongoose, { type InferSchemaType } from "mongoose";
 
 const bloodRequestSchema = new mongoose.Schema(
   {
@@ -129,5 +129,7 @@ const bloodRequestSchema = new mongoose.Schema(
 
 // Automatically removes expired blood requests.
 bloodRequestSchema.index({ expiresAt: 1 }, { expireAfterSeconds: 0 });
+
+export type BloodRequestRecord = InferSchemaType<typeof bloodRequestSchema>;
 
 export default mongoose.model("BloodRequest", bloodRequestSchema);

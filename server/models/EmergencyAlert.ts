@@ -1,9 +1,9 @@
-// server/models/EmergencyAlert.js
+// server/models/EmergencyAlert.ts
 
 // Defines emergency alert records linked to health logs.
 // Tracks alert status, recipients, trigger data, and delivery errors.
 
-import mongoose from "mongoose";
+import mongoose, { type InferSchemaType } from "mongoose";
 
 // Defines the emergency alert document structure.
 const emergencyAlertSchema = new mongoose.Schema(
@@ -68,6 +68,8 @@ emergencyAlertSchema.index(
     unique: true,
   },
 );
+
+export type EmergencyAlertRecord = InferSchemaType<typeof emergencyAlertSchema>;
 
 const EmergencyAlert = mongoose.model("EmergencyAlert", emergencyAlertSchema);
 

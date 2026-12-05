@@ -1,9 +1,9 @@
-// server/models/AIReport.js
+// server/models/AIReport.ts
 
 // Defines the cached AI-generated health report for a user.
 // Stores the generated summary and report timestamps.
 
-import mongoose from "mongoose";
+import mongoose, { type InferSchemaType } from "mongoose";
 
 import { applyEncryptedFields } from "../utils/fieldEncryption.js";
 
@@ -34,5 +34,7 @@ const aiReportSchema = new mongoose.Schema(
 );
 
 applyEncryptedFields(aiReportSchema, [{ path: "summary", trim: true }]);
+
+export type AIReportRecord = InferSchemaType<typeof aiReportSchema>;
 
 export default mongoose.model("AIReport", aiReportSchema);

@@ -1,9 +1,9 @@
-// server/models/AIChat.js
+// server/models/AIChat.ts
 
 // Defines persistent AI chat conversations and message schemas.
 // Stores user-owned text conversations and supports conversation/message limits.
 
-import mongoose from "mongoose";
+import mongoose, { type InferSchemaType } from "mongoose";
 
 export const AI_CHAT_LIMIT = 10;
 export const AI_CHAT_DAILY_CREATE_LIMIT = 2;
@@ -26,7 +26,7 @@ const aiChatMessageSchema = new mongoose.Schema(
       required: true,
       trim: true,
       validate: {
-        validator(value) {
+        validator(this: { role?: string }, value: string): boolean {
           const maxLength =
             this.role === "assistant"
               ? AI_CHAT_ASSISTANT_MESSAGE_MAX_LENGTH
@@ -35,9 +35,9 @@ const aiChatMessageSchema = new mongoose.Schema(
           return value.length <= maxLength;
         },
 
-        message(props) {
+        message(props: { value?: string }): string {
           const maxLength =
-            props.value?.length > AI_CHAT_ASSISTANT_MESSAGE_MAX_LENGTH
+            (props.value?.length ?? 0) > AI_CHAT_ASSISTANT_MESSAGE_MAX_LENGTH
               ? AI_CHAT_ASSISTANT_MESSAGE_MAX_LENGTH
               : AI_CHAT_USER_MESSAGE_MAX_LENGTH;
 
@@ -86,5 +86,8 @@ aiChatSchema.index({ user: 1, updatedAt: -1 });
 
 // Supports efficient lookup of the user's oldest conversation.
 aiChatSchema.index({ user: 1, createdAt: 1 });
+
+export type AIChatMessageRecord = InferSchemaType<typeof aiChatMessageSchema>;
+export type AIChatRecord = InferSchemaType<typeof aiChatSchema>;
 
 export default mongoose.model("AIChat", aiChatSchema);

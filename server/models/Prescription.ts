@@ -1,9 +1,9 @@
-// server/models/Prescription.js
+// server/models/Prescription.ts
 
 // Defines prescription records owned by individual users.
 // Stores document metadata and optional AI-generated summaries.
 
-import mongoose from "mongoose";
+import mongoose, { type InferSchemaType } from "mongoose";
 
 import { applyEncryptedFields } from "../utils/fieldEncryption.js";
 
@@ -43,5 +43,7 @@ const prescriptionSchema = new mongoose.Schema(
 );
 
 applyEncryptedFields(prescriptionSchema, [{ path: "aiSummary", trim: true }]);
+
+export type PrescriptionRecord = InferSchemaType<typeof prescriptionSchema>;
 
 export default mongoose.model("Prescription", prescriptionSchema);

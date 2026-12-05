@@ -1,9 +1,9 @@
-// server/models/AIChatData.js
+// server/models/AIChatData.ts
 
 // Defines the main AI chat context model.
 // Combines profile, health, lifestyle, and doctor information for each user.
 
-import mongoose from "mongoose";
+import mongoose, { type InferSchemaType } from "mongoose";
 
 import profileSchema from "./aiChatData/profileSchema.js";
 import healthSchema from "./aiChatData/healthSchema.js";
@@ -81,5 +81,7 @@ applyEncryptedFields(aiChatDataSchema, [
   "profile.allergies",
   "profile.surgeries",
 ]);
+
+export type AIChatDataRecord = InferSchemaType<typeof aiChatDataSchema>;
 
 export default mongoose.model("AIChatData", aiChatDataSchema);

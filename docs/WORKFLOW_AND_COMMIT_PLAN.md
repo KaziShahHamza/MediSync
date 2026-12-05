@@ -83,7 +83,7 @@ Companion execution guide to [plan.md](../plan.md). Lists every planned commit w
 - [x] 2. `refactor(server): convert Zod validators to TypeScript with exported z.infer types` — **(Neon + Low)**
 - [x] 3. `refactor(server): convert middlewares (incl. demoReadOnly, guestQuotaGuard, bloodRequestAuth, aiChatValidation) and security/cookie/email utilities to TypeScript` — **(Neon + Low)**
 - [x] 4. `refactor(server): convert user, profile, medicine, doctor, and health Mongoose models to TypeScript` — **(Neon + Low)**
-- [ ] 5. `refactor(server): convert AI (incl. AIChatDailyUsage), blood (incl. BloodRequestRateLimit), lifestyle, prescription, report, and emergency models to TypeScript` — **(Neon + Low)**
+- [x] 5. `refactor(server): convert AI (incl. AIChatDailyUsage), blood (incl. BloodRequestRateLimit), lifestyle, prescription, report, and emergency models to TypeScript` — **(Neon + Low)**
 - [ ] 6. `refactor(client): convert apiClient, apiFieldErrors, and shared API contract types to TypeScript` — **(Neon + Low)**
 - [ ] 7. `docs(plan): mark Phase 11 complete for PR #16` — **(Hydrogen + Low)** → *Open PR #16, then New Chat*
 

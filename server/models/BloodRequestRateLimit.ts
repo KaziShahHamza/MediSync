@@ -1,9 +1,9 @@
-// server/models/BloodRequestRateLimit.js
+// server/models/BloodRequestRateLimit.ts
 
 // Defines temporary rate-limit records for blood request submissions.
 // Automatically removes records after their expiration window.
 
-import mongoose from "mongoose";
+import mongoose, { type InferSchemaType } from "mongoose";
 
 const bloodRequestRateLimitSchema = new mongoose.Schema(
   {
@@ -36,6 +36,10 @@ const bloodRequestRateLimitSchema = new mongoose.Schema(
 
 // Automatically removes expired rate-limit records.
 bloodRequestRateLimitSchema.index({ expiresAt: 1 }, { expireAfterSeconds: 0 });
+
+export type BloodRequestRateLimitRecord = InferSchemaType<
+  typeof bloodRequestRateLimitSchema
+>;
 
 export default mongoose.model(
   "BloodRequestRateLimit",

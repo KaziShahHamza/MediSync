@@ -1,9 +1,9 @@
-// server/models/LifestyleAssessment.js
+// server/models/LifestyleAssessment.ts
 
 // Defines stored lifestyle assessment results for each user.
 // Preserves answers, category scores, grade, and generated feedback.
 
-import mongoose from "mongoose";
+import mongoose, { type InferSchemaType } from "mongoose";
 
 // Defines the lifestyle assessment document structure.
 const lifestyleAssessmentSchema = new mongoose.Schema(
@@ -59,5 +59,9 @@ lifestyleAssessmentSchema.index({
   user: 1,
   assessedAt: -1,
 });
+
+export type LifestyleAssessmentRecord = InferSchemaType<
+  typeof lifestyleAssessmentSchema
+>;
 
 export default mongoose.model("LifestyleAssessment", lifestyleAssessmentSchema);

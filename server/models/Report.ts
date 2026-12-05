@@ -1,9 +1,9 @@
-// server/models/Report.js
+// server/models/Report.ts
 
 // Defines medical report records owned by users.
 // Stores report metadata and optional AI-generated summaries.
 
-import mongoose from "mongoose";
+import mongoose, { type InferSchemaType } from "mongoose";
 
 import { applyEncryptedFields } from "../utils/fieldEncryption.js";
 
@@ -43,5 +43,7 @@ const reportSchema = new mongoose.Schema(
 );
 
 applyEncryptedFields(reportSchema, [{ path: "aiSummary", trim: true }]);
+
+export type ReportRecord = InferSchemaType<typeof reportSchema>;
 
 export default mongoose.model("Report", reportSchema);

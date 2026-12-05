@@ -1,9 +1,9 @@
-// server/models/AIChatDailyUsage.js
+// server/models/AIChatDailyUsage.ts
 
 // Stores persistent daily AI chat creation usage.
 // Prevents deleting conversations from restoring the daily creation allowance.
 
-import mongoose from "mongoose";
+import mongoose, { type InferSchemaType } from "mongoose";
 
 const aiChatDailyUsageSchema = new mongoose.Schema(
   {
@@ -39,5 +39,9 @@ aiChatDailyUsageSchema.index(
     unique: true,
   },
 );
+
+export type AIChatDailyUsageRecord = InferSchemaType<
+  typeof aiChatDailyUsageSchema
+>;
 
 export default mongoose.model("AIChatDailyUsage", aiChatDailyUsageSchema);
