@@ -55,10 +55,10 @@ export function validateMedicineType(type) {
   return null;
 }
 
-// Validates dosage timing and quantity entries.
+// Validates dosage timing and quantity entries when provided.
 export function validateDosage(dosage) {
   if (!Array.isArray(dosage) || dosage.length === 0) {
-    return "Select at least one dosage time.";
+    return null;
   }
 
   const dosageTimes = new Set();
@@ -86,66 +86,77 @@ export function validateDosage(dosage) {
   return null;
 }
 
-// Validates strip-based pricing fields.
+// Validates strip-based pricing fields when provided.
 export function validateStripPricing({ pricePerStrip, piecesPerStrip }) {
-  if (!isPositiveNumber(pricePerStrip)) {
-    return "Price per strip must be greater than 0.";
+  if (hasValue(pricePerStrip)) {
+    if (!isPositiveNumber(pricePerStrip)) {
+      return "Price per strip must be greater than 0.";
+    }
+
+    if (Number(pricePerStrip) > MED_LIMITS.price.max) {
+      return `Price per strip cannot exceed ${MED_LIMITS.price.max} taka.`;
+    }
+
+    if (!hasValidDecimals(pricePerStrip, MED_LIMITS.price.decimals)) {
+      return `Price per strip can have at most ${MED_LIMITS.price.decimals} decimal places.`;
+    }
   }
 
-  if (Number(pricePerStrip) > MED_LIMITS.price.max) {
-    return `Price per strip cannot exceed ${MED_LIMITS.price.max} taka.`;
-  }
+  if (hasValue(piecesPerStrip)) {
+    if (!isPositiveInteger(piecesPerStrip)) {
+      return "Pieces per strip must be a positive integer.";
+    }
 
-  if (!hasValidDecimals(pricePerStrip, MED_LIMITS.price.decimals)) {
-    return `Price per strip can have at most ${MED_LIMITS.price.decimals} decimal places.`;
-  }
-
-  if (!isPositiveInteger(piecesPerStrip)) {
-    return "Pieces per strip must be a positive integer.";
-  }
-
-  if (Number(piecesPerStrip) > MED_LIMITS.piecesPerStrip.max) {
-    return `Pieces per strip cannot exceed ${MED_LIMITS.piecesPerStrip.max}.`;
+    if (Number(piecesPerStrip) > MED_LIMITS.piecesPerStrip.max) {
+      return `Pieces per strip cannot exceed ${MED_LIMITS.piecesPerStrip.max}.`;
+    }
   }
 
   return null;
 }
 
-// Validates unit-based pricing fields.
+// Validates unit-based pricing fields when provided.
 export function validateUnitPricing({ pricePerUnit, unitsPerMonth }) {
-  if (!isPositiveNumber(pricePerUnit)) {
-    return "Price per unit must be greater than 0.";
+  if (hasValue(pricePerUnit)) {
+    if (!isPositiveNumber(pricePerUnit)) {
+      return "Price per unit must be greater than 0.";
+    }
+
+    if (Number(pricePerUnit) > MED_LIMITS.price.max) {
+      return `Price per unit cannot exceed ${MED_LIMITS.price.max} taka.`;
+    }
+
+    if (!hasValidDecimals(pricePerUnit, MED_LIMITS.price.decimals)) {
+      return `Price per unit can have at most ${MED_LIMITS.price.decimals} decimal places.`;
+    }
   }
 
-  if (Number(pricePerUnit) > MED_LIMITS.price.max) {
-    return `Price per unit cannot exceed ${MED_LIMITS.price.max} taka.`;
-  }
+  if (hasValue(unitsPerMonth)) {
+    if (!isPositiveInteger(unitsPerMonth)) {
+      return "Units per month must be a positive integer.";
+    }
 
-  if (!hasValidDecimals(pricePerUnit, MED_LIMITS.price.decimals)) {
-    return `Price per unit can have at most ${MED_LIMITS.price.decimals} decimal places.`;
-  }
-
-  if (!isPositiveInteger(unitsPerMonth)) {
-    return "Units per month must be a positive integer.";
-  }
-
-  if (Number(unitsPerMonth) > MED_LIMITS.unitsPerMonth.max) {
-    return `Units needed per month cannot exceed ${MED_LIMITS.unitsPerMonth.max}.`;
+    if (Number(unitsPerMonth) > MED_LIMITS.unitsPerMonth.max) {
+      return `Units needed per month cannot exceed ${MED_LIMITS.unitsPerMonth.max}.`;
+    }
   }
 
   return null;
 }
 
-// Validates the required treatment start date.
+// Validates optional treatment start date (must be complete if partially filled).
 export function validateStartDate({ startMonth, startYear }) {
-  if (!hasValue(startMonth) || !hasValue(startYear)) {
-    return "Treatment start month and year are required.";
+  const hasMonth = hasValue(startMonth);
+  const hasYear = hasValue(startYear);
+
+  if (hasMonth !== hasYear) {
+    return "Please select both start month and start year.";
   }
 
   return null;
 }
 
-// Validates treatment end date and chronological consistency.
+// Validates optional treatment end date and chronological consistency.
 export function validateEndDate({
   startMonth,
   startYear,
@@ -157,18 +168,24 @@ export function validateEndDate({
     return null;
   }
 
-  if (!hasValue(endMonth) || !hasValue(endYear)) {
-    return "Treatment end month and year are required.";
+  const hasEndMonth = hasValue(endMonth);
+  const hasEndYear = hasValue(endYear);
+
+  if (!hasEndMonth && !hasEndYear) {
+    return null;
   }
 
-  // Builds the normalized start date for chronological comparison.
-  const startDate = new Date(Number(startYear), Number(startMonth), 1);
+  if (hasEndMonth !== hasEndYear) {
+    return "Please select both end month and end year.";
+  }
 
-  // Builds the normalized end date for chronological comparison.
-  const endDate = new Date(Number(endYear), Number(endMonth), 1);
+  if (hasValue(startMonth) && hasValue(startYear)) {
+    const startDate = new Date(Number(startYear), Number(startMonth), 1);
+    const endDate = new Date(Number(endYear), Number(endMonth), 1);
 
-  if (endDate < startDate) {
-    return "Treatment end date cannot be before the start date.";
+    if (endDate < startDate) {
+      return "Treatment end date cannot be before the start date.";
+    }
   }
 
   return null;

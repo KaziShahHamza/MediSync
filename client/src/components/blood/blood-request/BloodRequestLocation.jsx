@@ -43,7 +43,10 @@ export default function BloodRequestLocation({
               htmlFor="request-district"
               className="mb-1 block text-xs font-medium text-[var(--color-secondary)]"
             >
-              District *
+              District{" "}
+              <span className="font-normal text-[var(--color-muted)]">
+                (required)
+              </span>
             </label>
 
             <select
@@ -69,7 +72,10 @@ export default function BloodRequestLocation({
               htmlFor="request-upazila"
               className="mb-1 block text-xs font-medium text-[var(--color-secondary)]"
             >
-              Upazila *
+              Upazila{" "}
+              <span className="font-normal text-[var(--color-muted)]">
+                (required)
+              </span>
             </label>
 
             <select
@@ -101,7 +107,7 @@ export default function BloodRequestLocation({
             htmlFor="hospital"
             className="mb-1 block text-xs font-medium text-[var(--color-secondary)]"
           >
-            Hospital *
+            Hospital
           </label>
 
           <select
@@ -110,7 +116,6 @@ export default function BloodRequestLocation({
             onChange={onHospitalChange}
             disabled={!requestForm.district}
             className="input py-2 text-sm disabled:cursor-not-allowed disabled:opacity-50"
-            required
           >
             <option value="">
               {requestForm.district
@@ -135,7 +140,7 @@ export default function BloodRequestLocation({
                 htmlFor="hospital-name"
                 className="mb-1 block text-xs font-medium text-[var(--color-secondary)]"
               >
-                Hospital Name *
+                Hospital Name
               </label>
 
               <input
@@ -147,7 +152,6 @@ export default function BloodRequestLocation({
                 className="input py-2 text-sm"
                 placeholder="Enter hospital name"
                 maxLength="200"
-                required
               />
             </div>
 
@@ -156,7 +160,7 @@ export default function BloodRequestLocation({
                 htmlFor="hospital-address"
                 className="mb-1 block text-xs font-medium text-[var(--color-secondary)]"
               >
-                Hospital Address *
+                Hospital Address
               </label>
 
               <input
@@ -168,7 +172,6 @@ export default function BloodRequestLocation({
                 className="input py-2 text-sm"
                 placeholder="Enter hospital address"
                 maxLength="500"
-                required
               />
             </div>
           </div>
