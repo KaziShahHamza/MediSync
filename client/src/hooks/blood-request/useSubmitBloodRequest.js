@@ -38,8 +38,8 @@ export default function useSubmitBloodRequest({
 
       const body = {
         bloodGroup: requestForm.bloodGroup,
-        bagsNeeded: Number(requestForm.bagsNeeded),
-        neededWithinDays: Number(requestForm.neededWithinDays),
+        bagsNeeded: requestForm.bagsNeeded,
+        neededWithinDays: requestForm.neededWithinDays,
         compensationOffered: requestForm.compensationOffered,
         district: requestForm.district,
         upazila: requestForm.upazila,

@@ -59,19 +59,14 @@ export default function Medicines() {
 
   // Saves either a new medicine or an existing medicine.
   async function handleSave(medicineData) {
-    try {
-      if (editing?._id) {
-        await updateMedicine(editing._id, medicineData);
-      } else {
-        await createMedicine(medicineData);
-      }
-
-      setFormOpen(false);
-      setEditing(null);
-    } catch (error) {
-      console.error("Failed to save medicine:", error);
-      window.alert(error?.message || "Failed to save medicine.");
+    if (editing?._id) {
+      await updateMedicine(editing._id, medicineData);
+    } else {
+      await createMedicine(medicineData);
     }
+
+    setFormOpen(false);
+    setEditing(null);
   }
 
   // Opens the delete confirmation dialog for the selected medicine.
@@ -97,7 +92,6 @@ export default function Medicines() {
       setDeleteTargetId(null);
     } catch (error) {
       console.error("Failed to delete medicine:", error);
-      window.alert(error?.message || "Failed to delete medicine.");
     } finally {
       setDeleting(false);
     }

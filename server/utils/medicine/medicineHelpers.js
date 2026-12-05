@@ -42,15 +42,17 @@ export function normalizeDate(value) {
   return date;
 }
 
-// Validates treatment dates according to the medicine's active status.
+// Validates optional treatment dates according to the medicine's active status.
 export function validateMedicineDates({ startDate, endDate, isActive }) {
-  const normalizedStartDate = normalizeDate(startDate);
+  const hasStartDate =
+    startDate !== undefined && startDate !== null && startDate !== "";
+  const normalizedStartDate = hasStartDate ? normalizeDate(startDate) : null;
 
-  // Require a valid treatment start date.
-  if (!normalizedStartDate) {
+  // Reject malformed start dates when provided.
+  if (hasStartDate && !normalizedStartDate) {
     return {
       valid: false,
-      error: "A valid start date is required.",
+      error: "Please provide a valid start date.",
     };
   }
 
@@ -62,7 +64,7 @@ export function validateMedicineDates({ startDate, endDate, isActive }) {
     };
   }
 
-  // Active medicines do not require an end date.
+  // Active medicines do not have an end date.
   if (isActive) {
     return {
       valid: true,
@@ -71,18 +73,24 @@ export function validateMedicineDates({ startDate, endDate, isActive }) {
     };
   }
 
-  const normalizedEndDate = normalizeDate(endDate);
+  const hasEndDate =
+    endDate !== undefined && endDate !== null && endDate !== "";
+  const normalizedEndDate = hasEndDate ? normalizeDate(endDate) : null;
 
-  // Completed medicines require a valid end date.
-  if (!normalizedEndDate) {
+  // Reject malformed end dates when provided.
+  if (hasEndDate && !normalizedEndDate) {
     return {
       valid: false,
-      error: "A valid end date is required for a past medicine.",
+      error: "Please provide a valid end date.",
     };
   }
 
   // Prevent completed medicines from ending before treatment begins.
-  if (normalizedEndDate < normalizedStartDate) {
+  if (
+    normalizedStartDate &&
+    normalizedEndDate &&
+    normalizedEndDate < normalizedStartDate
+  ) {
     return {
       valid: false,
       error: "End date cannot be earlier than the start date.",
