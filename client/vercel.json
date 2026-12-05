@@ -2,10 +2,10 @@
   "rewrites": [
     {
       "source": "/api/:path*",
-      "destination": "https://medisync-server.onrender.com/api/:path*"
+      "destination": "https://medisync-w3w0.onrender.com/api/:path*"
     },
     {
-      "source": "/(.*)",
+      "source": "/((?!api/|_vercel/|assets/).*)",
       "destination": "/index.html"
     }
   ]
