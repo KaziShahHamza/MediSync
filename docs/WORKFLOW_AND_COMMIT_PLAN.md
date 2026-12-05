@@ -85,7 +85,7 @@ Companion execution guide to [plan.md](../plan.md). Lists every planned commit w
 - [x] 4. `refactor(server): convert user, profile, medicine, doctor, and health Mongoose models to TypeScript` — **(Neon + Low)**
 - [x] 5. `refactor(server): convert AI (incl. AIChatDailyUsage), blood (incl. BloodRequestRateLimit), lifestyle, prescription, report, and emergency models to TypeScript` — **(Neon + Low)**
 - [x] 6. `refactor(client): convert apiClient, apiFieldErrors, and shared API contract types to TypeScript` — **(Neon + Low)**
-- [ ] 7. `docs(plan): mark Phase 11 complete for PR #16` — **(Hydrogen + Low)** → *Open PR #16, then New Chat*
+- [x] 7. `docs(plan): mark Phase 11 complete for PR #16` — **(Hydrogen + Low)** → *Open PR #16, then New Chat*
 
 ### Phase 12 (Optional) — `feat/*` → **PR #17+**
 - [ ] **PR #15d (Optional — Full Bangla UI `i18n`)**: `feat(i18n): extract client strings with react-i18next (en/bn)` — **(Hydrogen + Low)** *(batch by page)*
