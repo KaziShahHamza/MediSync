@@ -3,7 +3,7 @@
 // Renders the redesigned medicine creation and editing form with sticky header/footer.
 // Delegates form state, validation, image handling, and submission to useMedicineForm.
 
-import { Pill, X } from "lucide-react";
+import { AlertCircle, Pill, X } from "lucide-react";
 
 import MedicineBasicInfo from "../MedicineBasicInfo";
 import MedicinePricing from "../MedicinePricing";
@@ -57,7 +57,11 @@ export default function MedicineForm({
   });
 
   return (
-    <form onSubmit={handleSubmit} className="flex min-h-0 flex-1 flex-col">
+    <form
+      onSubmit={handleSubmit}
+      noValidate
+      className="flex min-h-0 flex-1 flex-col"
+    >
       {/* Sticky header with gradient icon badge and close button. */}
       <div className="flex shrink-0 items-start justify-between gap-4 border-b border-[var(--color-border)] bg-transparent px-5 py-4 sm:px-6">
         <div className="flex items-center gap-3">
@@ -134,32 +138,38 @@ export default function MedicineForm({
           setIsActive={setIsActive}
           yearOptions={yearOptions}
         />
-
-        {error && (
-          <div className="rounded-xl border border-[var(--color-danger-border)] bg-[var(--color-danger-soft)] px-4 py-3 text-sm text-[var(--color-danger)]">
-            {error}
-          </div>
-        )}
       </div>
 
-      {/* Sticky footer with Cancel and gradient Save CTA. */}
-      <div className="flex shrink-0 flex-col-reverse gap-3 border-t border-[var(--color-border)] bg-transparent px-5 py-4 sm:flex-row sm:justify-end sm:px-6">
-        <button
-          type="button"
-          onClick={onCancel}
-          disabled={loading}
-          className="rounded-xl border border-[var(--color-border)] bg-[var(--color-surface)] px-4 py-2.5 text-sm font-medium text-[var(--color-text)] transition hover:bg-[var(--color-surface-muted)] disabled:opacity-50"
-        >
-          Cancel
-        </button>
+      {/* Sticky footer with inline error feedback and gradient Save CTA. */}
+      <div className="flex shrink-0 flex-col gap-3 border-t border-[var(--color-border)] bg-transparent px-5 py-4 sm:px-6">
+        {error && (
+          <div
+            role="alert"
+            className="flex items-start gap-2.5 rounded-xl border border-[var(--color-danger-border)] bg-[var(--color-danger-soft)] px-3.5 py-2.5 text-sm text-[var(--color-danger)]"
+          >
+            <AlertCircle size={16} className="mt-0.5 shrink-0" />
+            <span>{error}</span>
+          </div>
+        )}
 
-        <button
-          type="submit"
-          disabled={loading}
-          className="inline-flex items-center justify-center rounded-xl border border-white/25 bg-gradient-to-r from-[#2563EB]/85 to-[#0EA5E9]/85 px-5 py-2.5 text-sm font-semibold text-white shadow-[0_6px_18px_rgba(37,99,235,0.22),inset_0_1px_0_rgba(255,255,255,0.35)] backdrop-blur-md backdrop-saturate-150 [text-shadow:0_1px_2px_rgba(15,23,42,0.45)] transition-all duration-150 hover:-translate-y-0.5 hover:border-white/45 hover:from-[#1D4ED8]/95 hover:to-[#0284C7]/95 hover:shadow-[0_10px_24px_rgba(37,99,235,0.38),inset_0_1px_0_rgba(255,255,255,0.5)] active:translate-y-0 disabled:cursor-not-allowed disabled:opacity-50"
-        >
-          {loading ? "Saving..." : editing ? "Update Medicine" : "Add Medicine"}
-        </button>
+        <div className="flex flex-col-reverse gap-3 sm:flex-row sm:justify-end">
+          <button
+            type="button"
+            onClick={onCancel}
+            disabled={loading}
+            className="rounded-xl border border-[var(--color-border)] bg-[var(--color-surface)] px-4 py-2.5 text-sm font-medium text-[var(--color-text)] transition hover:bg-[var(--color-surface-muted)] disabled:opacity-50"
+          >
+            Cancel
+          </button>
+
+          <button
+            type="submit"
+            disabled={loading}
+            className="inline-flex items-center justify-center rounded-xl border border-white/25 bg-gradient-to-r from-[#2563EB]/85 to-[#0EA5E9]/85 px-5 py-2.5 text-sm font-semibold text-white shadow-[0_6px_18px_rgba(37,99,235,0.22),inset_0_1px_0_rgba(255,255,255,0.35)] backdrop-blur-md backdrop-saturate-150 [text-shadow:0_1px_2px_rgba(15,23,42,0.45)] transition-all duration-150 hover:-translate-y-0.5 hover:border-white/45 hover:from-[#1D4ED8]/95 hover:to-[#0284C7]/95 hover:shadow-[0_10px_24px_rgba(37,99,235,0.38),inset_0_1px_0_rgba(255,255,255,0.5)] active:translate-y-0 disabled:cursor-not-allowed disabled:opacity-50"
+          >
+            {loading ? "Saving..." : editing ? "Update Medicine" : "Add Medicine"}
+          </button>
+        </div>
       </div>
     </form>
   );

@@ -40,7 +40,7 @@ export default function useMedicineFormActions({
     setImagePreview("");
 
     setStartMonth("");
-    setStartYear(new Date().getFullYear());
+    setStartYear("");
 
     setEndMonth("");
     setEndYear("");

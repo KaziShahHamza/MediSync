@@ -169,7 +169,7 @@ export default function useBloodRequestActions({
     } catch (err) {
       console.error("Blood request deletion failed:", err);
 
-      window.alert(err.message || "Unable to delete blood request.");
+      setRequestError(err.message || "Unable to delete blood request.");
     }
   };
 

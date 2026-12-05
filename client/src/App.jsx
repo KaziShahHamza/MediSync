@@ -10,7 +10,7 @@ import {
   Outlet,
   useLocation,
 } from "react-router-dom";
-import { Suspense, lazy, useEffect } from "react";
+import { Suspense, lazy } from "react";
 
 import { ThemeProvider } from "./context/ThemeContext";
 import { AuthProvider } from "./context/AuthContext";
@@ -93,19 +93,6 @@ function AppFooter() {
 }
 
 export default function App() {
-  // Request notification permission once when browser support is available.
-  useEffect(() => {
-    if (
-      typeof window === "undefined" ||
-      !("Notification" in window) ||
-      Notification.permission === "granted"
-    ) {
-      return;
-    }
-
-    Notification.requestPermission().catch(() => {});
-  }, []);
-
   return (
     <ThemeProvider>
       <MotionRoot>

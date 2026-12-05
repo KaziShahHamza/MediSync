@@ -124,7 +124,8 @@ const profileSchema = new mongoose.Schema(
         min: 1,
         max: 9,
         validate: {
-          validator: Number.isInteger,
+          validator: (value) =>
+            value === null || value === undefined || Number.isInteger(value),
           message: "Height in feet must be a whole number.",
         },
       },
@@ -135,7 +136,8 @@ const profileSchema = new mongoose.Schema(
         min: 0,
         max: 11,
         validate: {
-          validator: Number.isInteger,
+          validator: (value) =>
+            value === null || value === undefined || Number.isInteger(value),
           message: "Height in inches must be a whole number.",
         },
       },

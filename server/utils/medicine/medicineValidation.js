@@ -9,6 +9,11 @@ import {
   getPricingTypeForMedicine,
 } from "./medicineHelpers.js";
 
+// Checks whether an optional numeric input was provided.
+function hasOptionalValue(value) {
+  return value !== undefined && value !== null && value !== "";
+}
+
 // Validates and normalizes medicine pricing and dosage data.
 export function validateMedicineData({
   type,
@@ -43,13 +48,6 @@ export function validateMedicineData({
       return {
         valid: false,
         error: "Dosage schedule must be an array.",
-      };
-    }
-
-    if (dosage.length === 0) {
-      return {
-        valid: false,
-        error: "Please select at least one dosage time.",
       };
     }
 
@@ -103,31 +101,39 @@ export function validateMedicineData({
       });
     }
 
-    // Validate the price of one medicine strip.
-    const normalizedPricePerStrip = Number(pricePerStrip);
+    // Validate the optional price of one medicine strip.
+    let normalizedPricePerStrip = null;
 
-    if (
-      !Number.isFinite(normalizedPricePerStrip) ||
-      normalizedPricePerStrip <= 0
-    ) {
-      return {
-        valid: false,
-        error: "Please enter a valid price per strip.",
-      };
+    if (hasOptionalValue(pricePerStrip)) {
+      normalizedPricePerStrip = Number(pricePerStrip);
+
+      if (
+        !Number.isFinite(normalizedPricePerStrip) ||
+        normalizedPricePerStrip <= 0
+      ) {
+        return {
+          valid: false,
+          error: "Please enter a valid price per strip.",
+        };
+      }
     }
 
-    // Validate the number of pieces contained in one strip.
-    const normalizedPiecesPerStrip = Number(piecesPerStrip);
+    // Validate the optional number of pieces contained in one strip.
+    let normalizedPiecesPerStrip = null;
 
-    if (
-      !Number.isFinite(normalizedPiecesPerStrip) ||
-      !Number.isInteger(normalizedPiecesPerStrip) ||
-      normalizedPiecesPerStrip < 1
-    ) {
-      return {
-        valid: false,
-        error: "Pieces per strip must be a positive integer.",
-      };
+    if (hasOptionalValue(piecesPerStrip)) {
+      normalizedPiecesPerStrip = Number(piecesPerStrip);
+
+      if (
+        !Number.isFinite(normalizedPiecesPerStrip) ||
+        !Number.isInteger(normalizedPiecesPerStrip) ||
+        normalizedPiecesPerStrip < 1
+      ) {
+        return {
+          valid: false,
+          error: "Pieces per strip must be a positive integer.",
+        };
+      }
     }
 
     return {
@@ -158,28 +164,39 @@ export function validateMedicineData({
     };
   }
 
-  // Validate the price of one unit.
-  const normalizedPricePerUnit = Number(pricePerUnit);
+  // Validate the optional price of one unit.
+  let normalizedPricePerUnit = null;
 
-  if (!Number.isFinite(normalizedPricePerUnit) || normalizedPricePerUnit <= 0) {
-    return {
-      valid: false,
-      error: "Please enter a valid price per unit.",
-    };
+  if (hasOptionalValue(pricePerUnit)) {
+    normalizedPricePerUnit = Number(pricePerUnit);
+
+    if (
+      !Number.isFinite(normalizedPricePerUnit) ||
+      normalizedPricePerUnit <= 0
+    ) {
+      return {
+        valid: false,
+        error: "Please enter a valid price per unit.",
+      };
+    }
   }
 
-  // Validate the required monthly unit quantity.
-  const normalizedUnitsPerMonth = Number(unitsPerMonth);
+  // Validate the optional monthly unit quantity.
+  let normalizedUnitsPerMonth = null;
 
-  if (
-    !Number.isFinite(normalizedUnitsPerMonth) ||
-    !Number.isInteger(normalizedUnitsPerMonth) ||
-    normalizedUnitsPerMonth < 1
-  ) {
-    return {
-      valid: false,
-      error: "Units needed per month must be a positive integer.",
-    };
+  if (hasOptionalValue(unitsPerMonth)) {
+    normalizedUnitsPerMonth = Number(unitsPerMonth);
+
+    if (
+      !Number.isFinite(normalizedUnitsPerMonth) ||
+      !Number.isInteger(normalizedUnitsPerMonth) ||
+      normalizedUnitsPerMonth < 1
+    ) {
+      return {
+        valid: false,
+        error: "Units needed per month must be a positive integer.",
+      };
+    }
   }
 
   return {

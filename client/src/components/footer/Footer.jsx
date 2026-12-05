@@ -16,6 +16,7 @@ import {
   Stethoscope,
 } from "lucide-react";
 
+import logoIcon from "../../../assets/icon_3.png";
 import { useAuth } from "../../context/AuthContext";
 
 export default function Footer() {
@@ -29,7 +30,7 @@ export default function Footer() {
           <div className="site-footer-brand">
             <Link to="/" className="site-footer-logo">
               <img
-                src="/assets/icon_3.png"
+                src={logoIcon}
                 alt="MediSync"
                 className="site-footer-logo-image"
               />

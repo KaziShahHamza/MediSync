@@ -130,10 +130,6 @@ export default function useMedicalRecordPage({
 
   // Delete a medical record and refresh the record collection.
   async function deleteRecord(id) {
-    if (!window.confirm(`Delete ${config.singular}?`)) {
-      return;
-    }
-
     try {
       await apiClient(`${config.apiPath}/${id}`, {
         method: "DELETE",
@@ -148,7 +144,7 @@ export default function useMedicalRecordPage({
     } catch (error) {
       console.error(`Failed to delete ${config.singular}:`, error);
 
-      alert(error?.message || `Failed to delete ${config.singular}.`);
+      setFormError(error?.message || `Failed to delete ${config.singular}.`);
     }
   }
 

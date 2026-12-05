@@ -6,6 +6,7 @@
 import { useEffect, useState } from "react";
 import { Link, useLocation, useNavigate, Navigate } from "react-router-dom";
 
+import logoIcon from "../../../assets/icon_3.png";
 import { useAuth } from "../../context/AuthContext";
 
 import NavbarDesktop from "./NavbarDesktop";
@@ -80,7 +81,7 @@ export function NavbarLogo({ onNavigation }) {
       className="flex shrink-0 items-center gap-2.5 group"
     >
       <img
-        src="/assets/icon_3.png"
+        src={logoIcon}
         alt="MediSync"
         className="h-10 w-10 rounded-xl object-cover ring-1 ring-sky-200 transition-transform duration-150 group-hover:scale-[1.03] dark:ring-slate-700 sm:h-11 sm:w-11"
       />

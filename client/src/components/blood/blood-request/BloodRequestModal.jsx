@@ -106,15 +106,12 @@ export default function BloodRequestModal({
           </div>
         </div>
       ) : (
-        <form onSubmit={onSubmit} className="flex min-h-0 flex-1 flex-col">
+        <form
+          onSubmit={onSubmit}
+          noValidate
+          className="flex min-h-0 flex-1 flex-col"
+        >
           <div className="min-h-0 flex-1 overflow-y-auto px-5 py-5 sm:px-6">
-            {requestError && (
-              <div className="mb-5 flex items-start gap-2.5 rounded-xl border border-[var(--color-danger-border)] bg-[var(--color-danger-soft)] px-4 py-3 text-sm text-[var(--color-danger)]">
-                <AlertCircle size={17} className="mt-0.5 shrink-0" />
-                <span>{requestError}</span>
-              </div>
-            )}
-
             {requestSuccess && (
               <div className="mb-5 flex items-start gap-2.5 rounded-xl border border-[var(--color-success)]/30 bg-[var(--color-success-soft)] px-4 py-3 text-sm text-[var(--color-success)]">
                 <CheckCircle2 size={18} className="mt-0.5 shrink-0" />
@@ -132,24 +129,36 @@ export default function BloodRequestModal({
             />
           </div>
 
-          {/* Sticky footer with Cancel and Warm Coral submit CTA. */}
-          <div className="flex shrink-0 flex-col-reverse gap-3 border-t border-[var(--color-border)] bg-transparent px-5 py-4 sm:flex-row sm:justify-end sm:px-6">
-            <button
-              type="button"
-              onClick={onClose}
-              disabled={requestSubmitting}
-              className="rounded-xl border border-[var(--color-border)] bg-[var(--color-surface)] px-4 py-2.5 text-sm font-medium text-[var(--color-text)] transition hover:bg-[var(--color-surface-muted)] disabled:opacity-50"
-            >
-              Cancel
-            </button>
+          {/* Sticky footer with inline error feedback and Warm Coral submit CTA. */}
+          <div className="flex shrink-0 flex-col gap-3 border-t border-[var(--color-border)] bg-transparent px-5 py-4 sm:px-6">
+            {requestError && (
+              <div
+                role="alert"
+                className="flex items-start gap-2.5 rounded-xl border border-[var(--color-danger-border)] bg-[var(--color-danger-soft)] px-3.5 py-2.5 text-sm text-[var(--color-danger)]"
+              >
+                <AlertCircle size={16} className="mt-0.5 shrink-0" />
+                <span>{requestError}</span>
+              </div>
+            )}
 
-            <button
-              type="submit"
-              disabled={requestSubmitting}
-              className="inline-flex items-center justify-center rounded-xl border border-white/25 bg-gradient-to-r from-[#F43F5E]/85 to-[#E11D48]/85 px-5 py-2.5 text-sm font-semibold text-white shadow-[0_6px_18px_rgba(244,63,94,0.24),inset_0_1px_0_rgba(255,255,255,0.35)] backdrop-blur-md backdrop-saturate-150 [text-shadow:0_1px_2px_rgba(15,23,42,0.45)] transition-all duration-150 hover:-translate-y-0.5 hover:border-white/45 hover:from-[#E11D48]/95 hover:to-[#BE123C]/95 hover:shadow-[0_10px_24px_rgba(225,29,72,0.38),inset_0_1px_0_rgba(255,255,255,0.5)] active:translate-y-0 disabled:cursor-not-allowed disabled:opacity-50"
-            >
-              {submitLabel}
-            </button>
+            <div className="flex flex-col-reverse gap-3 sm:flex-row sm:justify-end">
+              <button
+                type="button"
+                onClick={onClose}
+                disabled={requestSubmitting}
+                className="rounded-xl border border-[var(--color-border)] bg-[var(--color-surface)] px-4 py-2.5 text-sm font-medium text-[var(--color-text)] transition hover:bg-[var(--color-surface-muted)] disabled:opacity-50"
+              >
+                Cancel
+              </button>
+
+              <button
+                type="submit"
+                disabled={requestSubmitting}
+                className="inline-flex items-center justify-center rounded-xl border border-white/25 bg-gradient-to-r from-[#F43F5E]/85 to-[#E11D48]/85 px-5 py-2.5 text-sm font-semibold text-white shadow-[0_6px_18px_rgba(244,63,94,0.24),inset_0_1px_0_rgba(255,255,255,0.35)] backdrop-blur-md backdrop-saturate-150 [text-shadow:0_1px_2px_rgba(15,23,42,0.45)] transition-all duration-150 hover:-translate-y-0.5 hover:border-white/45 hover:from-[#E11D48]/95 hover:to-[#BE123C]/95 hover:shadow-[0_10px_24px_rgba(225,29,72,0.38),inset_0_1px_0_rgba(255,255,255,0.5)] active:translate-y-0 disabled:cursor-not-allowed disabled:opacity-50"
+              >
+                {submitLabel}
+              </button>
+            </div>
           </div>
         </form>
       )}

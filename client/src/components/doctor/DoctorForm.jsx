@@ -3,7 +3,7 @@
 // Renders the animated, dark-mode-aware add/edit doctor form inside a modal.
 // Combines doctor information, professional details, and chamber management.
 
-import { Stethoscope, X } from "lucide-react";
+import { AlertCircle, Stethoscope, X } from "lucide-react";
 
 import { AnimatedModal } from "../motion/MotionPrimitives";
 import ChamberForm from "./chamber/ChamberForm";
@@ -93,6 +93,7 @@ export default function DoctorForm({
         <form
           id="doctor-form"
           onSubmit={onSubmit}
+          noValidate
           className="grid gap-6 p-5 sm:p-6 lg:grid-cols-2"
         >
           <DoctorFormSection title="Basic Information">
@@ -188,16 +189,19 @@ export default function DoctorForm({
         </form>
       </div>
 
-      <div className="flex shrink-0 items-center justify-between gap-3 border-t border-[var(--color-border)] bg-transparent px-5 py-4 sm:px-6">
-        <div className="min-w-0 flex-1">
-          {formError && (
-            <p className="text-sm font-medium text-[var(--color-danger)]">
-              {formError}
-            </p>
-          )}
-        </div>
+      {/* Sticky footer with inline error feedback and action buttons. */}
+      <div className="flex shrink-0 flex-col gap-3 border-t border-[var(--color-border)] bg-transparent px-5 py-4 sm:px-6">
+        {formError && (
+          <div
+            role="alert"
+            className="flex items-start gap-2.5 rounded-xl border border-[var(--color-danger-border)] bg-[var(--color-danger-soft)] px-3.5 py-2.5 text-sm text-[var(--color-danger)]"
+          >
+            <AlertCircle size={16} className="mt-0.5 shrink-0" />
+            <span>{formError}</span>
+          </div>
+        )}
 
-        <div className="flex shrink-0 gap-3">
+        <div className="flex flex-col-reverse gap-3 sm:flex-row sm:justify-end">
           <button
             type="button"
             onClick={handleCancel}
