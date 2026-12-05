@@ -1,0 +1,195 @@
+// server/validators/medicine.schema.ts
+
+// Validates medicine request shape before controller and service logic.
+// Bounds prices, strip sizes, and dosage quantities using shared LIMITS.
+
+import { z } from "zod";
+
+import { LIMITS } from "../constants/validationLimits.js";
+import {
+  DOSAGE_TIMES,
+  MEDICINE_TYPES,
+  getPricingTypeForMedicine,
+} from "../utils/medicine/medicineHelpers.js";
+import { boundedNumber, nullableBoundedNumber } from "./common.js";
+
+const { medicine: M } = LIMITS;
+
+const dateValue = z
+  .union([
+    z.date(),
+    z
+      .string()
+      .trim()
+      .min(1, { message: "Please provide a valid date." })
+      .refine(
+        (value) => {
+          const date = new Date(value);
+
+          if (Number.isNaN(date.getTime())) {
+            return false;
+          }
+
+          // Reject normalized calendar dates such as 2026-02-30.
+          const match = value.match(/^(\d{4})-(\d{2})-(\d{2})/);
+
+          if (!match) {
+            return false;
+          }
+
+          const [, year, month, day] = match;
+
+          return (
+            date.getUTCFullYear() === Number(year) &&
+            date.getUTCMonth() + 1 === Number(month) &&
+            date.getUTCDate() === Number(day)
+          );
+        },
+        {
+          message: "Please provide a valid date.",
+        },
+      ),
+  ])
+  .transform((value) => new Date(value));
+
+const dosageItemSchema = z.strictObject({
+  time: z.enum(DOSAGE_TIMES as [string, ...string[]], {
+    message: "Invalid dosage time.",
+  }),
+  quantity: boundedNumber({
+    label: "Dosage quantity",
+    int: true,
+    ...M.dosageQuantity,
+  }),
+});
+
+const medicineSchema = z
+  .strictObject({
+    name: z
+      .string({ message: "Medicine name is required." })
+      .trim()
+      .min(1, { message: "Medicine name is required." })
+      .max(M.nameMax, {
+        message: `Medicine name cannot exceed ${M.nameMax} characters.`,
+      }),
+    type: z
+      .enum(MEDICINE_TYPES as [string, ...string[]], {
+        message: "Invalid medicine type.",
+      })
+      .default("tablet"),
+    pricingType: z
+      .enum(["strip", "unit"], {
+        message: "Invalid pricing type.",
+      })
+      .optional(),
+    dosage: z.array(dosageItemSchema).default([]),
+    pricePerStrip: nullableBoundedNumber({
+      label: "Price per strip",
+      unit: "taka",
+      ...M.price,
+    }).default(null),
+    piecesPerStrip: nullableBoundedNumber({
+      label: "Pieces per strip",
+      int: true,
+      ...M.piecesPerStrip,
+    }).default(null),
+    pricePerUnit: nullableBoundedNumber({
+      label: "Price per unit",
+      unit: "taka",
+      ...M.price,
+    }).default(null),
+    unitsPerMonth: nullableBoundedNumber({
+      label: "Units needed per month",
+      int: true,
+      ...M.unitsPerMonth,
+    }).default(null),
+    imageUrl: z
+      .string({ message: "Image URL must be a string." })
+      .trim()
+      .max(M.imageUrlMax, { message: "Image URL is too long." })
+      .default(""),
+    startDate: dateValue.nullable().optional().default(null),
+    endDate: dateValue.nullable().optional().default(null),
+    isActive: z.boolean().default(true),
+  })
+  .transform((data) => ({
+    ...data,
+    pricingType: data.pricingType || getPricingTypeForMedicine(data.type),
+  }))
+  .superRefine((data, context) => {
+    const dosageTimes = new Set<string>();
+
+    for (const [index, item] of data.dosage.entries()) {
+      if (dosageTimes.has(item.time)) {
+        context.addIssue({
+          code: "custom",
+          path: ["dosage", index, "time"],
+          message: "Each dosage time can only be selected once.",
+        });
+      }
+
+      dosageTimes.add(item.time);
+    }
+
+    const expectedPricingType = getPricingTypeForMedicine(data.type);
+
+    if (data.pricingType !== expectedPricingType) {
+      context.addIssue({
+        code: "custom",
+        path: ["pricingType"],
+        message: "Invalid pricing type for the selected medicine type.",
+      });
+    }
+
+    if (data.pricingType === "strip") {
+      if (data.pricePerUnit !== null || data.unitsPerMonth !== null) {
+        context.addIssue({
+          code: "custom",
+          path: ["pricePerUnit"],
+          message: "Unit pricing fields must be empty for strip medicines.",
+        });
+      }
+    } else {
+      if (data.dosage.length > 0) {
+        context.addIssue({
+          code: "custom",
+          path: ["dosage"],
+          message: "Unit medicines cannot have a dosage schedule for pricing.",
+        });
+      }
+
+      if (data.pricePerStrip !== null || data.piecesPerStrip !== null) {
+        context.addIssue({
+          code: "custom",
+          path: ["pricePerStrip"],
+          message: "Strip pricing fields must be empty for unit medicines.",
+        });
+      }
+    }
+
+    if (data.isActive && data.endDate !== null) {
+      context.addIssue({
+        code: "custom",
+        path: ["endDate"],
+        message: "Active medicines cannot have an end date.",
+      });
+    }
+
+    if (
+      data.endDate &&
+      data.startDate &&
+      data.endDate.getTime() < data.startDate.getTime()
+    ) {
+      context.addIssue({
+        code: "custom",
+        path: ["endDate"],
+        message: "End date cannot be earlier than the start date.",
+      });
+    }
+  });
+
+export const createMedicineSchema = medicineSchema;
+export const updateMedicineSchema = medicineSchema;
+
+export type DosageItemInput = z.infer<typeof dosageItemSchema>;
+export type MedicineInput = z.infer<typeof medicineSchema>;

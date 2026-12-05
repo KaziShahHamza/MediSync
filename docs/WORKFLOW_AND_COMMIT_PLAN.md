@@ -78,21 +78,19 @@ Companion execution guide to [plan.md](../plan.md). Lists every planned commit w
 - [ ] 5. `test(e2e): add Playwright end-to-end tests for auth, core health flows, and A4 print exports` — **(Neon + Medium)**
 - [ ] 6. `docs(readme): update README showcase with new screenshots, demo guide, and mark Phase 10 complete` — **(Hydrogen + Low)** → *Open PR #15, then New Chat*
 
-### Phase 11 — `feat/ts-foundation` (~35 Core Contract Files, `allowJs: true`) → **PR #16**
-- [ ] 1. `chore(ts): configure server/client tsconfig.json (allowJs, strict), tsx runner, and CI typecheck` — **(Neon + Low)**
-- [ ] 2. `refactor(server): convert Zod validators to TypeScript with exported z.infer types` — **(Neon + Low)**
-- [ ] 3. `refactor(server): convert middlewares and security/email utilities to TypeScript` — **(Neon + Low)**
-- [ ] 4. `refactor(server): convert user, profile, medicine, doctor, and health Mongoose models to TypeScript` — **(Neon + Low)**
-- [ ] 5. `refactor(server): convert AI, blood, lifestyle, prescription, report, and emergency models to TypeScript` — **(Neon + Low)**
-- [ ] 6. `refactor(client): convert apiClient and shared API contract types to TypeScript` — **(Neon + Low)**
-- [ ] 7. `docs(plan): mark Phase 11 complete for PR #16` — **(Hydrogen + Low)** → *Open PR #16, then New Chat*
+### Phase 11 — `feat/ts-foundation` (~44 Core Contract Files, `allowJs: true`) → **PR #16**
+- [x] 1. `chore(ts): configure server/client tsconfig.json (allowJs, strict), tsx runner, and CI typecheck` — **(Neon + Low)**
+- [x] 2. `refactor(server): convert Zod validators to TypeScript with exported z.infer types` — **(Neon + Low)**
+- [x] 3. `refactor(server): convert middlewares (incl. demoReadOnly, guestQuotaGuard, bloodRequestAuth, aiChatValidation) and security/cookie/email utilities to TypeScript` — **(Neon + Low)**
+- [x] 4. `refactor(server): convert user, profile, medicine, doctor, and health Mongoose models to TypeScript` — **(Neon + Low)**
+- [x] 5. `refactor(server): convert AI (incl. AIChatDailyUsage), blood (incl. BloodRequestRateLimit), lifestyle, prescription, report, and emergency models to TypeScript` — **(Neon + Low)**
+- [x] 6. `refactor(client): convert apiClient, apiFieldErrors, and shared API contract types to TypeScript` — **(Neon + Low)**
+- [x] 7. `docs(plan): mark Phase 11 complete for PR #16` — **(Hydrogen + Low)** → *Open PR #16, then New Chat*
 
 ### Phase 12 (Optional) — `feat/*` → **PR #17+**
-- [ ] **PR #15a (Optional — Image-to-Form Fill)**: `feat(ai): add Gemini structured JSON auto-fill for Medicine and Health Log forms with user review` — **(Hydrogen + Medium)**
-- [ ] **PR #15b (Optional — TanStack Query)**: `refactor(client): adopt TanStack Query per feature hook` — **(Hydrogen + Low)**
-- [ ] **PR #15c (Optional — Full 257-File TypeScript Migration)**: `refactor(ts): migrate remaining server services/controllers and client JSX slices to TypeScript` — **(Neon + Low)** *(batch ~8 files per commit)*
 - [ ] **PR #15d (Optional — Full Bangla UI `i18n`)**: `feat(i18n): extract client strings with react-i18next (en/bn)` — **(Hydrogen + Low)** *(batch by page)*
-- [ ] **PR #15e (Optional — PWA)**: `feat(pwa): configure vite-plugin-pwa with installable manifest and NetworkOnly rule for /api/*` — **(Neon + Low)**
+- [ ] **PR #15f (Optional — Google Drive Data Storage)**: `feat(drive): allow users to connect their Google Drive ID for private, user-owned health data storage` — **(Hydrogen + Medium)**
+- [ ] **PR #15g (Optional — Account Deletion)**: `feat(account): add cascading user account and health data deletion with password/OTP confirmation` — **(Hydrogen + Low)**
 
 ---
 

@@ -5,9 +5,10 @@
   "main": "index.js",
   "type": "module",
   "scripts": {
-    "dev": "node server.js",
-    "start": "node server.js",
-    "seed:demo": "node scripts/seedDemoPersonas.js"
+    "dev": "tsx server.js",
+    "start": "tsx server.js",
+    "typecheck": "tsc --noEmit",
+    "seed:demo": "tsx scripts/seedDemoPersonas.js"
   },
   "author": "",
   "license": "ISC",
@@ -25,6 +26,15 @@
     "jsonwebtoken": "^9.0.3",
     "mongoose": "^9.0.2",
     "node-cron": "^4.2.1",
+    "tsx": "^4.23.15",
     "zod": "^4.6.5"
+  },
+  "devDependencies": {
+    "@types/bcryptjs": "^2.4.6",
+    "@types/cors": "^2.8.19",
+    "@types/express": "^5.0.6",
+    "@types/jsonwebtoken": "^9.0.10",
+    "@types/node": "^26.6.11",
+    "typescript": "^7.0.2"
   }
 }
