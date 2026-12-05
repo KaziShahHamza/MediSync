@@ -119,7 +119,7 @@ export default function PersonalInfoSection({
             name="streetAddress"
             value={form.location.streetAddress}
             onChange={(e) => onLocationChange("streetAddress", e.target.value)}
-            placeholder="House/Road, Area, Village, etc."
+            placeholder="House/Road, Area, etc."
           />
 
           <p className="text-xs text-slate-500 mt-2">
@@ -127,6 +127,20 @@ export default function PersonalInfoSection({
             emergency card.
           </p>
         </div>
+
+        <ProfileSelect
+          label="District / Zila"
+          value={form.location.district}
+          onChange={(e) => onLocationChange("district", e.target.value)}
+        >
+          <option value="">Select district</option>
+
+          {districtsData.map((district) => (
+            <option key={district.name} value={district.name}>
+              {district.name}
+            </option>
+          ))}
+        </ProfileSelect>
 
         {/* Dependent location selectors */}
         <ProfileSelect
@@ -146,19 +160,6 @@ export default function PersonalInfoSection({
           ))}
         </ProfileSelect>
 
-        <ProfileSelect
-          label="District / Zila"
-          value={form.location.district}
-          onChange={(e) => onLocationChange("district", e.target.value)}
-        >
-          <option value="">Select district</option>
-
-          {districtsData.map((district) => (
-            <option key={district.name} value={district.name}>
-              {district.name}
-            </option>
-          ))}
-        </ProfileSelect>
       </div>
     </ProfileSection>
   );
