@@ -1,20 +1,29 @@
-// server/middlewares/bloodRequestAuth.js
+// server/middlewares/bloodRequestAuth.ts
 
 // Provides authentication and authorization helpers for blood requests.
 // Supports logged-in users (cookie or Bearer JWT) and public management tokens.
 
-import crypto from "crypto";
+import crypto from "node:crypto";
+import type { Request } from "express";
 
 import { verifyRequestUserId } from "../utils/authCookie.js";
 import { normalizeString } from "../utils/blood/bloodRequestHelpers.js";
 
+export interface AuthorizableBloodRequest {
+  user?: { toString(): string } | null;
+  managementTokenHash?: string | null;
+}
+
 // Resolves an authenticated user ID when a valid session cookie or JWT is available.
-export function getOptionalAuthenticatedUser(req) {
+export function getOptionalAuthenticatedUser(req: Request): string | null {
   return verifyRequestUserId(req);
 }
 
 // Checks ownership through either account authentication or management token.
-export function authorizeBloodRequest(req, request) {
+export function authorizeBloodRequest(
+  req: Request,
+  request: AuthorizableBloodRequest,
+): boolean {
   const authenticatedUserId = getOptionalAuthenticatedUser(req);
 
   // Allow the request owner to manage their authenticated request.
@@ -41,6 +50,6 @@ export function authorizeBloodRequest(req, request) {
 }
 
 // Hashes public management tokens before comparison or storage.
-export function hashManagementToken(token) {
+export function hashManagementToken(token: string): string {
   return crypto.createHash("sha256").update(token).digest("hex");
 }

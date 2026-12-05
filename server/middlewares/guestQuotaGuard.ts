@@ -1,15 +1,32 @@
-// server/middlewares/guestQuotaGuard.js
+// server/middlewares/guestQuotaGuard.ts
 
 // Enforces strict Gemini AI and Cloudinary upload quotas for 2-hour guest sessions.
 // Uses atomic MongoDB increments so concurrent requests cannot bypass limits.
+
+import type { NextFunction, Request, RequestHandler, Response } from "express";
 
 import User from "../models/User.js";
 
 export const MAX_GUEST_AI_REQUESTS = 3;
 export const MAX_GUEST_UPLOADS = 2;
 
+interface GuestQuotaUser {
+  role?: string;
+  guestExpiresAt?: Date | null;
+  guestAiRequestsUsed?: number;
+  guestUploadsUsed?: number;
+}
+
+export interface GuestUploadQuotaGuardOptions {
+  onlyWhenBodyField?: string | null;
+}
+
+export type GuestUploadAllowanceResult =
+  | { allowed: true; remaining: number | null }
+  | { error: string; status: number };
+
 // Checks whether the user is an expired guest and returns true when expired.
-function isGuestExpired(user) {
+function isGuestExpired(user: GuestQuotaUser | null): boolean {
   return Boolean(
     user?.role === "guest" &&
       user.guestExpiresAt &&
@@ -18,11 +35,15 @@ function isGuestExpired(user) {
 }
 
 // Atomically caps Gemini AI generation requests to MAX_GUEST_AI_REQUESTS per guest.
-export async function guestAiQuotaGuard(req, res, next) {
+export async function guestAiQuotaGuard(
+  req: Request,
+  res: Response,
+  next: NextFunction,
+): Promise<Response | void> {
   try {
-    const user = await User.findById(req.userId)
+    const user = (await User.findById(req.userId)
       .select("role guestExpiresAt guestAiRequestsUsed")
-      .lean();
+      .lean()) as GuestQuotaUser | null;
 
     if (!user) {
       return res.sendStatus(401);
@@ -64,8 +85,14 @@ export async function guestAiQuotaGuard(req, res, next) {
 }
 
 // Atomically caps Cloudinary-backed image saves to MAX_GUEST_UPLOADS per guest.
-export function createGuestUploadQuotaGuard({ onlyWhenBodyField = null } = {}) {
-  return async function guestUploadQuotaGuard(req, res, next) {
+export function createGuestUploadQuotaGuard({
+  onlyWhenBodyField = null,
+}: GuestUploadQuotaGuardOptions = {}): RequestHandler {
+  return async function guestUploadQuotaGuard(
+    req: Request,
+    res: Response,
+    next: NextFunction,
+  ): Promise<Response | void> {
     try {
       if (onlyWhenBodyField) {
         const fieldValue = req.body?.[onlyWhenBodyField];
@@ -74,9 +101,9 @@ export function createGuestUploadQuotaGuard({ onlyWhenBodyField = null } = {}) {
         }
       }
 
-      const user = await User.findById(req.userId)
+      const user = (await User.findById(req.userId)
         .select("role guestExpiresAt guestUploadsUsed")
-        .lean();
+        .lean()) as GuestQuotaUser | null;
 
       if (!user) {
         return res.sendStatus(401);
@@ -121,10 +148,12 @@ export function createGuestUploadQuotaGuard({ onlyWhenBodyField = null } = {}) {
 export const guestUploadQuotaGuard = createGuestUploadQuotaGuard();
 
 // Returns remaining upload allowance so the client can abort before Cloudinary upload.
-export async function checkGuestUploadAllowance(userId) {
-  const user = await User.findById(userId)
+export async function checkGuestUploadAllowance(
+  userId: string,
+): Promise<GuestUploadAllowanceResult> {
+  const user = (await User.findById(userId)
     .select("role guestExpiresAt guestUploadsUsed")
-    .lean();
+    .lean()) as GuestQuotaUser | null;
 
   if (!user) {
     return { error: "Session expired.", status: 401 };

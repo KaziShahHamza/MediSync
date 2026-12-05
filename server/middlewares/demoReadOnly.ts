@@ -1,7 +1,9 @@
-// server/middlewares/demoReadOnly.js
+// server/middlewares/demoReadOnly.ts
 
 // Blocks all state-changing API mutations for read-only demo accounts.
 // Permits safe read methods and public auth/session-switching endpoints.
+
+import type { NextFunction, Request, Response } from "express";
 
 import User from "../models/User.js";
 import { verifyRequestUserId } from "../utils/authCookie.js";
@@ -20,7 +22,11 @@ const ALLOWED_DEMO_AUTH_PATHS = new Set([
 ]);
 
 // Rejects non-GET API requests when the authenticated account has role "demo".
-export default async function demoReadOnly(req, res, next) {
+export default async function demoReadOnly(
+  req: Request,
+  res: Response,
+  next: NextFunction,
+): Promise<Response | void> {
   if (SAFE_METHODS.has(req.method)) {
     return next();
   }

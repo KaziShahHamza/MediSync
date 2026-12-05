@@ -1,9 +1,10 @@
-// server/utils/fieldEncryption.js
+// server/utils/fieldEncryption.ts
 
 // Provides backwards-compatible AES-256-GCM field encryption using node:crypto.
 // Supplies a Mongoose plugin that encrypts writes and decrypts document and lean() reads.
 
 import crypto from "node:crypto";
+import type { Schema } from "mongoose";
 
 export const ENCRYPTION_PREFIX = "enc:v1:";
 
@@ -17,8 +18,29 @@ const FALLBACK_HKDF_INFO = "medisync-jwt-fallback-aes-256-gcm-v1";
 
 let warnedMissingDedicatedKey = false;
 
+export type EncryptionKeyInput = string | Buffer;
+
+export interface EncryptedFieldConfig {
+  path: string;
+  trim?: boolean;
+}
+
+interface NormalizedEncryptedField {
+  path: string;
+  segments: string[];
+  trim: boolean;
+}
+
+interface KeyRing {
+  primaryKey: Buffer;
+  decryptionKeys: Buffer[];
+}
+
 // Derives or decodes a 32-byte AES-256 key from hex, base64, or passphrase material.
-export function deriveEncryptionKey(rawSecret, info = PRIMARY_HKDF_INFO) {
+export function deriveEncryptionKey(
+  rawSecret: EncryptionKeyInput,
+  info = PRIMARY_HKDF_INFO,
+): Buffer {
   if (Buffer.isBuffer(rawSecret)) {
     if (rawSecret.length !== KEY_BYTE_LENGTH) {
       throw new Error("Encryption key buffer must be exactly 32 bytes.");
@@ -57,7 +79,7 @@ export function deriveEncryptionKey(rawSecret, info = PRIMARY_HKDF_INFO) {
 }
 
 // Resolves the active encryption key and any fallback decryption key for seamless rotation.
-function resolveKeyRing(explicitKey) {
+function resolveKeyRing(explicitKey?: EncryptionKeyInput): KeyRing {
   if (explicitKey !== undefined) {
     const key = deriveEncryptionKey(explicitKey, PRIMARY_HKDF_INFO);
     return { primaryKey: key, decryptionKeys: [key] };
@@ -100,7 +122,7 @@ function resolveKeyRing(explicitKey) {
 }
 
 // Checks whether a string already matches the enc:v1:<iv>:<tag>:<ciphertext> envelope.
-export function isEncryptedText(value) {
+export function isEncryptedText(value: unknown): boolean {
   if (typeof value !== "string" || !value.startsWith(ENCRYPTION_PREFIX)) {
     return false;
   }
@@ -119,7 +141,10 @@ export function isEncryptedText(value) {
 }
 
 // Encrypts a non-empty plaintext string with AES-256-GCM while keeping empty/null values intact.
-export function encryptText(value, explicitKey) {
+export function encryptText<T>(
+  value: T,
+  explicitKey?: EncryptionKeyInput,
+): T | string {
   if (value === null || value === undefined || typeof value !== "string") {
     return value;
   }
@@ -144,7 +169,10 @@ export function encryptText(value, explicitKey) {
 }
 
 // Decrypts an enc:v1 payload or returns legacy unencrypted plaintext unchanged.
-export function decryptText(value, explicitKey) {
+export function decryptText<T>(
+  value: T,
+  explicitKey?: EncryptionKeyInput,
+): T | string {
   if (
     value === null ||
     value === undefined ||
@@ -197,7 +225,10 @@ export function decryptText(value, explicitKey) {
 }
 
 // Normalizes optional trimming before encrypting a Mongoose field value.
-export function encryptField(value, { trim = false } = {}) {
+export function encryptField<T>(
+  value: T,
+  { trim = false }: { trim?: boolean } = {},
+): T | string {
   if (value === null || value === undefined || typeof value !== "string") {
     return value;
   }
@@ -211,7 +242,7 @@ export function encryptField(value, { trim = false } = {}) {
 }
 
 // Safely decrypts a Mongoose field value while avoiding full-collection read crashes on corrupt data.
-export function decryptField(value) {
+export function decryptField<T>(value: T): T | string {
   if (
     value === null ||
     value === undefined ||
@@ -224,44 +255,63 @@ export function decryptField(value) {
   try {
     return decryptText(value);
   } catch (error) {
-    console.error("Medical field decryption failed:", error.message);
+    const message = error instanceof Error ? error.message : String(error);
+    console.error("Medical field decryption failed:", message);
     return "";
   }
 }
 
 // Transforms a potentially nested dotted path inside a plain object when its leaf is a string.
-function transformNestedPath(target, segments, transformFn) {
-  let current = target;
+function transformNestedPath(
+  target: Record<string, unknown>,
+  segments: string[],
+  transformFn: (value: string) => string,
+): void {
+  let current: Record<string, unknown> | undefined = target;
 
   for (let index = 0; index < segments.length - 1; index += 1) {
-    current = current?.[segments[index]];
-    if (!current || typeof current !== "object") {
+    const next = current?.[segments[index]];
+    if (!next || typeof next !== "object") {
       return;
     }
+    current = next as Record<string, unknown>;
   }
 
   const leafKey = segments[segments.length - 1];
-  if (current && typeof current === "object" && typeof current[leafKey] === "string") {
-    current[leafKey] = transformFn(current[leafKey]);
+  if (
+    current &&
+    typeof current === "object" &&
+    typeof current[leafKey] === "string"
+  ) {
+    current[leafKey] = transformFn(current[leafKey] as string);
   }
 }
 
 // Encrypts configured paths across direct, $set, and $setOnInsert Mongoose update payloads.
-function encryptUpdatePayload(update, normalizedFields) {
+function encryptUpdatePayload(
+  update: unknown,
+  normalizedFields: NormalizedEncryptedField[],
+): void {
   if (!update || typeof update !== "object" || Array.isArray(update)) {
     return;
   }
 
-  const buckets = [update, update.$set, update.$setOnInsert].filter(
-    (bucket) => bucket && typeof bucket === "object",
+  const updateRecord = update as Record<string, unknown>;
+  const buckets = [
+    updateRecord,
+    updateRecord.$set,
+    updateRecord.$setOnInsert,
+  ].filter(
+    (bucket): bucket is Record<string, unknown> =>
+      Boolean(bucket) && typeof bucket === "object",
   );
 
   for (const { path, segments, trim } of normalizedFields) {
-    const encryptFn = (raw) => encryptField(raw, { trim });
+    const encryptFn = (raw: string) => encryptField(raw, { trim }) as string;
 
     for (const bucket of buckets) {
       if (typeof bucket[path] === "string") {
-        bucket[path] = encryptFn(bucket[path]);
+        bucket[path] = encryptFn(bucket[path] as string);
       }
       if (segments.length > 1) {
         transformNestedPath(bucket, segments, encryptFn);
@@ -271,19 +321,34 @@ function encryptUpdatePayload(update, normalizedFields) {
 }
 
 // Decrypts configured paths in-place on plain objects returned by Mongoose .lean() queries.
-function decryptLeanDocument(item, normalizedFields) {
-  if (!item || typeof item !== "object" || item.$__ != null) {
+function decryptLeanDocument(
+  item: unknown,
+  normalizedFields: NormalizedEncryptedField[],
+): void {
+  if (
+    !item ||
+    typeof item !== "object" ||
+    "$__" in (item as Record<string, unknown>)
+  ) {
     return;
   }
 
+  const record = item as Record<string, unknown>;
   for (const { segments } of normalizedFields) {
-    transformNestedPath(item, segments, decryptField);
+    transformNestedPath(
+      record,
+      segments,
+      (val: string) => decryptField(val) as string,
+    );
   }
 }
 
 // Registers getters, setters, update hooks, and .lean() decryption hooks on a Mongoose schema.
-export function applyEncryptedFields(schema, fields = []) {
-  const normalizedFields = fields.map((entry) =>
+export function applyEncryptedFields(
+  schema: Schema,
+  fields: Array<string | EncryptedFieldConfig> = [],
+): void {
+  const normalizedFields: NormalizedEncryptedField[] = fields.map((entry) =>
     typeof entry === "string"
       ? { path: entry, segments: entry.split("."), trim: false }
       : {
@@ -300,7 +365,7 @@ export function applyEncryptedFields(schema, fields = []) {
     const schemaType = schema.path(path);
     if (schemaType && !path.includes(".")) {
       schemaType.get(decryptField);
-      schemaType.set((value) => encryptField(value, { trim }));
+      schemaType.set((value: unknown) => encryptField(value, { trim }));
     }
   }
 
@@ -308,7 +373,7 @@ export function applyEncryptedFields(schema, fields = []) {
     encryptUpdatePayload(this.getUpdate(), normalizedFields);
   });
 
-  schema.post(["find", "findOne", "findOneAndUpdate"], function (result) {
+  schema.post(["find", "findOne", "findOneAndUpdate"], function (result: unknown) {
     if (Array.isArray(result)) {
       for (const item of result) {
         decryptLeanDocument(item, normalizedFields);

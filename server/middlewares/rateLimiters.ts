@@ -1,8 +1,9 @@
-// server/middlewares/rateLimiters.js
+// server/middlewares/rateLimiters.ts
 
 // Defines rate-limiting policies for authentication and AI generation routes.
 // Protects login/signup from brute-force abuse and caps session/Gemini API request bursts.
 
+import type { Request } from "express";
 import { rateLimit, ipKeyGenerator } from "express-rate-limit";
 
 const FIFTEEN_MINUTES_MS = 15 * 60 * 1000;
@@ -60,7 +61,7 @@ export const aiGenerationLimiter = rateLimit({
   limit: 20,
   standardHeaders: true,
   legacyHeaders: false,
-  keyGenerator: (req) =>
+  keyGenerator: (req: Request) =>
     req.userId ? `user:${req.userId}` : ipKeyGenerator(req.ip || ""),
   message: {
     message: "AI request limit reached. Please try again later.",

@@ -1,4 +1,4 @@
-// server/services/emailService.js
+// server/services/emailService.ts
 
 // Sends transactional emails over HTTPS using Resend with Brevo fallback.
 // Avoids SMTP port blocks on free hosting tiers and requires no custom domain.
@@ -7,13 +7,40 @@ const RESEND_API_URL = "https://api.resend.com/emails";
 const BREVO_API_URL = "https://api.brevo.com/v3/smtp/email";
 const REQUEST_TIMEOUT_MS = 10000;
 
+export interface SendEmailInput {
+  to?: string | string[];
+  bcc?: string | string[];
+  subject: string;
+  text?: string;
+  html?: string;
+}
+
+export interface SendEmailResult {
+  provider: "resend" | "brevo";
+  messageId: string;
+}
+
+interface NormalizedEmailMessage {
+  to: string[];
+  bcc: string[];
+  subject: string;
+  text?: string;
+  html?: string;
+}
+
+interface ParsedSender {
+  name: string;
+  email: string;
+  formatted: string;
+}
+
 // Normalizes a single email or list of emails into unique trimmed addresses.
-function normalizeEmails(input) {
+function normalizeEmails(input: string | string[] | undefined): string[] {
   const list = Array.isArray(input) ? input : input ? [input] : [];
   return [
     ...new Set(
       list
-        .filter((item) => typeof item === "string")
+        .filter((item): item is string => typeof item === "string")
         .map((item) => item.trim())
         .filter(Boolean),
     ),
@@ -21,7 +48,11 @@ function normalizeEmails(input) {
 }
 
 // Parses "Display Name <user@example.com>" or "user@example.com" into parts.
-function parseSender(rawFrom, fallbackName, fallbackEmail) {
+function parseSender(
+  rawFrom: string | undefined,
+  fallbackName: string,
+  fallbackEmail: string,
+): ParsedSender {
   const value = typeof rawFrom === "string" ? rawFrom.trim() : "";
   const match = value.match(/^(.*?)\s*<([^<>]+)>$/);
 
@@ -47,9 +78,12 @@ function parseSender(rawFrom, fallbackName, fallbackEmail) {
 }
 
 // Reads an error message from a failed HTTPS provider response.
-async function readProviderError(response) {
+async function readProviderError(response: Response): Promise<string> {
   try {
-    const data = await response.json();
+    const data = (await response.json()) as {
+      message?: string;
+      error?: string;
+    };
     return data?.message || data?.error || JSON.stringify(data);
   } catch {
     return response.statusText || "Unknown provider error";
@@ -57,7 +91,13 @@ async function readProviderError(response) {
 }
 
 // Sends an email via the Resend HTTPS API.
-async function sendWithResend({ to, bcc, subject, text, html }) {
+async function sendWithResend({
+  to,
+  bcc,
+  subject,
+  text,
+  html,
+}: NormalizedEmailMessage): Promise<SendEmailResult> {
   const apiKey = process.env.RESEND_API_KEY?.trim();
   if (!apiKey) {
     throw new Error("RESEND_API_KEY is not configured.");
@@ -96,7 +136,7 @@ async function sendWithResend({ to, bcc, subject, text, html }) {
     throw new Error(`Resend API error (${response.status}): ${message}`);
   }
 
-  const data = await response.json();
+  const data = (await response.json()) as { id?: string };
   return {
     provider: "resend",
     messageId: data?.id || "",
@@ -104,7 +144,13 @@ async function sendWithResend({ to, bcc, subject, text, html }) {
 }
 
 // Sends an email via the Brevo transactional HTTPS API.
-async function sendWithBrevo({ to, bcc, subject, text, html }) {
+async function sendWithBrevo({
+  to,
+  bcc,
+  subject,
+  text,
+  html,
+}: NormalizedEmailMessage): Promise<SendEmailResult> {
   const apiKey = process.env.BREVO_API_KEY?.trim();
   if (!apiKey) {
     throw new Error("BREVO_API_KEY is not configured.");
@@ -148,7 +194,7 @@ async function sendWithBrevo({ to, bcc, subject, text, html }) {
     throw new Error(`Brevo API error (${response.status}): ${message}`);
   }
 
-  const data = await response.json();
+  const data = (await response.json()) as { messageId?: string };
   return {
     provider: "brevo",
     messageId: data?.messageId || "",
@@ -156,14 +202,20 @@ async function sendWithBrevo({ to, bcc, subject, text, html }) {
 }
 
 // Returns true when at least one HTTPS email provider key is configured.
-export function isEmailConfigured() {
+export function isEmailConfigured(): boolean {
   return Boolean(
     process.env.RESEND_API_KEY?.trim() || process.env.BREVO_API_KEY?.trim(),
   );
 }
 
 // Sends an email via Resend first, falling back to Brevo if Resend fails.
-export async function sendEmail({ to = [], bcc = [], subject, text, html }) {
+export async function sendEmail({
+  to = [],
+  bcc = [],
+  subject,
+  text,
+  html,
+}: SendEmailInput): Promise<SendEmailResult> {
   const normalizedTo = normalizeEmails(to);
   const normalizedBcc = normalizeEmails(bcc);
 
@@ -184,7 +236,7 @@ export async function sendEmail({ to = [], bcc = [], subject, text, html }) {
     );
   }
 
-  const message = {
+  const message: NormalizedEmailMessage = {
     to: normalizedTo,
     bcc: normalizedBcc,
     subject,
@@ -200,17 +252,19 @@ export async function sendEmail({ to = [], bcc = [], subject, text, html }) {
         throw resendError;
       }
 
+      const resendMessage =
+        resendError instanceof Error ? resendError.message : String(resendError);
       console.warn(
         "Resend email delivery failed; falling back to Brevo:",
-        resendError.message,
+        resendMessage,
       );
 
       try {
         return await sendWithBrevo(message);
       } catch (brevoError) {
-        throw new Error(
-          `Resend: ${resendError.message} | Brevo: ${brevoError.message}`,
-        );
+        const brevoMessage =
+          brevoError instanceof Error ? brevoError.message : String(brevoError);
+        throw new Error(`Resend: ${resendMessage} | Brevo: ${brevoMessage}`);
       }
     }
   }

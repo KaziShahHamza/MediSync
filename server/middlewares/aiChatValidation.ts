@@ -1,7 +1,9 @@
-// server/middlewares/aiChatValidation.js
+// server/middlewares/aiChatValidation.ts
 
 // Validates AI chat message content before it reaches the controller.
 // Rejects empty, oversized, executable, and HTML-like payloads.
+
+import type { NextFunction, Request, Response } from "express";
 
 const MAX_MESSAGE_LENGTH = 350;
 
@@ -19,7 +21,11 @@ const UNSAFE_PATTERNS = [
 ];
 
 // Validates and normalizes chat message content.
-export function validateAIChatMessage(req, res, next) {
+export function validateAIChatMessage(
+  req: Request,
+  res: Response,
+  next: NextFunction,
+): Response | void {
   const content =
     typeof req.body?.content === "string" ? req.body.content.trim() : "";
 
