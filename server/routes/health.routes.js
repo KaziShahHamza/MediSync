@@ -6,7 +6,7 @@
 import express from "express";
 
 import auth from "../middlewares/auth.js";
-import validate from "../middlewares/validate.js";
+import validate, { validateObjectIdParam } from "../middlewares/validate.js";
 import { healthLogSchema } from "../validators/health.schema.js";
 import {
   createHealthLog,
@@ -15,6 +15,9 @@ import {
 } from "../controllers/healthController.js";
 
 const router = express.Router();
+
+// Reject malformed :id params with 400 before controllers run.
+router.param("id", validateObjectIdParam);
 
 // Register health log routes.
 router.post("/", auth, validate(healthLogSchema), createHealthLog);

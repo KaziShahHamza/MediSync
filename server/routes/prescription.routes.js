@@ -6,7 +6,8 @@
 import express from "express";
 
 import auth from "../middlewares/auth.js";
-import validate from "../middlewares/validate.js";
+import validate, { validateObjectIdParam } from "../middlewares/validate.js";
+import { aiLanguageSchema } from "../validators/ai.schema.js";
 import { aiGenerationLimiter } from "../middlewares/rateLimiters.js";
 import {
   guestAiQuotaGuard,
@@ -23,6 +24,9 @@ import {
 
 const router = express.Router();
 
+// Reject malformed :id params with 400 before controllers run.
+router.param("id", validateObjectIdParam);
+
 // Register prescription collection routes.
 router.get("/", auth, getPrescriptions);
 router.post(
@@ -38,6 +42,7 @@ router.post(
   "/:id/analyze",
   auth,
   aiGenerationLimiter,
+  validate(aiLanguageSchema),
   guestAiQuotaGuard,
   analyzePrescription,
 );
